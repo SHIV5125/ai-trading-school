@@ -212,6 +212,18 @@ Free Binance futures data, about 60 of our coins, one reading at the end of each
 - The same measurement is run on signals moved to the wrong dates, where almost nothing may pass.
 - A pass is not enough to use it. Next it must earn more than 0.25% per side in a trading test. Order flow failed there.
 
+**Result: 1 of 28 combinations passed** (`results/other_traders_bets-1`, 64 coins). On wrong dates 0 of 420 passed.
+
+| Signal | Practice | Picking |
+|---|---|---|
+| Money in open bets, 7-day change: which coins do worse the next day | -0.038 (t -3.2) | -0.027 (t -2.8) |
+
+- Coins where the money in open bets grew most over a week did slightly worse than the others the next day.
+- No signal said when to be in the market, which is what the Bitcoin + Ethereum traders need.
+- The link is weaker than the trade-count signal of the order flow test (-0.051 and -0.050), which failed after costs.
+  It may also be the same effect seen twice: a coin with a trading spike usually has growing bets too. Not tested.
+- Not used by any trader. The trading test with costs comes next and needs its own pass mark.
+
 ## 2026-12-27: Does rewarding timing find better traders than rewarding safety? Plan, written before any result.
 
 The first score was growth minus the worst drop, so staying in cash nearly wins. That may be why Council 1 made no

@@ -15,7 +15,6 @@ prices by more than the trading costs.
 ## Waiting for results
 | Test | Where | How to read it |
 |---|---|---|
-| Other traders' bets | GitHub, run 52004197521 | branch `results/other_traders_bets-1` |
 | 1-hour traders | GitHub, run 52003787015 | branch `results/hourly-1` |
 | News headlines | Kaggle, private notebook `notebook1c82870b5b` | download `kaggle_scores.jsonl`, see below |
 
@@ -25,8 +24,11 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 `kaggle_keys.json`, which gives the link of the headline. Add those rows to `scores.jsonl` with the title and time from
 `cryptoslate.json`, then run `news_test.py --check`, then `news_test.py` once.
 
-## Next idea
-Slow trend following on many coins, in both directions, with smaller positions when prices swing wildly. Read
+## Next ideas
+First: the one bets signal that passed (7-day growth of money in open bets) needs a trading test with costs, and a check
+that it is not just the trade-count signal again. Expect it to be too small to beat the costs.
+
+Then: Slow trend following on many coins, in both directions, with smaller positions when prices swing wildly. Read
 https://arxiv.org/abs/2602.11708 first, write the pass mark, then test with our own costs and funding payments. A simpler
 buy-only version already failed its pass mark (see "Slow trend following" in `findings.md`).
 
