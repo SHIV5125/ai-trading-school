@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T21:34:55.637482+00:00",
+ "updated": "2026-12-26T21:40:34.351632+00:00",
  "months": [],
  "days": 0,
  "return": 0.0,
@@ -11,6 +11,6 @@
   "182 days on unseen prices (has 0)",
   "30 trades (has 0)",
   "a profit after costs",
-  "at most 1% of random traders doing as well (now 100%)"
+  "at most 1.0% of random traders doing as well (now 100.0%)"
  ]
 }
