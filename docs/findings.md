@@ -239,3 +239,27 @@ the same numbers. All seven windows joined, 11 August 2021 to 11 February 2025:
 - The new score made the councils trade more (20 trades instead of 2), but still far too little, and without skill.
 - Most random traders lose even more, because trading costs money. Doing little is what evolution learns.
 - Changing how traders are scored does not create skill when the signals hold too little information.
+
+## 2026-12-27: Does betting against overheated coins earn money? Plan, written before running.
+
+The three order flow signals above passed as patterns but failed for a buy-only trader that swapped coins daily. This
+tests the reason noted there. Same signals, equal weight, no new tuning.
+
+- Every day: buy the best 10 and bet against (short) the worst 10 of the 50 most traded coins that have futures, half
+  the money on each side, so a rising or falling market should not matter. Each day's choice is held for 7 days.
+- Decided at the daily close, traded at the next open. Cost 0.15% per side, and funding payments are counted.
+- PASS: in practice (September 2019 to February 2023) AND in picking (March 2023 to 10 February 2025): a profit,
+  a Sharpe ratio of at least 1, and at most 5% of 500 versions with the signals moved to wrong dates as good.
+- The signals were chosen by looking at these same periods, so a pass only earns ONE look at the exam period.
+
+**Result: FAIL, in both periods.** The first day with at least 30 usable coins was 17 July 2020, so practice starts there,
+later than planned. The 30-coin minimum was in the code but not in the plan.
+
+| Period | A year, after costs | Sharpe | Worst drop | Wrong dates as good |
+|---|---|---|---|---|
+| Practice | +6.0% | 0.26 | 35% | 14.2% |
+| Picking | -7.4% | -0.53 | 34% | 32.0% |
+
+- Costs are not the only problem: with free trading, picking still earned only +2.4% a year (Sharpe 0.17).
+- The idea that the signals are good for finding coins to bet against was wrong: that side lost in both periods.
+- The exam period was not touched. This closes the order flow idea for daily trading.
