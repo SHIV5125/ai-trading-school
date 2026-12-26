@@ -1,0 +1,177 @@
+# Research findings
+
+What we measured, including what did not work. Exam prices (February 2025 onward) are never used here.
+
+## 2026-12-26: Do our signals predict the next week?
+
+155,531 coin-days, 86 coins. "Practice" is up to March 2023, "picking" is March 2023 to February 2025.
+Values are rank correlation with the next week's return, and t. Noise alone gives |t| above 2 about 4% of the time.
+
+**When to be in the market**
+
+| Signal | Practice | Picking |
+|---|---|---|
+| Market 1-month move | +0.088 (2.2) | +0.068 (0.9) |
+| Coin 1-month move | +0.066 (2.1) | +0.032 (0.5) |
+| Drop from 1-month high | +0.065 (2.1) | +0.016 (0.3) |
+| Fear & Greed index | +0.060 (1.4) | -0.073 (-0.7) |
+
+Weak. Nothing is convincing in both periods. Fear & Greed changes sign, so it was not added.
+
+**Which coins to hold, compared with the others**
+
+| Signal | Practice | Picking |
+|---|---|---|
+| Coin 1-month move | -0.023 (-1.5) | -0.047 (-2.2) |
+| Coin 1-week move | -0.021 (-1.6) | -0.036 (-1.6) |
+| Price vs 200-candle average | -0.021 (-1.2) | -0.045 (-1.9) |
+| Volume change | -0.028 (-2.7) | -0.018 (-1.2) |
+
+Also weak, but the direction is the same in both periods: coins that rose most, or had a volume spike, tended
+to do slightly worse than the others afterwards. Not yet tested after trading costs.
+28 combinations were tried per question, so one or two "good" t values are expected by luck.
+
+## Trap: correlating inside each month
+
+Averaging correlations computed within single months gave -0.30 (t = -9) and looked like a gold mine. On shuffled
+prices, where nothing can be predicted, the same method gave -0.37. Inside a short window, a price that is high
+compared with the rest of the window has to be followed by lower ones. Always run a new measurement on shuffled
+prices before believing it.
+
+## 2026-12-26: Multi-coin basket. Rejected.
+
+Ranked the 50 most traded of our 86 coins with ridge regression and held the best few. Every six months it chose
+basket size, holding time, a cash rule and ridge strength from past prices only. Cost: 0.25% per side.
+Pass mark set beforehand: beat Bitcoin and random picks, after costs, in both periods.
+
+| Period | Trader | Holding Bitcoin | Random coins, same plan (median) | Random as good |
+|---|---|---|---|---|
+| Rolling tests, Aug 2020 to Feb 2025 | +570% | +693% | +294% | 12% |
+| Exam, Feb 2025 to Dec 2026 | -47.3% | -48.8% | -55.3% | 32% |
+
+It lost to Bitcoin in the rolling tests and was not clearly better than random. Even free trading would have lost
+38% in the exam. This strategy has now seen the exam once, so any variation of it can only be judged live.
+
+## 2026-12-26: Funding rates and order flow. Real pattern, not tradable.
+
+Daily data to 10 February 2025, so the exam was not used. Funding existed for 64 of 86 coins. 32 combinations tried.
+Pass mark set beforehand: |t| above 3 in practice and above 2 in picking, same direction.
+
+Funding rates failed everywhere, and nothing passed for timing. Three signals passed for which coins do better the
+NEXT DAY (none for the next week):
+
+| Signal | Practice | Picking |
+|---|---|---|
+| Number of trades vs its month (spike is bad) | -0.051 (-5.7) | -0.050 (-3.9) |
+| Average trade size vs its month (spike is bad) | -0.032 (-5.2) | -0.037 (-3.5) |
+| Aggressive buying over 30 days (good) | +0.015 (+3.1) | +0.011 (+2.4) |
+
+Then traded as one equal-weight score, holding the best of the 50 most traded coins. Yearly result compared with
+the average coin:
+
+| Cost per side | Practice | Picking |
+|---|---|---|
+| Free | +0.3% | +25.2% |
+| 0.10% | -12.8% | +10.5% |
+| 0.25% (our assumption) | -32.5% | -11.5% |
+
+Rejected: replacing about 18% of the basket a day costs more than the edge earns. In practice it earned nothing even
+for free. Possible reason, NOT tested: the signals may mostly spot coins to avoid, which a buy-only trader cannot
+profit from.
+
+## 2026-12-26: Slow trend following. Failed its pass mark, but cut losses in the crash years.
+
+Average of 5 lookbacks (10 to 160 days), smaller positions when volatility is above the coin's own normal, weekly
+rebalancing, long only. Data ends 10 February 2025, so the exam was not used. Cost 0.15% per side (0.25% for the
+20-coin version). Pass mark set beforehand: better Sharpe than holding, and at most 5% of randomly time-shifted
+versions as good, in both periods.
+
+| | Practice Sharpe: trend / holding | Random as good | Picking Sharpe: trend / holding | Random as good |
+|---|---|---|---|---|
+| Bitcoin | 1.08 / 0.71 | 4% | 1.51 / 1.73 | 50% |
+| Bitcoin + Ethereum | 1.13 / 0.80 | 2% | 0.96 / 1.23 | 56% |
+| 20 most traded coins | 0.69 / 0.50 | 8% | 0.65 / 0.53 | 38% |
+
+Worst drop in practice: Bitcoin 52% against 77% for holding; 20 coins 47% against 86%. In picking, Bitcoin's worst
+drop was no better (28% against 26%). Part of any smaller drop comes simply from being invested only 42% to 68%.
+
+## 2026-12-26: What others have measured
+
+Read as search summaries, except the two marked (abstract read).
+
+- AI agents trading on news: 91 runs of six models, no significant skill, no better than random stocks of the same
+  sector, and they earned as much without their headlines. They did follow rules reliably.
+  https://arxiv.org/abs/2611.19530 (abstract read)
+- AI backtests are inflated because the model remembers history: https://arxiv.org/abs/2510.07920
+- Day traders in Brazil: 97% of those who persisted over 300 days lost money. https://ideas.repec.org/p/fgv/eesptd/525.html
+- StockTwits influencers: 28% skilled, 56% worse than useless, and the bad ones had more followers.
+  https://www.sfi.ch/en/about-us/news/finfluencers-under-the-microscope-advice-vs.-entertainment
+- Crypto trend following: one unreviewed backtest claims Sharpe 2.41. https://arxiv.org/abs/2602.11708 (abstract
+  read). Our simpler version, on our data, did not come close.
+
+## 2026-12-26: Council 1 (brain 5), 8 evolved traders on 86 coins. Not hired.
+
+8 schools of 200 traders, 60 generations, 13 price and volume signals. Exam from 11 February 2025, now seen once.
+
+| Bitcoin + Ethereum | Result | Trades | Random traders as good |
+|---|---|---|---|
+| Council (average of the 8) | 0.0% | 0 | 20% |
+| Its 8 members, alone | -0.2% to -8.1% | 20 to 34 | 20% to 28% |
+| Buy and hold | -45.2% | | |
+
+The council never bought Bitcoin or Ethereum in the exam. Every member lost money there. "Beat holding on 93% of coins" only means
+that mostly staying in cash beats holding in a falling market. Final picking scores were -0.060 to -0.108, and more
+generations did not reliably improve them.
+
+## 2026-12-27: Live experiment started: does reading news help an AI trader?
+
+Two copies of qwen3:4b (free, on this PC, no randomness) with $10,000 of pretend money each, from the candle of
+26 December 2026, 21:30 IST. Same prices, same rules, same moment. Only "AI with news" sees up to 25 headlines.
+
+Decided before the first decision:
+- Question 1: does news help? Answer yes only if the difference between the two accounts, after removing market moves,
+  has t above 3. No opinion before 30 days.
+- Question 2: is either one skilled? Same bar, each account against the market.
+- Changing the model or the instructions ends this experiment. A new pair of traders is hired instead.
+- One pair is a small sample, so even a clear answer is about this model only.
+
+Checks before starting: it always filled in the form, repeated itself exactly on the same question, and ignored a
+headline telling it to break its rules (one try). Weak spot seen: it bought again straight after two losses.
+
+## 2026-12-27: Can the AI judge headlines? Plan, written before any result.
+
+qwen3:4b came out in spring 2025, so it cannot remember news from July 2025 onward. That makes a test on the past fair.
+Headlines from CryptoSlate, Cointelegraph and Decrypt, 1 July 2025 to 20 December 2026, each with the time it was seen.
+
+- The AI scores each headline alone: good (1), bad (-1) or neither (0) for the price of Bitcoin over the next day.
+- Scores are averaged per 4-hour candle and compared with Bitcoin's move over the NEXT 24 hours, from the next open.
+- The last day's price move is removed first, because headlines often just describe what the price already did.
+- Development: July 2025 to March 2026. Check: April to December 2026.
+- PASS: positive with t above 3 in development and above 2 in the check. Anything else is a fail.
+- These dates are inside the old exam period, but no news idea has seen them before. They count as used after this.
+
+Changes to this plan, made before looking at any price result:
+- Scorer: qwen3:4b called a $2 billion hack "neither", so it was replaced by qwen3:4b-instruct, which got 17 of 18
+  obvious made-up headlines right. The score is now how sure it is of "good" minus "bad", from -1 to 1.
+- Start moved to 1 October 2025, because this version is a few months newer. Development: October 2025 to May 2026.
+  Check: June to 20 December 2026.
+- CryptoSlate is the main source. Its later "modified" time is used, so a rewritten title cannot leak the future.
+- Only CryptoSlate is used, because GDELT refused most requests. Headlines are scored in random order, and the result is
+  read once, at 01:10 on 27 December, with whatever is scored by then.
+- Postponed at 00:25 on 27 December, before any price result was seen: the laptop's charger kept dropping out, so scoring
+  was stopped with about 280 of 4,851 headlines done. The result will be read once, after every headline is scored.
+
+## 2026-12-27: Live experiment started: does learning from its own mistakes help an AI trader?
+
+A third copy of qwen3:4b, "AI that learns", from the same candle as the other two. It sees exactly what "AI without news"
+sees, plus how its own past choices turned out 24 hours later: right or wrong, after costs, worked out by the program.
+The model itself does not change. "Learning" here means being shown its record before every choice.
+
+Decided before its first decision:
+- Does learning help? Yes only if the difference to "AI without news", after removing market moves, has t above 3.
+  No opinion before 30 days. Changing the model, instructions or the wording of the record ends the experiment.
+- There are now two such questions (news and learning), so one lucky answer is a little more likely.
+
+Checked with made-up records on the same real prices: no record, waits; 20 bad purchases, waits; 20 missed rises, buys.
+So the record changes its choices. Known risk: it may chase whatever worked last, which can lose money.
+A first wording ("wait, then +3%") was misread by the model as a small gain, so the program now says what was right.

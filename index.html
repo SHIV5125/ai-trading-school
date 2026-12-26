@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Trading School</title>
+<style>
+:root{color-scheme:light dark;--page:#f9f9f9;--card:#fff;--ink:#191919;--dim:#666;--line:#e7e7e7;--axis:#c2c2c2;--trend:#257de0;--reversal:#f47230;--volatility:#00b894;--allround:#f2a600;--up:#006c10;--down:#c22f30}
+@media(prefers-color-scheme:dark){:root{--page:#0b0b0b;--card:#191919;--ink:#efefef;--dim:#9c9c9c;--line:#303030;--axis:#474747;--trend:#338ced;--reversal:#e76624;--volatility:#00a888;--allround:#d28e05;--up:#53c556;--down:#eb6263}}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main,header{max-width:1200px;margin:auto;padding:16px 20px}header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+h1{font-size:22px;margin:0}h2{font-size:18px;margin:32px 0 4px}h3{font-size:15px;margin:0}p{margin:4px 0 12px;max-width:75ch}.dim{color:var(--dim)}.sp{margin-left:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.big{font-size:26px;font-weight:600}.row{display:flex;justify-content:space-between;gap:12px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.up{color:var(--up)}.down{color:var(--down)}button,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--axis);border-radius:6px;padding:7px 14px;cursor:pointer}
+button.main{background:#2370cd;border-color:#2370cd;color:#fff}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid var(--trend);outline-offset:2px}
+.switch{display:flex;align-items:center;gap:10px}.track{width:42px;height:24px;border-radius:12px;background:var(--axis);display:inline-block;padding:3px}.track i{display:block;width:18px;height:18px;border-radius:50%;background:var(--card)}
+.scroll{overflow:auto;max-height:420px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500;position:sticky;top:0;background:var(--card)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--dim);margin-bottom:8px}.key{display:inline-block;width:18px;border-top:2px solid;vertical-align:middle;margin-right:6px}.plot{position:relative}svg{display:block;width:100%}svg text{fill:var(--dim);font-size:12px}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--card);border:1px solid var(--axis);border-radius:6px;padding:6px 10px;font-size:13px;white-space:nowrap}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--axis);border-radius:10px;max-width:760px;width:92%;padding:22px}dialog::backdrop{background:#0008}progress{width:100%;accent-color:#2370cd}
+.simple .grid{grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}#hero{padding:28px;margin-bottom:12px}#say{font-size:28px;line-height:1.25;font-weight:600;text-wrap:balance}#hero p{font-size:17px;margin:8px 0 0}
+.who{font-size:17px;font-weight:600}.money{font-size:34px;font-weight:600;line-height:1.2;margin-top:12px;font-variant-numeric:tabular-nums}.doing{border-top:1px solid var(--line);margin:14px 0 0;padding-top:12px}.lead{border-color:var(--up)}.tag{color:var(--up);font-size:14px;font-weight:600}
+#feed{list-style:none;margin:0;padding:0}#feed li{padding:10px 0;border-bottom:1px solid var(--line)}#feed li:last-child{border:0}#more{margin:28px 0 8px}[hidden]{display:none!important}
+</style></head><body>
+<header><div><h1>AI Trading School</h1><div class="dim" id="prices">Loading prices…</div></div><div class="sp"></div>
+<button class="switch" id="realBtn" aria-haspopup="dialog"><span class="track"><i></i></span><span><b>Fake money</b> · Real money locked</span></button></header>
+<main>
+<section class="simple" id="simple" hidden>
+<div class="card" id="hero"><div id="say"></div><p class="dim" id="sayMore"></p></div>
+<div class="grid" id="cards"></div>
+<h2>What happened recently</h2><div class="card"><ul id="feed"></ul></div>
+<h2>How they did in the history exam</h2><div class="card" id="examSay"></div>
+<h2>Where the prices come from</h2><div class="card">Real Bitcoin and Ethereum prices from <b>Binance</b>, a large crypto exchange. The feed is free and public, and needs no account. Prices refresh about every 15 seconds. The money is pretend.</div>
+</section>
+<button id="more" aria-expanded="false" aria-controls="details" hidden>Show details</button>
+<div class="card" id="banner"><div class="row" style="align-items:center;flex-wrap:wrap"><div><h3 id="stTitle">Loading market history…</h3><div class="dim" id="stText"></div></div><button class="main" id="go" disabled>Start history school</button></div><progress id="bar" max="1" value="0" hidden></progress></div>
+<div id="details" hidden>
+<h2>The traders</h2><p class="dim">Each has its own $10,000 of fake money.</p><div class="grid" id="traders"></div>
+<h2>Account value</h2><div class="row" style="flex-wrap:wrap;margin-bottom:8px"><span class="dim" id="viewNote"></span><select id="view" aria-label="Period"><option value="exam">History exam</option><option value="live">Live practice</option></select></div>
+<div class="card"><div id="equity"></div></div>
+<h2>Evolution</h2><p class="dim">Each generation, the best traders survive and have slightly changed children. Practice rising while the unseen test falls means they are memorising, not learning.</p>
+<div class="legend"><span><span class="key" style="border-color:var(--ink)"></span>Practice score</span><span><span class="key" style="border-color:var(--dim);border-top-style:dashed"></span>Unseen test score</span></div><div class="grid" id="evo"></div>
+<h2>Coach's report</h2><p class="dim">Where the traders win and lose, for the period chosen above. Groups under 20 trades are too small to judge.</p><div class="card scroll" id="coach"></div>
+<h2>Trade journal</h2><p class="dim">Every trade, with the signals that pushed the decision most.</p><div class="card scroll" id="journal"></div>
+<h2>How it works</h2><div class="card"><ol>
+<li><b>Practice:</b> the oldest 60% of history. 40 random traders per style compete for 40 generations. Half of the score is their worst period, so mistakes cost them.</li>
+<li><b>Unseen test:</b> the next 20% picks one champion per style.</li>
+<li><b>History exam:</b> the newest 20%, not used for training or picking. Repeating school on the same exam makes it less trustworthy.</li>
+<li><b>Live practice:</b> champions trade real prices with fake money. Their brains stay fixed so the result is a fair test. New learning happens in the next school.</li></ol>
+<p>Traders decide every 4 hours, can only buy and sell (no shorting or borrowing), and pay 0.15% per side for fees and slippage. Fixed rules they cannot change: 8% stop loss, at most half the account per coin, and a 30-day break after a 15% account drop. A sudden price gap can still lose more than these limits.</p></div>
+</div>
+</main>
+<dialog id="real"><div id="realBody"></div><form method="dialog" style="margin-top:16px"><button>Close</button></form></dialog>
+<dialog id="confirm"><h2 style="margin-top:0">Start a new school?</h2><p>This replaces the current champions and restarts their live record. A summary of the old class is kept.</p><form method="dialog" class="row"><button value="no">Keep current traders</button><button class="main" value="yes">Start new school</button></form></dialog>
+<script src="engine.js"></script><script src="app.js"></script></body></html>

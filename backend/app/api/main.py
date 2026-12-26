@@ -1,0 +1,181 @@
+"""Web API for the dashboard. It can only read; nothing here can change a trader or place an order.
+
+Run: python -m app.api.main   then open http://localhost:8000
+"""
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import httpx
+import uvicorn
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import func, select
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from app.config import settings
+from app.database.backup import last_backup
+from app.database.connection import Session
+from app.database.tables import Brain, Candle, LiveCandle, LiveDecision, LiveFill, LiveTrader, NewsStory
+from app.engine.rules import Rules
+from app.live.hire import forming_candle
+from app.live.power import read_power
+from app.live.verdict import verdicts
+from app.market_data.binance import BASE_URL, INTERVALS
+
+DASHBOARD = Path(__file__).parents[3] / "frontend" / "dist"
+PRICE_SECONDS = 5
+
+app = FastAPI(title="AI Trading School")
+# Refuses requests that reach this PC under another name (DNS rebinding).
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
+_prices: dict = {"at": 0.0, "values": None}
+
+
+@app.get("/api/prices")
+def prices() -> dict[str, float]:
+    """Latest prices from Binance, asked for at most once every few seconds."""
+    if time.monotonic() - _prices["at"] > PRICE_SECONDS or _prices["values"] is None:
+        try:
+            symbols = "[" + ",".join(f'"{s}"' for s in settings.symbols) + "]"
+            reply = httpx.get(f"{BASE_URL}/api/v3/ticker/price", params={"symbols": symbols}, timeout=10)
+            reply.raise_for_status()
+        except httpx.HTTPError as error:
+            raise HTTPException(503, "Binance prices are unavailable right now") from error
+        _prices.update(at=time.monotonic(), values={row["symbol"]: float(row["price"]) for row in reply.json()})
+    return _prices["values"]
+
+
+def _holding(db, first_candle: datetime) -> dict[str, float] | None:
+    """Coins you would own by splitting the start money evenly when this trader started."""
+    opens = dict(db.execute(select(Candle.symbol, Candle.open).filter_by(interval=settings.interval, open_time=first_candle)
+                            .where(Candle.symbol.in_(settings.symbols))).all())
+    if len(opens) < len(settings.symbols):
+        return None
+    rules = Rules()
+    each = rules.start_cash / len(settings.symbols) * (1 - rules.cost)
+    return {symbol: each / float(price) for symbol, price in opens.items()}
+
+
+@app.get("/api/overview")
+def overview() -> dict:
+    """Every live trader as of its last finished candle, plus whether the worker is keeping up."""
+    now = datetime.now(timezone.utc)
+    forming, size = forming_candle(now), INTERVALS[settings.interval]
+    traders = []
+    with Session() as db:
+        sales = dict(db.execute(select(LiveFill.trader_id, func.count()).where(LiveFill.quantity < 0).group_by(LiveFill.trader_id)).all())
+        for trader in db.scalars(select(LiveTrader).order_by(LiveTrader.id)):
+            last = db.scalar(select(LiveCandle).filter_by(trader_id=trader.id).order_by(LiveCandle.candle.desc()).limit(1))
+            due = trader.first_candle < forming
+            members = db.get(Brain, trader.brain_id).members if trader.brain_id else []
+            traders.append({
+                "id": trader.id, "name": trader.name, "brain_id": trader.brain_id, "analyst": trader.analyst,
+                "style": members[0]["style"] if len(members) == 1 else None, "first_candle": trader.first_candle,
+                "last_candle": last.candle if last else None,
+                "equity": last.equity if last else Rules().start_cash, "cash": last.cash if last else Rules().start_cash,
+                "positions": last.positions if last else {}, "orders": last.orders if last else {},
+                "trades": sales.get(trader.id, 0), "holding": _holding(db, trader.first_candle),
+                "up_to_date": not due or (last is not None and last.candle >= forming - size),
+            })
+    return {"traders": traders, "next_decision": forming + size, "start_cash": Rules().start_cash, "cost": Rules().cost}
+
+
+@app.get("/api/equity")
+def equity() -> dict[int, list[tuple[datetime, float]]]:
+    """Account value after every candle, per trader."""
+    lines: dict[int, list] = {}
+    with Session() as db:
+        for trader_id, candle, value in db.execute(select(LiveCandle.trader_id, LiveCandle.candle, LiveCandle.equity).order_by(LiveCandle.candle)):
+            lines.setdefault(trader_id, []).append((candle, value))
+    return lines
+
+
+@app.get("/api/fills")
+def fills(limit: int = 100) -> list[dict]:
+    """Newest purchases and sales. A sale includes what was made or lost, costs included."""
+    result, spent = [], {}
+    with Session() as db:
+        for f in db.scalars(select(LiveFill).order_by(LiveFill.trader_id, LiveFill.number)):
+            key, profit = (f.trader_id, f.symbol), None
+            if f.quantity > 0:
+                spent[key] = f.cash_change
+            else:
+                profit = f.cash_change + spent.pop(key)
+            result.append({"trader_id": f.trader_id, "candle": f.candle, "symbol": f.symbol, "reason": f.reason,
+                           "price": f.price, "quantity": f.quantity, "profit": profit, "recorded_at": f.recorded_at})
+    return sorted(result, key=lambda f: f["candle"], reverse=True)[: max(1, min(limit, 1000))]
+
+
+@app.get("/api/brains")
+def brains() -> list[dict]:
+    """Every trained brain with its exam results, newest first. Weights are left out."""
+    with Session() as db:
+        return [
+            {"id": b.id, "name": b.name, "created_at": b.created_at, "exam": b.exam,
+             "members": [{k: v for k, v in m.items() if k != "weights"} for m in b.members]}
+            for b in db.scalars(select(Brain).order_by(Brain.id.desc()))
+        ]
+
+
+@app.get("/api/health")
+def health() -> list[dict]:
+    """Is every part doing its job? Each check says what is wrong in plain words."""
+    now = datetime.now(timezone.utc)
+    forming, size = forming_candle(now), INTERVALS[settings.interval]
+    grace = now - forming < timedelta(minutes=5)  # a new candle needs a moment to be processed
+    due = forming - size * (2 if grace else 1)
+    with Session() as db:
+        # One coin at a time, so the index answers at once instead of a scan over every candle.
+        newest = [db.scalar(select(Candle.open_time).filter_by(symbol=s, interval=settings.interval).order_by(Candle.open_time.desc()).limit(1))
+                  for s in settings.symbols]
+        candle = min(newest) if all(newest) else None
+        story = db.scalar(select(func.max(NewsStory.first_seen)))
+        analysts = db.scalars(select(LiveTrader).where(LiveTrader.analyst.is_not(None), LiveTrader.first_candle <= due)).all()
+        decided = db.scalar(select(func.max(LiveDecision.candle)))
+        missing = [t.name for t in analysts if db.get(LiveDecision, (t.id, due)) is None]
+    saved = last_backup()
+    checks = [
+        ("Prices and trading", candle is not None and candle >= due, candle and candle + size, "no new prices are arriving. The worker may have stopped."),
+        ("News", story is not None and now - story < timedelta(hours=12), story, "no new headlines for 12 hours."),
+        ("Backups", saved is not None and now - saved < timedelta(days=2), saved, "no backup in the last two days."),
+    ]
+    power = read_power()
+    if not power.plugged_in:
+        level = "" if power.percent is None else f" ({power.percent}% left)"
+        checks.append(("Power", False, None, f"your laptop is on battery{level}. If the charger is plugged in, it may be loose. Without power the traders will miss decisions."))
+    if analysts:
+        checks.append(("AI traders", not missing, decided and decided + size, f"{' and '.join(missing)} missed the last decision."))
+    return [{"name": name, "ok": ok, "last": last, "problem": "" if ok else problem} for name, ok, last, problem in checks]
+
+
+@app.get("/api/verdicts")
+def skill_or_luck() -> dict:
+    """Whether each live trader's record shows skill, or could be luck."""
+    return verdicts()
+
+
+@app.get("/api/decisions")
+def decisions(limit: int = 40) -> list[dict]:
+    """What the AI analysts chose and why, newest first, with the headlines each one was shown."""
+    with Session() as db:
+        rows = db.scalars(select(LiveDecision).order_by(LiveDecision.candle.desc(), LiveDecision.trader_id).limit(max(1, min(limit, 200)))).all()
+        ids = {i for d in rows for i in d.story_ids}
+        stories = {s.id: {"source": s.source, "title": s.title, "link": s.link} for s in db.scalars(select(NewsStory).where(NewsStory.id.in_(ids)))}
+        return [{"trader_id": d.trader_id, "candle": d.candle, "choices": d.choices, "reason": d.reason, "recorded_at": d.recorded_at,
+                 "stories": [stories[i] for i in d.story_ids if i in stories]} for d in rows]
+
+
+@app.get("/api/news")
+def news(limit: int = 30) -> list[dict]:
+    """Newest headlines."""
+    with Session() as db:
+        return [{"id": s.id, "source": s.source, "title": s.title, "link": s.link, "published_at": s.published_at}
+                for s in db.scalars(select(NewsStory).order_by(NewsStory.published_at.desc()).limit(max(1, min(limit, 200))))]
+
+
+if DASHBOARD.is_dir():
+    app.mount("/", StaticFiles(directory=DASHBOARD, html=True))
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="127.0.0.1", port=8000)
