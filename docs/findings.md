@@ -402,3 +402,22 @@ the same measurement (|t| above 3 in practice and above 2 in picking, next day, 
   than always holding 50%.
 - Weakness: the signals were already looked at one by one on these days. Using all of them limits that, but a pass still
   only earns ONE look at the exam period.
+
+**Result: FAIL** (`results/combined-*`). 2,001 predicted days, 19 August 2019 to 8 February 2025.
+
+| | A year, after costs | Sharpe | Worst drop |
+|---|---|---|---|
+| Trader | +43.5% | 0.91 | 51% |
+| Always 50% | +35.7% | 1.02 | 48% |
+
+- Link with the next day +0.022 (t +1.0, needed 2.5), positive in both halves (+0.021 and +0.016), but 24.6% of versions on
+  wrong dates did as well. It earned more only by taking more risk (55% invested on average).
+- Checked first on made-up signals: 15 signals of strength 0.04 together passed (t 4.6), useless ones failed twice.
+- So these 15 signals are not merely hidden by a strict mark. As a simple daily model, they hold too little together.
+
+## 2026-12-27: Order book recording started
+
+Free history of waiting buyers and sellers is limited, so we record our own: 20 coins every 5 minutes, dollars waiting
+within 0.1% to 5% of the price. Bitcoin's answer reaches only about 0.5%, so wider distances are stored as unknown. There
+will be gaps when the laptop is off. No trader uses it. Write the plan and pass mark before looking at any link with prices,
+not earlier than 27 March 2027.

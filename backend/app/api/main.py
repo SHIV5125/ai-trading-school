@@ -16,7 +16,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from app.config import settings
 from app.database.backup import last_backup
 from app.database.connection import Session
-from app.database.tables import Brain, Candle, LiveCandle, LiveDecision, LiveFill, LiveTrader, NewsStory
+from app.database.tables import Brain, Candle, LiveCandle, LiveDecision, LiveFill, LiveTrader, NewsStory, OrderBook
 from app.engine.rules import Rules
 from app.live.hire import forming_candle
 from app.live.power import read_power
@@ -131,6 +131,7 @@ def health() -> list[dict]:
                   for s in settings.symbols]
         candle = min(newest) if all(newest) else None
         story = db.scalar(select(func.max(NewsStory.first_seen)))
+        book = db.scalar(select(OrderBook.taken_at).filter_by(symbol=settings.symbols[0]).order_by(OrderBook.taken_at.desc()).limit(1))
         analysts = db.scalars(select(LiveTrader).where(LiveTrader.analyst.is_not(None), LiveTrader.first_candle <= due)).all()
         decided = db.scalar(select(func.max(LiveDecision.candle)))
         missing = [t.name for t in analysts if db.get(LiveDecision, (t.id, due)) is None]
@@ -138,6 +139,7 @@ def health() -> list[dict]:
     checks = [
         ("Prices and trading", candle is not None and candle >= due, candle and candle + size, "no new prices are arriving. The worker may have stopped."),
         ("News", story is not None and now - story < timedelta(hours=12), story, "no new headlines for 12 hours."),
+        ("Order book", book is not None and now - book < timedelta(minutes=20), book, "waiting buyers and sellers are not being recorded."),
         ("Backups", saved is not None and now - saved < timedelta(days=2), saved, "no backup in the last two days."),
     ]
     power = read_power()

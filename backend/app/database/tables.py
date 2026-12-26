@@ -30,6 +30,19 @@ class Candle(Base):
     volume: Mapped[Decimal] = mapped_column(Numeric(28, 8))
 
 
+class OrderBook(Base):
+    """Money waiting to buy and sell one coin at one moment. Cannot be downloaded again. Rows are only ever added."""
+
+    __tablename__ = "order_books"
+
+    symbol: Mapped[str] = mapped_column(String(20), primary_key=True)
+    taken_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), primary_key=True)
+    bid: Mapped[float]  # best price a buyer offers
+    ask: Mapped[float]  # best price a seller accepts
+    buyers: Mapped[dict] = mapped_column(JSONB)  # dollars within each % of the price: {"0.1": 52000, "5": null}
+    sellers: Mapped[dict] = mapped_column(JSONB)
+
+
 class Brain(Base):
     """A trained trader, or a council of several. Never changed after it is saved."""
 

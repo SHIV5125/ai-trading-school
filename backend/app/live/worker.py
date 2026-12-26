@@ -18,6 +18,7 @@ from app.database.connection import engine
 from app.live.hire import forming_candle
 from app.live.paper_trader import RecordChanged, update_all
 from app.live.power import stay_awake
+from app.market_data import order_book
 from app.market_data.binance import INTERVALS
 from app.market_data.ingest import ingest
 
@@ -56,7 +57,7 @@ async def work(once: bool) -> None:
 
 
 async def run(once: bool) -> None:
-    beside = [] if once else [asyncio.create_task(job()) for job in (desk.work, backup.work, stay_awake)]
+    beside = [] if once else [asyncio.create_task(job()) for job in (desk.work, backup.work, stay_awake, order_book.work)]
     try:
         await work(once)
     finally:

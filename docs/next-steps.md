@@ -11,6 +11,7 @@ prices by more than the trading costs.
 - Worker and dashboard (http://localhost:8000): 7 live traders with pretend money, from 26 December 2026. They need the
   laptop on. Do not change their model, prompts, engine or signals: that ends the experiment.
 - First opinion about skill or luck: after 30 days.
+- Order book recording (`app/market_data/order_book.py`), since 27 December 2026. Test it from 27 March 2027, plan first.
 
 ## Waiting for results
 | Test | Where | How to read it |
@@ -27,7 +28,7 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 
 ## Next ideas
 Tested and failed on 27 December 2026: wider economy, betting against overheated coins, two-way trend following,
-expected volatility and blockchain activity. All in `findings.md`; do not repeat them with small changes.
+expected volatility, blockchain activity, and one model of all 15 timing signals together. All in `findings.md`; do not repeat them with small changes.
 
 Bitcoin fund flows were dropped: they start in 2024, after the practice period ends.
 

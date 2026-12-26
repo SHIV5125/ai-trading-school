@@ -16,6 +16,7 @@ Starting a new chat: read `docs/next-steps.md` first, and keep it up to date.
 - The worker also backs up the database daily to `data/backups` (no candles, keeps 14) and keeps the PC awake while plugged in (`app/live/power.py`).
 - `/api/health` feeds the warnings on Home; `app/live/verdict.py` judges skill or luck (|t| > 3, no opinion before 30 days).
 - Changing the analysts' model, instructions or prompt ends the running news experiment: hire a new pair.
+- The worker records 20 order books every 5 minutes (`app/market_data/order_book.py`). Never change its coin list or distances: it cannot be downloaded again.
 - Dashboard: `frontend/`, build with `npm.cmd run build` (`C:\Program Files\nodejs` on PATH).
 - `docs/findings.md`: every strategy tested, failures included. Read it before trying a new idea, set the pass mark first, and record the result.
 - Calendar splits in `training/lessons.py`: practice to Mar 2023, picking to Feb 2025, exam after. Never tune on the exam.
