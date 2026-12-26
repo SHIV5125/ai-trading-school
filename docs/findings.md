@@ -489,3 +489,15 @@ Same rule, nothing tuned: in above 10%, out below 3%, Bitcoin and Ethereum, 1.5 
   have closed the position by force. The profit in the table does not include the damage from that closing.
 - It is the closest thing to a dependable income found so far. Lower fees would help, but that is a different plan and the
   fee itself has reportedly kept shrinking. Do not retry with other limits on the same data.
+
+## 2026-12-27: The published coin trend score (CTREND). Not worth copying now.
+
+From the web version of a paper that re-examines it, not reviewed yet (https://arxiv.org/abs/2611.01951). Table numbers
+were read by a helper model and not checked by hand. The original paper could not be opened.
+
+- After correcting mistakes in the original, such as future information in the forecasts, Sharpe before costs fell from 2.08
+  to 0.01. Leaving out one coin with bad prices it was 1.21, and 0.56 to 0.80 after costs.
+- The 100 largest coins still showed a profit before costs, but it relies on betting against coins. Data ends June 2022.
+- Our own multi-coin basket was close to this idea, failed, and has already seen the exam period. Our rule there stands: any
+  variation can only be judged live.
+- Lesson for us: one coin with broken prices can create or destroy a whole result. Always check the largest contributors.
