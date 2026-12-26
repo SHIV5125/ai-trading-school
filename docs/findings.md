@@ -226,3 +226,16 @@ Each council is 4 schools (one per style) of 200 traders and 30 generations. The
   at least 30 trades, and at most 5% of 200 random traders with as good an edge.
 - The old "safe" score runs on the same windows, only to compare. The better of two fails is still a fail.
 - Only after a pass: walk forward through the exam period once, then hire the newest council with pretend money.
+
+**Result: FAIL, on every part of the pass mark.** Run on GitHub (`results/walk-forward-1`), recomputed on the laptop with
+the same numbers. All seven windows joined, 11 August 2021 to 11 February 2025:
+
+| Score | Return | Timing edge | Trades | Windows with an edge | Random traders as good |
+|---|---|---|---|---|---|
+| timing (new) | -5.5% | -0.020 | 20 | 1 of 7 | 16.5% |
+| safe (old) | -1.3% | -0.014 | 2 | 0 of 7 | 16.5% |
+| buying and holding | +36.9% | | | | |
+
+- The new score made the councils trade more (20 trades instead of 2), but still far too little, and without skill.
+- Most random traders lose even more, because trading costs money. Doing little is what evolution learns.
+- Changing how traders are scored does not create skill when the signals hold too little information.
