@@ -275,3 +275,7 @@ Free daily data from the US Federal Reserve (FRED), 17 August 2017 to 10 Februar
 - PASS for a signal: |t| above 3 in practice (to February 2023), above 2 in picking, same direction.
 - The same measurement is run on signals moved to the wrong dates, where almost nothing may pass.
 - A pass is not enough to use it. Next it must earn a profit after costs in a trading test.
+
+**Result: FAIL, 0 of 14 combinations passed** (`results/economy-2`). The strongest in practice was the interest rate over 20
+days for the next day (t -2.1), and it faded to t -0.7 in picking. On wrong dates 0 of 4,200 passed, so the pass mark is
+strict: this rules out a strong, steady link, not a weak one.
