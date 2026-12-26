@@ -8,6 +8,8 @@ from typing import NamedTuple
 
 import numpy as np
 
+from app.engine.rules import Rules
+from app.market_data.binance import INTERVALS
 from app.market_data.history import load_history
 from app.traders.signals import WARMUP, build_signals
 from app.training.replay import Market
@@ -28,6 +30,12 @@ class Lessons(NamedTuple):
     exam: np.ndarray
 
 
+def rules_for(interval: str) -> Rules:
+    """The live rules, with breaks lasting the same number of hours whatever the candle size."""
+    rules, times = Rules(), INTERVALS["4h"] // INTERVALS[interval]
+    return rules._replace(cooldown_candles=rules.cooldown_candles * times, pause_candles=rules.pause_candles * times)
+
+
 def split_at_breaks(time: np.ndarray, opens: np.ndarray, close: np.ndarray) -> list[tuple[int, int]]:
     """Cut where trading stopped for over a week, or the price jumped between candles (a token swap)."""
     jump = opens[1:] / close[:-1]
@@ -36,10 +44,10 @@ def split_at_breaks(time: np.ndarray, opens: np.ndarray, close: np.ndarray) -> l
     return list(zip(edges[:-1], edges[1:]))
 
 
-def build_lessons(symbols: tuple[str, ...]) -> Lessons:
+def build_lessons(symbols: tuple[str, ...], interval: str = "4h") -> Lessons:
     parts, periods, offset = [], {"practice": [], "picking": [], "exam": []}, 0
     for symbol in symbols:
-        coin = load_history((symbol,))
+        coin = load_history((symbol,), interval)
         for a, b in split_at_breaks(coin.time, coin.open[0], coin.close[0]):
             if b - a < WARMUP + SHORTEST_LESSON:
                 continue

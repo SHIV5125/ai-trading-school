@@ -28,8 +28,11 @@ def forming_candle(now: datetime) -> datetime:
 
 def hire(brain_id: int, name: str) -> None:
     with Session.begin() as db:
-        if db.get(Brain, brain_id) is None:
+        brain = db.get(Brain, brain_id)
+        if brain is None:
             raise SystemExit(f"There is no brain {brain_id}")
+        if brain.settings.get("interval", "4h") != settings.interval:
+            raise SystemExit(f"Brain {brain_id} was trained on {brain.settings['interval']} candles, but live trading uses {settings.interval}")
         db.add(LiveTrader(name=name, brain_id=brain_id, first_candle=forming_candle(datetime.now(timezone.utc))))
 
 

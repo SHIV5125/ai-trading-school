@@ -59,9 +59,9 @@ def next_generation(ranked: np.ndarray, settings: SchoolSettings, change: float,
 
 
 def run_school(style: str, seed: int, lessons: Lessons, settings: SchoolSettings = SchoolSettings(),
-               report: Callable[[int, float, float], None] = lambda *_: None) -> Champion:
+               report: Callable[[int, float, float], None] = lambda *_: None, rules: Rules = Rules()) -> Champion:
     """Train one style. The champion is whoever did best on the picking period, never on the exam."""
-    random, mask, rules = np.random.default_rng(seed), STYLES[style].mask, Rules()
+    random, mask = np.random.default_rng(seed), STYLES[style].mask
     brains, champion = random.normal(0, 0.7, (settings.traders, WEIGHTS)), None
     for generation in range(1, settings.generations + 1):
         today = random_lessons(lessons.practice, settings.lessons, settings.lesson_length, random)

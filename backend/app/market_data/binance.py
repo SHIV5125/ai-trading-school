@@ -8,7 +8,7 @@ import httpx
 BASE_URL = "https://api.binance.com"
 MAX_CANDLES = 1000
 RETRY_DELAYS = (1, 2, 4, 8)  # seconds
-INTERVALS = {"4h": timedelta(hours=4)}
+INTERVALS = {"4h": timedelta(hours=4), "1h": timedelta(hours=1)}  # live trading uses 4h; training can use either
 
 
 def to_ms(moment: datetime) -> int:

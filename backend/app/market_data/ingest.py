@@ -2,9 +2,10 @@
 
 Run: python -m app.market_data.ingest         the coins traded live
      python -m app.market_data.ingest --all   every coin used for training
+     python -m app.market_data.ingest --coins 24 --interval 1h   the first 24 training coins, 1-hour candles
 """
+import argparse
 import asyncio
-import sys
 from datetime import datetime, timezone
 
 import httpx
@@ -56,16 +57,22 @@ async def ingest(client: httpx.AsyncClient, symbol: str, interval: str) -> int:
     return save([candle for candles in pages for candle in candles])
 
 
-async def main(symbols: tuple[str, ...]) -> None:
+async def main(symbols: tuple[str, ...], interval: str = settings.interval) -> None:
     turn = asyncio.Semaphore(PARALLEL_COINS)
     async with httpx.AsyncClient(timeout=30, limits=httpx.Limits(max_connections=PARALLEL_REQUESTS)) as client:
 
         async def one(symbol: str) -> None:
             async with turn:
-                print(f"{symbol}: {await ingest(client, symbol, settings.interval)} new candles", flush=True)
+                print(f"{symbol}: {await ingest(client, symbol, interval)} new candles", flush=True)
 
         await asyncio.gather(*map(one, symbols))
 
 
 if __name__ == "__main__":
-    asyncio.run(main(TRAINING_SYMBOLS if "--all" in sys.argv else settings.symbols))
+    options = argparse.ArgumentParser()
+    options.add_argument("--all", action="store_true")
+    options.add_argument("--coins", type=int)
+    options.add_argument("--interval", choices=INTERVALS, default=settings.interval)
+    chosen = options.parse_args()
+    training = TRAINING_SYMBOLS[: chosen.coins] if chosen.all or chosen.coins else settings.symbols
+    asyncio.run(main(training, chosen.interval))
