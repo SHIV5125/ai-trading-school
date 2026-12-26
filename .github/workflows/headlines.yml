@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
+      max-parallel: 5  # more at once and the model download starts to fail
       matrix:
         part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
     steps:
@@ -32,7 +33,12 @@ jobs:
       - run: curl -fsSL https://ollama.com/install.sh | sh
       - run: |
           curl -fsS --retry 20 --retry-delay 2 --retry-all-errors http://127.0.0.1:11434/api/version
-          ollama pull qwen3:4b-instruct > /dev/null 2>&1
+          for attempt in 1 2 3 4 5 6; do
+            if ollama pull qwen3:4b-instruct > /tmp/pull.txt 2>&1; then break; fi
+            echo "download attempt $attempt failed:"; tail -c 300 /tmp/pull.txt
+            sleep $((attempt * 20))
+          done
+          ollama show qwen3:4b-instruct > /dev/null
           ollama list
       - run: python -u -m research.headline_scores --part ${{ matrix.part }} --parts 15 --out "scores-${{ matrix.part }}.jsonl"
       - uses: actions/upload-artifact@v4
