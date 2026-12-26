@@ -200,6 +200,14 @@ Fewer coins than Council 1 because 1-hour data is four times larger and this PC 
 - Expectation: harder than 4 hours, because moves are smaller while the cost per trade is the same.
 - Training shares no settings with live trading and runs at low priority. An hourly brain cannot be hired by mistake.
 
+**Result: FAIL** (`results/hourly-1`, trained in 46 minutes on GitHub). The council made 0 trades, so no profit and far below
+the 30 trades needed. On Bitcoin + Ethereum in the exam period:
+
+- All 8 members lost: -4.4% to -13.8%, with 50 to 105 trades each. Buying and holding lost 45.1%, so they lost less only
+  because they were mostly out of the market.
+- Picking scores were negative for every school at every check, and did not improve steadily with more generations.
+- Not hired. Shorter candles do not fix missing information.
+
 ## 2026-12-27: Do other traders' bets predict prices? Plan, written before downloading.
 
 Free Binance futures data, about 60 of our coins, one reading at the end of each day, 1 December 2021 to 10 February

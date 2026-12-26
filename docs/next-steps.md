@@ -16,7 +16,6 @@ prices by more than the trading costs.
 ## Waiting for results
 | Test | Where | How to read it |
 |---|---|---|
-| 1-hour traders | GitHub, run 52003787015 | branch `results/hourly-1` |
 | Growth of open bets, trading test with costs | GitHub, run 52008619746 | branch starting `results/bets_trading-` |
 | News headlines | Kaggle, private notebook `notebook1c82870b5b` | download `kaggle_scores.jsonl`, see below |
 
@@ -28,7 +27,7 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 
 ## Next ideas
 Tested and failed on 27 December 2026: wider economy, betting against overheated coins, two-way trend following,
-expected volatility, blockchain activity, and one model of all 15 timing signals together. All in `findings.md`; do not repeat them with small changes.
+expected volatility, blockchain activity, one model of all 15 timing signals together, and 1-hour traders. All in `findings.md`; do not repeat them with small changes.
 
 Bitcoin fund flows were dropped: they start in 2024, after the practice period ends.
 
