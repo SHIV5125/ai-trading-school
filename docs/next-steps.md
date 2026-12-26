@@ -26,10 +26,13 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 `cryptoslate.json`, then run `news_test.py --check`, then `news_test.py` once.
 
 ## Next ideas
-Tested and failed on 27 December 2026: wider economy, betting against overheated coins, two-way trend following and
-expected volatility. All in `findings.md`; do not repeat them with small changes.
+Tested and failed on 27 December 2026: wider economy, betting against overheated coins, two-way trend following,
+expected volatility and blockchain activity. All in `findings.md`; do not repeat them with small changes.
 
-Still open: Bitcoin fund flows (short history, from early 2024), and whatever the waiting results suggest.
+Bitcoin fund flows were dropped: they start in 2024, after the practice period ends.
+
+The plan for the final trader: one main brain (it may be a small team that votes and acts as one), trained only with
+information that passed, with the stop loss and other safety rules outside its control.
 ## Tools
 - Quick check of new information: put a script in `backend/research/NAME.py` and push `main` to a branch `research/NAME`.
 - Training: push to a branch `experiment/NAME`. Both use GitHub's free computers, and everything there is public.

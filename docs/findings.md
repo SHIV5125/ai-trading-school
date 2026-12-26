@@ -351,3 +351,22 @@ Deribit's volatility index (DVOL): how much movement option traders expect over 
 - The 7-day change points the same way everywhere (prices did better after expected movement rose), but practice is only
   two years long and its t of 2.1 is below the mark of 3. With this many ideas tested, near misses are expected by luck.
 - It may be looked at again only on days nobody has tested yet, not by adjusting it on these ones.
+
+## 2026-12-27: Does blockchain activity predict Bitcoin and Ethereum? Plan, written before running.
+
+Free daily data from Coin Metrics (Bitcoin and Ethereum, averaged) and DefiLlama (stablecoins), 17 August 2017 to
+10 February 2025. The exam period is not used. (Bitcoin fund flows were dropped: they start in 2024, after practice ends.)
+
+- Five signals: price against what holders paid on average (MVRV, log), active addresses (7-day average against 90-day
+  average), coins moving onto exchanges minus off them over 7 days as a share of supply, and the growth of all
+  stablecoins over 7 and 30 days.
+- Values are used two days after the day they describe.
+- Outcome: the average move of Bitcoin and Ethereum over the next day and the next 7 days. 10 combinations.
+- PASS for a signal: |t| above 3 in practice (to February 2023), above 2 in picking, same direction.
+- The same measurement is run on signals moved to the wrong dates, where almost nothing may pass.
+- Known weakness: exchange addresses are often recognised later and history is then rewritten, so a pass for the exchange
+  signal would first need checking against numbers saved live.
+- A pass is not enough to use it. Next it must earn a profit after costs in a trading test.
+
+**Result: FAIL, 0 of 10 combinations passed.** On wrong dates 0 of 3,000 passed. No t value above 1.8 in either period.
+Coins moving onto exchanges came before slightly lower prices in all four cases (t -1.3 to -1.5), far too weak to use.
