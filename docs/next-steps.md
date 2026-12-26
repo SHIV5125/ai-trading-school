@@ -14,7 +14,7 @@ prices by more than the trading costs.
 - Order book recording (`app/market_data/order_book.py`), since 27 December 2026. Test it from 27 March 2027, plan first.
 
 - The evolving brain (`.github/workflows/evolve.yml`): trained and graded on GitHub on the 1st of every month, laptop off or
-  on. It keeps two records, Bitcoin + Ethereum and 20 coins. The report is the README of the branch `evolution`. It can pass at the end of June 2027 at the earliest.
+  on. It keeps two records, Bitcoin + Ethereum and 20 coins. Shown on Home; the full report is the README of the branch `evolution`. It can pass at the end of June 2027 at the earliest.
 
 ## Waiting for results
 | Test | Where | How to read it |
@@ -28,8 +28,6 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 `cryptoslate.json`, then run `news_test.py --check`, then `news_test.py` once.
 
 ## Next ideas
-To build: show the evolving brain's report on the dashboard.
-
 Tested and failed on 27 December 2026: wider economy, betting against overheated coins, two-way trend following,
 expected volatility, blockchain activity, other traders' bets, one model of all 15 timing signals together, 1-hour traders, holding
 less in wild markets, and collecting funding fees (closest so far: steady, but 4.7% a year against a mark of 5%). All in `findings.md`; do not repeat them with small changes.

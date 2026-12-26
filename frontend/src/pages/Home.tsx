@@ -1,4 +1,5 @@
 import { useLive, type Equity, type Overview, type Prices } from '../api/client'
+import { EvolvingBrain } from '../components/EvolvingBrain'
 import { Journey } from '../components/Journey'
 import { JustHappened } from '../components/JustHappened'
 import { LineChart } from '../components/LineChart'
@@ -63,6 +64,9 @@ export function Home({ overview, prices }: { overview: Overview; prices: Prices 
           <SkillOrLuck overview={overview} />
         </div>
       </div>
+
+      <h2>The brain that evolves by itself</h2>
+      <EvolvingBrain />
 
       <h2>Money over time</h2>
       <section className="card">

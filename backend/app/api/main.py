@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from app.api.evolution import read_report
 from app.config import settings
 from app.database.backup import last_backup
 from app.database.connection import Session
@@ -116,6 +117,12 @@ def brains() -> list[dict]:
              "members": [{k: v for k, v in m.items() if k != "weights"} for m in b.members]}
             for b in db.scalars(select(Brain).order_by(Brain.id.desc()))
         ]
+
+
+@app.get("/api/evolution")
+def evolution() -> dict | None:
+    """How the brain that trains itself on GitHub is doing."""
+    return read_report()
 
 
 @app.get("/api/health")
