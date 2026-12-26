@@ -1,0 +1,44 @@
+[   32s] 1,436,938 candles | practice 24, picking 19, exam 18 coin histories
+[  120s] trend-1 generation 15: practice -0.035, picking -0.117
+[  203s] trend-1 generation 30: practice -0.059, picking -0.121
+[  287s] trend-1 generation 45: practice -0.037, picking -0.134
+[  370s] trend-1 generation 60: practice -0.028, picking -0.139
+[  452s] reversal-1 generation 15: practice -0.037, picking -0.147
+[  535s] reversal-1 generation 30: practice -0.034, picking -0.129
+[  619s] reversal-1 generation 45: practice -0.035, picking -0.208
+[  703s] reversal-1 generation 60: practice -0.027, picking -0.151
+[  785s] volatility-1 generation 15: practice -0.044, picking -0.171
+[  868s] volatility-1 generation 30: practice -0.035, picking -0.118
+[  951s] volatility-1 generation 45: practice -0.038, picking -0.187
+[ 1034s] volatility-1 generation 60: practice -0.034, picking -0.150
+[ 1117s] allround-1 generation 15: practice -0.040, picking -0.133
+[ 1202s] allround-1 generation 30: practice -0.044, picking -0.208
+[ 1286s] allround-1 generation 45: practice -0.036, picking -0.233
+[ 1371s] allround-1 generation 60: practice -0.039, picking -0.194
+[ 1453s] trend-2 generation 15: practice -0.036, picking -0.130
+[ 1536s] trend-2 generation 30: practice -0.031, picking -0.124
+[ 1619s] trend-2 generation 45: practice -0.037, picking -0.091
+[ 1703s] trend-2 generation 60: practice -0.028, picking -0.091
+[ 1785s] reversal-2 generation 15: practice -0.041, picking -0.189
+[ 1868s] reversal-2 generation 30: practice -0.031, picking -0.165
+[ 1951s] reversal-2 generation 45: practice -0.029, picking -0.171
+[ 2035s] reversal-2 generation 60: practice -0.034, picking -0.195
+[ 2117s] volatility-2 generation 15: practice -0.045, picking -0.155
+[ 2200s] volatility-2 generation 30: practice -0.039, picking -0.155
+[ 2282s] volatility-2 generation 45: practice -0.038, picking -0.179
+[ 2366s] volatility-2 generation 60: practice -0.032, picking -0.179
+[ 2449s] allround-2 generation 15: practice -0.038, picking -0.169
+[ 2533s] allround-2 generation 30: practice -0.057, picking -0.233
+[ 2618s] allround-2 generation 45: practice -0.028, picking -0.176
+[ 2703s] allround-2 generation 60: practice -0.034, picking -0.168
+[ 2738s] saved as brain 1
+Council 1h       BTC+ETH   +0.0% drop  0.0% trades    0 random  10% | all coins avg   +0.0% median   +0.0% made money   0% beat holding  89%
+trend-100        BTC+ETH   -9.6% drop  9.8% trades   81 random  18% | all coins avg   -4.2% median   -3.7% made money   6% beat holding  89%
+reversal-101     BTC+ETH   -7.8% drop  7.8% trades   50 random  16% | all coins avg   -3.6% median   -4.0% made money   6% beat holding  89%
+volatility-102   BTC+ETH  -10.6% drop 10.8% trades   63 random  19% | all coins avg   -3.7% median   -3.8% made money   6% beat holding  89%
+allround-103     BTC+ETH   -6.9% drop  6.9% trades   61 random  16% | all coins avg   -4.4% median   -4.7% made money  11% beat holding  89%
+trend-200        BTC+ETH   -6.2% drop  7.1% trades   61 random  16% | all coins avg   -1.2% median   -0.2% made money  44% beat holding  89%
+reversal-201     BTC+ETH   -8.5% drop  9.0% trades   64 random  18% | all coins avg   -4.0% median   -3.7% made money   6% beat holding  89%
+volatility-202   BTC+ETH   -4.4% drop  6.4% trades   61 random  14% | all coins avg   -3.1% median   -3.1% made money   6% beat holding  89%
+allround-203     BTC+ETH  -13.8% drop 14.0% trades  105 random  24% | all coins avg   -5.7% median   -6.0% made money   6% beat holding  89%
+buy and hold: BTC+ETH -45.1%, all coins average -61.2%
