@@ -160,6 +160,9 @@ Changes to this plan, made before looking at any price result:
   read once, at 01:10 on 27 December, with whatever is scored by then.
 - Postponed at 00:25 on 27 December, before any price result was seen: the laptop's charger kept dropping out, so scoring
   was stopped with about 280 of 4,851 headlines done. The result will be read once, after every headline is scored.
+- 27 December, 03:20, still before any price result was seen: Kaggle had not started after an hour, so the same model scores
+  on GitHub's computers too. Used only if at least 95% of the 1,424 headlines the laptop already scored get the same
+  answer (good, bad or neither) there. At least 95% of all headlines must be scored before the result is read.
 
 ## 2026-12-27: Live experiment started: does learning from its own mistakes help an AI trader?
 
