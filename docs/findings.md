@@ -513,3 +513,15 @@ were read by a helper model and not checked by hand. The original paper could no
 - Our own multi-coin basket was close to this idea, failed, and has already seen the exam period. Our rule there stands: any
   variation can only be judged live.
 - Lesson for us: one coin with broken prices can create or destroy a whole result. Always check the largest contributors.
+
+## 2026-12-27: The evolving brain. Rules, written before its first run.
+
+Every month GitHub trains a new council (4 styles, 30 generations, timing score, all prices up to that day) and grades the
+previous one on the prices that came after it was trained. The monthly grades join into one record. No person is needed.
+
+- PASS, all together: at least 182 days and 30 trades on unseen prices, a profit after costs, and at most 1% of 500 random
+  traders with as good a timing edge. The mark is 1% instead of 5% because it is looked at every month.
+- Looking every month still gives luck more chances than one look, so a pass is a reason for a closer check, not for money.
+- No past months are filled in: that would open the exam period for a method that already failed walk-forward.
+- Expectation: it will probably not pass with price and volume alone. When new information passes its tests, start a new
+  record with it (new branch) instead of changing this one.

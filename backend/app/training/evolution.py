@@ -1,0 +1,132 @@
+"""The brain that evolves by itself. GitHub runs this every month; no person and no laptop is needed.
+
+Run: python -m app.training.evolution --folder FOLDER
+
+Each run does two things:
+1. Grades every earlier council on the prices that came after it was trained, until the next council took over.
+2. Trains a new council on all prices up to now, and saves it. It is graded next month.
+A council file is saved before the prices it is graded on exist, so the record cannot be built by hindsight.
+The rules for passing were fixed before the first run. Do not change them, or the record means nothing.
+"""
+import argparse
+import json
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numba
+import numpy as np
+
+from app.config import settings as app_settings
+from app.engine.rules import Rules
+from app.market_data.coins import TRAINING_SYMBOLS
+from app.market_data.history import load_history
+from app.traders.brain import STYLES, WEIGHTS
+from app.traders.signals import build_signals
+from app.training.evolve import SchoolSettings, run_school
+from app.training.lessons import DAY, build_lessons
+from app.training.replay import Market
+from app.training.scoring import timing
+from app.training.train import cores_to_use, run_at_low_priority
+
+LEAST_DAYS, LEAST_TRADES, MOST_LUCKY = 182, 30, 0.01
+TRAIN_EVERY = 20 * DAY  # a second run in the same month only grades
+PICKING = 365 * DAY  # the newest year picks the champions, everything before it is practice
+RANDOM_TRADERS = 500
+
+
+def spans(trained_until: list[int], times: np.ndarray) -> list[tuple[int, int]]:
+    """The candles each council trades: from the first it never saw, until the next council takes over."""
+    starts = [int(np.searchsorted(times, t, side="right")) for t in trained_until]
+    return list(zip(starts, [*starts[1:], len(times)]))
+
+
+def judge(days: float, growth: float, trades: int, random_as_good: float) -> dict:
+    """What is still missing before this counts as skill. An empty list means passed."""
+    missing = []
+    if days < LEAST_DAYS:
+        missing.append(f"{LEAST_DAYS} days on unseen prices (has {days:.0f})")
+    if trades < LEAST_TRADES:
+        missing.append(f"{LEAST_TRADES} trades (has {trades})")
+    if growth <= 0:
+        missing.append("a profit after costs")
+    if random_as_good > MOST_LUCKY:
+        missing.append(f"at most {MOST_LUCKY:.0%} of random traders doing as well (now {random_as_good:.0%})")
+    return {"passed": not missing, "missing": missing}
+
+
+def grade(councils: list[dict], pair: Market, times: np.ndarray, rules: Rules) -> dict:
+    parts = [(c, a, b) for c, (a, b) in zip(councils, spans([c["trained_until"] for c in councils], times)) if b - a > 1]
+    rows = []
+    for council, a, b in parts:
+        weights = np.array([m["weights"] for m in council["members"]])
+        masks = np.array([STYLES[m["style"]].mask for m in council["members"]])
+        edge, growth, trades = timing(weights, masks, pair, rules, a, b)
+        rows.append({"council": council["name"], "days": float(times[b - 1] - times[a]) / DAY, "return": float(np.expm1(growth)),
+                     "growth": float(growth), "edge": float(edge), "trades": int(trades)})
+    edge, lucky = sum(r["edge"] for r in rows), 1.0
+    if rows:
+        random, styles = np.random.default_rng(2026), list(STYLES.values())
+        others = [sum(timing(brain, styles[n % len(styles)].mask[None], pair, rules, a, b)[0] for _, a, b in parts)
+                  for n in range(RANDOM_TRADERS) for brain in [random.normal(0, 0.7, (1, WEIGHTS))]]
+        lucky = float(np.mean(np.array(others) >= edge))
+    growth, trades, days = sum(r["growth"] for r in rows), sum(r["trades"] for r in rows), sum(r["days"] for r in rows)
+    return {"months": rows, "days": days, "return": float(np.expm1(growth)), "edge": edge, "trades": trades,
+            "random_as_good": lucky, **judge(days, growth, trades, lucky)}
+
+
+def report(record: dict, councils: list[dict], now: datetime) -> str:
+    """The page people read on GitHub."""
+    lines = ["# The evolving brain", "", f"Updated {now:%d %B %Y}. Fake money only. Everything here is made automatically, once a month.", ""]
+    lines.append("**It has passed every rule.** That is a reason to look closer, not to use real money yet." if record["passed"] else
+                 "**No proven skill yet.** Still needed: " + "; ".join(record["missing"]) + ".")
+    lines += ["", f"So far: {record['return']:+.1%} after costs, {record['trades']} trades, {record['days']:.0f} days.", "",
+              "| Council | Days traded | Return after costs | Trades |", "|---|---|---|---|"]
+    lines += [f"| {r['council']} | {r['days']:.0f} | {r['return']:+.1%} | {r['trades']} |" for r in record["months"]]
+    lines += ["", f"Newest council: {councils[-1]['name']}. It is graded on prices that did not exist when it was trained.", ""]
+    return "\n".join(lines)
+
+
+def train(until: int, generations: int, rules: Rules) -> list[dict]:
+    lessons = build_lessons(TRAINING_SYMBOLS, practice_ends=until - PICKING, picking_ends=until)
+    school = SchoolSettings(generations=generations)
+    seed = until // DAY  # different every month, and anyone can repeat it
+    members = []
+    for position, style in enumerate(STYLES):
+        champion = run_school(style, seed + position, lessons, school, rules=rules, score="timing")
+        members.append({"style": style, "weights": champion.weights.tolist(), "picking_score": float(champion.picking_score)})
+        print(f"{style}: picking score {champion.picking_score:+.3f}", flush=True)
+    return members
+
+
+def main() -> None:
+    options = argparse.ArgumentParser()
+    options.add_argument("--folder", type=Path, required=True)
+    options.add_argument("--generations", type=int, default=30)
+    chosen = options.parse_args()
+    run_at_low_priority()
+    numba.set_num_threads(cores_to_use())
+    folder = chosen.folder / "councils"
+    folder.mkdir(parents=True, exist_ok=True)
+
+    began, now, rules = time.perf_counter(), datetime.now(timezone.utc), Rules()
+    coins = load_history(app_settings.symbols)
+    newest = int(coins.time[-1])
+    if now.timestamp() * 1000 - newest > 2 * DAY:
+        raise SystemExit("Prices are more than two days old. Nothing was graded or trained.")
+    pair = Market(coins.open, coins.low, coins.close, build_signals(coins.high, coins.close, coins.volume))
+    councils = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("*.json"))]
+    record = grade(councils, pair, coins.time, rules)
+    if not councils or newest - councils[-1]["trained_until"] >= TRAIN_EVERY:
+        until = datetime.fromtimestamp(newest / 1000, timezone.utc)
+        council = {"name": f"{until:%Y-%m-%d}", "trained_until": newest, "generations": chosen.generations, "members": train(newest + 1, chosen.generations, rules)}
+        (folder / f"{council['name']}.json").write_text(json.dumps(council), encoding="utf-8")
+        councils.append(council)
+    (chosen.folder / "record.json").write_text(json.dumps({"updated": now.isoformat(), **record}, indent=1), encoding="utf-8")
+    page = report(record, councils, now)
+    (chosen.folder / "README.md").write_text(page, encoding="utf-8")
+    print(page, f"\nfinished in {time.perf_counter() - began:.0f}s")
+
+
+if __name__ == "__main__":
+    main()

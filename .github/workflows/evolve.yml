@@ -1,0 +1,76 @@
+# The brain that evolves by itself: once a month it is graded on new prices and trained again.
+# Needs no laptop and no person. Results are kept on the branch "evolution"; its README is the report.
+# Uses public prices and a temporary database. No private passwords or secrets are needed.
+name: Evolving brain
+
+on:
+  schedule:
+    - cron: "17 21 1 * *"
+  workflow_dispatch:
+  push:
+    branches: ["evolve/**"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: evolving-brain
+
+defaults:
+  run:
+    shell: bash
+    working-directory: backend
+
+env:
+  DB_PASSWORD: temporary
+  BINANCE_URL: https://data-api.binance.vision
+  TOKEN: ${{ github.token }}
+
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: temporary
+          POSTGRES_DB: trading_school
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: python -m pytest -q tests/training
+      - run: python -m alembic upgrade head
+      - run: python -m app.market_data.ingest --all
+      - name: Get the record so far
+        run: |
+          REPO="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          FOUND=$(git ls-remote --heads "$REPO" evolution)
+          if [ -n "$FOUND" ]; then
+            git clone -q --single-branch --branch evolution "$REPO" /tmp/evolution
+          else
+            git init -q -b evolution /tmp/evolution
+            git -C /tmp/evolution remote add origin "$REPO"
+          fi
+      - run: python -u -m app.training.evolution --folder /tmp/evolution
+      - name: Save the record
+        run: |
+          cd /tmp/evolution
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Evolving brain, $(date -u +%Y-%m-%d)"
+          git push origin evolution
+      - name: Keep the schedule switched on
+        # GitHub pauses schedules in public projects after 60 quiet days.
+        if: always()
+        run: |
+          curl -fsS -X PUT -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/evolve.yml/enable"

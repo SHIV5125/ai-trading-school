@@ -13,6 +13,9 @@ prices by more than the trading costs.
 - First opinion about skill or luck: after 30 days.
 - Order book recording (`app/market_data/order_book.py`), since 27 December 2026. Test it from 27 March 2027, plan first.
 
+- The evolving brain (`.github/workflows/evolve.yml`): trained and graded on GitHub on the 1st of every month, laptop off or
+  on. The report is the README of the branch `evolution`. It can pass at the end of June 2027 at the earliest.
+
 ## Waiting for results
 | Test | Where | How to read it |
 |---|---|---|

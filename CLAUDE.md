@@ -11,6 +11,7 @@ Starting a new chat: read `docs/next-steps.md` first, and keep it up to date.
 - `-m app.training.walk_forward --score timing|safe`: train, trade the next 6 unseen months, repeat. Saved in `data/walk_forward`, resumes by itself; delete those files after changing training code.
 - The charger drops out under heavy load: never run graphics card and processor jobs together.
 - Heavy training runs on GitHub's free computers: push a branch named `experiment/...` (`.github/workflows/experiments.yml`), results arrive on `results/...` branches. Everything there is public.
+- `app/training/evolution.py` runs on GitHub on the 1st of every month (`evolve.yml`) and keeps its record on the branch `evolution`. Never edit that branch or its pass rules; changing the engine, signals or `timing` changes its record.
 - `app/training/fast.py` is a 9 times faster copy of the engine for evolution only. If the engine or `decide` changes, change it too (`test_fast.py` compares them).
 - `app/analyst/`: AI traders. Local model through Ollama (free only, the user does not want paid services yet). One reads news, its twin does not, a third is shown how its own past choices turned out (`memory.py`). `-m app.live.hire --analysts MODEL`, `--learner MODEL`. Decisions must be stored before the candle closes.
 - The worker also backs up the database daily to `data/backups` (no candles, keeps 14) and keeps the PC awake while plugged in (`app/live/power.py`).
