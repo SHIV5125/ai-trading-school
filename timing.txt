@@ -1,0 +1,8 @@
+[    6s] Aug 2021 + 6 months: return  +0.0%, timing edge +0.000, 0 trades
+[    6s] Feb 2022 + 6 months: return  -1.3%, timing edge +0.029, 6 trades
+[    6s] Aug 2022 + 6 months: return  +0.0%, timing edge +0.000, 0 trades
+[    6s] Feb 2023 + 6 months: return  -0.5%, timing edge -0.007, 7 trades
+[    6s] Aug 2023 + 6 months: return  -2.0%, timing edge -0.020, 2 trades
+[    6s] Feb 2024 + 6 months: return  +0.0%, timing edge +0.000, 0 trades
+[    6s] Aug 2024 + 6 months: return  -1.9%, timing edge -0.021, 5 trades
+timing {"edge": -0.01953405218416735, "return": -0.055253634352499116, "trades": 20, "windows_with_edge": 1, "random_as_good": 0.165}
