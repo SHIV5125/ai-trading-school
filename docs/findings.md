@@ -525,3 +525,9 @@ previous one on the prices that came after it was trained. The monthly grades jo
 - No past months are filled in: that would open the exam period for a method that already failed walk-forward.
 - Expectation: it will probably not pass with price and volume alone. When new information passes its tests, start a new
   record with it (new branch) instead of changing this one.
+
+**Second record added the same night, before either had any result.** The same monthly councils are also graded on the 20
+coins of the order book recording, at most 10% of the account in each. Same rules, but at most 0.5% of random traders may do
+as well, because two records are two chances to be lucky. More coins give more trades, so skill should show sooner. The 20
+were chosen by dollars traded in the 30 days before 27 December 2026, so only results after that date are fair.
+If one of them stops trading, this record stops growing; do not swap it for another coin.

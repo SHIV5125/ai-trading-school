@@ -40,6 +40,12 @@ def test_prices_before_and_during_training_do_not_change_the_grade(monkeypatch):
     assert honest["months"][0]["days"] < 400 / 6 and not honest["passed"]
 
 
+def test_twenty_coins_have_a_stricter_mark():
+    assert evolution.judge(200, 0.1, 40, 0.008)["passed"]
+    assert not evolution.judge(200, 0.1, 40, 0.008, evolution.MOST_LUCKY_TWENTY)["passed"]
+    assert evolution.TWENTY_RULES.max_position == 0.1 and len(evolution.TWENTY) == 20
+
+
 def test_a_new_school_has_nothing_to_show():
     empty = Market(*(np.zeros((2, 0)) for _ in range(3)), np.zeros((2, 0, 1)))
     record = evolution.grade([], empty, np.array([], dtype=np.int64), Rules())
