@@ -1,6 +1,8 @@
 # AI Trading School
 Local web app: evolved neural-net traders, BTC/ETH 4h candles, FAKE MONEY ONLY.The user is a software engineer but new to trading: be technical about code, plain about trading.
 
+Starting a new chat: read `docs/next-steps.md` first, and keep it up to date.
+
 ## New system (`backend/`, see README.md for the layout)
 - Run from `backend/` with `.venv\Scripts\python.exe`: `-m pytest -q` · `-m alembic upgrade head` · `-m app.market_data.ingest` (`--all` = 86 training coins)
 - `-m app.training.train` trains a council (~30 min, run in background) · `-m app.live.hire --brain N --name X` · `-m app.live.worker` runs 24/7
