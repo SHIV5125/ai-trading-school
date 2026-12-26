@@ -370,3 +370,35 @@ Free daily data from Coin Metrics (Bitcoin and Ethereum, averaged) and DefiLlama
 
 **Result: FAIL, 0 of 10 combinations passed.** On wrong dates 0 of 3,000 passed. No t value above 1.8 in either period.
 Coins moving onto exchanges came before slightly lower prices in all four cases (t -1.3 to -1.5), far too weak to use.
+
+## 2026-12-27: Is our pass mark for timing signals too strict? Yes.
+
+Signals of known strength were planted in the real daily prices of Bitcoin and Ethereum, 1,500 times each, and put through
+the same measurement (|t| above 3 in practice and above 2 in picking, next day, August 2017 to February 2025).
+
+| Strength (correlation) | Yearly Sharpe before costs, bets both ways | Noticed by our pass mark | t above 2 over all years together |
+|---|---|---|---|
+| 0 (useless) | 0.0 | 0.0% | 2% |
+| 0.03 | 0.5 | 0.3% | 32% |
+| 0.05 | 0.9 | 3.6% | 70% |
+| 0.07 | 1.2 | 16% | 95% |
+| 0.10 | 1.7 | 48% | 100% |
+| 0.15 | 2.6 | 87% | 100% |
+
+- So "failed" in the timing tests above (economy, expected volatility, blockchain) means "no strong signal", not "useless".
+  Signals that started later, such as expected volatility, had even less chance.
+- The trading tests with costs are a different measurement and are not covered by this.
+- The old results stay failed. Lowering the mark now, after seeing them, would be choosing the answer.
+
+## 2026-12-27: One model from all 15 weak timing signals. Plan, written before running.
+
+- All 7 economy, 3 expected volatility and 5 blockchain signals, none left out because of its result.
+- Ridge regression predicts the next day's average move of Bitcoin and Ethereum. Every 30 days it is fitted again on past
+  days only, with at least 730 of them. Signals are scaled with past days only and cut at 3. Penalty = number of days
+  (halves every weight), fixed in advance. A signal without data yet counts as neutral.
+- Trader: between 0% and 100% in the two coins, 50% when the prediction is neutral, averaged over 5 days, 0.15% per side.
+- PASS, one look at all predicted days up to 10 February 2025: monthly t above 2.5; link positive in both halves; at most 1%
+  of 500 versions with all signals moved together to wrong dates have as high a t; and after costs a better Sharpe ratio
+  than always holding 50%.
+- Weakness: the signals were already looked at one by one on these days. Using all of them limits that, but a pass still
+  only earns ONE look at the exam period.

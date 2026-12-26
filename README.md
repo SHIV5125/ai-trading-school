@@ -2,7 +2,7 @@
 
 AI traders learn from price history, then practise on live prices with **fake money only**.
 
-## Folder structure (target layout; folders appear as each part is built)
+## Folder structure
 
 ```
 D:\Claude
@@ -16,6 +16,7 @@ D:\Claude
 │   │   ├── analyst\          AI traders that read news and explain their choices
 │   │   ├── api\              Web API used by the dashboard
 │   │   └── database\         Tables and database connection
+│   ├── research\             One script per idea: does this information predict prices?
 │   ├── migrations\           Database changes, in order
 │   └── tests\                Automated checks, same folder names as app\
 ├── frontend\                 React + TypeScript dashboard
@@ -23,8 +24,9 @@ D:\Claude
 │       ├── pages\            One file per screen
 │       ├── components\       Reusable UI pieces
 │       └── api\              Calls to the backend
-├── docs\                     Architecture notes and decisions
-└── prototype\                The first version (moves here once it is replaced)
+├── docs\                     next-steps.md (start here) and findings.md (every test, failures included)
+├── .github\workflows\        Runs training and research on GitHub's free computers
+└── engine.js, app.js, ...    The first version (prototype), still in the main folder
 ```
 
 ## How data flows
@@ -35,10 +37,16 @@ Binance -> market_data -> PostgreSQL -> traders -> engine -> PostgreSQL -> api -
                               +-> training -> new traders (saved with their exam results)
 ```
 
+## How a trader earns its place
+
+```
+new information -> research test -> trading test with costs -> training -> unseen years -> live, fake money -> real money
+                   (pass mark written before every step; most ideas stop early)                               (locked)
+```
 ## Rules
 
 - `engine` never knows which trader is calling it, and `traders` never touch the database.
 - Training and live use the same `engine`, so results are comparable.
 - Passwords live in `backend\.env`, which is never committed to Git.
 
-Until the new system is ready, `start.bat` runs the prototype.
+The dashboard is at http://localhost:8000. Commands are listed in `CLAUDE.md`. `start.bat` still runs the prototype.
