@@ -1,0 +1,42 @@
+coins with prices: 86 of 86
+coins with data: 64
+2022-01-29 4894 files, failed 0
+2022-03-30 8670 files, failed 0
+2022-05-29 12510 files, failed 0
+2022-07-28 16286 files, failed 0
+2022-09-26 20062 files, failed 0
+2022-11-25 23902 files, failed 0
+2023-01-24 27678 files, failed 0
+2023-03-25 31454 files, failed 0
+2023-05-24 35294 files, failed 0
+2023-07-23 39070 files, failed 0
+2023-09-21 42846 files, failed 0
+2023-11-20 46686 files, failed 0
+2024-01-19 50462 files, failed 0
+2024-03-19 54238 files, failed 0
+2024-05-18 58078 files, failed 0
+2024-07-17 61854 files, failed 0
+2024-09-15 65630 files, failed 0
+2024-11-14 69470 files, failed 0
+2025-01-13 73246 files, failed 0
+2025-02-10 75038 files, failed 0
+coin-days with data: 64494
+CHECK on wrong dates: 0 of 420 passed (0.0%)
+
+NEXT 1 DAY(S)                 TIMING practice   picking    | PICKING COINS practice   picking   passes?
+Money in bets, 1-day change    -0.014 (-0.9) -0.021 (-1.8)  |       -0.011 (-1.7) -0.019 (-2.4)    no
+Money in bets, 7-day change    -0.012 (-0.8) -0.029 (-2.2)  |       -0.038 (-3.2) -0.027 (-2.8)    PICKING
+Money in bets vs trading       +0.018 (+0.6) +0.007 (+0.4)  |       +0.013 (+1.5) +0.019 (+2.6)    no
+Crowd leans up                 -0.049 (-2.0) -0.002 (-0.2)  |       +0.025 (+2.0) +0.030 (+3.4)    no
+Crowd leans up, 7-day change   -0.021 (-1.2) -0.007 (-0.6)  |       +0.027 (+2.5) +0.020 (+2.9)    no
+Big traders lean up            +0.028 (+1.0) -0.014 (-0.8)  |       -0.009 (-1.1) +0.009 (+1.4)    no
+Big traders minus crowd        +0.095 (+1.8) -0.016 (-1.0)  |       -0.037 (-1.5) -0.016 (-2.3)    no
+
+NEXT 7 DAY(S)                 TIMING practice   picking    | PICKING COINS practice   picking   passes?
+Money in bets, 1-day change    +0.008 (+0.6) -0.015 (-1.2)  |       +0.003 (+0.6) -0.001 (-0.1)    no
+Money in bets, 7-day change    +0.007 (+0.2) -0.016 (-0.6)  |       -0.019 (-1.2) -0.022 (-2.1)    no
+Money in bets vs trading       +0.087 (+1.1) +0.041 (+1.0)  |       +0.038 (+1.8) +0.028 (+2.2)    no
+Crowd leans up                 -0.123 (-2.4) -0.047 (-1.5)  |       +0.006 (+0.2) +0.022 (+1.3)    no
+Crowd leans up, 7-day change   -0.043 (-1.3) -0.024 (-1.0)  |       +0.017 (+1.0) +0.014 (+1.3)    no
+Big traders lean up            +0.044 (+0.8) -0.071 (-1.2)  |       -0.021 (-1.6) -0.014 (-1.0)    no
+Big traders minus crowd        +0.201 (+1.7) -0.026 (-0.5)  |       -0.074 (-1.4) -0.023 (-1.5)    no
