@@ -27,7 +27,8 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 
 ## Next ideas
 Tested and failed on 27 December 2026: wider economy, betting against overheated coins, two-way trend following,
-expected volatility, blockchain activity, one model of all 15 timing signals together, and 1-hour traders. All in `findings.md`; do not repeat them with small changes.
+expected volatility, blockchain activity, one model of all 15 timing signals together, 1-hour traders, holding
+less in wild markets, and collecting funding fees (closest so far: steady, but 4.7% a year against a mark of 5%). All in `findings.md`; do not repeat them with small changes.
 
 Bitcoin fund flows were dropped: they start in 2024, after the practice period ends.
 

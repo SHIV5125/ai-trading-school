@@ -429,3 +429,63 @@ Free history of waiting buyers and sellers is limited, so we record our own: 20 
 within 0.1% to 5% of the price. Bitcoin's answer reaches only about 0.5%, so wider distances are stored as unknown. There
 will be gaps when the laptop is off. No trader uses it. Write the plan and pass mark before looking at any link with prices,
 not earlier than 27 March 2027.
+
+## 2026-12-27: More of what others have measured
+
+Read as search summaries only, not the papers themselves.
+
+- Funding fees: about 7% a year on average from 2019 to 2024 (https://www.bis.org/publ/work1087.pdf). An unreviewed blog
+  says the middle coin fell to 2.8% in 2025 and 0.6% in 2026 (https://bryanvine.github.io/alpha-research/paper2.html).
+- Machine learning on many coins: most of the profit sits in small coins that are hard to trade
+  (https://open.icm.edu.pl/items/7566337e-2e7e-40e7-86da-413d57c313b0). A trend factor is said to survive costs in large
+  coins (https://jfqa.org/wp-content/uploads/2024/09/24955-trend-factor-cross-section-crypto-returns.pdf); a newer paper
+  re-examines it (https://arxiv.org/pdf/2611.01951) and should be read before trying it.
+- Order books predict very short moves (https://arxiv.org/abs/2602.00776). Whether that beats our costs is unclear.
+- Holding less in wild markets: mixed in stocks, often gone after costs. No clear answer found for Bitcoin.
+
+## 2026-12-27: Two ideas that need no price prediction. Plans, written before running.
+
+Bitcoin and Ethereum, half the money each, daily, to 10 February 2025. The exam period is not used.
+
+**A. Collecting funding fees.** Own the coin and bet against it equally with futures, and collect the fee buyers pay.
+- In when the average fee of the last 30 days is above 10% a year, out when it falls below 3%. Decided at the daily close.
+- 0.15% per side on both legs, so 0.60% for going in and out. Money needed: 1.5 times the position (coin plus safety money).
+- PASS: more than 5% a year on all the money, in practice (to February 2023) AND in picking. 5% stands for safe interest.
+- Weakness: we have no futures prices, so gaps between coin and futures price, and forced closing, are not counted. The
+  worst drop would look too small and is not judged. The fee has reportedly shrunk since, so a pass is not a plan to trade.
+
+**B. Holding less when prices swing wildly.**
+- Share held = 40% divided by the yearly volatility of the last 30 days, at most 100%, changed only when it moves by more
+  than 10 points. Cost 0.15% per side.
+- PASS, in both periods: a better Sharpe ratio than always holding the same average share, and at most 5% of 500 versions
+  with the shares moved to wrong dates as good.
+
+**Results.** B: FAIL. In practice it was worse than a steady share (Sharpe 0.83 against 0.87), in picking a little better (1.39
+against 1.27), but 20.8% of versions on wrong dates did as well.
+
+A: PASS, narrowly. After costs, on all the money: +11.6% a year in practice (from 27 December 2019) and +5.5% in picking
+(needed 5%). By year: 2020 +14.2%, 2021 +22.3%, 2022 +0.1%, 2023 +3.6%, 2024 +7.0%. This is not skill at predicting: it is
+being paid for taking the unpopular side, and the pay has been shrinking.
+
+## 2026-12-27: Funding fees with real futures prices. Plan, written before downloading them.
+
+Same rule, nothing tuned: in above 10%, out below 3%, Bitcoin and Ethereum, 1.5 times the position in money, same costs.
+
+- Now with real futures prices, so gaps between coin and futures count. Equal number of coins on both sides. When the price
+  has moved 25% since the last adjustment, both sides are brought back to size and the change pays costs.
+- Forced closing: if a day's futures high is 40% or more above the last adjustment, that counts as a failure.
+- STEP 1 PASS, practice AND picking: more than 5% a year on all the money, worst drop under 10%, no forced closing.
+- STEP 2, only after step 1, is the one look at the exam period, 11 February 2025 to 26 December 2026: more than 5% a year,
+  worst drop under 10%, no forced closing. No second version may be tried on it.
+
+**Result: STEP 1 FAIL.** Step 2 was not run, so the exam period stays unseen for this idea.
+
+| Period | A year on all the money | Worst drop | Forced closings |
+|---|---|---|---|
+| Practice | +11.6% | 1.0% | 1 |
+| Picking | +4.7% | 0.4% | 0 |
+
+- The fee income is real and very steady, but after costs it was below 5% a year in picking, and one sharp price jump would
+  have closed the position by force. The profit in the table does not include the damage from that closing.
+- It is the closest thing to a dependable income found so far. Lower fees would help, but that is a different plan and the
+  fee itself has reportedly kept shrinking. Do not retry with other limits on the same data.
