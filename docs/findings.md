@@ -315,3 +315,15 @@ strict: this rules out a strong, steady link, not a weak one.
 - Betting on rises only looked better (Sharpe 1.15 and 0.81), but that was seen after the fact, was not compared with wrong
   dates, and is still below the mark in picking. It is not a pass and must not be reported as one.
 - The exam period was not touched.
+
+## 2026-12-27: Does the growth of open bets earn money after costs? Plan, written before running.
+
+The one signal that passed above: coins where the money in open bets grew most over 7 days did worse the next day.
+
+- Every day: buy the 10 coins with the least growth and bet against the 10 with the most, half the money on each side,
+  among the 50 most traded coins with data, at least 30 of them. Each day's choice is held for 3 days.
+- Decided at the daily close, traded at the next open. Cost 0.25% per side, as promised above. Funding payments counted.
+- PASS: in practice (December 2021 to February 2023) AND in picking (March 2023 to 10 February 2025): a profit,
+  a Sharpe ratio of at least 1, and at most 5% of 500 versions with the signal moved to wrong dates as good.
+- Also measured, for understanding only: is anything left after removing the trade-count signal, and cheaper trading.
+- The signal was found on these same periods, so a pass only earns ONE look at the exam period.
