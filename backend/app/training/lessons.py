@@ -44,7 +44,8 @@ def split_at_breaks(time: np.ndarray, opens: np.ndarray, close: np.ndarray) -> l
     return list(zip(edges[:-1], edges[1:]))
 
 
-def build_lessons(symbols: tuple[str, ...], interval: str = "4h") -> Lessons:
+def build_lessons(symbols: tuple[str, ...], interval: str = "4h", practice_ends: int = PRACTICE_ENDS,
+                  picking_ends: int = PICKING_ENDS) -> Lessons:
     parts, periods, offset = [], {"practice": [], "picking": [], "exam": []}, 0
     for symbol in symbols:
         coin = load_history((symbol,), interval)
@@ -53,7 +54,7 @@ def build_lessons(symbols: tuple[str, ...], interval: str = "4h") -> Lessons:
                 continue
             time, opens, high, low, close, volume = (column[..., a:b] for column in coin)
             parts.append((time, opens, low, close, build_signals(high, close, volume)))
-            limits = [WARMUP, *(max(WARMUP, int(np.searchsorted(time, t))) for t in (PRACTICE_ENDS, PICKING_ENDS)), b - a]
+            limits = [WARMUP, *(max(WARMUP, int(np.searchsorted(time, t))) for t in (practice_ends, picking_ends)), b - a]
             for name, start, end in zip(periods, limits[:-1], limits[1:]):
                 if end - start >= SHORTEST_LESSON:
                     periods[name].append((offset + start, offset + end))

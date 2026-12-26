@@ -28,6 +28,18 @@ export const traderAbout = ({ analyst, style }: Trader) =>
 export const traderGlyph = ({ analyst, style }: Trader): GlyphName =>
   analyst ? (analyst.learns ? 'learn' : analyst.reads_news ? 'news' : 'robot') : style && style in ABOUT ? (style as GlyphName) : 'allround'
 
+const list = (names: string[]) => names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+
+/** The whole situation in one or two sentences. */
+export function inShort(traders: Trader[]): string {
+  const owners = traders.filter((t) => Object.keys(t.positions).length > 0)
+  const buyers = traders.filter((t) => !owners.includes(t) && Object.values(t.orders).some((order) => order > 0))
+  const buying = buyers.length ? ` ${list(buyers.map(traderName))} ${buyers.length === 1 ? 'is' : 'are'} about to buy.` : ''
+  if (!owners.length) return buying ? buying.trim() : 'Everyone is keeping their money in cash, waiting for a good moment to buy.'
+  if (owners.length === traders.length) return 'Every trader owns coins right now.'
+  return `${list(owners.map(traderName))} ${owners.length === 1 ? 'owns' : 'own'} coins right now.${buying || ' The others are waiting in cash.'}`
+}
+
 /** Each trader keeps its color everywhere, whatever order it is listed in. */
 export const traderColor = (id: number) => `var(--line-${((id - 1) % 8) + 1})`
 

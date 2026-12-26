@@ -2,7 +2,7 @@ import { useLive, type Overview } from '../api/client'
 import { percent, traderColor, traderGlyph, traderName } from '../format'
 import { Glyph } from './Glyph'
 
-interface Verdict {
+export interface Verdict {
   verdict: 'too_early' | 'never_traded' | 'cannot_tell' | 'skill' | 'harmful'
   days: number
   days_needed?: number

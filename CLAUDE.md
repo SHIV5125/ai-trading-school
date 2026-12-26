@@ -6,6 +6,8 @@ Local web app: evolved neural-net traders, BTC/ETH 4h candles, FAKE MONEY ONLY.T
 - `-m app.training.train` trains a council (~30 min, run in background) · `-m app.live.hire --brain N --name X` · `-m app.live.worker` runs 24/7
 - Worker and dashboard (http://localhost:8000) run as Windows tasks "AI Trading School - worker/dashboard" (`app/service.py`, logs in `data/logs`). Restart them after code changes.
 - Training is independent of live trading: `--interval 1h --coins 24` on ingest and train. `settings.interval` (4h) is for live only, do not change it.
+- `-m app.training.walk_forward --score timing|safe`: train, trade the next 6 unseen months, repeat. Saved in `data/walk_forward`, resumes by itself; delete those files after changing training code.
+- The charger drops out under heavy load: never run graphics card and processor jobs together.
 - `app/analyst/`: AI traders. Local model through Ollama (free only, the user does not want paid services yet). One reads news, its twin does not, a third is shown how its own past choices turned out (`memory.py`). `-m app.live.hire --analysts MODEL`, `--learner MODEL`. Decisions must be stored before the candle closes.
 - The worker also backs up the database daily to `data/backups` (no candles, keeps 14) and keeps the PC awake while plugged in (`app/live/power.py`).
 - `/api/health` feeds the warnings on Home; `app/live/verdict.py` judges skill or luck (|t| > 3, no opinion before 30 days).

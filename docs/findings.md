@@ -199,3 +199,30 @@ Fewer coins than Council 1 because 1-hour data is four times larger and this PC 
 - That period was already used to judge Council 1 and the basket, so a narrow pass would need confirming live.
 - Expectation: harder than 4 hours, because moves are smaller while the cost per trade is the same.
 - Training shares no settings with live trading and runs at low priority. An hourly brain cannot be hired by mistake.
+
+## 2026-12-27: Do other traders' bets predict prices? Plan, written before downloading.
+
+Free Binance futures data, about 60 of our coins, one reading at the end of each day, 1 December 2021 to 10 February
+2025. The exam period is not used. Earlier data does not exist for most coins, so practice is only 15 months.
+
+- Seven signals: money in open bets (1-day change, 7-day change, compared with normal trading), how far ordinary
+  accounts lean up (level, 7-day change), how far the biggest traders lean up, and big traders minus the crowd.
+- Two questions (when to be in the market, which coins to hold), for the next day and the next week: 28 combinations.
+- PASS for a signal: |t| above 3 in practice (to February 2023), above 2 in picking, same direction.
+- The same measurement is run on signals moved to the wrong dates, where almost nothing may pass.
+- A pass is not enough to use it. Next it must earn more than 0.25% per side in a trading test. Order flow failed there.
+
+## 2026-12-27: Does rewarding timing find better traders than rewarding safety? Plan, written before any result.
+
+The first score was growth minus the worst drop, so staying in cash nearly wins. That may be why Council 1 made no
+trades; this is an idea, not yet shown. The new score (`training/scoring.py`) is what a trader earned beyond keeping
+the same share of its money in coins all the time. Cash scores zero, and so does riding a rising market.
+
+Tested walk-forward (`training/walk_forward.py`): train on everything up to a date, trade the next 6 unseen months,
+move on 6 months, train again. Seven windows, 11 August 2021 to 11 February 2025, on Bitcoin + Ethereum, 4-hour candles.
+Each council is 4 schools (one per style) of 200 traders and 30 generations. The exam period is not used.
+
+- PASS for the timing score, all windows joined: profit after costs, timing edge above zero in at least 5 of 7 windows,
+  at least 30 trades, and at most 5% of 200 random traders with as good an edge.
+- The old "safe" score runs on the same windows, only to compare. The better of two fails is still a fail.
+- Only after a pass: walk forward through the exam period once, then hire the newest council with pretend money.

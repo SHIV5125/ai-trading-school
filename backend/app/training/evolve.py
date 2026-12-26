@@ -9,6 +9,7 @@ from app.engine.rules import Rules
 from app.traders.brain import STYLES, WEIGHTS
 from app.training.lessons import Lessons, random_lessons
 from app.training.replay import run
+from app.training.scoring import timing_table
 
 
 class SchoolSettings(NamedTuple):
@@ -42,6 +43,10 @@ def score_table(brains, mask, market, lessons, rules):
     return scores
 
 
+# safe: growth minus the worst drop, which staying in cash nearly wins. timing: only what good timing added.
+SCORES = {"safe": score_table, "timing": timing_table}
+
+
 def fitness(scores: np.ndarray) -> np.ndarray:
     """Half the average score, half the average of the worst quarter, so mistakes cannot hide behind luck."""
     worst = np.sort(scores, axis=1)[:, : max(1, scores.shape[1] // 4)]
@@ -59,18 +64,19 @@ def next_generation(ranked: np.ndarray, settings: SchoolSettings, change: float,
 
 
 def run_school(style: str, seed: int, lessons: Lessons, settings: SchoolSettings = SchoolSettings(),
-               report: Callable[[int, float, float], None] = lambda *_: None, rules: Rules = Rules()) -> Champion:
+               report: Callable[[int, float, float], None] = lambda *_: None, rules: Rules = Rules(),
+               score: str = "safe") -> Champion:
     """Train one style. The champion is whoever did best on the picking period, never on the exam."""
-    random, mask = np.random.default_rng(seed), STYLES[style].mask
+    random, mask, table = np.random.default_rng(seed), STYLES[style].mask, SCORES[score]
     brains, champion = random.normal(0, 0.7, (settings.traders, WEIGHTS)), None
     for generation in range(1, settings.generations + 1):
         today = random_lessons(lessons.practice, settings.lessons, settings.lesson_length, random)
-        result = fitness(score_table(brains, mask, lessons.market, today, rules))
+        result = fitness(table(brains, mask, lessons.market, today, rules))
         order = np.argsort(-result)
         brains = brains[order]
         if generation % settings.check_every == 0 or generation == settings.generations:
             best = brains[: settings.candidates]
-            tested = fitness(score_table(best, mask, lessons.market, lessons.picking, rules))
+            tested = fitness(table(best, mask, lessons.market, lessons.picking, rules))
             top = int(tested.argmax())
             if champion is None or tested[top] > champion.picking_score:
                 champion = Champion(best[top].copy(), generation, float(tested[top]))

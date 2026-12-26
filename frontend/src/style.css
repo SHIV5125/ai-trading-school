@@ -46,6 +46,13 @@ nav a[aria-current] { color: var(--ink); background: var(--rule); font-weight: 6
 .steps li { margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 16px; display: grid; gap: 4px; align-content: start; }
 .steps li.broken { border-color: var(--warn); }
 .steps .glyph { margin-bottom: 6px; }
+.hero .short { font-size: 18px; margin-top: 14px; }
+.journey { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.journey li { margin: 0; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-content: start; }
+.journey .dot { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--edge); color: var(--dim); font-weight: 600; }
+.journey .done .dot { border-color: var(--up); color: var(--up); }
+.journey .current .dot { border-color: var(--line-1); background: var(--line-1); color: #fff; }
+.journey em { font-style: normal; font-size: 13px; font-weight: 600; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--line-1); border-radius: 6px; white-space: nowrap; }
 .columns { display: grid; gap: 0 12px; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
 .feed { list-style: none; padding: 0; }
 .feed li { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; margin: 0; padding: 10px 0; border-bottom: 1px solid var(--rule); }

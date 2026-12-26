@@ -1,11 +1,11 @@
 import { useLive, type Equity, type Overview, type Prices } from '../api/client'
-import { Glyph } from '../components/Glyph'
+import { Journey } from '../components/Journey'
 import { JustHappened } from '../components/JustHappened'
 import { LineChart } from '../components/LineChart'
-import { Countdown, RightNow } from '../components/RightNow'
+import { Countdown, NeedsYou, RightNow } from '../components/RightNow'
 import { SkillOrLuck } from '../components/SkillOrLuck'
 import { TraderCard } from '../components/TraderCard'
-import { clock, percent, tone, traderColor, traderName, usd, valueNow } from '../format'
+import { clock, inShort, percent, tone, traderColor, traderName, usd, valueNow } from '../format'
 
 /** Answers, from top to bottom: how are we doing, what is happening, who is winning, what just happened, can I trust it. */
 export function Home({ overview, prices }: { overview: Overview; prices: Prices | null }) {
@@ -26,6 +26,7 @@ export function Home({ overview, prices }: { overview: Overview; prices: Prices 
 
   return (
     <>
+      <NeedsYou />
       <section className="card hero">
         <div>
           <span className="dim">{traders.length} AI traders, pretend money, all together</span>
@@ -33,7 +34,8 @@ export function Home({ overview, prices }: { overview: Overview; prices: Prices 
           <div className={`change ${tone(change)}`}>
             {change === 0 ? (active ? 'Exactly where they started' : 'Waiting to make the first trade') : `${change > 0 ? '▲ Up' : '▼ Down'} ${usd(Math.abs(change))} (${percent(change / started, 2)})`}
           </div>
-          <p>
+          <p className="short">{inShort(traders)}</p>
+          <p className="dim">
             They started with {usd(started)}.{' '}
             {(winning > 0 || losing > 0) && `${winning} ${winning === 1 ? 'is' : 'are'} making money and ${losing} ${losing === 1 ? 'is' : 'are'} losing.`}
           </p>
@@ -41,8 +43,8 @@ export function Home({ overview, prices }: { overview: Overview; prices: Prices 
         <Countdown overview={overview} />
       </section>
 
-      <h2>What is happening now</h2>
-      <RightNow overview={overview} />
+      <h2>How far are we?</h2>
+      <Journey overview={overview} />
 
       <h2>The traders</h2>
       <section className="cards">
@@ -67,10 +69,8 @@ export function Home({ overview, prices }: { overview: Overview; prices: Prices 
         {lines.length ? <LineChart lines={lines} /> : <p className="dim">The chart starts after the first choices at {clock(overview.next_decision)}.</p>}
       </section>
 
-      <a className="card locked" href="#real-money">
-        <Glyph name="lock" />
-        <span><b>Real money is locked</b><br /><span className="dim">See what a trader must prove first</span></span>
-      </a>
+      <h2>How the system works</h2>
+      <RightNow overview={overview} />
     </>
   )
 }
