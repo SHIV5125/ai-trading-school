@@ -9,6 +9,7 @@ from numba import njit, prange
 
 from app.engine.exchange import close_candle, new_account, new_fills, open_candle, place_order
 from app.traders.brain import decide
+from app.training.fast import race
 
 TOO_FEW_TRADES = 0.3  # taken off for fewer than 2 trades, as in the first scoring method
 
@@ -44,9 +45,9 @@ def timing(weights, masks, market, rules, start, end):
 def timing_table(brains, mask, market, lessons, rules):
     """Timing edge of every brain on every lesson."""
     scores = np.zeros((len(brains), len(lessons)))
-    masks = mask.reshape(1, -1)
     for b in prange(len(brains)):
         for n in range(len(lessons)):
-            edge, _, trades = timing(brains[b : b + 1], masks, market, rules, lessons[n, 0], lessons[n, 1])
+            _, _, trades, edge = race(brains[b], mask, market.open[0], market.low[0], market.close[0],
+                                      market.signals[0], rules, lessons[n, 0], lessons[n, 1])
             scores[b, n] = edge - (TOO_FEW_TRADES if trades < 2 else 0.0)
     return scores

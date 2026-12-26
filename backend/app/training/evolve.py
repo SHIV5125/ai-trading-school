@@ -4,11 +4,10 @@ from typing import Callable, NamedTuple
 import numpy as np
 from numba import njit, prange
 
-from app.engine.exchange import new_account, new_fills
 from app.engine.rules import Rules
 from app.traders.brain import STYLES, WEIGHTS
+from app.training.fast import race
 from app.training.lessons import Lessons, random_lessons
-from app.training.replay import run
 from app.training.scoring import timing_table
 
 
@@ -32,14 +31,11 @@ class Champion(NamedTuple):
 def score_table(brains, mask, market, lessons, rules):
     """Score of every brain on every lesson: growth, minus the worst drop, minus 0.3 for not trading."""
     scores = np.zeros((len(brains), len(lessons)))
-    masks = mask.reshape(1, -1)
     for b in prange(len(brains)):
-        weights = brains[b : b + 1]
         for n in range(len(lessons)):
-            account = new_account(1, rules)
-            run(weights, masks, market, rules, lessons[n, 0], lessons[n, 1], account, new_fills(0), np.zeros(0))
-            growth = np.log(max(account.equity[0], 1.0) / rules.start_cash)
-            scores[b, n] = growth - account.worst_drop[0] - (0.3 if account.trades[0] < 2 else 0.0)
+            growth, worst_drop, trades, _ = race(brains[b], mask, market.open[0], market.low[0], market.close[0],
+                                                 market.signals[0], rules, lessons[n, 0], lessons[n, 1])
+            scores[b, n] = growth - worst_drop - (0.3 if trades < 2 else 0.0)
     return scores
 
 
