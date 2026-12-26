@@ -263,3 +263,15 @@ later than planned. The 30-coin minimum was in the code but not in the plan.
 - Costs are not the only problem: with free trading, picking still earned only +2.4% a year (Sharpe 0.17).
 - The idea that the signals are good for finding coins to bet against was wrong: that side lost in both periods.
 - The exam period was not touched. This closes the order flow idea for daily trading.
+
+## 2026-12-27: Does the wider economy predict Bitcoin and Ethereum? Plan, written before downloading.
+
+Free daily data from the US Federal Reserve (FRED), 17 August 2017 to 10 February 2025. The exam period is not used.
+
+- Seven signals: US stocks (S&P 500) over 5 and 20 days, market fear (VIX) level and 5-day change, the US 10-year
+  interest rate over 20 days, the dollar over 20 days, and stocks minus Bitcoin over 5 days.
+- Only values at least one day old are used, and seven days old for the dollar, which is published weekly.
+- Outcome: the average move of Bitcoin and Ethereum over the next day and the next 7 days. 14 combinations.
+- PASS for a signal: |t| above 3 in practice (to February 2023), above 2 in picking, same direction.
+- The same measurement is run on signals moved to the wrong dates, where almost nothing may pass.
+- A pass is not enough to use it. Next it must earn a profit after costs in a trading test.
