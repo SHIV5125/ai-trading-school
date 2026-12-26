@@ -16,6 +16,7 @@ prices by more than the trading costs.
 | Test | Where | How to read it |
 |---|---|---|
 | 1-hour traders | GitHub, run 52003787015 | branch `results/hourly-1` |
+| Growth of open bets, trading test with costs | GitHub, run 52008619746 | branch starting `results/bets_trading-` |
 | News headlines | Kaggle, private notebook `notebook1c82870b5b` | download `kaggle_scores.jsonl`, see below |
 
 Pass marks are already written in `findings.md`. Read each result once and record it, pass or fail.
@@ -25,13 +26,10 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 `cryptoslate.json`, then run `news_test.py --check`, then `news_test.py` once.
 
 ## Next ideas
-First: the one bets signal that passed (7-day growth of money in open bets) needs a trading test with costs, and a check
-that it is not just the trade-count signal again. Expect it to be too small to beat the costs.
+Tested and failed on 27 December 2026: wider economy, betting against overheated coins, two-way trend following and
+expected volatility. All in `findings.md`; do not repeat them with small changes.
 
-Slow trend following in both directions was tested and failed (see `findings.md`).
-
-After that: expected volatility from options, and Bitcoin fund flows (short history, from early 2024).
-
+Still open: Bitcoin fund flows (short history, from early 2024), and whatever the waiting results suggest.
 ## Tools
 - Quick check of new information: put a script in `backend/research/NAME.py` and push `main` to a branch `research/NAME`.
 - Training: push to a branch `experiment/NAME`. Both use GitHub's free computers, and everything there is public.

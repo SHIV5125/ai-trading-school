@@ -327,3 +327,27 @@ The one signal that passed above: coins where the money in open bets grew most o
   a Sharpe ratio of at least 1, and at most 5% of 500 versions with the signal moved to wrong dates as good.
 - Also measured, for understanding only: is anything left after removing the trade-count signal, and cheaper trading.
 - The signal was found on these same periods, so a pass only earns ONE look at the exam period.
+
+## 2026-12-27: Does expected volatility predict Bitcoin and Ethereum? Plan, written before downloading.
+
+Deribit's volatility index (DVOL): how much movement option traders expect over the next 30 days. Free, daily, from
+24 March 2021. Average of Bitcoin and Ethereum. Data ends 10 February 2025, so the exam is not used.
+
+- Three signals: the index against its own 90-day average, its 7-day change, and the index minus the movement that really
+  happened over the last 30 days.
+- Outcome: the average move of Bitcoin and Ethereum over the next day and the next 7 days. 6 combinations.
+- PASS for a signal: |t| above 3 in practice (to February 2023), above 2 in picking, same direction.
+- The same measurement is run on signals moved to the wrong dates, where almost nothing may pass.
+- A pass is not enough to use it. Next it must earn a profit after costs in a trading test.
+
+**Result: FAIL, 0 of 6 combinations passed.** On wrong dates 0 of 3,000 passed.
+
+| Signal | Next day: practice | picking | Next 7 days: practice | picking |
+|---|---|---|---|---|
+| Against its 90-day average | t +0.9 | t +2.6 | t +0.2 | t +1.9 |
+| 7-day change | t +2.1 | t +2.4 | t +0.6 | t +3.0 |
+| Minus what really happened | t +1.8 | t +0.8 | t +0.5 | t +0.6 |
+
+- The 7-day change points the same way everywhere (prices did better after expected movement rose), but practice is only
+  two years long and its t of 2.1 is below the mark of 3. With this many ideas tested, near misses are expected by luck.
+- It may be looked at again only on days nobody has tested yet, not by adjusting it on these ones.
