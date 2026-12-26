@@ -336,6 +336,18 @@ The one signal that passed above: coins where the money in open bets grew most o
 - Also measured, for understanding only: is anything left after removing the trade-count signal, and cheaper trading.
 - The signal was found on these same periods, so a pass only earns ONE look at the exam period.
 
+**Result: FAIL in both periods** (`results/bets_trading-3`), from 11 December 2021, 38.7% of the money swapped a day.
+
+| Cost per side | Practice, a year | Picking, a year |
+|---|---|---|
+| Free | +6.4% (Sharpe 0.41) | +7.5% (Sharpe 0.51) |
+| 0.05% | -0.8% | +0.5% |
+| 0.25% (the test) | -29.7% (Sharpe -1.90) | -27.4% (Sharpe -1.89) |
+
+- The pattern is real but tiny: even free trading stayed far below a Sharpe ratio of 1.
+- About half of it was the trade-count signal again. Without that, t was -2.6 and -1.9, below the pass mark.
+- This closes other traders' bets for daily trading.
+
 ## 2026-12-27: Does expected volatility predict Bitcoin and Ethereum? Plan, written before downloading.
 
 Deribit's volatility index (DVOL): how much movement option traders expect over the next 30 days. Free, daily, from
