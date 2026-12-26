@@ -291,3 +291,27 @@ Free daily data from the US Federal Reserve (FRED), 17 August 2017 to 10 Februar
 **Result: FAIL, 0 of 14 combinations passed** (`results/economy-2`). The strongest in practice was the interest rate over 20
 days for the next day (t -2.1), and it faded to t -0.7 in picking. On wrong dates 0 of 4,200 passed, so the pass mark is
 strict: this rules out a strong, steady link, not a weak one.
+
+## 2026-12-27: Slow trend following on many coins, both directions. Plan, written before running.
+
+- The 50 most traded of our coins that have futures. Direction: the average of 5 signs, is the price above or below where
+  it was 10, 20, 40, 80 and 160 days ago (same lookbacks as the buy-only test). Bets on rises and on falls.
+- Size: smaller for coins that swing more (30-day volatility, aiming at 40% a year per coin), split evenly, never more
+  than the whole account in total. Each day's choice is phased in and out over 7 days, so trading is slow.
+- Decided at the daily close, traded at the next open. Cost 0.15% per side, funding payments counted. At least 20 coins.
+- PASS: in practice (first usable day to February 2023) AND in picking (March 2023 to 10 February 2025): a profit,
+  a Sharpe ratio of at least 1, and at most 5% of 500 versions with the directions moved to wrong dates as good.
+- The buy-only version was already tested on these periods, so a pass only earns ONE look at the exam period.
+
+**Result: FAIL in both periods.** First usable day 24 February 2020, 50 coins, on average 26% invested, 2.9% swapped a day.
+
+| Period | A year, after costs | Sharpe | Worst drop | Wrong dates as good |
+|---|---|---|---|---|
+| Practice | +10.3% | 0.55 | 18% | 8.2% |
+| Picking | +5.9% | 0.30 | 24% | 29.0% |
+
+- A profit in both periods, but not clearly better than luck. Costs are not the reason: free trading gave Sharpe 0.63 and 0.40.
+- Betting on falls lost in both periods (-6.1% and -6.9% a year).
+- Betting on rises only looked better (Sharpe 1.15 and 0.81), but that was seen after the fact, was not compared with wrong
+  dates, and is still below the mark in picking. It is not a pass and must not be reported as one.
+- The exam period was not touched.

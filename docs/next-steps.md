@@ -28,9 +28,7 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 First: the one bets signal that passed (7-day growth of money in open bets) needs a trading test with costs, and a check
 that it is not just the trade-count signal again. Expect it to be too small to beat the costs.
 
-Then: Slow trend following on many coins, in both directions, with smaller positions when prices swing wildly. Read
-https://arxiv.org/abs/2602.11708 first, write the pass mark, then test with our own costs and funding payments. A simpler
-buy-only version already failed its pass mark (see "Slow trend following" in `findings.md`).
+Slow trend following in both directions was tested and failed (see `findings.md`).
 
 After that: expected volatility from options, and Bitcoin fund flows (short history, from early 2024).
 
