@@ -3,11 +3,12 @@
 Run: python -m app.training.walk_forward --score timing
 
 Every window is traded by a council that never saw it, and later councils have learned from newer prices.
+     python -m app.training.walk_forward --score timing --window 3   trains only that window (0 to 6)
+
 Finished windows are saved, so an interrupted run continues where it stopped.
 """
 import argparse
 import json
-import os
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -25,7 +26,7 @@ from app.training.evolve import SCORES, SchoolSettings, run_school
 from app.training.lessons import PICKING_ENDS, build_lessons
 from app.training.replay import Market
 from app.training.scoring import timing
-from app.training.train import run_at_low_priority
+from app.training.train import cores_to_use, run_at_low_priority
 
 FIRST_TEST = 2021, 8  # the seven windows end exactly where the exam period begins
 WINDOWS = 7
@@ -53,9 +54,10 @@ def main() -> None:
     options.add_argument("--score", choices=SCORES, default="timing")
     options.add_argument("--schools-per-style", type=int, default=1)
     options.add_argument("--generations", type=int, default=30)
+    options.add_argument("--window", type=int, choices=range(WINDOWS), help="train one window and stop")
     chosen = options.parse_args()
     run_at_low_priority()
-    numba.set_num_threads(max(1, (os.cpu_count() or 2) - 2))
+    numba.set_num_threads(cores_to_use())
     assert windows()[-1][2] == PICKING_ENDS, "the exam period must stay unseen"
 
     folder = Path(__file__).parents[3] / "data" / "walk_forward"
@@ -67,6 +69,8 @@ def main() -> None:
 
     rows = []
     for number, (practice_ends, picking_ends, _) in enumerate(windows()):
+        if chosen.window not in (None, number):
+            continue
         saved = folder / f"{chosen.score}-{chosen.schools_per_style}x{chosen.generations}-{number}.json"
         if not saved.exists():
             lessons = build_lessons(TRAINING_SYMBOLS, practice_ends=practice_ends, picking_ends=picking_ends)
@@ -82,6 +86,8 @@ def main() -> None:
         print(f"[{time.perf_counter() - began:5.0f}s] {datetime.fromtimestamp(picking_ends / 1000, timezone.utc):%b %Y} + 6 months: "
               f"return {np.expm1(growth):+6.1%}, timing edge {edge:+.3f}, {trades} trades", flush=True)
 
+    if chosen.window is not None:
+        return
     total, random, styles = summary(np.array(rows)), np.random.default_rng(2026), list(STYLES.values())
     lucky = []
     for n in range(RANDOM_TRADERS):

@@ -1,0 +1,154 @@
+# Heavy training on GitHub's free computers, away from the laptop that trades live.
+# Starts when a branch named experiment/... is pushed. Results are saved on new branches named results/...
+# Uses public prices and a temporary database. No private passwords or secrets are needed.
+name: Training experiments
+
+on:
+  push:
+    branches: ["experiment/**"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+    working-directory: backend
+
+env:
+  DB_PASSWORD: temporary
+  BINANCE_URL: https://data-api.binance.vision
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services: &database
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: temporary
+          POSTGRES_DB: trading_school
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: python -m pytest -q tests/training
+      - run: python -m alembic upgrade head
+      - run: python -m app.market_data.ingest --all
+      - run: docker exec ${{ job.services.postgres.id }} pg_dump -U postgres -Fc --data-only -t candles trading_school > prices.dump
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prices
+          path: backend/prices.dump
+          retention-days: 3
+
+  window:
+    needs: prices
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        score: [timing, safe]
+        window: [0, 1, 2, 3, 4, 5, 6]
+    services: *database
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: prices
+          path: backend
+      - run: python -m alembic upgrade head
+      - run: docker exec -i ${{ job.services.postgres.id }} pg_restore -U postgres -d trading_school --data-only < prices.dump
+      - run: python -u -m app.training.walk_forward --score ${{ matrix.score }} --window ${{ matrix.window }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: window-${{ matrix.score }}-${{ matrix.window }}
+          path: data/walk_forward
+          retention-days: 7
+
+  results:
+    needs: window
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    services: *database
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: prices
+          path: backend
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: window-*
+          path: data/walk_forward
+          merge-multiple: true
+      - run: python -m alembic upgrade head
+      - run: docker exec -i ${{ job.services.postgres.id }} pg_restore -U postgres -d trading_school --data-only < prices.dump
+      - run: |
+          for score in timing safe; do
+            python -u -m app.training.walk_forward --score $score | tee "$GITHUB_WORKSPACE/data/walk_forward/$score.txt"
+          done
+      - name: Save on a new results branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir /tmp/results
+          cp "$GITHUB_WORKSPACE"/data/walk_forward/* /tmp/results/
+          cd /tmp/results
+          git init -q -b results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Walk-forward results for ${GITHUB_SHA::7}"
+          git push "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "results:refs/heads/results/walk-forward-$GITHUB_RUN_NUMBER"
+
+  hourly:
+    needs: prices
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    permissions:
+      contents: write
+    services: *database
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: python -m alembic upgrade head
+      - run: python -m app.market_data.ingest --coins 24 --interval 1h
+      - run: |
+          mkdir /tmp/results
+          python -u -m app.training.train --interval 1h --coins 24 --name "Council 1h" | tee /tmp/results/hourly.txt
+      - run: docker exec ${{ job.services.postgres.id }} pg_dump -U postgres --data-only --column-inserts -t brains trading_school > /tmp/results/brain.sql
+      - name: Save on a new results branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/results
+          git init -q -b results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "1-hour results for ${GITHUB_SHA::7}"
+          git push "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "results:refs/heads/results/hourly-$GITHUB_RUN_NUMBER"

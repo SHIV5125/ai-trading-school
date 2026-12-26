@@ -34,6 +34,12 @@ def run_at_low_priority() -> None:
         kernel.SetPriorityClass(ctypes.c_void_p(kernel.GetCurrentProcess()), BELOW_NORMAL)
 
 
+def cores_to_use() -> int:
+    """Every core on GitHub's computers, two fewer on this PC so it stays usable."""
+    cores = os.cpu_count() or 1
+    return cores if os.environ.get("CI") else max(1, cores - 2)
+
+
 def main() -> None:
     options = argparse.ArgumentParser()
     options.add_argument("--schools-per-style", type=int, default=2)
@@ -44,7 +50,7 @@ def main() -> None:
     chosen = options.parse_args()
     run_at_low_priority()
     symbols, rules = TRAINING_SYMBOLS[: chosen.coins], rules_for(chosen.interval)
-    numba.set_num_threads(max(1, (os.cpu_count() or 2) - 2))  # keep the PC usable
+    numba.set_num_threads(cores_to_use())
     settings = SchoolSettings(generations=chosen.generations)
 
     began = time.perf_counter()

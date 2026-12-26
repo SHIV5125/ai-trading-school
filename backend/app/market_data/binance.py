@@ -1,11 +1,12 @@
 """Reads candles from Binance's free public API. No account or key needed."""
 import asyncio
+import os
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
 import httpx
 
-BASE_URL = "https://api.binance.com"
+BASE_URL = os.environ.get("BINANCE_URL", "https://api.binance.com")  # GitHub uses the public data-only address
 MAX_CANDLES = 1000
 RETRY_DELAYS = (1, 2, 4, 8)  # seconds
 INTERVALS = {"4h": timedelta(hours=4), "1h": timedelta(hours=1)}  # live trading uses 4h; training can use either
