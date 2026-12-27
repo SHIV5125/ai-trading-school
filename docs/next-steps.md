@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/findings.md`. Last updated 27 December 2026, about 02:30 IST.
+Read this first in a new chat, then `docs/findings.md`. Last updated 27 December 2026, about 16:30 IST.
 
 ## The goal
 Find a trader with real skill, prove it on live prices with pretend money for at least 6 months, and only then think
@@ -17,15 +17,9 @@ prices by more than the trading costs.
   on. It keeps two records, Bitcoin + Ethereum and 20 coins. Shown on Home; the full report is the README of the branch `evolution`. It can pass at the end of June 2027 at the earliest.
 
 ## Waiting for results
-| Test | Where | How to read it |
-|---|---|---|
-| News headlines | Kaggle, private notebook `notebook1c82870b5b` | download `kaggle_scores.jsonl`, see below |
+No test is running. Pass marks are already written in `findings.md`. Read each result once and record it, pass or fail.
 
-Pass marks are already written in `findings.md`. Read each result once and record it, pass or fail.
-
-**News:** the scripts and the first 1,424 scores are copied to `data/news_test`. Each Kaggle line has `i`, a position in
-`kaggle_keys.json`, which gives the link of the headline. Add those rows to `scores.jsonl` with the title and time from
-`cryptoslate.json`, then run `news_test.py --check`, then `news_test.py` once.
+**News:** finished on 27 December 2026 and failed, see `findings.md`. The Kaggle notebook is no longer needed.
 
 ## Next ideas
 Tested and failed on 27 December 2026: wider economy, betting against overheated coins, two-way trend following,

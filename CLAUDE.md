@@ -14,7 +14,7 @@ Starting a new chat: read `docs/next-steps.md` first, and keep it up to date.
 - `app/training/evolution.py` runs on GitHub on the 1st of every month (`evolve.yml`) and keeps its record on the branch `evolution`. Never edit that branch or its pass rules; changing the engine, signals or `timing` changes its record.
 - `app/training/fast.py` is a 9 times faster copy of the engine for evolution only. If the engine or `decide` changes, change it too (`test_fast.py` compares them).
 - `app/analyst/`: AI traders. Local model through Ollama (free only, the user does not want paid services yet). One reads news, its twin does not, a third is shown how its own past choices turned out (`memory.py`). `-m app.live.hire --analysts MODEL`, `--learner MODEL`. Decisions must be stored before the candle closes.
-- The worker also backs up the database daily to `data/backups` (no candles, keeps 14) and keeps the PC awake while plugged in (`app/live/power.py`).
+- The worker also backs up the database daily to `data/backups` (no candles, keeps 14) and keeps the PC awake while plugged in or above 30% battery (`app/live/power.py`).
 - `/api/health` feeds the warnings on Home; `app/live/verdict.py` judges skill or luck (|t| > 3, no opinion before 30 days).
 - Changing the analysts' model, instructions or prompt ends the running news experiment: hire a new pair.
 - The worker records 20 order books every 5 minutes (`app/market_data/order_book.py`). Never change its coin list or distances: it cannot be downloaded again.

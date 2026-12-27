@@ -8,6 +8,7 @@ from typing import NamedTuple
 log = logging.getLogger("power")
 CHECK_SECONDS = 30
 LET_GO_AFTER = 10  # checks in a row on battery, so 5 minutes
+ENOUGH = 30  # percent: above this the PC also stays awake on battery, so a night without the charger costs fewer decisions
 
 
 class Power(NamedTuple):
@@ -42,18 +43,20 @@ def ask_to_stay_awake(wanted: bool) -> bool:
 
 
 async def stay_awake() -> None:
-    """Keeps the PC awake while it is plugged in. After a few minutes on battery it may sleep, so the battery is not drained.
+    """Keeps the PC awake while it is plugged in or the battery is well filled. Below that it may sleep, so it is not drained.
 
     Short interruptions are ignored: a loose charger must not send an idle PC to sleep.
     """
     asked, on_battery = None, 0
     try:
         while True:
-            on_battery = 0 if read_power().plugged_in else on_battery + 1
-            wanted = on_battery == 0 or (asked is True and on_battery < LET_GO_AFTER)
+            power = read_power()
+            on_battery = 0 if power.plugged_in else on_battery + 1
+            filled = power.percent is not None and power.percent >= ENOUGH
+            wanted = on_battery == 0 or filled or (asked is True and on_battery < LET_GO_AFTER)
             if wanted != asked:
                 if ask_to_stay_awake(wanted):
-                    log.info("Plugged in: keeping the PC awake" if wanted else "On battery: the PC may sleep")
+                    log.info("Keeping the PC awake" if wanted else "Battery low and not plugged in: the PC may sleep")
                     asked = wanted
                 else:
                     log.warning("Windows refused the request to stay awake")
