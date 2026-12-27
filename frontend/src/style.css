@@ -131,3 +131,15 @@ summary { cursor: pointer; color: var(--dim); }
 @keyframes pulse { 50% { opacity: 0.25; } }
 @media (max-width: 760px) { .school .split { grid-template-columns: minmax(0, 1fr); } .figures { grid-template-columns: repeat(3, 1fr); gap: 10px; } .figures b { font-size: 24px; } .school canvas { height: 260px; } }
 @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+.brain header { flex-wrap: wrap; margin-bottom: 12px; }
+.switch { display: flex; gap: 4px; margin-left: auto; }
+.switch button { font: inherit; color: var(--dim); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+.switch button[aria-pressed="true"] { color: var(--ink); background: var(--rule); font-weight: 600; }
+.brain svg { display: block; width: 100%; min-width: 640px; height: auto; margin-bottom: 8px; }
+.brain svg text { fill: var(--dim); font-size: 14px; }
+.brain svg .number { fill: var(--ink); font-weight: 650; }
+.brain svg .big { font-size: 32px; }
+.wire { fill: none; }
+.wire.busy { stroke-dasharray: 10 5; animation: flow 1.2s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -15; } }
+@media (prefers-reduced-motion: reduce) { .wire.busy { animation: none; } }

@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from app.api.brain import read_brain
 from app.api.evolution import read_report
 from app.api.practice import read_practice
 from app.config import settings
@@ -124,6 +125,12 @@ def brains() -> list[dict]:
 def evolution() -> dict | None:
     """How the brain that trains itself on GitHub is doing."""
     return read_report()
+
+
+@app.get("/api/brain")
+def brain() -> dict | None:
+    """The evolving brain's connections and what it thinks of each coin now."""
+    return read_brain()
 
 
 @app.get("/api/practice")

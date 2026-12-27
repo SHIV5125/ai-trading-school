@@ -1,4 +1,5 @@
 import { useLive, type Equity, type Overview, type Prices } from '../api/client'
+import { BrainPicture } from '../components/BrainPicture'
 import { LineChart } from '../components/LineChart'
 import { Countdown, NeedsYou } from '../components/RightNow'
 import { TraderCard } from '../components/TraderCard'
@@ -23,6 +24,9 @@ export function Home({ overview, prices }: { overview: Overview; prices: Prices 
   return (
     <>
       <NeedsYou />
+      <h2>The brain we are making</h2>
+      <BrainPicture />
+
       <h2>AI in training</h2>
       <TrainingSchool />
 
