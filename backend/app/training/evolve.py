@@ -61,22 +61,28 @@ def next_generation(ranked: np.ndarray, settings: SchoolSettings, change: float,
 
 def run_school(style: str, seed: int, lessons: Lessons, settings: SchoolSettings = SchoolSettings(),
                report: Callable[[int, float, float], None] = lambda *_: None, rules: Rules = Rules(),
-               score: str = "safe") -> Champion:
-    """Train one style. The champion is whoever did best on the picking period, never on the exam."""
+               score: str = "safe", watch: Callable[[int, np.ndarray, float | None], None] = lambda *_: None) -> Champion:
+    """Train one style. The champion is whoever did best on the picking period, never on the exam.
+
+    watch sees every generation: each trader's average score, and on test generations the best one's score on unseen prices.
+    """
     random, mask, table = np.random.default_rng(seed), STYLES[style].mask, SCORES[score]
     brains, champion = random.normal(0, 0.7, (settings.traders, WEIGHTS)), None
     for generation in range(1, settings.generations + 1):
         today = random_lessons(lessons.practice, settings.lessons, settings.lesson_length, random)
-        result = fitness(table(brains, mask, lessons.market, today, rules))
+        practised = table(brains, mask, lessons.market, today, rules)
+        result, unseen = fitness(practised), None
         order = np.argsort(-result)
         brains = brains[order]
         if generation % settings.check_every == 0 or generation == settings.generations:
             best = brains[: settings.candidates]
-            tested = fitness(table(best, mask, lessons.market, lessons.picking, rules))
+            picked = table(best, mask, lessons.market, lessons.picking, rules)
+            tested, unseen = fitness(picked), float(picked[0].mean())
             top = int(tested.argmax())
             if champion is None or tested[top] > champion.picking_score:
                 champion = Champion(best[top].copy(), generation, float(tested[top]))
             report(generation, float(result[order[0]]), float(tested[top]))
+        watch(generation, practised.mean(axis=1)[order], unseen)
         change = 0.5 * (1 - generation / settings.generations) + 0.1
         brains = next_generation(brains, settings, change, random)
     return champion

@@ -14,6 +14,7 @@ from sqlalchemy import func, select
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.evolution import read_report
+from app.api.practice import read_practice
 from app.config import settings
 from app.database.backup import last_backup
 from app.database.connection import Session
@@ -123,6 +124,12 @@ def brains() -> list[dict]:
 def evolution() -> dict | None:
     """How the brain that trains itself on GitHub is doing."""
     return read_report()
+
+
+@app.get("/api/practice")
+def practice() -> dict | None:
+    """The training going on right now, every trader's score included."""
+    return read_practice()
 
 
 @app.get("/api/health")

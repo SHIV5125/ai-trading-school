@@ -36,4 +36,4 @@ information that passed, with the stop loss and other safety rules outside its c
 - Before every upload, check that the database password, email and `C:\Users` paths are not in it.
 
 ## Known problems
-- The laptop charger overheats and drops out under load. Keep heavy work off the laptop until it is replaced.
+- New charger since 27 December 2026: 5 minutes of full processor load without a dropout. The graphics card and longer loads are not tested yet.

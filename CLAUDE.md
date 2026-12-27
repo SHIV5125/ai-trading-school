@@ -19,6 +19,8 @@ Starting a new chat: read `docs/next-steps.md` first, and keep it up to date.
 - Changing the analysts' model, instructions or prompt ends the running news experiment: hire a new pair.
 - The worker records 20 order books every 5 minutes (`app/market_data/order_book.py`). Never change its coin list or distances: it cannot be downloaded again.
 - Dashboard: `frontend/`, build with `npm.cmd run build` (`C:\Program Files\nodejs` on PATH).
+- `-m app.training.practice` trains group after group and shows every trader live on Home (`data/practice`). For watching only: never hire from it, the best of many groups is luck. Pauses around live decisions and without the charger.
+- Home is pictures and numbers only (the user asked for less text); explanations go on the Details page.
 - `docs/findings.md`: every strategy tested, failures included. Read it before trying a new idea, set the pass mark first, and record the result.
 - Calendar splits in `training/lessons.py`: practice to Mar 2023, picking to Feb 2025, exam after. Never tune on the exam.
 - Live results are rebuilt by replay and compared with stored rows. Changing the engine, signals or `decide` breaks running live traders (RecordChanged): hire new ones instead.

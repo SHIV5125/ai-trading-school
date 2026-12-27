@@ -51,6 +51,17 @@ export interface Brain {
   members: { style: string; seed?: number; generation?: number; exam?: Exam }[]
 }
 
+export interface Practice {
+  style: string
+  generations: number
+  traders: number
+  waiting: 'decision' | 'charger' | 'battery' | null
+  running: boolean
+  history: { scores: number[]; unseen: number | null }[]
+  finished_count: number
+  finished: { at: string; style: string; seed: number; practice: number; unseen: number }[]
+}
+
 /** Loads a path now and again every few seconds. Keeps the last good data when a request fails. */
 export function useLive<T>(path: string, seconds: number): { data: T | null; error: string | null } {
   const [state, setState] = useState<{ data: T | null; error: string | null }>({ data: null, error: null })

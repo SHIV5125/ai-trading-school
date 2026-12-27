@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react'
 import { useLive, type Overview, type Prices } from './api/client'
 import { coin, usd } from './format'
 import { Brains } from './pages/Brains'
+import { Details } from './pages/Details'
 import { Home } from './pages/Home'
 import { RealMoney } from './pages/RealMoney'
 import { Thinking } from './pages/Thinking'
 import { Trades } from './pages/Trades'
 
-const PAGES = { home: 'Home', trades: 'All trades', thinking: 'AI thinking', brains: 'Test results', 'real-money': 'Real money' }
+const PAGES = { home: 'Home', trades: 'All trades', thinking: 'AI thinking', brains: 'Test results', details: 'Details', 'real-money': 'Real money' }
 type Page = keyof typeof PAGES
 const pageFromAddress = (): Page => {
   const name = location.hash.slice(1)
@@ -48,6 +49,7 @@ export function App() {
           : page === 'trades' ? <Trades overview={overview.data} />
           : page === 'thinking' ? <Thinking overview={overview.data} />
           : page === 'brains' ? <Brains />
+          : page === 'details' ? <Details overview={overview.data} />
           : <RealMoney overview={overview.data} prices={prices.data} />}
       </main>
       <footer className="dim">Real prices from Binance's free public feed. Headlines from public news feeds. Past results do not tell you what will happen next.</footer>

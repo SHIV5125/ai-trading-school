@@ -15,7 +15,7 @@ function doing(trader: Trader, prices: Prices | null): string {
     return `Owns ${coin(symbol)}, ${change >= 0 ? 'up' : 'down'} ${Math.abs(change * 100).toFixed(1)}% since buying`
   })
   for (const [symbol, order] of Object.entries(trader.orders)) if (order > 0) lines.push(`Buying ${coin(symbol)}`)
-  return lines.join('. ') || 'Holding cash, waiting for a good moment'
+  return lines.join('. ') || 'In cash'
 }
 
 /** The account so far, with a dashed line at the starting money. No axes: the shape is the message. */
@@ -38,24 +38,17 @@ export function TraderCard({ trader, overview, prices, points, leading }: { trad
   const holding = holdingNow(trader, prices, overview)
   const better = holding === null ? 0 : Math.round(value - holding)
   return (
-    <article className={`card ${leading ? 'leading' : ''}`}>
+    <article className={`card ${leading ? 'leading' : ''}`} title={traderAbout(trader)}>
       <header>
         <Glyph name={traderGlyph(trader)} color={traderColor(trader.id)} />
-        <div>
-          <h3>{traderName(trader)}</h3>
-          <span className="dim">{traderAbout(trader)}</span>
-        </div>
+        <h3>{traderName(trader)}</h3>
         {leading && <span className="chip up">1st</span>}
       </header>
       <div className="money">{usd(value)}</div>
-      <div className={tone(change)}>{Math.abs(change) < 0.00005 ? 'No change yet' : `${change > 0 ? '▲ Up' : '▼ Down'} ${usd(Math.abs(value - overview.start_cash))} (${percent(change, 2)})`}</div>
+      <div className={tone(change)}>{Math.abs(change) < 0.00005 ? 'No change' : `${change > 0 ? '▲ Up' : '▼ Down'} ${usd(Math.abs(value - overview.start_cash))} (${percent(change, 2)})`}</div>
       <Spark points={points} start={overview.start_cash} color={traderColor(trader.id)} />
       <p className="now">{doing(trader, prices)}</p>
-      <p className="dim compare">
-        {holding === null ? 'Comparison starts after its first choice'
-          : better === 0 ? 'Same as just buying and keeping the coins'
-          : <><b className={tone(better)}>{usd(Math.abs(better))} {better > 0 ? 'better' : 'worse'}</b> than just buying and keeping the coins</>}
-      </p>
+      {better !== 0 && <p className="dim compare"><b className={tone(better)}>{usd(Math.abs(better))} {better > 0 ? 'better' : 'worse'}</b> than holding</p>}
       {!trader.up_to_date && <p className="warning">⚠ Behind schedule. Is the worker running?</p>}
     </article>
   )
