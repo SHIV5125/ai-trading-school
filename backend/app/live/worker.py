@@ -57,7 +57,9 @@ async def work(once: bool) -> None:
 
 
 async def run(once: bool) -> None:
-    beside = [] if once else [asyncio.create_task(job()) for job in (desk.work, backup.work, stay_awake, order_book.work)]
+    beside = [] if once else [asyncio.create_task(job()) for job in (desk.work, backup.work, order_book.work)]
+    if not once:
+        stay_awake()
     try:
         await work(once)
     finally:

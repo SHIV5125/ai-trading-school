@@ -36,7 +36,7 @@ export function Countdown({ overview }: { overview: Overview }) {
 /** Anything that needs the user, shown at the top of the page. Nothing is shown when all is well. */
 export function NeedsYou() {
   const problems = useLive<Check[]>('health', 30).data?.filter((c) => !c.ok) ?? []
-  return problems.map((c) => <p className="card alert" role="alert" key={c.name}>⚠ <b>{c.name === 'Power' ? 'Check the charger' : c.name}:</b> {c.problem}</p>)
+  return problems.map((c) => <p className="card alert" role="alert" key={c.name}>⚠ <b>{c.name}:</b> {c.problem}</p>)
 }
 
 /** The whole system as a row of steps. A step that is broken says so in plain words. */

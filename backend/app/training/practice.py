@@ -5,7 +5,7 @@ Run: python -m app.training.practice            (until stopped)
 
 It is for watching and for measuring how often training works. It never saves a brain and never hires anyone:
 with enough groups, one will look good by luck, so the best group here must not be picked for trading.
-It stops for the live traders' decisions, and when the charger is unplugged.
+It stops for the live traders' decisions.
 """
 import argparse
 import json
@@ -17,7 +17,6 @@ import numba
 import numpy as np
 
 from app.config import settings as app_settings
-from app.live.power import read_power
 from app.market_data.binance import INTERVALS
 from app.market_data.coins import TRAINING_SYMBOLS
 from app.traders.brain import STYLES
@@ -28,18 +27,12 @@ from app.training.train import run_at_low_priority
 FOLDER = Path(__file__).parents[3] / "data" / "practice"
 THREADS = 3  # of 8, to keep the laptop cool and usable
 QUIET_BEFORE, QUIET_AFTER = 20 * 60, 3 * 60  # seconds around a decision, when the AI traders need this PC
-LEAST_BATTERY = 50
 
 
-def reason_to_wait(now: float, plugged_in: bool, percent: int | None) -> str | None:
-    """decision, charger or battery, or None when it may train."""
+def near_a_decision(now: float) -> bool:
     size = INTERVALS[app_settings.interval].total_seconds()
     passed = now % size
-    if passed < QUIET_AFTER or size - passed < QUIET_BEFORE:
-        return "decision"
-    if not plugged_in:
-        return "charger"
-    return "battery" if percent is not None and percent < LEAST_BATTERY else None
+    return passed < QUIET_AFTER or size - passed < QUIET_BEFORE
 
 
 def save(state: dict, folder: Path) -> None:
@@ -55,8 +48,8 @@ def save(state: dict, folder: Path) -> None:
 
 
 def wait_until_free(state: dict, folder: Path) -> None:
-    while reason := reason_to_wait(time.time(), *read_power()):
-        save({**state, "waiting": reason}, folder)
+    while near_a_decision(time.time()):
+        save({**state, "waiting": "decision"}, folder)
         time.sleep(10)
 
 

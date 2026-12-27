@@ -9,17 +9,16 @@ Starting a new chat: read `docs/next-steps.md` first, and keep it up to date.
 - Worker and dashboard (http://localhost:8000) run as Windows tasks "AI Trading School - worker/dashboard" (`app/service.py`, logs in `data/logs`). Restart them after code changes.
 - Training is independent of live trading: `--interval 1h --coins 24` on ingest and train. `settings.interval` (4h) is for live only, do not change it.
 - `-m app.training.walk_forward --score timing|safe`: train, trade the next 6 unseen months, repeat. Saved in `data/walk_forward`, resumes by itself; delete those files after changing training code.
-- The charger drops out under heavy load: never run graphics card and processor jobs together.
 - Heavy training runs on GitHub's free computers: push a branch named `experiment/...` (`.github/workflows/experiments.yml`), results arrive on `results/...` branches. Everything there is public.
 - `app/training/evolution.py` runs on GitHub on the 1st of every month (`evolve.yml`) and keeps its record on the branch `evolution`. Never edit that branch or its pass rules; changing the engine, signals or `timing` changes its record.
 - `app/training/fast.py` is a 9 times faster copy of the engine for evolution only. If the engine or `decide` changes, change it too (`test_fast.py` compares them).
 - `app/analyst/`: AI traders. Local model through Ollama (free only, the user does not want paid services yet). One reads news, its twin does not, a third is shown how its own past choices turned out (`memory.py`). `-m app.live.hire --analysts MODEL`, `--learner MODEL`. Decisions must be stored before the candle closes.
-- The worker also backs up the database daily to `data/backups` (no candles, keeps 14) and keeps the PC awake while plugged in or above 30% battery (`app/live/power.py`).
+- The worker also backs up the database daily to `data/backups` (no candles, keeps 14) and keeps the PC awake (`app/live/power.py`).
 - `/api/health` feeds the warnings on Home; `app/live/verdict.py` judges skill or luck (|t| > 3, no opinion before 30 days).
 - Changing the analysts' model, instructions or prompt ends the running news experiment: hire a new pair.
 - The worker records 20 order books every 5 minutes (`app/market_data/order_book.py`). Never change its coin list or distances: it cannot be downloaded again.
 - Dashboard: `frontend/`, build with `npm.cmd run build` (`C:\Program Files\nodejs` on PATH).
-- `-m app.training.practice` trains group after group and shows every trader live on Home (`data/practice`). For watching only: never hire from it, the best of many groups is luck. Pauses around live decisions and without the charger.
+- `-m app.training.practice` trains group after group and shows every trader live on Home (`data/practice`). For watching only: never hire from it, the best of many groups is luck. Pauses around live decisions.
 - Home is pictures and numbers only (the user asked for less text); explanations go on the Details page.
 - `docs/findings.md`: every strategy tested, failures included. Read it before trying a new idea, set the pass mark first, and record the result.
 - Calendar splits in `training/lessons.py`: practice to Mar 2023, picking to Feb 2025, exam after. Never tune on the exam.

@@ -5,19 +5,15 @@ import numpy as np
 
 from app.api.practice import read_practice
 from app.training import practice
-from app.training.practice import reason_to_wait
+from app.training.practice import near_a_decision
 
 FOUR_HOURS = 4 * 3600
 
 
-def test_it_waits_around_decisions_and_without_power():
-    middle = 100 * FOUR_HOURS + 3600
-    assert reason_to_wait(middle, True, 80) is None
-    assert reason_to_wait(middle, True, None) is None
-    assert reason_to_wait(100 * FOUR_HOURS + 60, True, 80) == "decision"
-    assert reason_to_wait(101 * FOUR_HOURS - 15 * 60, True, 80) == "decision"
-    assert reason_to_wait(middle, False, 80) == "charger"
-    assert reason_to_wait(middle, True, 30) == "battery"
+def test_it_waits_around_decisions():
+    assert not near_a_decision(100 * FOUR_HOURS + 3600)
+    assert near_a_decision(100 * FOUR_HOURS + 60)
+    assert near_a_decision(101 * FOUR_HOURS - 15 * 60)
 
 
 def test_the_dashboard_sees_every_generation_and_the_result(tmp_path, monkeypatch):

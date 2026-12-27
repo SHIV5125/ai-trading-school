@@ -36,6 +36,3 @@ information that passed, with the stop loss and other safety rules outside its c
 - Quick check of new information: put a script in `backend/research/NAME.py` and push `main` to a branch `research/NAME`.
 - Training: push to a branch `experiment/NAME`. Both use GitHub's free computers, and everything there is public.
 - Before every upload, check that the database password, email and `C:\Users` paths are not in it.
-
-## Known problems
-- New charger since 27 December 2026: 5 minutes of full processor load without a dropout. The graphics card and longer loads are not tested yet.

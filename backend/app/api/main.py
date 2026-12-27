@@ -22,7 +22,6 @@ from app.database.connection import Session
 from app.database.tables import Brain, Candle, LiveCandle, LiveDecision, LiveFill, LiveTrader, NewsStory, OrderBook
 from app.engine.rules import Rules
 from app.live.hire import forming_candle
-from app.live.power import read_power
 from app.live.verdict import verdicts
 from app.market_data.binance import BASE_URL, INTERVALS
 
@@ -163,10 +162,6 @@ def health() -> list[dict]:
         ("Order book", book is not None and now - book < timedelta(minutes=20), book, "waiting buyers and sellers are not being recorded."),
         ("Backups", saved is not None and now - saved < timedelta(days=2), saved, "no backup in the last two days."),
     ]
-    power = read_power()
-    if not power.plugged_in:
-        level = "" if power.percent is None else f" ({power.percent}% left)"
-        checks.append(("Power", False, None, f"your laptop is on battery{level}. If the charger is plugged in, it may be loose. Without power the traders will miss decisions."))
     if analysts:
         checks.append(("AI traders", not missing, decided and decided + size, f"{' and '.join(missing)} missed the last decision."))
     return [{"name": name, "ok": ok, "last": last, "problem": "" if ok else problem} for name, ok, last, problem in checks]

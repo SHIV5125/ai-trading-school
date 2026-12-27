@@ -55,7 +55,7 @@ export interface Practice {
   style: string
   generations: number
   traders: number
-  waiting: 'decision' | 'charger' | 'battery' | null
+  waiting: 'decision' | null
   running: boolean
   history: { scores: number[]; unseen: number | null }[]
   finished_count: number

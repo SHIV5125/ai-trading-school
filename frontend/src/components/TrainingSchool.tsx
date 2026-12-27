@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { useLive, type Practice } from '../api/client'
 
 const STYLE: Record<string, string> = { trend: 'Trend', reversal: 'Reversal', volatility: 'Volatility', allround: 'All-rounder' }
-const WAITING = { decision: 'Paused: live traders are deciding', charger: 'Paused: charger unplugged', battery: 'Paused: battery is charging' }
 const HIGH = 0.15, LOW = -0.35 // scores outside are drawn at the edge
 const EDGE = { left: 46, right: 10, top: 10, bottom: 24 }
 const gain = (score: number) => `${score > 0 ? '+' : ''}${((Math.exp(score) - 1) * 100).toFixed(1)}%`
@@ -105,7 +104,7 @@ export function TrainingSchool() {
   const bad = failing(latest.scores)
   const unseen = data.history.findLast((g) => g.unseen !== null)?.unseen ?? null
   const good = data.finished.filter((g) => g.unseen > 0).length
-  const state = !data.running ? 'Not training now' : data.waiting ? WAITING[data.waiting] : 'Training now'
+  const state = !data.running ? 'Not training now' : data.waiting ? 'Paused: live traders are deciding' : 'Training now'
   return (
     <section className="card school">
       <header>
