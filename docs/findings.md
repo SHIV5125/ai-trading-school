@@ -585,3 +585,23 @@ Crypto failed every test. Shares offer a century of history and groups that do n
 - The measurement: useless opinions gave t 0.07 on average and never above 2; a planted link of 0.1 was found 95% of the time,
   0.05 only 28%. A weak real link can be missed.
 - Do not repeat this with small changes to rescue it.
+
+## 2026-12-28: Does option traders' gamma (GEX) predict Bitcoin and Ethereum? Plan, written before downloading.
+
+The user found this in a trading video: compare the gamma of calls and puts, and trade towards the larger side. The live
+brain is not touched. Data: every Bitcoin and Ethereum option trade on Deribit, free from about late November 2024.
+
+- **Our version differs from the video.** It uses S&P 500 options and open positions. Old open positions are not free, so ours is
+  built from trades: gamma x size, in dollars per 1% price move. Options paid in dollar coins (USDC) are left out.
+- **Claim 1, direction (the video):** gamma traded in calls minus puts, divided by both together. Last 24 hours, options
+  that expire within 7 days, read at 00:00 UTC. More calls should mean a higher price over the next 24 hours.
+- **Claim 2, calm:** the market makers' own gamma, taken as the opposite of what the active side bought and sold, added up over all
+  contracts still alive and divided by its size without signs. First 90 days skipped. More should mean a smaller move
+  over the next 24 hours, beyond what the last 7 and 30 days of movement already tell.
+- Moves are measured from 04:00 UTC, 4 hours after the signal, to 04:00 the next day.
+- PASS for a claim: |t| above 3 over the whole period in the direction written here, and that same direction in both halves.
+- Claim 1 must also earn after our 0.15% costs: hold each coin only while calls lead, and beat simply holding in both
+  profit and Sharpe.
+- The measurement is checked on wrong dates, where almost nothing may pass, and on a planted link.
+- **Known weak spots:** only two years, and most of it lies in our exam period (after February 2025), because nothing older is
+  free. So there is one look, no setting may be tuned, and a pass only allows a new live pretend trader, never real money.
