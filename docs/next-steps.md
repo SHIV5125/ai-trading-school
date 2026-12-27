@@ -22,6 +22,8 @@ No test is running. Pass marks are already written in `findings.md`. Read each r
 **News:** finished on 27 December 2026 and failed, see `findings.md`. The Kaggle notebook is no longer needed.
 
 ## Next ideas
+**US share market, 27 December 2026: failed its exam narrowly** (5 of 6 conditions, see `findings.md`). The user wants a working product, not more features: add nothing that does not lead to a trader that passes.
+
 Tested and failed on 27 December 2026: wider economy, betting against overheated coins, two-way trend following,
 expected volatility, blockchain activity, other traders' bets, one model of all 15 timing signals together, 1-hour traders, holding
 less in wild markets, and collecting funding fees (closest so far: steady, but 4.7% a year against a mark of 5%). All in `findings.md`; do not repeat them with small changes.

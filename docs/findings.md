@@ -566,3 +566,22 @@ Crypto failed every test. Shares offer a century of history and groups that do n
   months and industries as good.
 - Weak spot, known now: that rising industries keep rising was published with data that includes our exam years, and that is
   why this test exists. So a pass is a reason for live pretend trading with real funds, never for real money directly.
+
+**Result, exam read once on 27 December 2026: FAIL, 5 of 6 conditions met.** All numbers after costs, before taxes.
+
+| | A year | Market | Sharpe | Market | Worst drop | Market | Extra a year | t |
+|---|---|---|---|---|---|---|---|---|
+| Picking 1990-2004: linear AI | +15.1% | +11.5% | 0.77 | 0.51 | 30% | 49% | +4.7% | 2.26 |
+| Picking: neural networks | +15.3% | +11.5% | 0.78 | 0.51 | 28% | 49% | +4.9% | 2.33 |
+| Picking: rule without AI (chosen) | +18.9% | +11.5% | 0.92 | 0.51 | 27% | 49% | +7.8% | 3.02 |
+| **Exam 2005 to October 2026: the rule** | +11.7% | +11.2% | 0.59 | 0.56 | 34% | 55% | +3.9% | **1.66** |
+| Exam, first half | +10.5% | +7.5% | 0.56 | 0.40 | 34% | 55% | +6.1% | 1.75 |
+| Exam, second half | +13.0% | +15.1% | 0.63 | 0.73 | 25% | 34% | +0.6% | 0.19 |
+
+- The extra return needed t above 2 and got 1.66. It shrank from +7.8% to +6.1% to +0.6% a year, and in the second half the rule
+  earned less than the market. That looks like a known pattern being used up.
+- Only 0.1% of 1,000 wrong versions did as well, so choosing rising industries was probably not pure luck.
+- Neither AI beat the simple rule in picking, so neither took the exam. Do not test them on it now: the exam is used.
+- The measurement: useless opinions gave t 0.07 on average and never above 2; a planted link of 0.1 was found 95% of the time,
+  0.05 only 28%. A weak real link can be missed.
+- Do not repeat this with small changes to rescue it.
