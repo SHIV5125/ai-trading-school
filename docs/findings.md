@@ -548,3 +548,21 @@ coins of the order book recording, at most 10% of the account in each. Same rule
 as well, because two records are two chances to be lucky. More coins give more trades, so skill should show sooner. The 20
 were chosen by dollars traded in the 30 days before 27 December 2026, so only results after that date are fair.
 If one of them stops trading, this record stops growing; do not swap it for another coin.
+
+## 2026-12-27: Can an AI beat the US share market? Plan, written before any result.
+
+Crypto failed every test. Shares offer a century of history and groups that do not all move together.
+
+- Data: 49 US industry groups, daily, from Kenneth French's free library. Built from all listed companies of each time, so
+  it is not a list of today's survivors. Whether every bankruptcy loss is included was not confirmed.
+- Learning: 17 signals from past prices only. Two AIs (a simple linear one, and small neural networks that vote) and one
+  published rule without AI (rising for a year and above its 200-day average).
+- Trading: once a month, up to 10 industries, 10% each, only those expected to beat cash; the rest earns interest. Trades one day
+  after the signal, 0.1% cost each way. No borrowing, no betting on falls. Taxes are not included.
+- Practice: 1926 to 1989. Picking: 1990 to 2004, the best Sharpe after costs is chosen, and only that one takes the exam.
+- Exam: 2005 to the newest month, read once. Retrained every 5 years on the past only, without changing any setting.
+- PASS, all of these after costs in the exam: more a year than the market, a better Sharpe, a smaller worst drop, extra return
+  not explained by the market with t above 2 and above zero in both halves, and at most 1% of 1,000 versions with wrong
+  months and industries as good.
+- Weak spot, known now: that rising industries keep rising was published with data that includes our exam years, and that is
+  why this test exists. So a pass is a reason for live pretend trading with real funds, never for real money directly.
