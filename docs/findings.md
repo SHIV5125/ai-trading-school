@@ -164,6 +164,20 @@ Changes to this plan, made before looking at any price result:
   on GitHub's computers too. Used only if at least 95% of the 1,424 headlines the laptop already scored get the same
   answer (good, bad or neither) there. At least 95% of all headlines must be scored before the result is read.
 
+**Result, read once on 27 December at 16:21: FAIL.** All 4,851 headlines were scored. GitHub and the laptop gave the same
+answer for 96.0% of the 1,424 scored by both (correlation 0.98).
+
+| Period | Effect | t | Candles with news |
+|---|---|---|---|
+| October 2025 to May 2026 | -0.048 | -1.24 | 736 |
+| June to 20 December 2026 | -0.048 | -1.87 | 981 |
+
+- Good headlines were followed by slightly LOWER prices in both periods, but not clearly enough to be more than luck.
+- Doing the opposite of the news is not a finding: it was thought of after seeing this result, and would not pass either.
+- The measurement was checked first: scores on wrong dates passed 0% of 1,000 times. A planted effect of 0.15 passed 83%
+  of the time, 0.10 only 35% and 0.05 only 2%. So a strong effect is unlikely, but a weak one is not ruled out.
+- It covers one site, one small model and the next 24 hours only. The live pair (AI with news, AI without) keeps running.
+
 ## 2026-12-27: Live experiment started: does learning from its own mistakes help an AI trader?
 
 A third copy of qwen3:4b, "AI that learns", from the same candle as the other two. It sees exactly what "AI without news"
