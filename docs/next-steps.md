@@ -11,8 +11,6 @@ prices by more than the trading costs.
 - Worker and dashboard (http://localhost:8000): 7 live traders with pretend money, from 26 December 2026. They need the
   laptop on. Do not change their model, prompts, engine or signals: that ends the experiment.
 - First opinion about skill or luck: after 30 days.
-- Order book recording (`app/market_data/order_book.py`), since 27 December 2026. No longer needed: Binance's free futures archive
-  goes back to 2023, and the test on it failed on 29 December 2026. Ask the user before stopping it.
 
 - The evolving brain (`.github/workflows/evolve.yml`): trained and graded on GitHub on the 1st of every month, laptop off or
   on. It keeps two records, Bitcoin + Ethereum and 20 coins. Shown on Home; the full report is the README of the branch `evolution`. It can pass at the end of June 2027 at the earliest.

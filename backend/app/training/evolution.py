@@ -22,7 +22,6 @@ from app.config import settings as app_settings
 from app.engine.rules import Rules
 from app.market_data.coins import TRAINING_SYMBOLS
 from app.market_data.history import load_history
-from app.market_data.order_book import COINS as TWENTY
 from app.traders.brain import STYLES, WEIGHTS
 from app.traders.signals import build_signals
 from app.training.evolve import SchoolSettings, run_school
@@ -37,6 +36,13 @@ TWENTY_RULES = Rules(max_position=0.1)
 TRAIN_EVERY = 20 * DAY  # a second run in the same month only grades
 PICKING = 365 * DAY  # the newest year picks the champions, everything before it is practice
 RANDOM_TRADERS = 500
+# The 20 of our training coins with the most dollars traded over the 30 days before 27 December 2026.
+# Never change this list: the second record would mean nothing.
+TWENTY = (
+    "BTCUSDT", "ETHUSDT", "ZECUSDT", "XRPUSDT", "BNBUSDT", "DOGEUSDT", "TRXUSDT",
+    "LTCUSDT", "ADAUSDT", "LINKUSDT", "ALGOUSDT", "XLMUSDT", "HBARUSDT", "FETUSDT",
+    "BCHUSDT", "DASHUSDT", "ETCUSDT", "ATOMUSDT", "KAVAUSDT", "STXUSDT",
+)
 
 
 def spans(trained_until: list[int], times: np.ndarray) -> list[tuple[int, int]]:

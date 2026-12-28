@@ -16,7 +16,6 @@ Starting a new chat: read `docs/next-steps.md` first, and keep it up to date.
 - The worker also backs up the database daily to `data/backups` (no candles, keeps 14) and keeps the PC awake (`app/live/power.py`).
 - `/api/health` feeds the warnings on Home; `app/live/verdict.py` judges skill or luck (|t| > 3, no opinion before 30 days).
 - Changing the analysts' model, instructions or prompt ends the running news experiment: hire a new pair.
-- The worker records 20 order books every 5 minutes (`app/market_data/order_book.py`). Its test on Binance's own archive (futures, from 2023) failed, so it has no purpose left; ask the user before stopping it.
 - Dashboard: `frontend/`, build with `npm.cmd run build` (`C:\Program Files\nodejs` on PATH).
 - `-m app.training.practice` trains group after group and shows every trader live on Home (`data/practice`). For watching only: never hire from it, the best of many groups is luck. Pauses around live decisions.
 - Home is pictures and numbers only (the user asked for less text); explanations go on the Details page.

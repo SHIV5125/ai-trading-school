@@ -31,7 +31,7 @@ class Candle(Base):
 
 
 class OrderBook(Base):
-    """Money waiting to buy and sell one coin at one moment. Cannot be downloaded again. Rows are only ever added."""
+    """Money waiting to buy and sell one coin at one moment. Recorded 27 to 29 December 2026 only; nothing uses it now."""
 
     __tablename__ = "order_books"
 

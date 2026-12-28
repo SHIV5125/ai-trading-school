@@ -654,3 +654,4 @@ the price. So this replaces the test planned for 27 March 2027 on our own record
 - More buyers waiting did come before slightly higher prices over 4 hours, in both halves, but too weakly to pass. Even without
   costs it earned far less than holding, so cheaper trading would not rescue it.
 - This answers the question our own recording was meant for. Do not repeat it on our recording in March 2027.
+- Our own recording stopped on 29 December 2026, agreed with the user. The rows saved until then stay in the database.
