@@ -36,14 +36,15 @@ def fetch(job: tuple[str, int]) -> None:
     found, start, end = {}, day * DAY, (day + 1) * DAY - 1
     with httpx.Client(timeout=60) as client:
         while True:
-            for attempt in range(12):
+            for attempt in range(400):  # waits out long breakdowns on their side
                 try:
                     page = client.get(URL, params=dict(currency=currency, kind="option", start_timestamp=start, end_timestamp=end,
                                                        count=PAGE, sorting="asc")).raise_for_status().json()["result"]
                     break
                 except (httpx.HTTPError, ValueError, KeyError) as error:
-                    print("retry", job, type(error).__name__, flush=True)
-                    time.sleep(min(60, 2**attempt))
+                    if attempt % 10 == 0:
+                        print("waiting", job, type(error).__name__, flush=True)
+                    time.sleep(min(120, 2 ** min(attempt, 7)))
             else:
                 raise SystemExit(f"could not download {job}")
             before = len(found)
