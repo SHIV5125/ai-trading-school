@@ -636,3 +636,21 @@ the price. So this replaces the test planned for 27 March 2027 on our own record
   positive in both halves. It must also earn after 0.15% costs: hold each coin only while the signal is above zero, and beat
   simply holding in both profit and Sharpe.
 - Checked on wrong dates and on a planted link. If all fail, our own recording has no purpose any more and stops.
+
+**Result: FAIL, 0 of 4 combinations passed** (`results/order_books-5`). 4,632 candles, about 1% without a book. On wrong dates
+0 of 600 passed. A planted link of 0.05 was found only 57% to 63% of the time, so a weak link can be missed.
+
+| Signal | Next 4 hours | Next 24 hours |
+|---|---|---|
+| Within 1% | +0.016 (t +1.7) | -0.017 (t -1.0) |
+| Within 5% | +0.019 (t +1.8) | +0.026 (t +1.1) |
+
+| Trading, 4 hours at a time | After costs | Sharpe | Sharpe without costs |
+|---|---|---|---|
+| Within 1% | -89.3% | -3.18 | +0.39 |
+| Within 5% | -61.2% | -1.20 | +0.34 |
+| Simply holding | +215.5% | +1.38 | +1.38 |
+
+- More buyers waiting did come before slightly higher prices over 4 hours, in both halves, but too weakly to pass. Even without
+  costs it earned far less than holding, so cheaper trading would not rescue it.
+- This answers the question our own recording was meant for. Do not repeat it on our recording in March 2027.
