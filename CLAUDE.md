@@ -21,6 +21,7 @@ Starting a new chat: read `docs/next-steps.md` first, and keep it up to date.
 - `-m app.training.practice` trains group after group and shows every trader live on Home (`data/practice`). For watching only: never hire from it, the best of many groups is luck. Pauses around live decisions.
 - Home is pictures and numbers only (the user asked for less text); explanations go on the Details page.
 - `docs/findings.md`: every strategy tested, failures included. Read it before trying a new idea, set the pass mark first, and record the result.
+- Nothing counts as passed until the `skeptic` agent (`.claude/agents/skeptic.md`) has tried to prove it wrong and answered SURVIVED. Its answer goes in `findings.md`. This includes a pass by the evolving brain or `verdict.py`.
 - Calendar splits in `training/lessons.py`: practice to Mar 2023, picking to Feb 2025, exam after. Never tune on the exam.
 - Live results are rebuilt by replay and compared with stored rows. Changing the engine, signals or `decide` breaks running live traders (RecordChanged): hire new ones instead.
 - Tests use the `trading_school_test` database (tests/conftest.py), never the real one.

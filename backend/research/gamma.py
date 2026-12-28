@@ -36,13 +36,14 @@ def fetch(job: tuple[str, int]) -> None:
     found, start, end = {}, day * DAY, (day + 1) * DAY - 1
     with httpx.Client(timeout=60) as client:
         while True:
-            for attempt in range(6):
+            for attempt in range(12):
                 try:
                     page = client.get(URL, params=dict(currency=currency, kind="option", start_timestamp=start, end_timestamp=end,
                                                        count=PAGE, sorting="asc")).raise_for_status().json()["result"]
                     break
-                except (httpx.HTTPError, ValueError, KeyError):
-                    time.sleep(2**attempt)
+                except (httpx.HTTPError, ValueError, KeyError) as error:
+                    print("retry", job, type(error).__name__, flush=True)
+                    time.sleep(min(60, 2**attempt))
             else:
                 raise SystemExit(f"could not download {job}")
             before = len(found)
@@ -154,7 +155,7 @@ def main() -> None:
         FOLDER.mkdir(parents=True, exist_ok=True)
         jobs = [(c, d) for d in range(FIRST, STOP) for c in ("BTC", "ETH")]
         began = time.time()
-        with ThreadPoolExecutor(4) as pool:
+        with ThreadPoolExecutor(3) as pool:
             for n, _ in enumerate(pool.map(fetch, jobs), 1):
                 if n % 100 == 0:
                     print(f"{n} of {len(jobs)} files, {(time.time() - began) / 60:.1f} minutes", flush=True)

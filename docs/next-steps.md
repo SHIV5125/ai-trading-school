@@ -32,6 +32,13 @@ Bitcoin fund flows were dropped: they start in 2024, after the practice period e
 
 The plan for the final trader: one main brain (it may be a small team that votes and acts as one), trained only with
 information that passed, with the stop loss and other safety rules outside its control.
+
+**Option gamma (GEX), 28 December 2026:** plan published, result not known yet. Run `-m research.gamma --download` until all 1,542 files
+are there (Deribit's server fails at times), then `--check`, then once without a flag. Record it, pass or fail.
+
+**A pass needs a second opinion:** call the `skeptic` agent before believing any pass.
+The live test is too short to prove skill: treat 25 January as a health check, not a verdict.
+
 ## Tools
 - Quick check of new information: put a script in `backend/research/NAME.py` and push `main` to a branch `research/NAME`.
 - Training: push to a branch `experiment/NAME`. Both use GitHub's free computers, and everything there is public.

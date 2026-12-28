@@ -1,6 +1,7 @@
 # Research findings
 
-What we measured, including what did not work. Exam prices (February 2025 onward) are never used here.
+What we measured, including what did not work. Exam prices (February 2025 onward) are not used here,
+except where a plan says so. From 28 December 2026 a pass only counts after the `skeptic` agent failed to prove it wrong.
 
 ## 2026-12-26: Do our signals predict the next week?
 
