@@ -1,0 +1,17 @@
+candles 4632 | missing book: [0.013 0.012] | missing price: [0. 0.]
+
+NEXT 4 hours. CHECK: wrong dates 0 of 300 passed, planted link of 0.05 found 57%
+  within 1%: whole +0.016 (t +1.7), first half +0.020 (t +1.2), second half +0.015 (t +1.2) no
+  within 5%: whole +0.019 (t +1.8), first half +0.019 (t +1.1), second half +0.022 (t +1.6) no
+
+NEXT 24 hours. CHECK: wrong dates 0 of 300 passed, planted link of 0.05 found 63%
+  within 1%: whole -0.017 (t -1.0), first half -0.046 (t -1.6), second half +0.006 (t +0.3) no
+  within 5%: whole +0.026 (t +1.1), first half +0.020 (t +0.5), second half +0.034 (t +1.1) no
+
+TRADING within 1%, changed every 4 hours
+    signal     -89.3%  Sharpe -3.18  worst drop 89%  without costs Sharpe +0.39
+    holding   +215.5%  Sharpe +1.38  worst drop 36%  without costs Sharpe +1.38
+
+TRADING within 5%, changed every 4 hours
+    signal     -61.2%  Sharpe -1.20  worst drop 68%  without costs Sharpe +0.34
+    holding   +215.5%  Sharpe +1.38  worst drop 36%  without costs Sharpe +1.38
