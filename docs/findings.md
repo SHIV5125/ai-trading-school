@@ -624,6 +624,21 @@ money in. 9,482 vaults, 6,475 of them closed, so the failures are included. Free
 - Weak spots: records have one or two points a month for older vaults, so drops inside a month are not seen. A good
   record can hide a strategy that collects small profits until one large loss. A pass only allows following with pretend money.
 
+**Result: FAIL** (`results/follow_traders-6`). 4,048 vaults, 2,417 of them closed. 32 months from April 2024, 29 to 221 vaults to choose
+from each month. The full pass mark was met by 0 of 300 shuffled scores; a planted link of 0.15 was found 100% of the time.
+
+| | Total | Sharpe | Worst monthly drop | Winning months |
+|---|---|---|---|---|
+| Following the 10 best | -66.9% | -0.95 | 71% | 53% |
+| All vaults equally | -90.1% | -1.89 | 90% | 25% |
+| Simply holding Bitcoin | -16.4% | +0.07 | 49% | 50% |
+
+- The link itself is real by our mark: +0.113, t +5.6, about the same in both halves. A better record did mean a better next month.
+- It still lost money. The average vault lost so much that the 10 best records only lost less. The extra return beyond Bitcoin was
+  -2.8% a month (t -1.6), so all four money conditions failed.
+- It won 53% of months and still lost two thirds, with one month of -45%. That fits the weak spot named above: small profits, then one large loss.
+- Do not rescue it with fewer or more vaults, another score or a stop: the pass mark was for this version only.
+
 ## 2026-12-29: Do waiting buyers and sellers predict Bitcoin and Ethereum? Plan, written before downloading.
 
 Binance does publish old order books, for futures: a snapshot about every 30 seconds from 1 January 2023, dollars waiting within 1% to 5% of

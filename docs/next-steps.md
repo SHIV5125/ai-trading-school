@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/findings.md`. Last updated 27 December 2026, about 16:30 IST.
+Read this first in a new chat, then `docs/findings.md`. Last updated 29 December 2026, about 1:50 IST.
 
 ## The goal
 Find a trader with real skill, prove it on live prices with pretend money for at least 6 months, and only then think
@@ -18,7 +18,9 @@ prices by more than the trading costs.
 ## Waiting for results
 Pass marks are already written in `findings.md`. Read each result once and record it, pass or fail.
 
-**Following proven traders** (`research/follow_traders.py`): running on GitHub since 29 December 2026, arrives on `results/follow_traders-*`.
+**Only GEX is still open**, see below.
+
+**Following proven traders** and **old order books:** both failed on 29 December 2026, see `findings.md`.
 
 **News:** finished on 27 December 2026 and failed, see `findings.md`. The Kaggle notebook is no longer needed.
 
