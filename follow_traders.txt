@@ -1,0 +1,20 @@
+9482 vaults, 4048 moved more than $500, 2417 of those are closed
+0 read
+500 read
+1000 read
+1500 read
+2000 read
+2500 read
+3000 read
+3500 read
+4000 read
+vaults to choose from per month: [6, 10, 16, 29, 34, 42, 40, 52, 49, 60, 65, 82, 87, 83, 84, 98, 110, 127, 133, 146, 163, 194, 159, 169, 162, 174, 169, 168, 172, 201, 212, 214, 213, 221, 203]
+measured from 2024-04 on, 32 months
+CHECK: shuffled scores 0 of 300 passed, planted link of 0.15 noticed 100%
+
+LINK +0.113 (t +5.6), halves +0.117 and +0.109
+  Following the 10 best        total   -66.9%  Sharpe -0.95  worst monthly drop 71%  winning months 53%  worst month -45%
+  All vaults equally           total   -90.1%  Sharpe -1.89  worst monthly drop 90%  winning months 25%  worst month -30%
+  Holding Bitcoin              total   -16.4%  Sharpe +0.07  worst monthly drop 49%  winning months 50%  worst month -23%
+  extra return beyond Bitcoin -2.80% a month (t -1.6), moves 0.13 times with Bitcoin
+RESULT no
