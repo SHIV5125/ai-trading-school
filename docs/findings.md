@@ -606,3 +606,33 @@ brain is not touched. Data: every Bitcoin and Ethereum option trade on Deribit, 
 - The measurement is checked on wrong dates, where almost nothing may pass, and on a planted link.
 - **Known weak spots:** only two years, and most of it lies in our exam period (after February 2025), because nothing older is
   free. So there is one look, no setting may be tuned, and a pass only allows a new live pretend trader, never real money.
+
+## 2026-12-29: Does following traders with a proven record work? Plan, written before measuring.
+
+Hyperliquid (a crypto exchange) publishes the profit history of every public vault: a fund run by one trader that others can put
+money in. 9,482 vaults, 6,475 of them closed, so the failures are included. Free, from 2023.
+
+- Every month from January 2024, only with what was known by then: vaults at least 90 days old with at least $10,000 in them.
+  Vaults that belong to another vault are left out, and those that never moved $500 up or down. The test starts at the first
+  month from which there are always at least 20 to choose from.
+- Score, one only: average return per step so far, divided by how much it jumps around, times the root of the number of steps.
+- Follower: the 10 best scores in equal parts, renewed monthly, giving 10% of every winning month to the leader.
+- PASS, all together: the score and next month's return are linked with a monthly t above 3, positive in both halves;
+  the follower earns a profit, a better Sharpe than holding Bitcoin, a worst monthly drop below 50%, and an extra return not
+  explained by Bitcoin with t above 2.
+- Checked on shuffled scores, where almost nothing may pass, and on a planted link.
+- Weak spots: records have one or two points a month for older vaults, so drops inside a month are not seen. A good
+  record can hide a strategy that collects small profits until one large loss. A pass only allows following with pretend money.
+
+## 2026-12-29: Do waiting buyers and sellers predict Bitcoin and Ethereum? Plan, written before downloading.
+
+Binance does publish old order books, for futures: a snapshot about every 30 seconds from 1 January 2023, dollars waiting within 1% to 5% of
+the price. So this replaces the test planned for 27 March 2027 on our own recording. Data to 10 February 2025, exam not used.
+
+- Two signals per 4-hour candle: buyers minus sellers, divided by both, within 1% and within 5%, averaged over the candle without
+  its last 5 minutes, minus its own average of the last 30 days.
+- Two outcomes: the next 4 hours and the next 24 hours, from the open of the next candle. 4 combinations.
+- PASS for a combination: more buyers waiting means a higher price, t above 3 over the whole period (counted by month), and
+  positive in both halves. It must also earn after 0.15% costs: hold each coin only while the signal is above zero, and beat
+  simply holding in both profit and Sharpe.
+- Checked on wrong dates and on a planted link. If all fail, our own recording has no purpose any more and stops.
