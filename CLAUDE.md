@@ -28,14 +28,5 @@ Starting a new chat: read `docs/next-steps.md` first, and keep it up to date.
 - PostgreSQL 17 service on 5432, database `trading_school`; password only in `backend/.env` (never print or commit it).
 - Smart App Control is on and blocks some unsigned DLLs. Do not disable it; pick another package (why we use pg8000).
 - Binance has 8 holes (16 missing 4h candles per coin, 2018 to 2020). Never assume candles are evenly spaced.
-
-## Prototype (root files, still running until replaced)
-Run `start.bat`, or preview server `trading-school` (port 8765).
-
-- `engine.js` settings (CFG), features, `simulate`, `evolve` (no DOM) · `worker.js` runs school · `app.js` dashboard · `index.html` layout · `server.ps1` serves files, saves `data/state.json`
-- Decide at candle close, fill at next open. Never let features see future candles.
-- Splits: 60% practice / 20% unseen test (picks champion) / 20% exam (never tune on it).
-- Live results are recomputed from saved brains + prices. Changing `simulate`, features or CFG changes past live results: start a new school after such edits.
-- Real-money switch is locked behind `gate()` in app.js; no exchange is connected. Do not loosen the gate or use win rate as the goal.
-- Page opens on the simple view (`drawSimple` in app.js, plain sentences). Everything technical stays in `#details`.
-- New served files must be added to `$files` in server.ps1.
+- The real-money switch on the dashboard is a locked picture; no exchange is connected. Never loosen it or use win rate as the goal.
+- The first version (JavaScript prototype) was removed on 29 December 2026; its code is in Git history before that.

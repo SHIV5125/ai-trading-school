@@ -3,21 +3,14 @@
 Run: python -m app.live.hire --brain 1 --name "Council"
      python -m app.live.hire --analysts qwen3:4b   (two AI traders: one reads news, one does not)
      python -m app.live.hire --learner qwen3:4b    (an AI trader shown how its own past choices turned out)
-     python -m app.live.hire --prototype ..\\data\\state.json   (brings over the first four traders)
 """
 import argparse
-import json
 from datetime import datetime, timezone
-from pathlib import Path
-
-from sqlalchemy import select
 
 from app.config import settings
 from app.database.connection import Session
 from app.database.tables import Brain, LiveTrader
-from app.live.paper_trader import moment
 from app.market_data.binance import INTERVALS
-from app.traders.brain import STYLES
 
 
 def forming_candle(now: datetime) -> datetime:
@@ -51,37 +44,19 @@ def hire_learner(model: str) -> None:
                           first_candle=forming_candle(datetime.now(timezone.utc))))
 
 
-def hire_prototype(path: Path) -> None:
-    """Copy the prototype's champions with their original live start, so their record continues."""
-    state = json.loads(path.read_text(encoding="utf-8"))
-    with Session.begin() as db:
-        for champion in state["champions"]:
-            name = f"{STYLES[champion['fam']].name} (prototype)"
-            if db.scalar(select(LiveTrader).filter_by(name=name)):
-                continue
-            brain = Brain(name=name, members=[{"style": champion["fam"], "weights": champion["genome"]}],
-                          settings={"source": "prototype", "school": state["schools"]}, exam={"prototype": champion["exam"]})
-            db.add(brain)
-            db.flush()
-            db.add(LiveTrader(name=name, brain_id=brain.id, first_candle=moment(state["liveFrom"])))
-
-
 if __name__ == "__main__":
     options = argparse.ArgumentParser()
-    options.add_argument("--prototype", type=Path)
     options.add_argument("--brain", type=int)
     options.add_argument("--name")
     options.add_argument("--analysts", metavar="MODEL")
     options.add_argument("--learner", metavar="MODEL")
     chosen = options.parse_args()
-    if chosen.prototype:
-        hire_prototype(chosen.prototype)
-    elif chosen.analysts:
+    if chosen.analysts:
         hire_analysts(chosen.analysts)
     elif chosen.learner:
         hire_learner(chosen.learner)
     elif chosen.brain and chosen.name:
         hire(chosen.brain, chosen.name)
     else:
-        options.error("give --prototype, --analysts, --learner, or both --brain and --name")
+        options.error("give --analysts, --learner, or both --brain and --name")
     print("Hired")

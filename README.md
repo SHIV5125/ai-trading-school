@@ -25,8 +25,7 @@ D:\Claude
 │       ├── components\       Reusable UI pieces
 │       └── api\              Calls to the backend
 ├── docs\                     next-steps.md (start here) and findings.md (every test, failures included)
-├── .github\workflows\        Runs training and research on GitHub's free computers
-└── engine.js, app.js, ...    The first version (prototype), still in the main folder
+└── .github\workflows\        Runs training and research on GitHub's free computers
 ```
 
 ## How data flows
@@ -49,4 +48,4 @@ new information -> research test -> trading test with costs -> training -> unsee
 - Training and live use the same `engine`, so results are comparable.
 - Passwords live in `backend\.env`, which is never committed to Git.
 
-The dashboard is at http://localhost:8000. Commands are listed in `CLAUDE.md`. `start.bat` still runs the prototype.
+The dashboard is at http://localhost:8000. Commands are listed in `CLAUDE.md`.

@@ -1,28 +1,16 @@
 {
-    "version":  "0.0.1",
-    "configurations":  [
-                           {
-                               "name":  "trading-school",
-                               "runtimeExecutable":  "powershell",
-                               "runtimeArgs":  [
-                                                   "-NoProfile",
-                                                   "-ExecutionPolicy",
-                                                   "RemoteSigned",
-                                                   "-File",
-                                                   "server.ps1"
-                                               ],
-                               "port":  8765
-                           },
-                           {
-                               "name":  "dashboard",
-                               "runtimeExecutable":  "D:\\Claude\\backend\\.venv\\Scripts\\python.exe",
-                               "runtimeArgs":  [
-                                                   "-X",
-                                                   "utf8",
-                                                   "-c",
-                                                   "import sys; sys.path.insert(0, r\u0027D:\\Claude\\backend\u0027); import runpy; runpy.run_module(\u0027app.api.main\u0027, run_name=\u0027__main__\u0027)"
-                                               ],
-                               "port":  8000
-                           }
-                       ]
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard",
+      "runtimeExecutable": "D:\\Claude\\backend\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": [
+        "-X",
+        "utf8",
+        "-c",
+        "import sys; sys.path.insert(0, r'D:\\Claude\\backend'); import runpy; runpy.run_module('app.api.main', run_name='__main__')"
+      ],
+      "port": 8000
+    }
+  ]
 }
