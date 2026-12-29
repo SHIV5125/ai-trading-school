@@ -1233,3 +1233,36 @@ Cannot be fixed: trades happen at the closing price the signal uses, and some pr
 - The patterns were real and strong until about 2010 and then disappeared for groups weighted by company size: everybody knows them. Failed marks: t above 2, both halves.
 - **What follows for our own files:** the same signals from the SEC accounts could only be tested from April 2014 on, exactly the years without a lead, and only for 6 years. So
   this is dropped too. The reader (`accounts.py`, `account_signals.py`) stays for later; no signal from it was ever compared with later prices.
+
+### Result of the factory with 212 published signals, 30 December 2026: stage 1 FAIL. The exam (from 2008) stays sealed.
+
+Check before: 0 of 100 made-up worlds without skill passed; strong skill was found in 83 to 97% of them.
+
+| July 1990 to December 2007, after costs | |
+|---|---|
+| Hired teams, ahead of the market a year | +2.56% (t +2.68), worst drop 38% against 45% |
+| to March 1999 / after | **-0.18%** / +5.04% |
+| Blind teams from the same signals | middle +1.94%; **17.2% were as good as ours** (allowed 5%) |
+
+- **Published signals were good as a group in those years, but choosing by their record adds nothing.** That is the third factory where hiring by record was not worth its costs. No
+  more factories that hire by past results alone.
+- "Then simply hold all published signals" is not tested on the exam years now: it would be a small change of a failed idea, and the test above already shows that the lead of
+  the best known patterns ended around 2010.
+
+## 2026-12-30: Plan: company bosses buying their own shares (written before looking at any price after such a purchase)
+
+**Why:** this information is not in old prices. Directors and officers must report a purchase within two working days (form 4). Research found a lead of about 0.4 to 0.8% a month
+after purchases on the open market, stronger when several people buy. The SEC publishes all reports since 2006 as tables (Insider Transactions Data Sets).
+
+**Prices:** only the years with dead companies: April 2014 to March 2018 (stage 1) and October 2024 to the last month with reports (exam). Companies above 5 dollars with more than 2 million
+dollars traded a day, funds left out, as in `account_signals.py`.
+**A purchase counts:** form 4 (not corrected versions), code P, bought, own shares (no options), by a director or officer, at least 10,000 dollars per person and report, price paid between
+half and double the price of that day (otherwise a typing mistake). It counts from the day after the report was filed, and the trade is made at the close of that day.
+**Two claims:** (A) hold every company with a purchase in the last 63 trading days; (B) the same, but at least two different people bought. Equal money in each, renewed every 21 trading days.
+**Costs:** 0.2% for every buy and every sale.
+
+**Marks, stage 1**, per claim, all together: ahead of the average of all these companies (equal money, no costs) with a t of the monthly lead above 3; ahead by at least 3% a year; also ahead
+of look-alikes with t above 2 (for every company held: the average of companies in the same fifth by traded money and the same fifth by the last year's result); ahead in both halves;
+at most 1% of 1,000 blind lists as good (the same number of companies, chosen by chance among the same groups of look-alikes, kept as long as ours).
+**Exam**, once, only for a claim that passed: ahead of the average and of the look-alikes, each with t above 1.65; still ahead with double costs.
+**Before stage 1:** spread measured without the direction (a lead of 0.8% a month must be noticeable, otherwise drop it), made-up purchases without and with skill, and a second pair of eyes.

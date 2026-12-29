@@ -44,8 +44,8 @@ above 4, because guessers with favourite coins pass a mark of 3 too often. Do no
 **Tonight (30 December) four tests of price-only traders failed**, see `tested.md`. The factory now builds and judges thousands of traders in a minute, so searching is not
 the slow part any more. What is missing is information that is not in the prices.
 **Company accounts failed their exam** (30 December, 63 years of ready-made US groups): ahead until 2010, nothing since. So the SEC files are dropped too.
-**Running now: the factory hires from 212 published signals** (plan with that heading in `findings.md`; `backend/research/published_factory.py`, data made on GitHub by
-`published_prepare.py`, saved as `data/published/fifths.npz`). Order: check with made-up results, a second pair of eyes, stage 1 once, the exam only after a pass.
+**The factory with 212 published signals failed stage 1 too** (30 December): hiring by past results adds nothing. Its exam from 2008 is sealed.
+**Running now: company bosses buying their own shares** (plan with that heading at the end of `findings.md`, `backend/research/insiders.py`). All data sources: `docs/data.md`.
 **Before any real money, tell the user:** crypto coins are taxed at 30% in India without subtracting losses, for shares losses count (`findings.md`, "Tax and costs in India").
 
 **What each result means** (written before any score):
