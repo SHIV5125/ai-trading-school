@@ -1,6 +1,6 @@
 # Data we can get, free
 
-Nothing here has to be used. The list exists so that no good source is forgotten. "Dead ones included" matters most: without them every test looks too good.
+Nothing here has to be used. The list exists so that no good source is forgotten. "Dead ones included" matters most: without them every test looks too good. Start years are approximate.
 
 | What | From when | Dead ones included | Where | Program |
 |---|---|---|---|---|
