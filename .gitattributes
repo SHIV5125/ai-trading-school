@@ -1,0 +1,2 @@
+# Windows start files only work with Windows line ends, however Git is set up.
+*.cmd text eol=crlf
