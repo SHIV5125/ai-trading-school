@@ -777,6 +777,9 @@ Another AI read the studies; the numbers of the second one were checked again at
   roles 4.63%. It beat an equal split over all shares only 33% of the time.
 - A live test on Bitcoin and Ethereum in 2025 (https://arxiv.org/html/2510.11695): a TradingAgents-style team mostly did worse than one AI alone.
 - The video: $100 became $157 in 30 trades with 5 times borrowed money. Too few trades to tell skill from luck.
+- Checked against real prices: from 26 June to 3 October 2026 Bitcoin rose 41% and Ethereum 70%, while the trades seen in the video were bets on
+  falling prices. Of 20,000 blind traders making 30 random Bitcoin bets of that kind (half a day to 3 days, 5 times borrowed on a third of the
+  money), 96% lost and none made 57%. The video shows no list of trades or coins, so its record cannot be checked.
 - Decision: not used. A live comparison on our PC would need years to reach the mark of t 3, and the newest version no longer has the debate.
 
 ## 2026-12-30: Does Bitcoin moving apart from US shares predict its price? Plan, written before measuring.
