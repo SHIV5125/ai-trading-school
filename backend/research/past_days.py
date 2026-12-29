@@ -31,7 +31,8 @@ THINKS = {"gpt-oss:20b"}
 FIRST, LAST = datetime(2026, 3, 15, tzinfo=timezone.utc), datetime(2026, 12, 28, tzinfo=timezone.utc)
 KNOWN_AT, BEGINS_AT = 8, 9  # hours of the day, UTC
 HOUR_MS, NEEDED = 3_600_000, 181 * 4  # a coin needs 181 candles of 4 hours, as in the contest
-MOST_LEFT_OUT, TRIES = 0.05, 500
+MOST_LEFT_OUT, TRIES = 0.05, 1000
+MARK = 4  # t. With 3, guessers who like the same coins every day pass too often by luck
 WEEK, BLOCK = 7, 14  # days held in the second question, and days per block, because weeks that begin one day apart overlap
 
 
@@ -254,39 +255,38 @@ def strength(skills: list[float], block: int) -> float:
 
 def passes(skills: list[float], block: int = 1) -> bool:
     half = len(skills) // 2
-    return strength(skills, block) > 3 and np.mean(skills[:half]) > 0 and np.mean(skills[half:]) > 0
+    return strength(skills, block) > MARK and np.mean(skills[:half]) > 0 and np.mean(skills[half:]) > 0
 
 
-def check(changes: np.ndarray, coins: np.ndarray, block: int = 1) -> tuple[float, float, float]:
-    """How many blind guessers pass, and the smallest planted skill that is found at least 90% of the time, with how often it is found.
+def check(changes: np.ndarray, coins: np.ndarray, block: int = 1) -> tuple[float, float]:
+    """How many blind guessers pass, and how often a planted skill of about 0.045 is found.
 
-    `coins` holds the number of each coin. Every second guesser likes the same coins every day.
+    `coins` holds the number of each coin. Half of the guessers choose anew every day, the others like the same coins every day. The luckier half counts.
     """
     rng, truth = np.random.default_rng(0), standard(np.argsort(np.argsort(changes)).astype(float))
 
-    def picks(liking: np.ndarray) -> np.ndarray:
-        order, out = np.argsort(liking), np.zeros(liking.shape)
-        np.put_along_axis(out, order[..., -PICKS:], 1.0, -1)
-        np.put_along_axis(out, order[..., :PICKS], -1.0, -1)
-        return out
+    def share(taste: float, planted: float, tries: int) -> float:
+        passed = 0
+        for _ in range(tries):
+            liking = planted * truth + rng.normal(size=changes.shape) + taste * rng.normal(size=coins.max() + 1)[coins]
+            order, picks = np.argsort(liking), np.zeros(changes.shape)
+            np.put_along_axis(picks, order[..., -PICKS:], 1.0, -1)
+            np.put_along_axis(picks, order[..., :PICKS], -1.0, -1)
+            passed += passes(list(fast_scores(picks, truth)), block)
+        return passed / tries
 
-    blind = [passes(list(fast_scores(picks(rng.normal(size=changes.shape) + (k % 2) * 2 * rng.normal(size=coins.max() + 1)[coins]), truth)), block) for k in range(TRIES)]
-    for planted in np.arange(0.01, 0.3, 0.01):
-        tries = [fast_scores(picks(planted * truth + rng.normal(size=changes.shape)), truth) for _ in range(TRIES // 5)]
-        if (found := float(np.mean([passes(list(t), block) for t in tries]))) >= 0.9:
-            break
-    return float(np.mean(blind)), float(np.mean(tries)), found
+    return max(share(0, 0, TRIES), share(2, 0, TRIES)), share(1, 0.05, TRIES // 5)
 
 
-def judge_one(title: str, questions: list[dict], answers: dict[str, dict], results: dict[str, list[dict]], block: int, needed: float) -> dict[str, dict]:
+def judge_one(title: str, questions: list[dict], answers: dict[str, dict], results: dict[str, list[dict]], block: int) -> dict[str, dict]:
     """One question: did each AI have skill? Returns the verdicts, and prints everything the plan asks for."""
     questions = [q for q in questions if q["date"] in answers]
     changes = np.array([[[answers[q["date"]][c] for c in g] for g in q["groups"]] for q in questions])
     numbers = {c: k for k, c in enumerate(sorted({c for q in questions for c in q["facts"]}))}
-    blind, size, found = check(changes, np.array([[[numbers[c] for c in g] for g in q["groups"]] for q in questions]), block)
-    fine = blind <= 0.01 and size <= needed
-    print(f"\n{title}, {len(questions)} days\nCHECK: {blind:.1%} of blind guessers pass (at most 1%), a planted skill of {size:.3f} is found {found:.0%} of the time "
-          f"(at most {needed} allowed): {'fine' if fine else 'NOT FINE, so nothing below counts'}")
+    blind, found = check(changes, np.array([[[numbers[c] for c in g] for g in q["groups"]] for q in questions]), block)
+    fine = blind <= 0.01
+    print(f"\n{title}, {len(questions)} days\nCHECK: {blind:.1%} of blind guessers pass (at most 1%), a planted skill of 0.045 is found {found:.0%} of the time: "
+          f"{'fine' if fine else 'NOT FINE, so nothing below counts'}")
     score = lambda name, picks: {q["date"]: s["it"] for q, p in zip(questions, picks) if (s := score_day({"picks": {"it": p}, "groups": q["groups"]}, answers[q["date"]]))}
     verdicts, skills = {}, {}
     for model, days in results.items():
@@ -324,8 +324,8 @@ def judge(folder: Path) -> None:
     if len(results) < len(MODELS):
         raise SystemExit("Too early to judge.")
     changes = lambda name: {a["date"]: a["changes"] for a in read(folder, name)}
-    day = judge_one("Held for a day", questions, changes("answers"), results, 1, 0.03)
-    week = judge_one("Held for a week", questions, changes("answers_week"), results, BLOCK, 1.0)
+    day = judge_one("Held for a day", questions, changes("answers"), results, 1)
+    week = judge_one("Held for a week", questions, changes("answers_week"), results, BLOCK)
     verdicts = {name: {**day[name], "week": week[name]} for name in day}
     (folder / "result.json").write_text(json.dumps(verdicts, indent=1) + "\n", encoding="utf-8", newline="\n")  # shown on the dashboard once uploaded
 

@@ -904,3 +904,11 @@ costs when they hold for one day, 0.031 for three days and only 0.018 for a week
 - **Money, only after a pass:** the best picks must beat the average coin by more than 0.3% a week.
 - **For comparison only, no claims:** the two simple rules of the contest. An AI that is not better than "last week's winners" adds nothing to it.
 - Together with the five claims above these are eight. No other holding time will be tried on these answers.
+- **Changed on 30 December 2026 at 1:50 IST, still before any score: the mark for all eight claims is t above 4, not 3.** Blind guessers who like the same
+  coins every day passed the mark of 3 in 2.2% (day) and 2.3% (week) of 2,500 tries, because some coins kept rising or falling for months. With 4 it is
+  0.3% and 0.6%. Guessers without favourites pass in at most 0.1%. An AI can have favourites, so the easier check was not enough.
+- What the stricter test can still find: held for a day, a skill of 0.045 in 97% of cases, so everything that would pay the costs. Held for a week, the same
+  skill in only 63%, so a FAIL there does not rule out a small useful skill. This replaces "a planted skill of 0.03 must be found".
+- The daily contest keeps its mark of 3: over 30 and 90 days the same guessers pass in at most 0.5%.
+- The one-week results were checked: all 46,240 one-day results came out the same again, and 65 random weeks were right when calculated from other candles.
+- **Lesson for every later test:** let blind guessers have favourites too, not only new random choices every time.

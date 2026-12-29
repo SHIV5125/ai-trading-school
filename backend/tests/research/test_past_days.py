@@ -87,8 +87,8 @@ def test_the_fast_scores_are_the_contest_scores_and_the_test_can_tell_skill_from
     day = {"groups": names.tolist(), "picks": {"it": dict(zip(names.ravel(), picks[0].ravel()))}}
     assert contest.score_day(day, dict(zip(names.ravel(), changes[0].ravel())))["it"]["skill"] == pytest.approx(past_days.fast_scores(picks, truth)[0], abs=1e-4)
     coins = np.broadcast_to(np.arange(COINS).reshape(-1, GROUP), changes.shape)
-    blind, size, found = past_days.check(changes, coins)
-    assert blind <= 0.01 and found >= 0.9 and size <= 0.03
+    blind, found = past_days.check(changes, coins)
+    assert blind <= 0.01 and found >= 0.9
 
 
 def test_nothing_is_judged_before_every_day_is_answered(tmp_path, capsys):
