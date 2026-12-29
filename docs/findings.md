@@ -607,6 +607,22 @@ brain is not touched. Data: every Bitcoin and Ethereum option trade on Deribit, 
 - **Known weak spots:** only two years, and most of it lies in our exam period (after February 2025), because nothing older is
   free. So there is one look, no setting may be tuned, and a pass only allows a new live pretend trader, never real money.
 
+**Result, 29 December 2026: FAIL, both claims.** 14.9 million option trades, 771 days, both coins complete.
+
+| | Whole period | First half | Second half | Wrong dates that passed | Planted 0.15 found |
+|---|---|---|---|---|---|
+| 1 Direction | -0.013 (t -0.4) | -0.013 | -0.014 | 0 of 300 | 96% |
+| 2 Calm | -0.056 (t -1.8) | -0.018 | -0.127 | 3 of 300 | 88% |
+
+| 765 days after costs | Total | Sharpe | Worst drop |
+|---|---|---|---|
+| Hold a coin only while calls lead | -60.2% | -1.09 | 63% |
+| Simply holding | -49.7% | -0.34 | 67% |
+
+- Direction, the claim of the video: nothing at all, and slightly the wrong way round. GEX is not given to any trader.
+- Calm points the expected way but is too weak, mostly in the second half. The mark was t below -3, so it failed.
+- This looked at the exam period once, as announced. It covers our version from trades, on two coins and two years.
+
 ## 2026-12-29: Does following traders with a proven record work? Plan, written before measuring.
 
 Hyperliquid (a crypto exchange) publishes the profit history of every public vault: a fund run by one trader that others can put
@@ -696,3 +712,19 @@ random zones in 31 runs: https://www.tradingview.com/script/yFmy3VBi-Order-Block
   very rise that made the order block. A gap of about -0.02 stayed in every fake market, so the average of 40 fake markets is taken off.
 - A pass goes to the `skeptic`, then takes the exam once. No setting may be changed after seeing the result.
 - Weak spots: traders draw order blocks by eye and in many ways, so this tests one common written version, on coins instead of shares.
+
+**Result: FAIL, 0 of 4 combinations passed.** Fake markets: 0 of 60 passed for each combination. Compared with random zones is in units of
+the risk per trade, after taking off the gap above. A planted 0.1 was found 97% to 100% of the time, 0.05 only 25% to 97%.
+
+| | Trades | Better than random zones | Won | Average trade before costs | After costs |
+|---|---|---|---|---|---|
+| 1 hour, with liquidity | 4,469 | +0.017 (t +0.7) | 34.2% | +0.053% | -0.247% (t -3.0) |
+| 1 hour, all | 19,181 | +0.014 (t +1.0) | 33.0% | -0.025% | -0.325% (t -6.3) |
+| 4 hours, with liquidity | 3,611 | +0.030 (t +0.9) | 34.8% | +0.288% | -0.012% (t -0.1) |
+| 4 hours, all | 15,582 | +0.036 (t +1.8) | 33.7% | +0.255% | -0.045% (t -0.4) |
+
+- With a target of twice the risk, winning one trade in three is break-even before costs. Order blocks won almost exactly that.
+- Buying did a little better than selling, not clearly (t at most +1.6). Do not test buying alone because of this: it would be choosing the answer.
+- The video itself: nine winning days in the list, and the line "1 trading day P&Ls not shared" for 22 December. A record its owner can leave
+  days out of proves nothing.
+- Do not repeat this with other settings.

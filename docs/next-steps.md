@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/findings.md`. Last updated 29 December 2026, about 1:50 IST.
+Read this first in a new chat, then `docs/findings.md`. Last updated 29 December 2026, about 23:55 IST.
 
 ## The goal
 Find a trader with real skill, prove it on live prices with pretend money for at least 6 months, and only then think
@@ -18,9 +18,9 @@ prices by more than the trading costs.
 ## Waiting for results
 Pass marks are already written in `findings.md`. Read each result once and record it, pass or fail.
 
-**Only GEX is still open**, see below.
+**No test is open.** The next date is 1-2 January 2027: the evolving brain's monthly run and first grade.
 
-**Following proven traders** and **old order books:** both failed on 29 December 2026, see `findings.md`.
+**Failed on 29 December 2026**, all in `findings.md`: option gamma (GEX), order blocks with liquidity, following proven traders, old order books.
 
 **News:** finished on 27 December 2026 and failed, see `findings.md`. The Kaggle notebook is no longer needed.
 
@@ -35,9 +35,6 @@ Bitcoin fund flows were dropped: they start in 2024, after the practice period e
 
 The plan for the final trader: one main brain (it may be a small team that votes and acts as one), trained only with
 information that passed, with the stop loss and other safety rules outside its control.
-
-**Option gamma (GEX), 28 December 2026:** plan published, result not known yet. Run `-m research.gamma --download` until all 1,542 files
-are there (Deribit's server fails at times), then `--check`, then once without a flag. Record it, pass or fail.
 
 **A pass needs a second opinion:** call the `skeptic` agent before believing any pass.
 The live test is too short to prove skill: treat 25 January as a health check, not a verdict.
