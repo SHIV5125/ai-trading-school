@@ -42,7 +42,8 @@ and tell the user. The same answers are judged twice: held for a day (a skill of
 above 4, because guessers with favourite coins pass a mark of 3 too often. Do not calculate scores before all days are answered.
 
 **What each result means** (written before any score):
-- gpt-oss passes: test it once more on the untouched 195 days from 1 September 2025, then the `skeptic`, then a trading test with costs. Only then a live trader.
+- An AI passes: at once the trading test with costs (`python -m research.pick_trading FOLDER NAME day|week`, rules in `findings.md`). If gpt-oss passes, also
+  the untouched 195 days from 1 September 2025, then the `skeptic`. Only then a live trader with pretend money.
 - Bigger is clearly better, but none earns its costs: plan the same test with gpt-oss:120b on the user's second PC.
 - Bigger is not better and none passes: stop trying language models for picking coins from price tables, and say so to the user. Better computers or paid
   AIs would not help with this question. What stays are the contest (news, debate) and the evolving brain.

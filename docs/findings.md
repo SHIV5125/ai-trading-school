@@ -912,3 +912,18 @@ costs when they hold for one day, 0.031 for three days and only 0.018 for a week
 - The daily contest keeps its mark of 3: over 30 and 90 days the same guessers pass in at most 0.5%.
 - The one-week results were checked: all 46,240 one-day results came out the same again, and 65 random weeks were right when calculated from other candles.
 - **Lesson for every later test:** let blind guessers have favourites too, not only new random choices every time.
+
+### Would the picks have earned money? Plan for the trading test, written on 30 December 2026 before any score existed.
+
+Only for an AI and a holding time that passed above, with the same saved picks (`backend/research/pick_trading.py`, which refuses anything else).
+
+- **Trading:** pretend money, only buying. Every day at 09:00 UTC equal amounts of the 40 best picks (5 of each group). Held for a day: all the money, every
+  day. Held for a week: the money is split into 7 parts, and each part trades once a week, so that no lucky weekday decides. Costs 0.15% for buying and
+  0.15% for selling.
+- **PASS, all four:** 1. more than zero after costs; 2. more than holding Bitcoin, and more than buying all 160 coins in the same way with the same costs;
+  3. at most 1% of 1,000 blind guessers earn as much, half of them with favourite coins; 4. still above zero with double costs, because small coins cost more.
+- The worst drop is reported, not judged.
+- A pass here is still a test on the past. The order stays: the 195 untouched days, the `skeptic`, then a live trader with pretend money.
+- **What luck earns on these days** (1,000 blind guessers, no AI looked at): held for a day the middle one ends at -82% and the best 1% at -73%; held for a
+  week -54% and -43%. None ended above zero. Holding Bitcoin lost 32%, all 160 coins 82% (day) and 53% (week) after costs. So trading every day
+  is ruinous without real skill, and buying only has to fight a falling market: "more than zero" is a hard condition here, and it stays.
