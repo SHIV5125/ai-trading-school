@@ -3,7 +3,7 @@
 Read this first in a new chat, then `docs/findings.md`. Last updated 30 December 2026, about 1:10 IST.
 
 **When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
-new files on the branches `decisions` and `contest`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
+new files on the branches `decisions`, `contest` and `past-days`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
 then continue. They want steady work, decisions made for them, short plain words, and free tools only.
 
 ## The goal
@@ -32,6 +32,11 @@ the `skeptic`, and tell the user what you think. Only the user decides to merge,
 
 ## Waiting for results
 Pass marks are already written in `findings.md`. Read each result once and record it, pass or fail.
+
+**Open: does a bigger AI predict better?** Plan in `findings.md` ("Test on past days no AI can know"), program `backend/research/past_days.py`, answers on the
+branch `past-days`. Three AIs answer 289 past days. The two smaller ones run on GitHub (`past-days.yml`), which starts itself again
+until all days are answered. The biggest (gpt-oss:20b) runs on the user's second PC, see `docs/second-pc.md`. When all days are answered:
+`python -m research.past_days judge FOLDER`, once, and write the result in `findings.md`. Do not look at scores before that.
 
 **Open: the daily contest** (see above). The next date is 1-2 January 2027: the evolving brain's monthly run and first grade.
 
