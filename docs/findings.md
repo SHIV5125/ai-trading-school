@@ -1191,3 +1191,22 @@ from 2011); worst drop at most 5 points deeper than the market's; still ahead wi
 **Known weakness:** these patterns are famous, so stage 1 is not blind: researchers found them in those very years. Only the exam counts. The market's own path in the
 exam years was seen in the test with industries, these groups were not. Whatever comes out, no rework of the groups, directions or dates.
 **Pass:** goes to the `skeptic`, then the same trader is built from the SEC files and starts with pretend money.
+
+## 2026-12-30: Plan: the factory hires from 212 published signals (written before looking at the data)
+
+**Data:** Chen and Zimmermann, Open Source Asset Pricing, release 2026.10 (https://huggingface.co/datasets/OpenSourceAP/CrossSection, CC BY 4.0): 212 signals from research papers
+published 1973 to 2016 (99 from company accounts, 45 from prices, the rest from analysts, options, big investors, events), with monthly results of US companies sorted
+into fifths, weighted by company size, dead companies included. The collection also holds signals that stopped working, so the choice of papers is not ours.
+
+**The traders:** each signal is one trader that only buys: the fifth its paper calls the good one. A signal exists for the factory only from the year after its paper came out.
+**Hiring, once, at the end of every June:** the 20 best by the t of the monthly lead over the market after costs in the last 10 years (all 120 months needed), skipping one whose
+lead moves more than 0.7 alike with one already hired. Equal money each, equal again every July.
+**Costs:** 0.2% for every buy and every sale. How much each trader buys and sells every month is measured from the companies that enter and leave its fifth. These are today's
+costs; before about 2001 trading was dearer, so stage 1 asks whether the hiring works, not whether it would have made that money then.
+
+**Stage 1, July 1990 to December 2007**, all together: ahead of the market by at least 1% a year after costs; t of the monthly lead above 2; ahead in both halves (split at the end of
+March 1999); better than 95% of 10,000 blind teams that hire 20 of the same published signals at random every June.
+**Stage 2, the exam, January 2008 to the last month**, opened once and only after a pass: ahead by at least 1% a year after costs; t above 2; ahead in both halves; worst drop at most 5
+points deeper than the market's; still ahead with double costs.
+**Before stage 1:** made-up results without skill must fail, planted skill must be found. A second pair of eyes checks the program first.
+**Known weakness:** the exam years overlap with the plan above (63 years of groups) and partly the same patterns. If both pass, that is one success, not two.
