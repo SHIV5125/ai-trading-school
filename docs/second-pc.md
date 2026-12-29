@@ -3,13 +3,16 @@
 A PC with a strong graphics card (16 GB) that its owner also works on. When the owner is free, it runs an AI that is too big for the laptop: it answers
 questions about past days (`findings.md`, "Test on past days no AI can know"). It never trades, holds no passwords, and nothing starts by itself.
 
+**Not needed at the moment** (30 December 2026): GitHub turned out to be able to run this test. If the owner wants to set the PC up now, tell them so first.
+It becomes useful when an AI is too big for GitHub's computers (16 GB of memory). `next-steps.md` says whether that is the case.
+
 ## For Claude on that PC
 
 The owner says one of these. They do not want to explain more, so do not ask what they mean.
 
 | They say | Do |
 |---|---|
-| "This is my office PC", or it is not set up yet | Set up, see below |
+| "This is my ... PC", or it is not set up yet | Set up, see below |
 | "start" | `second-pc\start.cmd`, then say in one line how many days are left |
 | "stop" | `second-pc\stop.cmd` **at once, before anything else**. Also stop everything you started yourself. Then say that it is stopped |
 | "how is it going" | `python -m research.second_pc status` from `backend` |

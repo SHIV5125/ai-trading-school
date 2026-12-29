@@ -7,7 +7,7 @@ If `git remote get-url origin` is not SHIV5125's repository, you are helping a c
 the parts below about the live traders, the database backup and the Windows tasks.
 
 No `backend/.env` here? Then this is not the PC that trades. Use it for research, code and GitHub work, and never start a worker or run `publish`.
-On the owner's second PC ("office PC", strong graphics card) follow `docs/second-pc.md`: "start" and "stop" have a fixed meaning there.
+When the owner says that this is another PC of theirs, follow `docs/second-pc.md`: "start" and "stop" have a fixed meaning there.
 
 ## New system (`backend/`, see README.md for the layout)
 - Run from `backend/` with `.venv\Scripts\python.exe`: `-m pytest -q` · `-m alembic upgrade head` · `-m app.market_data.ingest` (`--all` = 86 training coins)

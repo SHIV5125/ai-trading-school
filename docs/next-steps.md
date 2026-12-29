@@ -34,9 +34,13 @@ the `skeptic`, and tell the user what you think. Only the user decides to merge,
 Pass marks are already written in `findings.md`. Read each result once and record it, pass or fail.
 
 **Open: does a bigger AI predict better?** Plan in `findings.md` ("Test on past days no AI can know"), program `backend/research/past_days.py`, answers on the
-branch `past-days`. Three AIs answer 289 past days. The two smaller ones run on GitHub (`past-days.yml`), which starts itself again
-until all days are answered. The biggest (gpt-oss:20b) runs on the user's second PC, see `docs/second-pc.md`. When all days are answered:
-`python -m research.past_days judge FOLDER`, once, and write the result in `findings.md`. Do not look at scores before that.
+branch `past-days`. Three AIs answer 289 past days on GitHub (`past-days.yml`), which starts itself again until all days are answered, probably on
+30 December 2026 in the afternoon IST. If a chain stopped, push `main` to `past-days-run/small` or `past-days-run/big` (delete the old branch first).
+When Home shows 289/289 for all three: `python -m research.past_days judge FOLDER`, once, write the result in `findings.md`, and upload `result.json` to
+the branch, so that Home shows it. Do not look at scores before that.
+
+**The user's second PC** (16 GB graphics card, 64 GB memory) is not needed for this test.
+It is ready for the next one (`docs/second-pc.md`), if bigger turns out to be better: gpt-oss:120b is too big for GitHub and needs a new plan first.
 
 **Open: the daily contest** (see above). The next date is 1-2 January 2027: the evolving brain's monthly run and first grade.
 
