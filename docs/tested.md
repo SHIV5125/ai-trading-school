@@ -1,0 +1,38 @@
+# Everything tested so far, one line each
+
+Read this instead of `findings.md` (over 1,100 lines). For details search the heading there: `grep -n "^## " docs/findings.md`. Add a line here after every test.
+
+**Passed: nothing.** Closest: collecting funding fees (steady 4.7% a year, mark 5%), US industries (5 of 6 marks), the coin learner (ranks well, earns too little).
+
+| Idea | Market | Result |
+|---|---|---|
+| Price and volume signals, timing | 2 coins | weak, nothing convincing |
+| Basket of best coins (ridge) | 86 coins | fail, has seen the exam |
+| Funding rates, order flow | 86 coins | real pattern, smaller than costs |
+| Slow trend following, buy only / both ways | up to 50 coins | fail / fail |
+| Councils of evolved traders, timing or safety score, 1-hour candles | 2 coins | fail, hardly any trades |
+| Other traders' bets, growth of open bets | 64 coins | tiny, fail after costs |
+| Betting against overheated coins | 50 coins | fail |
+| Wider economy, expected volatility, blockchain, all 15 together | 2 coins | fail |
+| Funding fees; holding less in wild markets | 2 coins | narrow fail; fail |
+| US industries by momentum | 49 groups, 1926-2026 | exam failed narrowly (t 1.66, needed 2), exam used |
+| AI judging headlines | 4,851 headlines | fail |
+| Option gamma (GEX), old order books, order blocks | 2 to 24 coins | fail |
+| Following proven traders | 4,048 vaults | fail |
+| Price gaps between countries, Bitcoin against US shares | 2 coins | fail |
+| One learner on every coin, buy only | 480 coins | ranks well (+0.13), money REJECTED by the skeptic |
+| The same, betting on both sides | 363 futures | fail: +44% in 4 years, 2023 lost, Sharpe 0.56 |
+| Factory of 31,104 traders | 363 futures | fail: +6% in 3.6 years |
+| Factory of 11,532 slow traders | 3,389 Indian companies | fail: +105%, average company +119% |
+
+**Still sealed exams:** all coins and futures from 11 February 2025; Indian shares from July 2023.
+
+**Lessons**
+- Prices and volume alone do not pay for the trading, in three markets and with about 42,000 traders. New ideas need other information.
+- Test on hundreds of coins or companies, dead ones included, never on two. Every year has to count. Compare the money with a rule without skill.
+- Check first with made-up signals: without a link it must fail, with one it must be found. Let blind guessers have favourites.
+- A second pair of eyes on the data BEFORE the run found six mistakes in one evening. Always do it.
+
+**Ready to use:** `backend/research/` `all_coins.py`, `all_futures.py` (downloads), `factory.py`, `shares_factory.py` (thousands of traders in a minute), `past_days.py` (AIs on days
+they cannot know), `pick_trading.py` (their picks with costs). Local data: `data/shares_nse` (India, 2017 to 2026), `data/shares_us` (US, honest only from April 2014 to March 2018:
+before that only survivors).

@@ -26,10 +26,37 @@ def before(values: np.ndarray, days: int) -> np.ndarray:
     return out
 
 
+KINDS = {np.mean: 0, np.sum: 1, np.var: 2, np.std: 3, np.max: 4, np.min: 5}
+
+
 def window(values: np.ndarray, days: int, how) -> np.ndarray:
     """`how` over the last `days` days, today included. Unknown when any of them is unknown."""
+    return fast_window(np.ascontiguousarray(values, dtype=np.float64), days, KINDS[how])
+
+
+@numba.njit(parallel=True, cache=True)
+def fast_window(values: np.ndarray, days: int, kind: int) -> np.ndarray:
     out = np.full(values.shape, np.nan)
-    out[:, days - 1 :] = how(np.lib.stride_tricks.sliding_window_view(values, days, axis=1), axis=-1)
+    for k in numba.prange(values.shape[0]):
+        row, known = values[k], 0
+        for t in range(values.shape[1]):
+            known = known + 1 if row[t] == row[t] else 0
+            if known < days:
+                continue
+            part = row[t - days + 1 : t + 1]
+            if kind >= 4:
+                out[k, t] = part.max() if kind == 4 else part.min()
+                continue
+            total = 0.0
+            for v in part:
+                total += v
+            if kind <= 1:
+                out[k, t] = total / days if kind == 0 else total
+                continue
+            middle, swing = total / days, 0.0
+            for v in part:
+                swing += (v - middle) ** 2
+            out[k, t] = swing / days if kind == 2 else np.sqrt(swing / days)
     return out
 
 

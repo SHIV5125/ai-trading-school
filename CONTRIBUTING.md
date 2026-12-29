@@ -14,7 +14,7 @@ only then think about real money. So far every idea has failed. A clean failure 
 
 ## Test an idea
 
-1. **Look first.** Read `docs/findings.md`, `docs/ideas/` and the open pull requests. A small change to a failed idea is not a new idea.
+1. **Look first.** Read `docs/tested.md` (details in `docs/findings.md`), `docs/ideas/` and the open pull requests. A small change to a failed idea is not a new idea.
 2. **Write the plan** in `docs/ideas/NAME.md` (copy `TEMPLATE.md`): what, why, which free data, one claim, and what counts as a pass. Commit it.
    Open a draft pull request now, so others see that the idea is taken.
 3. **Write the program** `backend/research/NAME.py` (copy `example.py`; `toolkit.py` does the measuring).

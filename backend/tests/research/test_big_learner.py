@@ -72,3 +72,13 @@ def test_blind_learners_are_not_skilled(market):
     use, gains = b.usable(market), b.earned(market)
     rng, days = np.random.default_rng(3), np.arange(100, 590)
     assert sum(b.skilled(b.skill(b.blind(use, rng), use, gains, days)) for _ in range(20)) == 0
+
+
+@pytest.mark.parametrize("how", [np.mean, np.sum, np.var, np.std, np.max, np.min])
+def test_the_fast_window_equals_numpy(how):
+    values = np.random.default_rng(6).normal(size=(5, 80))
+    values[1, 30] = values[2, 0] = np.nan
+    simple = np.full(values.shape, np.nan)
+    for t in range(6, 80):
+        simple[:, t] = how(values[:, t - 6 : t + 1], axis=1)
+    assert np.allclose(b.window(values, 7, how), simple, equal_nan=True, rtol=1e-12)

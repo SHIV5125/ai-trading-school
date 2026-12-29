@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/findings.md`. Last updated 30 December 2026, about 1:40 IST.
+Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 3:35 IST.
 
 **When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
 new files on the branches `decisions`, `contest` and `past-days`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
@@ -41,20 +41,13 @@ GitHub then judges once by itself: `result.txt` and `result.json` on that branch
 and tell the user. The same answers are judged twice: held for a day (a skill of 0.049 pays the costs) and held for a week (0.018 is enough). The mark is t
 above 4, because guessers with favourite coins pass a mark of 3 too often. Do not calculate scores before all days are answered.
 
-**One learner on every coin** (`backend/research/big_learner.py`, details at the end of `findings.md`): met its marks on 2021 to 2025, NOT passed. It really
-tells better coins from worse ones (skill +0.13), mostly by preferring calm coins, but only buying lost to Bitcoin in 2022, 2023 and 2024. The `skeptic`
-REJECTED it as a money-maker and could not break the ranking skill. Betting on both sides (`both_sides.py`) then FAILED its first stage too: +44% in four
-years, but 2023 lost and the Sharpe ratio was 0.56 instead of 1. Both are closed, the exam period was never opened, and neither may be retried on 2021 to 2025.
-What stays: every coin's prices, futures and fees (`python -m research.all_coins`, then `all_futures`), which judge a new idea in about 5 minutes. Test new
-ideas on all coins, not on two, and compare the money with a rule without skill.
-
-**The factory of traders** (`backend/research/factory.py`): builds 31,104 traders, hires the best on their record and fires the rest, all in 42 seconds. FAILED its
-first stage: +6.2% in 3.6 years, because costs eat the profit. The search is no longer the slow part. What is missing is better information, cheaper trading, or
-a market where losses can be subtracted from tax (see "Tax can decide more than the strategy" in `findings.md`; tell the user before any real money).
-**The factory on Indian shares** (`backend/research/shares_factory.py`, 3,389 companies, dead ones included): FAILED too, +105% against +119% for the average company.
-Its exam from July 2023 on is sealed. Lesson from 42,000 traders in three markets: prices and volume alone are not enough. Tax: losses count for shares, not for coins.
-**Next idea to prepare:** information that is not in the prices, with slow trades: the published accounts of US companies (SEC EDGAR, free, made for programs, dead
-companies included) together with US share prices (`data/shares_us`, prepared on 30 December). Check when each number became public, then plan, pass marks, test.
+**Tonight (30 December) four tests of price-only traders failed**, see `tested.md`. The factory now builds and judges thousands of traders in a minute, so searching is not
+the slow part any more. What is missing is information that is not in the prices.
+**Next idea to prepare:** published company accounts with slow trades. SEC EDGAR is free, made for programs and has dead companies (it asks for a contact in the
+request: ask the user which one to use). US prices with dead companies exist here only from April 2014 to March 2018 (`data/shares_us/raw.npz`; spin-offs are booked
+as dividends, some tickers were reused, see its columns SplitRatio, Dividend, TrustedFrom). First question: is that long enough to notice a real skill? Measure it
+with a planted one before writing the plan.
+**Before any real money, tell the user:** crypto coins are taxed at 30% in India without subtracting losses, for shares losses count (`findings.md`, "Tax and costs in India").
 
 **What each result means** (written before any score):
 - An AI passes: at once the trading test with costs (`python -m research.pick_trading FOLDER NAME day|week`, rules in `findings.md`). If gpt-oss passes, also
@@ -68,22 +61,13 @@ It is ready for the next one (`docs/second-pc.md`), if bigger turns out to be be
 
 **Open: the daily contest** (see above). The next date is 1-2 January 2027: the evolving brain's monthly run and first grade.
 
-**Failed on 29 and 30 December 2026**, all in `findings.md`: option gamma (GEX), order blocks with liquidity, following proven traders, old order books,
-price gaps with the US and Korea, Bitcoin moving apart from US shares.
-
-**News:** finished on 27 December 2026 and failed, see `findings.md`. The Kaggle notebook is no longer needed.
-
-## Next ideas
-**US share market, 27 December 2026: failed its exam narrowly** (5 of 6 conditions, see `findings.md`). The user wants a working product, not more features: add nothing that does not lead to a trader that passes.
-
-Tested and failed on 27 December 2026: wider economy, betting against overheated coins, two-way trend following,
-expected volatility, blockchain activity, other traders' bets, one model of all 15 timing signals together, 1-hour traders, holding
-less in wild markets, and collecting funding fees (closest so far: steady, but 4.7% a year against a mark of 5%). All in `findings.md`; do not repeat them with small changes.
-
-Bitcoin fund flows were dropped: they start in 2024, after the practice period ends.
+## Rules for new ideas
+The user wants a working product: add nothing that does not lead to a trader that passes. Do not repeat a failed idea with small changes (`tested.md`).
 
 The plan for the final trader: one main brain (it may be a small team that votes and acts as one), trained only with
 information that passed, with the stop loss and other safety rules outside its control.
+
+**Save context:** the user watches how fast a chat fills up. Short command outputs, few steps, helpers report at most 25 lines, a new chat for each new topic.
 
 **A pass needs a second opinion:** call the `skeptic` agent before believing any pass.
 The live test is too short to prove skill: treat 25 January as a health check, not a verdict.
