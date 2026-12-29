@@ -838,7 +838,9 @@ They decided in only 5 of their first 18 rounds, because the laptop was off, and
 Three AI traders on two coins need years to show skill. A contest on about 80 coins gives 80 answers a day instead of 2, so skill or its absence
 shows within months. It runs on GitHub (`backend/app/analyst/contest.py`, branch `contest`), with new prices only, because an AI may remember old ones.
 
-- Every day the training coins that still trade are shuffled into groups of 20. For each group a contestant picks the 5 coins it expects to do best and the 5
+- Every day the 80 coins with the most trading against USDT in the last 24 hours are shuffled into groups of 20. Left out: coins younger than 30 days
+  and coins that hardly move (usual daily move below 0.5%, so stablecoins). (Changed before the first prediction: only 49 training coins still trade.)
+  For each group a contestant picks the 5 coins it expects to do best and the 5
   worst over the next 24 hours, from the same table of numbers (changes over 4 hours, 1 day, 1 week, 1 month, trading volume, usual daily move).
 - The predictions are published before the 24 hours begin at the next full hour. All prices come from Binance.
 - **Contestants:** 1 one AI (qwen3.5:4b); 2 the same AI with headlines; 3 three AIs with different views, averaged; 4 a debate: one argues for, one
