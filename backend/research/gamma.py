@@ -124,7 +124,7 @@ def link(xs, ys, extras, a, b) -> tuple[float, float]:
         base = np.column_stack([np.ones(use.sum()), *(unit(rank(e[use])) for e in extra)])
         clean = lambda v: unit(v - base @ np.linalg.lstsq(base, v, rcond=None)[0])
         products.append(clean(unit(rank(x[use]))) * clean(unit(rank(y[use]))))
-        months.append(np.array([str(np.datetime64(FIRST + d, "D"))[:7] for d in np.flatnonzero(use)]))
+        months.append(np.array([str(np.datetime64(FIRST + int(d), "D"))[:7] for d in np.flatnonzero(use)]))
     p, m = np.concatenate(products), np.concatenate(months)
     sums = np.bincount(np.unique(m, return_inverse=True)[1], p)
     return p.mean(), sums.sum() / np.sqrt((sums**2).sum())
