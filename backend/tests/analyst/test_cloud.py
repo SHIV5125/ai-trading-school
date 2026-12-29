@@ -113,7 +113,13 @@ def test_the_whole_way_from_github_to_this_pc(db, monkeypatch, tmp_path):
     run("push", "-q", "origin", "HEAD:decisions", at=tmp_path / "first")
     for name in ("GIT_AUTHOR_NAME", "GIT_COMMITTER_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_EMAIL"):
         monkeypatch.setenv(name, "t")
+    monkeypatch.setattr(cloud, "LEARNERS_REASONS_ARE_PUBLIC", False)
     cloud.publish()
+    published = lambda: json.loads(cloud.round_file(cloud.COPY, FORMING - 2 * FOUR_HOURS).read_text())["traders"]
+    assert list(published()) == ["5"]
+    monkeypatch.setattr(cloud, "LEARNERS_REASONS_ARE_PUBLIC", True)
+    cloud.publish()  # the learner joins later and brings its earlier round
+    assert list(published()) == ["5", "7"]
 
     before = decisions(db)
     forget(db, LiveDecision, LiveTrader, NewsStory)

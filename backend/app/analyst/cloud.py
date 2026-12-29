@@ -172,8 +172,10 @@ def publish() -> None:
     (COPY / "rounds").mkdir(exist_ok=True)
     write(COPY / "traders.json", traders)
     for candle in candles:
-        if not (file := round_file(COPY, candle)).exists():
-            write(file, pack(candle))
+        file, here = round_file(COPY, candle), pack(candle)
+        old = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {"traders": {}}
+        if here and set(here["traders"]) > set(old["traders"]):  # a trader that joins later brings its earlier rounds
+            write(file, {**old, **here})
     git(COPY, "add", ".")
     if git(COPY, "status", "--porcelain"):
         me = [part for name in ("user.name", "user.email") for part in ("-c", f"{name}={git(DATA.parent, 'config', name).strip()}")]

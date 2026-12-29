@@ -815,3 +815,18 @@ the one the study describes, but far too weak to tell from luck. Wrong dates pas
   failure would say nothing and a pass would probably be luck.
 - Bitcoin's computing power: studies contradict each other, and only about 19 separate events since 2018.
 - Economic policy uncertainty, Wikipedia and Google searches, central bank money: no steady evidence, or only blogs.
+
+## 2026-12-30: The AI traders decide on GitHub from now on
+
+They decided in only 5 of their first 18 rounds, because the laptop was off, and a missed round cannot be repeated. From the round closing at
+5:30 IST on 30 December, GitHub decides (`backend/app/analyst/cloud.py`). The user agreed that the choices are public.
+
+- Unchanged: the model (the exact version is checked in every run), instructions, prompts, rules and accounts. So the two live experiments go on.
+- Changed: a processor instead of this PC's graphics card may word an answer differently. Headlines are read once per round instead of every
+  15 minutes, so a few may be missing.
+- Test on 29 December, 18:51 UTC: both accounts were rebuilt exactly, 18 of 19 headlines were the same as on this PC, and two decisions took
+  130 seconds in total.
+- "AI that learns" stays off GitHub until the user agrees that its short reasons are public too, because it must read them again. Until then it
+  misses rounds, which weakens the comparison with "AI without news". Count only rounds in which both decided.
+- To check after a week: how many of the 42 rounds were decided in time. GitHub starts scheduled work late at busy hours, so every round has
+  two starting times, 77 and 47 minutes before the close.

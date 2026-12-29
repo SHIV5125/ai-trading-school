@@ -1,4 +1,4 @@
-"""Keeps this PC awake while the worker runs, because a sleeping PC misses live decisions."""
+"""Keeps this PC awake while the worker runs, so the dashboard and the practice training go on."""
 import ctypes
 import logging
 import sys
