@@ -1332,4 +1332,6 @@ ask for more than one lot, so the real chance is a little higher.) Missing numbe
 **Stage 1, listings from January 2013 to December 2019; exam, January 2020 to the newest.** Marks in both, all together: average result above zero with t above 3 (exam 2), counted by month; a
 profit in at least three of four years; still a profit when sold at the end of the first day, with half the chance whenever the part was oversubscribed, and without the five best listings;
 at least 12% a year after tax on the most money that was ever blocked at once.
+**Changed before the run, no result seen:** the mark of 12% a year is only reported, not required. Blocked money stays in the own bank account and keeps its interest, so it is not invested money. The
+check with made-up listings showed that this mark alone would have refused an average gain of 10 to 15%. All other marks stay.
 **Honest limits:** it cannot grow: one person, one lot, so the profit is a small sum however good the percentage. It is no trader with skill. Rules can change.
