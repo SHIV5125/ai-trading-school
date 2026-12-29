@@ -21,6 +21,7 @@ from app.database.backup import last_backup
 from app.database.connection import Session
 from app.database.tables import Brain, Candle, LiveCandle, LiveDecision, LiveFill, LiveTrader, NewsStory
 from app.engine.rules import Rules
+from app.live import laptop
 from app.live.hire import forming_candle
 from app.live.verdict import verdicts
 from app.market_data.binance import BASE_URL, INTERVALS
@@ -185,6 +186,8 @@ def health() -> list[dict]:
         ("News", story is not None and now - story < timedelta(hours=12), story, "no new headlines for 12 hours."),
         ("Backups", saved is not None and now - saved < timedelta(days=2), saved, "no backup in the last two days."),
     ]
+    full = laptop.problem()
+    checks.append(("Laptop", not full, now, full))
     if analysts:
         checks.append(("AI traders", not missing, decided and decided + size, f"{' and '.join([', '.join(missing[:-1])] * (len(missing) > 1) + missing[-1:])} missed the last decision."))
     return [{"name": name, "ok": ok, "last": last, "problem": "" if ok else problem} for name, ok, last, problem in checks]

@@ -1,8 +1,8 @@
 """Puts a trained brain to work on live prices, starting with the candle forming now.
 
 Run: python -m app.live.hire --brain 1 --name "Council"
-     python -m app.live.hire --analysts qwen3:4b   (two AI traders: one reads news, one does not)
-     python -m app.live.hire --learner qwen3:4b    (an AI trader shown how its own past choices turned out)
+     python -m app.live.hire --analysts qwen3.5:4b (two AI traders: one reads news, one does not)
+     python -m app.live.hire --learner qwen3.5:4b  (an AI trader shown how its own past choices turned out)
 """
 import argparse
 from datetime import datetime, timezone

@@ -65,7 +65,7 @@ class LiveTrader(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(80), unique=True)
     brain_id: Mapped[int | None] = mapped_column(ForeignKey("brains.id"))
-    analyst: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))  # {"model": "qwen3:4b", "reads_news": true}
+    analyst: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))  # {"model": "qwen3.5:4b", "reads_news": true}
     first_candle: Mapped[datetime] = mapped_column(DateTime(timezone=True))  # open time of its first candle
 
 

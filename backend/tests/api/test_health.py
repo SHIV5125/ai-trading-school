@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 
 from app.api import main
 from app.database.tables import LiveDecision, LiveTrader, NewsStory
+from app.live import laptop
 from app.live.hire import forming_candle
 from app.market_data.ingest import save
 
@@ -14,12 +15,14 @@ FOUR_HOURS = timedelta(hours=4)
 @pytest.fixture
 def checks(empty_database, monkeypatch):
     monkeypatch.setattr(main, "last_backup", lambda: datetime.now(timezone.utc))
+    monkeypatch.setattr(laptop, "free_memory", lambda: 2.0)
+    monkeypatch.setattr(laptop, "free_disk", lambda: 100.0)
     client = TestClient(main.app, base_url="http://localhost")
     return lambda: {c["name"]: c["ok"] for c in client.get("/api/health").json()}
 
 
 def test_empty_system_reports_problems(checks):
-    assert checks() == {"Prices and trading": False, "News": False, "Backups": True}
+    assert checks() == {"Prices and trading": False, "News": False, "Backups": True, "Laptop": True}
 
 
 def test_healthy_system_and_a_missed_decision(checks, empty_database):
@@ -32,8 +35,19 @@ def test_healthy_system_and_a_missed_decision(checks, empty_database):
     with empty_database.begin() as db:
         db.add(NewsStory(link="https://a.example", source="A", title="t", summary="", published_at=now))
         db.add(LiveTrader(id=1, name="ai", analyst={"model": "m", "reads_news": True}, first_candle=last - 3 * FOUR_HOURS))
-    assert checks() == {"Prices and trading": True, "News": True, "Backups": True, "AI traders": False}
+    assert checks() == {"Prices and trading": True, "News": True, "Backups": True, "Laptop": True, "AI traders": False}
     with empty_database.begin() as db:
         for candle in (last - FOUR_HOURS, last):
             db.add(LiveDecision(trader_id=1, candle=candle, choices={}, reason="r", story_ids=[], prompt="p"))
     assert checks()["AI traders"] is True
+
+
+@pytest.mark.parametrize(("memory", "disk", "words"), [(2.0, 100.0, ""), (None, 100.0, ""), (0.2, 100.0, "memory"), (0.2, 3.0, "disk")])
+def test_a_full_laptop_is_reported(monkeypatch, memory, disk, words):
+    monkeypatch.setattr(laptop, "free_memory", lambda: memory)
+    monkeypatch.setattr(laptop, "free_disk", lambda: disk)
+    assert words in laptop.problem() and bool(words) == bool(laptop.problem())
+
+
+def test_the_real_numbers_can_be_read():
+    assert laptop.free_disk() > 0 and (laptop.free_memory() is None or laptop.free_memory() > 0)
