@@ -878,8 +878,13 @@ after that date are as good as new ones, and hundreds of them can be asked at on
 - What it decides: if bigger is not better here, stronger computers and paid AIs are not worth it for this question.
 - Expected: no skill, or one smaller than the costs.
 - **Seen in a trial of one question, before any score:** six computers asked the same question. gpt-oss:20b gave the same ten coins on five of them and one
-  coin less on the sixth. The small models chose clearly different coins on different computers, although nothing in them is random. Tiny rounding
+  different coin on the sixth. The small models chose clearly different coins on different computers, although nothing in them is random. Tiny rounding
   differences of the processors are enough to change their mind, so their choices rest on very little. The test is fair anyway: every answer is saved.
 - All three run on GitHub's computers. The questions were checked against Binance's own 4-hour and 1-minute candles: 35 random rows, all correct. 49 of the
   509 coins used have vanished since, so the test does not only contain survivors. On the real days no blind guesser of 500 passed, and a planted skill
   of 0.03 was always found.
+- **How much skill is enough?** Measured before any score, with artificial pickers of a known skill on the 289 days: a skill of 0.05 just pays the 0.3%
+  costs against the average coin. The average coin fell 0.25% a day in these months, so buying alone earns money only from a skill of about 0.09.
+  A pass with t above 3 can therefore still be worthless: 0.02 is enough to pass and earns nothing.
+- **What the contest's test run showed (one day, no score):** the picks of all five AIs are alike (correlation 0.66 to 0.80), and they follow the simplest rule,
+  "last week's winners" (0.49 to 0.67), and go against "yesterday's losers" (-0.52 to -0.62). So far they look like costly trend followers.

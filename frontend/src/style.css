@@ -188,6 +188,8 @@ summary { cursor: pointer; color: var(--dim); }
 .contest-scale .ends { display: flex; justify-content: space-between; }
 .lane { position: relative; height: 14px; border-radius: 4px; background: var(--rule); }
 .lane::after { content: ''; position: absolute; left: 50%; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--edge); }
+.lane s { position: absolute; z-index: 1; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--up); }
+.contest .sample { display: inline-block; width: 2px; height: 14px; margin: 0 4px -2px 2px; background: var(--up); }
 .lane b { position: absolute; top: 0; bottom: 0; }
 .lane .above { left: 50%; border-radius: 0 4px 4px 0; background: var(--line-1); }
 .lane .below { right: 50%; border-radius: 4px 0 0 4px; background: var(--line-2); }
