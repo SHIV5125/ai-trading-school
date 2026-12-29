@@ -42,8 +42,9 @@ and tell the user. The same answers are judged twice: held for a day (a skill of
 above 4, because guessers with favourite coins pass a mark of 3 too often. Do not calculate scores before all days are answered.
 
 **One learner on every coin** (`backend/research/big_learner.py`, details at the end of `findings.md`): met its marks on 2021 to 2025, NOT passed. It really
-tells better coins from worse ones (skill +0.13), mostly by preferring calm coins, but only buying lost to Bitcoin in 2022, 2023 and 2024. The `skeptic` is
-checking it. The exam period is NOT opened for it. If it survives: a new plan that also bets against the bad coins, with real futures prices and fees.
+tells better coins from worse ones (skill +0.13), mostly by preferring calm coins, but only buying lost to Bitcoin in 2022, 2023 and 2024. The `skeptic`
+REJECTED it as a money-maker and could not break the ranking skill. Buy-only is closed, its exam was never opened. Next: a new plan that also bets against the
+bad coins, with real futures prices and fees.
 
 **What each result means** (written before any score):
 - An AI passes: at once the trading test with costs (`python -m research.pick_trading FOLDER NAME day|week`, rules in `findings.md`). If gpt-oss passes, also

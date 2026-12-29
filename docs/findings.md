@@ -982,8 +982,19 @@ The spread comes from four ordinary signals; whether they work was not looked at
 | 2023 | +0.128 | +54% | +86% | +165% |
 | 2024 | +0.139 | +100% | +16% | +123% |
 
-- From 2022 on, the learner lost about 14% while Bitcoin about doubled. A rule without skill (coins that move most per dollar, skill +0.004) earned +472%,
+- From 2022 to the end, the learner lost 30% while Bitcoin gained 114% (corrected; first written as 14%, which left out January 2025). A rule without skill (coins that move most per dollar, skill +0.004) earned +472%,
   because small coins exploded in 2021. The marks "beats all coins" and "beats Bitcoin" over the whole time were too easy: next time every year counts.
 - **What it means:** it can tell better coins from worse ones, every year. Only buying does not turn that into dependable money, because all coins fall together.
 - **Next, only if the reviewer does not break it:** buy the good ones and bet against the bad ones with futures, so that the fall of the whole market matters
   less. That is a new plan with real futures prices and fees, and it has to be judged on prices this learner has never seen, not on these years again.
+
+**The `skeptic`'s answer, 30 December 2026: REJECTED as a money-maker. The skill at ranking coins could not be broken.** It rebuilt everything with its own
+code and got the same numbers.
+
+- The lead over Bitcoin exists only when starting in the first weeks of 2021 (2 of 41 start dates). Without January 2021 it is gone (+154% against +167%).
+- A rule without skill meets the same money marks, so those marks were worthless on these years. At double costs it loses to Bitcoin (+217% against +226%).
+- The skill stays: t +14.2 in 28-day blocks and +13.8 in 91-day blocks, positive in every year, +0.112 when bought a day later, and +0.081 (t +12.5) after
+  removing calmness. No information from the future was found.
+- **Where it is:** the worst fifth of the coins does 0.73% a week worse than the average, the best fifth 0.59% better. Only buying cannot use the first part.
+- Small mistake found: the list of coins leaves out JUP, because its name ends like a token with borrowing. To be corrected with the next data.
+- **So: buy-only is closed and has not earned a look at the exam period.** Lesson: compare money with a rule without skill, and let every year count.
