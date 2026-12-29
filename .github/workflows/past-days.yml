@@ -108,7 +108,7 @@ jobs:
         working-directory: /tmp
         run: |
           git clone -q --single-branch --branch past-days "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" past-days
-          DONE=$(find past-days/picks/qwen-4b past-days/picks/qwen-9b -name '*.json' 2> /dev/null | wc -l)
+          DONE=$(find past-days/picks/qwen-4b past-days/picks/qwen-9b -name '*.json' 2> /dev/null | wc -l || true)
           ALL=$((2 * $(wc -l < past-days/questions.jsonl)))
           echo "::notice::$DONE of $ALL answered, ${{ needs.questions.outputs.done }} before this run"
           if [ "$DONE" -lt "$ALL" ] && [ "$DONE" -gt "${{ needs.questions.outputs.done }}" ]; then

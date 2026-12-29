@@ -210,10 +210,13 @@ async def try_one(model: str, folder: Path) -> None:
 # --- Judging ------------------------------------------------------------------------------------------------------------------------------
 
 
-def fast_scores(picks: np.ndarray, changes: np.ndarray) -> np.ndarray:
-    """The skill of each day for arrays (days, groups, coins); the same numbers as `contest.score_day`."""
-    unit = lambda v: (v - v.mean(-1, keepdims=True)) / v.std(-1, keepdims=True)
-    return (unit(picks) * unit(np.argsort(np.argsort(changes)).astype(float))).mean((-1, -2))
+def standard(values: np.ndarray) -> np.ndarray:
+    return (values - values.mean(-1, keepdims=True)) / values.std(-1, keepdims=True)
+
+
+def fast_scores(picks: np.ndarray, truth: np.ndarray) -> np.ndarray:
+    """The skill of each day for arrays (days, groups, coins); the same numbers as `contest.score_day`. `truth` is the standardized ranking."""
+    return (standard(picks) * truth).mean((-1, -2))
 
 
 def passes(skills: list[float]) -> bool:
@@ -223,15 +226,16 @@ def passes(skills: list[float]) -> bool:
 
 def check(changes: np.ndarray) -> tuple[float, float, float]:
     """How many blind guessers pass, and how often a planted skill of 0.03 is found. Half of the guessers like the same places every day."""
-    rng, ranks = np.random.default_rng(0), np.argsort(np.argsort(changes)).astype(float)
-    truth = (ranks - ranks.mean(-1, keepdims=True)) / ranks.std(-1, keepdims=True)
+    rng, truth = np.random.default_rng(0), standard(np.argsort(np.argsort(changes)).astype(float))
 
     def picks(liking: np.ndarray) -> np.ndarray:
-        place = np.argsort(np.argsort(liking))
-        return (place >= GROUP - PICKS).astype(float) - (place < PICKS)
+        order, out = np.argsort(liking), np.zeros(liking.shape)
+        np.put_along_axis(out, order[..., -PICKS:], 1.0, -1)
+        np.put_along_axis(out, order[..., :PICKS], -1.0, -1)
+        return out
 
-    blind = [passes(list(fast_scores(picks(rng.normal(size=changes.shape) + (k % 2) * 2 * rng.normal(size=changes.shape[1:])), changes))) for k in range(TRIES)]
-    planted = [fast_scores(picks(0.034 * truth + rng.normal(size=changes.shape)), changes) for _ in range(TRIES)]
+    blind = [passes(list(fast_scores(picks(rng.normal(size=changes.shape) + (k % 2) * 2 * rng.normal(size=changes.shape[1:])), truth))) for k in range(TRIES)]
+    planted = [fast_scores(picks(0.034 * truth + rng.normal(size=changes.shape)), truth) for _ in range(TRIES)]
     return float(np.mean(blind)), float(np.mean([passes(list(p)) for p in planted])), float(np.mean(planted))
 
 
@@ -251,13 +255,14 @@ def judge(folder: Path) -> None:
         left_out[model] = sum(r["left_out"] for r in results[model]) / (len(files) * COINS / GROUP)
     if len(results) < len(MODELS) or not fine:
         raise SystemExit("Too early to judge." if fine else "The test itself does not work, so it says nothing.")
-    skills = {}
+    skills, verdicts = {}, {}
     for model, days in results.items():
         scored = [score_day({"picks": {"it": r["picks"]}, "groups": q["groups"]}, answers[q["date"]]).get("it") for q, r in zip(questions, days)]
         skills[model] = {q["date"]: s["skill"] for q, s in zip(questions, scored) if s}
         own = list(skills[model].values())
         valid = left_out[model] <= MOST_LEFT_OUT
-        passed = valid and passes(own)
+        passed = bool(valid and passes(own))
+        verdicts[MODELS[model]] = {"skill": round(float(np.mean(own)), 5), "t": round(t_value(own), 2), "passed": passed}
         print(f"{model}: skill {np.mean(own):+.4f}, t {t_value(own):+.1f}, halves {np.mean(own[:len(own) // 2]):+.4f} and {np.mean(own[len(own) // 2:]):+.4f}, "
               f"left out {left_out[model]:.1%}: {'PASS' if passed else 'FAIL' if valid else 'DOES NOT COUNT'}")
         if passed:
@@ -266,6 +271,7 @@ def judge(folder: Path) -> None:
     for small, big in zip(list(MODELS), list(MODELS)[1:]):
         gap = [skills[big][d] - skills[small][d] for d in skills[big] if d in skills[small]]
         print(f"{big} against {small}: {np.mean(gap):+.4f}, t {t_value(gap):+.1f}: {'PASS' if passes(gap) else 'FAIL'}")
+    (folder / "result.json").write_text(json.dumps(verdicts, indent=1) + "\n", encoding="utf-8", newline="\n")  # shown on the dashboard once uploaded
 
 
 if __name__ == "__main__":

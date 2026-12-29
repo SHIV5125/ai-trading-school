@@ -16,6 +16,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from app.api.brain import read_brain
 from app.api.contest import read_contest
 from app.api.evolution import read_report
+from app.api.past_days import read_progress
 from app.api.practice import read_practice
 from app.config import settings
 from app.database.backup import last_backup
@@ -153,6 +154,12 @@ def brains() -> list[dict]:
 def contest() -> dict:
     """Standings of the daily contest between several kinds of AI, from GitHub."""
     return read_contest()
+
+
+@app.get("/api/past-days")
+def past_days() -> dict | None:
+    """How far three AIs are with the test on past days, from GitHub."""
+    return read_progress()
 
 
 @app.get("/api/evolution")

@@ -3,6 +3,7 @@ import { BrainPicture } from '../components/BrainPicture'
 import { Contest } from '../components/Contest'
 import { LineChart } from '../components/LineChart'
 import { Office } from '../components/Office'
+import { PastDays } from '../components/PastDays'
 import { NeedsYou } from '../components/RightNow'
 import { TrainingSchool } from '../components/TrainingSchool'
 import { clock, traderColor, traderName } from '../format'
@@ -26,6 +27,7 @@ export function Home({ overview, prices }: { overview: Overview; prices: Prices 
 
       <h2>Which AI predicts best?</h2>
       <Contest />
+      <PastDays />
 
       <h2>The brain we are making</h2>
       <BrainPicture />

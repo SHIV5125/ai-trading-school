@@ -80,11 +80,12 @@ def test_an_unreadable_answer_is_asked_again_and_then_left_out(monkeypatch):
 def test_the_fast_scores_are_the_contest_scores_and_the_test_can_tell_skill_from_luck():
     rng = np.random.default_rng(5)
     changes = rng.normal(0, 0.05, (289, COINS // GROUP, GROUP))
+    truth = past_days.standard(np.argsort(np.argsort(changes)).astype(float))
     places = np.argsort(np.argsort(rng.normal(size=changes.shape)))
     picks = (places >= 15).astype(float) - (places < 5)
     names = np.array([f"C{k}" for k in range(COINS)]).reshape(-1, GROUP)
     day = {"groups": names.tolist(), "picks": {"it": dict(zip(names.ravel(), picks[0].ravel()))}}
-    assert contest.score_day(day, dict(zip(names.ravel(), changes[0].ravel())))["it"]["skill"] == pytest.approx(past_days.fast_scores(picks, changes)[0], abs=1e-4)
+    assert contest.score_day(day, dict(zip(names.ravel(), changes[0].ravel())))["it"]["skill"] == pytest.approx(past_days.fast_scores(picks, truth)[0], abs=1e-4)
     blind, found, size = past_days.check(changes)
     assert blind <= 0.01 and found >= 0.9 and size == pytest.approx(0.03, abs=0.003)
 
@@ -97,4 +98,16 @@ def test_nothing_is_judged_before_every_day_is_answered(tmp_path, capsys):
     (tmp_path / "answers.jsonl").write_text("".join(json.dumps({"date": d, "changes": dict(zip(names, rng.normal(size=COINS)))}) + "\n" for d in days))
     with pytest.raises(SystemExit, match="Too early"):
         past_days.judge(tmp_path)
-    assert len(days) == 289 and "skill +" not in capsys.readouterr().out
+    assert len(days) == 289 and "skill +" not in capsys.readouterr().out and not (tmp_path / "result.json").exists()
+    answers = {a["date"]: a["changes"] for a in past_days.read(tmp_path, "answers")}
+    for name in past_days.MODELS.values():
+        (tmp_path / "picks" / name).mkdir(parents=True)
+        for d in days:
+            picks = {}
+            for group in groups:  # the big AI knows the answers, the others guess
+                order = sorted(group, key=answers[d].get) if name == "gpt-oss-20b" else list(rng.permutation(group))
+                picks |= {str(c): float(k >= 15) - float(k < 5) for k, c in enumerate(order)}
+            (tmp_path / "picks" / name / f"{d}.json").write_text(json.dumps({"picks": picks, "left_out": 0, "seconds": 1}))
+    past_days.judge(tmp_path)
+    result = json.loads((tmp_path / "result.json").read_text())
+    assert [result[n]["passed"] for n in past_days.MODELS.values()] == [False, False, True] and result["gpt-oss-20b"]["skill"] > 0.8
