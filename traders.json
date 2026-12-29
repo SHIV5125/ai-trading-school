@@ -1,0 +1,20 @@
+[
+ {
+  "id": 5,
+  "name": "AI with news",
+  "analyst": {
+   "model": "qwen3.5:4b",
+   "reads_news": true
+  },
+  "first_candle": "2026-12-26T16:00:00+00:00"
+ },
+ {
+  "id": 6,
+  "name": "AI without news",
+  "analyst": {
+   "model": "qwen3.5:4b",
+   "reads_news": false
+  },
+  "first_candle": "2026-12-26T16:00:00+00:00"
+ }
+]
