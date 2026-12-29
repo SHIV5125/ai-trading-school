@@ -22,6 +22,7 @@ from app.analyst import contest
 from app.analyst.cloud import git
 from app.analyst.contest import COINS, COST_THERE_AND_BACK, GROUP, PICKS, TASK, describe, score_day, t_value
 from app.analyst.model import OLLAMA
+from app.live.power import stay_awake
 from app.market_data.binance import BASE_URL, get_with_retry
 
 MODELS = {"qwen3.5:4b": "qwen-4b", "qwen3.5:9b": "qwen-9b", "gpt-oss:20b": "gpt-oss-20b"}  # smallest first
@@ -177,6 +178,7 @@ def ask_all(model: str, folder: Path, part: str, minutes: float) -> None:
     index, parts = map(int, part.split("/"))
     out = folder / "picks" / MODELS[model]
     out.mkdir(parents=True, exist_ok=True)
+    stay_awake()
     todo = [d for k, d in enumerate(read(folder, "questions")) if k % parts == index and not (out / f"{d['date']}.json").exists()]
     began = saved = time.monotonic()
     print(f"{model}: {len(todo)} days to go. Stop at any time, it continues where it was.", flush=True)
@@ -273,8 +275,10 @@ if __name__ == "__main__":
     options.add_argument("folder", type=Path)
     options.add_argument("--part", default="0/1")
     options.add_argument("--minutes", type=float, default=1e9)
+    options.add_argument("--address", default=OLLAMA, help="where the AI program listens")
     o = options.parse_args()
     if o.what in ("ask", "try") and not o.model:
         options.error("name a model")
+    contest.OLLAMA = OLLAMA = o.address
     {"prepare": lambda: prepare(o.folder), "ask": lambda: ask_all(o.model, o.folder, o.part, o.minutes),
      "try": lambda: asyncio.run(try_one(o.model, o.folder)), "judge": lambda: judge(o.folder)}[o.what]()
