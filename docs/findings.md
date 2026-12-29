@@ -1297,4 +1297,8 @@ Decisions use prices up to a month's end and earn from the next month on. No oth
 **Stage 1, January 1975 to December 1999; exam, January 2000 to the last full month**, opened once for a trader that passed stage 1. Marks in both, all together, compared with holding only shares: worst drop at
 most half as deep; result per unit of risk (Sharpe) higher by at least 0.2; at least 3% a year more than cash; growth at most 2 points a year below shares; still so with double costs.
 **Only for B:** leaving must be worth it: worst drop smaller than A's, and at most 5% of 2,000 random leavers (the same number and length of absences, shifted in time) with a better Sharpe.
+**Second pair of eyes before the run (30 December): safe to run.** Repaired: gold month ends come from the older copy to March 2021 (the newer one lacks two). What it said about the marks, written
+here before the run: stage 1 is very hard, because cash paid about 7% a year: made-up markets with usual values pass in about 1% of the cases, so **a FAIL in stage 1 says little against
+spreading**. A pass by A would show that spreading works, not that weights by calmness do; always a third in each is printed beside it. "Smaller drop than A" is weak, only
+"not luck" tests leaving. Mixes of only shares and cash never pass. The marks stay as they are, because the history is known.
 **A pass** goes to the `skeptic`. Then it becomes the yardstick on the dashboard that every AI trader has to beat, with pretend money.

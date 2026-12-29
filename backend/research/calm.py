@@ -77,7 +77,7 @@ def load() -> dict:
     bonds = np.array([bond(rate[b] / 100, rate[m] / 100) for b, m in zip(previous, months.tolist())])
     gold = np.empty(len(months))
     for k, (b, m) in enumerate(zip(previous, months.tolist())):
-        source = old if m < 199005 else late if m <= 202408 else last
+        source = old if m < 202104 else late if m <= 202408 else last  # the newer copy lacks a few month ends
         gold[k] = source[m] / source[b] - 1
     return {"months": months, "cash": cash, "results": np.stack([shares, bonds, gold]), "gold": (old, late, last), "bonds": bonds}
 
@@ -174,6 +174,10 @@ def main(option: str) -> None:
             for which in (0, 1) if option == "--exam" else (0,):
                 marks, text = judge(d, which, leave, luck)
                 print(f"{'EXAM ' if which else ''}{name}, {STAGES[which][0]} to {STAGES[which][1]}: {text}\n  {'PASS' if all(marks.values()) else 'FAIL'} { {k: bool(v) for k, v in marks.items()} }")
+                if not leave:
+                    keep = (d["months"] >= STAGES[which][0]) & (d["months"] <= STAGES[which][1])
+                    r, cash = follow(d["results"][:, keep], d["cash"][keep], np.full((3, int(keep.sum())), 1 / 3), COST), d["cash"][keep]
+                    print(f"  for comparison, always a third in each: {growth(r):+.1%} a year, worst drop {drop(r):.0%}, Sharpe {sharpe(r, cash):.2f}")
                 if not all(marks.values()):
                     break
 
