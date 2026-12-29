@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/findings.md`. Last updated 29 December 2026, about 23:55 IST.
+Read this first in a new chat, then `docs/findings.md`. Last updated 29 December 2026, about 23:40 IST.
 
 ## The goal
 Find a trader with real skill, prove it on live prices with pretend money for at least 6 months, and only then think
