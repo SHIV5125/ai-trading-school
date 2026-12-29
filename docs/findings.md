@@ -799,6 +799,17 @@ The idea came from a search for new ideas; no link with later prices was measure
 - A pass goes to the `skeptic`, then takes the exam once. No other weights, periods or share indexes will be tried.
 - Weak spots: the study uses a more complicated correlation (DCC-GARCH), and the signal flips often, so costs weigh heavily.
 
+**Result: FAIL.** Whole period -0.031 (t -1.4, the mark was -3), first half -0.010 (t -0.3), second half -0.051 (t -1.6). The direction is
+the one the study describes, but far too weak to tell from luck. Wrong dates passed 0 of 500 times, and a planted link of 0.1 was found
+72% of the time, so a strong link is unlikely and a weak one is still possible.
+
+| After costs, November 2017 to February 2025 | Total | Sharpe | Worst drop |
+|---|---|---|---|
+| Hold only after the correlation fell | +418% | 0.70 (1.07 without costs) | 79% |
+| Simply holding | +1,172% | 0.85 | 89% |
+
+- Even if the link is real, the costs of switching so often eat it. Do not repeat this with other weights, periods or share indexes.
+
 **Looked at and not tested:**
 - Hedge funds changing their Bitcoin bets (weekly CFTC reports, 356 weeks): a link of 0.1 would be noticed only about 13% of the time, so a
   failure would say nothing and a pass would probably be luck.

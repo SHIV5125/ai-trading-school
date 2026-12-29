@@ -20,10 +20,10 @@ prices by more than the trading costs.
 ## Waiting for results
 Pass marks are already written in `findings.md`. Read each result once and record it, pass or fail.
 
-**Open: Bitcoin moving apart from US shares** (`research/correlation.py`, plan of 30 December). The next date is 1-2 January 2027: the evolving brain's monthly run and first grade.
+**No test is open.** The next date is 1-2 January 2027: the evolving brain's monthly run and first grade.
 
 **Failed on 29 and 30 December 2026**, all in `findings.md`: option gamma (GEX), order blocks with liquidity, following proven traders, old order books,
-price gaps with the US and Korea.
+price gaps with the US and Korea, Bitcoin moving apart from US shares.
 
 **News:** finished on 27 December 2026 and failed, see `findings.md`. The Kaggle notebook is no longer needed.
 
