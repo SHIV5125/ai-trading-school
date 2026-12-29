@@ -6,7 +6,8 @@ import subprocess
 import sys
 
 PROTECTED = ("backend/app/engine/", "backend/app/traders/", "backend/app/analyst/", "backend/app/live/paper_trader.py", "backend/app/training/evolution.py",
-             "backend/app/training/evolve.py", "backend/app/training/fast.py", "backend/research/toolkit.py", ".github/", ".claude/", "CLAUDE.md")
+             "backend/app/training/evolve.py", "backend/app/training/fast.py", "backend/research/toolkit.py", "backend/research/past_days.py",
+             "backend/research/second_pc.py", "second-pc/", ".github/", ".claude/", "CLAUDE.md")
 git = lambda *command: subprocess.run(["git", *command], capture_output=True, text=True, encoding="utf-8", check=True).stdout
 
 

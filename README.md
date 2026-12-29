@@ -15,7 +15,7 @@ D:\Claude
 │   │   ├── traders\          The AI traders: signals in, decision out
 │   │   ├── training\         Evolves traders on history and runs the exam
 │   │   ├── live\             Runs traders on live prices, 24/7
-│   │   ├── analyst\          AI traders that read news and explain their choices (they decide on GitHub)
+│   │   ├── analyst\          AI traders that read news and explain their choices, and the daily AI contest (both on GitHub)
 │   │   ├── api\              Web API used by the dashboard
 │   │   └── database\         Tables and database connection
 │   ├── research\             One script per idea: does this information predict prices?

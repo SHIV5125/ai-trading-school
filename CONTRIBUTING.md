@@ -39,7 +39,8 @@ Fixes, tests, speed and a clearer dashboard are welcome. Keep each pull request 
 
 Please leave these alone, because changing them ends experiments that are running: `backend/app/engine`, `backend/app/traders`,
 `backend/app/analyst`, `backend/app/live/paper_trader.py`, `backend/app/training/evolution.py`, `evolve.py` and `fast.py`,
-`backend/research/toolkit.py` and `.github`. Open an issue instead. The branches `decisions` and `evolution` are records and are never edited.
+`backend/research/toolkit.py`, `past_days.py` and `second_pc.py`, `second-pc` and `.github`. Open an issue instead. The branches `decisions`, `contest`,
+`past-days` and `evolution` are records and are never edited.
 
 ## What happens to a pull request
 
