@@ -1173,3 +1173,21 @@ About 1,900 to 2,200 companies a day (above 5 dollars, more than 2 million dolla
   months together: 0.030 to 0.067.
 - Company accounts change slowly and may have a smaller spread than these signals. That can be measured only with the accounts themselves, again without the direction.
   If a skill of 0.04 would not be noticed in both windows together, do not build it.
+
+## 2026-12-30: Plan: do company accounts beat the market? 63 years of ready-made groups (written before looking at the data)
+
+**Why:** our own US prices with dead companies cover only 6 years, too short for a small skill. Kenneth French's library (Dartmouth, free) gives the monthly results of
+US companies sorted by their accounts since July 1963, dead companies included. Accounts count only from the end of June of the next year, so nothing is known too early.
+
+**The trader:** one team of seven slow traders, equal money each, put back to equal every July. Each owns one fifth of the market, weighted by company size, renewed once a
+year. The direction comes from published research, none is chosen by us: highest book value to price, highest profit to price, highest cash earnings to price, highest
+operating profit, lowest growth of assets, lowest paper profit (accruals), and companies that bought back their own shares (net issues below zero).
+**Costs:** 0.5% a year for the team, nothing for the market it is compared with.
+
+**Stage 1, July 1963 to December 1994**, all together: ahead of the market by at least 1% a year after costs; t of the monthly lead above 2; better than 95% of 10,000 teams that pick
+a random group in each of the seven tables.
+**Stage 2, the exam, January 1995 to the newest month**, opened once and only after a pass: ahead by at least 1% a year after costs; t above 2; ahead in both halves (to December 2010,
+from 2011); worst drop at most 5 points deeper than the market's; still ahead with double costs.
+**Known weakness:** these patterns are famous, so stage 1 is not blind: researchers found them in those very years. Only the exam counts. The market's own path in the
+exam years was seen in the test with industries, these groups were not. Whatever comes out, no rework of the groups, directions or dates.
+**Pass:** goes to the `skeptic`, then the same trader is built from the SEC files and starts with pretend money.
