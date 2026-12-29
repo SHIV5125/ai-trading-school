@@ -1125,7 +1125,7 @@ companies, and prices that no test of ours has ever used. **Why slow:** costs at
 
 - **Splits:** a fall of more than 20.5% (not 19%) from one trading day to the next. 27 nights near 20% were real crashes, mostly in March 2020, and would have been
   erased while the recovery stayed. No rule for rises: nothing real was found.
-- **Holes:** 167 long holes looked like deaths. Now the share counts as locked, and the holder gets the first price afterwards. Holes of exactly 11 missing days are
+- **Holes:** 167 long holes looked like deaths. Now the share counts as locked, and the holder gets the first price afterwards. Holes that end on the 11th trading day are
   demergers: no profit or loss for that night. Four splits inside holes are corrected by hand: TIDEWATER 1/5, EXCEL 1/3, XPROINDIA 2/3, SSWL 1/2.
 - **New names:** about 100 companies only changed their name. If a new name starts on the next trading day within 10% of the old price and with similar trading, the two
   are joined.
