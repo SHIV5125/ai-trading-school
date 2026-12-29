@@ -1035,3 +1035,23 @@ good result on the old years is expected and proves nothing. **The old years can
   other two our file agrees with the spot price.
 - Do not rescue it on these years with other numbers of coins, other holding times or stop losses.
 - **What stays useful:** daily prices, futures and fees of every coin, dead ones included, and a test that judges an idea on all of them in about 5 minutes.
+
+## 2026-12-30: A factory of traders. Plan, written before building it.
+
+**Why:** until now a person thought up one idea at a time. Here a program builds every combination itself, and the judge is one single record: what the
+hired traders earned in the months AFTER they were hired. However many traders are built, that is one test, so building more does not make luck more likely.
+
+- **Data:** the same coins as "betting on both sides": futures prices, fees, 0.15% per side, more than $2 million a day, at least 20 coins.
+- **The traders:** 36 signals known at the daily close (`backend/research/factory.py`): the 22 of the learner, and distance from the lows, 90-day swings, worst day,
+  fees over 1, 7 and 28 days, futures against spot price, link with Bitcoin, change beyond what Bitcoin explains (7 and 28 days), share of rising days, lopsided moves,
+  and change weighted by trading. Every signal and every pair of signals, each both ways round; held 3, 7 or 21 days; all coins or only those above $20 million a day;
+  best against worst, or best against the average of all coins. About 31,000 traders. None is chosen or removed by hand.
+- **Hiring:** first on 1 July 2021, then every 91 days. Records start on 1 July 2020 and only past days count. The best 30 by Sharpe ratio after costs and fees, skipping
+  any that moves almost like one already hired (correlation above 0.7). Equal risk for each. A newly hired trader pays for its whole first purchase.
+- **Checks first:** the same factory fed with 36 made-up signals must not earn money, and one made-up signal with a real link must be found and hired.
+- **Stage 1, 1 July 2021 to 10 February 2025, all of it or the idea ends here:** after costs and fees 1. a profit in the second half of 2021, in 2022, 2023 and 2024;
+  2. Sharpe ratio at least 1; 3. worst drop at most 25%; 4. above zero with double costs, and above zero without its best month; 5. at most 1% of 500 groups
+  of 30 traders hired at random earn as much.
+- These years were used by many tests before, so they can only stop the idea. **Stage 2, only after stage 1:** the `skeptic`, then one look at the exam period with the same
+  marks, a profit in 2025 and in 2026. Then live with pretend money, where the factory keeps hiring and firing by itself.
+- No second version on these years.
