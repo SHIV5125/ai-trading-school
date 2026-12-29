@@ -1119,3 +1119,17 @@ companies, and prices that no test of ours has ever used. **Why slow:** costs at
 - **Stage 2, the exam, one look, only after stage 1 and the `skeptic`:** 1 July 2023 to 5 August 2026, hiring goes on in the same way. The five marks again, ahead in at
   least 2 of 3 years, and t of the lead over all seven years above 3.
 - The program refuses to calculate anything after 30 June 2023 until stage 1 is met. No second version on these years.
+
+**Changes to this plan on 30 December 2026, 3:30 IST, before any real trader was built.** The prices matched a second source (46,403 company-days of the 50 biggest companies,
+0 different). A helper then checked the data up to 30 June 2023 and found mistakes in the rules above:
+
+- **Splits:** a fall of more than 20.5% (not 19%) from one trading day to the next. 27 nights near 20% were real crashes, mostly in March 2020, and would have been
+  erased while the recovery stayed. No rule for rises: nothing real was found.
+- **Holes:** 167 long holes looked like deaths. Now the share counts as locked, and the holder gets the first price afterwards. Holes of exactly 11 missing days are
+  demergers: no profit or loss for that night. Four splits inside holes are corrected by hand: TIDEWATER 1/5, EXCEL 1/3, XPROINDIA 2/3, SSWL 1/2.
+- **New names:** about 100 companies only changed their name. If a new name starts on the next trading day within 10% of the old price and with similar trading, the two
+  are joined.
+- **Funds:** a better name pattern; the old one missed 9 funds and removed 2 companies.
+- **Two more marks in both stages:** still ahead 6. when every company that disappears loses half of its last price, because some ended worthless, and 7. when
+  everything is traded at the close instead of the open, because opening prices can be extreme.
+- **The check:** the hidden real link has to fit slow traders. The first one looked only 7 days ahead and was not found. It now looks 63 days ahead.
