@@ -22,6 +22,7 @@ from research import past_days
 ROOT = Path(__file__).parents[2]
 MODEL, PORT = "gpt-oss:20b", 11500
 ADDRESS = f"http://127.0.0.1:{PORT}"
+PATIENCE = 300  # seconds. On the laptop the search for the graphics card alone takes 2 minutes
 HOME = ROOT / "data" / "second-pc"  # what is running, and the logs
 ANSWERS = ROOT / "data" / "past-days"
 HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
@@ -61,6 +62,19 @@ def end(pid: int) -> None:
     subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True, creationflags=HIDDEN)
 
 
+def models_there(server: subprocess.Popen) -> list[str]:
+    """Waits until the AI program answers, and returns the AIs on this PC."""
+    until = time.monotonic() + PATIENCE
+    while time.monotonic() < until:
+        if server.poll() is not None:
+            raise SystemExit(f"The AI program ended at once. See {HOME / 'ai.log'}")
+        try:
+            return [m["name"] for m in httpx.get(f"{ADDRESS}/api/tags", timeout=5).raise_for_status().json()["models"]]
+        except httpx.HTTPError:
+            time.sleep(1)
+    raise SystemExit(f"The AI program did not answer within {PATIENCE // 60} minutes. See {HOME / 'ai.log'}")
+
+
 def start(model: str) -> None:
     if (ROOT / "backend" / ".env").exists():
         raise SystemExit("This is the PC that trades. Start this on the other PC.")
@@ -72,16 +86,8 @@ def start(model: str) -> None:
     HOME.mkdir(parents=True, exist_ok=True)
     server = launch("ai", [find_ollama(), "serve"], OLLAMA_HOST=f"127.0.0.1:{PORT}")
     try:
-        for _ in range(60):
-            try:
-                have = [m["name"] for m in httpx.get(f"{ADDRESS}/api/tags", timeout=2).raise_for_status().json()["models"]]
-                break
-            except httpx.HTTPError:
-                if server.poll() is not None:
-                    raise SystemExit(f"The AI program ended at once. See {HOME / 'ai.log'}") from None
-                time.sleep(0.5)
-        else:
-            raise SystemExit("The AI program did not answer within 30 seconds.")
+        print("The AI program is starting. It looks for the graphics card first, which can take 2 minutes.", flush=True)
+        have = models_there(server)
         if model not in have:
             raise SystemExit(f"{model} is not on this PC yet. Get it with: ollama pull {model}")
         git(ANSWERS, "pull", "-q", "--rebase", "origin", "past-days")
