@@ -1142,3 +1142,20 @@ companies, and prices that no test of ours has ever used. **Why slow:** costs at
   15 to 24 rupees are due for every company sold (https://zerodha.com/charges/). So 0.25% fits orders from about 25,000 rupees, not small ones.
 - **Crypto coins:** 30%, losses may not be subtracted, not even between coins (section 194). **Crypto futures:** no official statement found, only opinions.
 - **Programs that trade shares:** up to 10 orders per second without registration, but with a fixed internet address registered at the broker, and a daily sign-in at some.
+
+### Result of the share factory, stage 1, 30 December 2026, 3:28 IST: FAIL. The exam (July 2023 to August 2026) stays sealed.
+
+Checks before: made-up signals ended 12% behind the average; a hidden skill of 0.10 was found (90% of the hired used it, 23% ahead), one of 0.05 was not (8% behind). So this
+rules out strong skill, not a small one. A helper checked the data, 97 changed names were joined.
+
+| 1 July 2019 to June 2023, after costs | Result | Worst drop |
+|---|---|---|
+| Hired teams | +105.0% | 39% |
+| Average of all companies, without costs | +119.1% | 43% |
+| Teams hired at random, middle of 500 | +57.2% | |
+
+- Behind the average by 6.4%; years -1.4%, -6.1%, +3.5%, -2.3%; Sharpe ratio of the lead -0.30; with double costs -20.4%; at the close -9.5%.
+- It doubled the money only because the whole market more than doubled. 12% of the 11,532 traders beat the average.
+- **Same picture as with crypto:** hiring on the record is far better than chance (0 of 500 random teams did as well), but old prices alone do not hold enough to pay for the
+  trading. That is now 3 markets (2 coins, all coins, shares) and about 42,000 traders. **Stop looking for skill in prices and volume alone.** The next idea must bring
+  information that is not in the price history, for example the published accounts of companies.

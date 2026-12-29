@@ -51,10 +51,10 @@ ideas on all coins, not on two, and compare the money with a rule without skill.
 **The factory of traders** (`backend/research/factory.py`): builds 31,104 traders, hires the best on their record and fires the rest, all in 42 seconds. FAILED its
 first stage: +6.2% in 3.6 years, because costs eat the profit. The search is no longer the slow part. What is missing is better information, cheaper trading, or
 a market where losses can be subtracted from tax (see "Tax can decide more than the strategy" in `findings.md`; tell the user before any real money).
-**Next idea to prepare:** the same factory on shares, slow trades. First check if free daily prices of single companies exist, bankrupt ones included, and what
-trading and tax cost there. Then plan, pass marks, test.
-First look, 30 December 2026: India's exchange (NSE) does not answer programs for its old daily files (3 tries, no answer; do not trick it). Look for a free
-source that is meant for programs. Buying shares there costs 0.1% transaction tax per side for holding; the rules for subtracting losses still need a source.
+**The factory on Indian shares** (`backend/research/shares_factory.py`, 3,389 companies, dead ones included): FAILED too, +105% against +119% for the average company.
+Its exam from July 2023 on is sealed. Lesson from 42,000 traders in three markets: prices and volume alone are not enough. Tax: losses count for shares, not for coins.
+**Next idea to prepare:** information that is not in the prices, with slow trades: the published accounts of US companies (SEC EDGAR, free, made for programs, dead
+companies included) together with US share prices (`data/shares_us`, prepared on 30 December). Check when each number became public, then plan, pass marks, test.
 
 **What each result means** (written before any score):
 - An AI passes: at once the trading test with costs (`python -m research.pick_trading FOLDER NAME day|week`, rules in `findings.md`). If gpt-oss passes, also
