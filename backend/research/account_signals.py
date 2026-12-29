@@ -83,8 +83,9 @@ def prices(file, wanted: set[str]) -> dict:
     move = (close * split + paid) / before(close, 1)
     move[(move > 3) | (move < 0.02)] = np.nan  # the same name taken over by another company
     move = np.log(move)
-    usable = np.isfinite(window(move, 63, np.sum)) & (np.nan_to_num(window(close * volume, 63, np.mean)) > 2e6) & (np.nan_to_num(close) > 5)
-    return {"names": names, "days": days, "close": close, "splits": np.cumprod(split, axis=1), "sum": np.where(np.isfinite(move), move, 0).cumsum(axis=1), "usable": usable,
+    money = np.nan_to_num(window(close * volume, 63, np.mean))
+    usable = np.isfinite(window(move, 63, np.sum)) & (money > 2e6) & (np.nan_to_num(close) > 5)
+    return {"money": money, "names": names, "days": days, "close": close, "splits": np.cumprod(split, axis=1), "sum": np.where(np.isfinite(move), move, 0).cumsum(axis=1), "usable": usable,
             "first": int(np.searchsorted(days, first))}
 
 
