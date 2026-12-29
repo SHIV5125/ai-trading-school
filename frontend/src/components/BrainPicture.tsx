@@ -18,12 +18,12 @@ const score = (vote: number) => `${vote > 0 ? '+' : ''}${Math.round(vote * 100)}
 
 /** The evolving brain itself: what goes in, how each part votes, what comes out. Every line is a real connection. */
 export function BrainPicture() {
-  const { data } = useLive<Brain | null>('brain', 60)
+  const { data, loading } = useLive<Brain | null>('brain', 60)
   const [chosen, setChosen] = useState('BTCUSDT')
   const symbols = Object.keys(data?.coins ?? {})
   const symbol = symbols.includes(chosen) ? chosen : symbols[0]
   const now = symbol && data?.coins[symbol]
-  if (!data || !now) return <section className="card"><p className="dim">The brain cannot be loaded right now.</p></section>
+  if (!data || !now) return <section className="card"><p className="dim">{loading ? 'Loading the brain…' : 'The brain cannot be loaded right now.'}</p></section>
 
   const inputY = (k: number) => 30 + (k * (HEIGHT - 60)) / (INPUTS.length - 1)
   const group = HEIGHT / now.members.length

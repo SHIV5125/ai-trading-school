@@ -62,9 +62,10 @@ export interface Practice {
   finished: { at: string; style: string; seed: number; practice: number; unseen: number }[]
 }
 
-/** Loads a path now and again every few seconds. Keeps the last good data when a request fails. */
-export function useLive<T>(path: string, seconds: number): { data: T | null; error: string | null } {
-  const [state, setState] = useState<{ data: T | null; error: string | null }>({ data: null, error: null })
+/** Loads a path now and again every few seconds. Keeps the last good data when a request fails.
+    `loading` is true only until the first answer, so an empty answer is not mistaken for waiting. */
+export function useLive<T>(path: string, seconds: number): { data: T | null; error: string | null; loading: boolean } {
+  const [state, setState] = useState<{ data: T | null; error: string | null; loading: boolean }>({ data: null, error: null, loading: true })
   useEffect(() => {
     let stopped = false
     let timer = 0
@@ -73,9 +74,9 @@ export function useLive<T>(path: string, seconds: number): { data: T | null; err
         const reply = await fetch(`/api/${path}`)
         if (!reply.ok) throw new Error(`The server answered ${reply.status}`)
         const data = (await reply.json()) as T
-        if (!stopped) setState({ data, error: null })
+        if (!stopped) setState({ data, error: null, loading: false })
       } catch (problem) {
-        if (!stopped) setState((old) => ({ ...old, error: problem instanceof Error ? problem.message : String(problem) }))
+        if (!stopped) setState((old) => ({ ...old, loading: false, error: problem instanceof Error ? problem.message : String(problem) }))
       }
       if (!stopped) timer = window.setTimeout(load, seconds * 1000)
     }
