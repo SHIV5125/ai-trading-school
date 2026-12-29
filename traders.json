@@ -16,5 +16,15 @@
    "reads_news": false
   },
   "first_candle": "2026-12-26T16:00:00+00:00"
+ },
+ {
+  "id": 7,
+  "name": "AI that learns",
+  "analyst": {
+   "model": "qwen3.5:4b",
+   "learns": true,
+   "reads_news": false
+  },
+  "first_candle": "2026-12-26T16:00:00+00:00"
  }
 ]
