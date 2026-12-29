@@ -43,10 +43,9 @@ above 4, because guessers with favourite coins pass a mark of 3 too often. Do no
 
 **Tonight (30 December) four tests of price-only traders failed**, see `tested.md`. The factory now builds and judges thousands of traders in a minute, so searching is not
 the slow part any more. What is missing is information that is not in the prices.
-**Next idea to prepare:** published company accounts with slow trades (SEC, `backend/research/sec_files.py`). The SEC accepts a plain program name, so the
-user's email address is not needed and must not be sent. US prices with dead companies:
-April 2014 to March 2018 and from October 2024 (`data/shares_us`). First step when the files are there: measure the spread of the accounts' signals without their
-direction. If a skill of 0.04 would not be noticed, drop the idea ("Are the free US prices long enough" in `findings.md`).
+**Company accounts failed their exam** (30 December, 63 years of ready-made US groups): ahead until 2010, nothing since. So the SEC files are dropped too.
+**Running now: the factory hires from 212 published signals** (plan with that heading in `findings.md`; `backend/research/published_factory.py`, data made on GitHub by
+`published_prepare.py`, saved as `data/published/fifths.npz`). Order: check with made-up results, a second pair of eyes, stage 1 once, the exam only after a pass.
 **Before any real money, tell the user:** crypto coins are taxed at 30% in India without subtracting losses, for shares losses count (`findings.md`, "Tax and costs in India").
 
 **What each result means** (written before any score):

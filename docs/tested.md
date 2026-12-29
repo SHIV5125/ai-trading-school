@@ -24,12 +24,14 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | The same, betting on both sides | 363 futures | fail: +44% in 4 years, 2023 lost, Sharpe 0.56 |
 | Factory of 31,104 traders | 363 futures | fail: +6% in 3.6 years |
 | Factory of 11,532 slow traders | 3,389 Indian companies | fail: +105%, average company +119% |
+| Company accounts, 7 famous patterns | US groups, 1963-2026 | exam failed: +1.3% a year since 1995 (t 1.6, needed 2), nothing since 2011 |
 
 **Still sealed exams:** all coins and futures from 11 February 2025; Indian shares from July 2023.
 
 **Lessons**
 - Prices and volume alone do not pay for the trading, in three markets and with about 42,000 traders. New ideas need other information.
 - Test on hundreds of coins or companies, dead ones included, never on two. Every year has to count. Compare the money with a rule without skill.
+- Famous patterns stopped working for big companies around 2010. Look at the years after 2010 separately.
 - Check first with made-up signals: without a link it must fail, with one it must be found. Let blind guessers have favourites.
 - A second pair of eyes on the data BEFORE the run found six mistakes in one evening. Always do it.
 
