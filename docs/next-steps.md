@@ -45,7 +45,8 @@ above 4, because guessers with favourite coins pass a mark of 3 too often. Do no
 the slow part any more. What is missing is information that is not in the prices.
 **Company accounts failed their exam** (30 December, 63 years of ready-made US groups): ahead until 2010, nothing since. So the SEC files are dropped too.
 **The factory with 212 published signals failed stage 1 too** (30 December): hiring by past results adds nothing. Its exam from 2008 is sealed.
-**Company bosses buying their own shares failed stage 1** (30 December). Running now: **the calm trader** (plan with that name at the end of `findings.md`, `backend/research/calm.py`).
+**Company bosses buying their own shares failed stage 1** (30 December). **The calm trader** (shares, bonds, gold) failed too: tiny losses,
+but half the profit of shares. **Nothing is running on this PC now.** Ideas left are in `docs/data.md` ("Not tried yet").
 **Before any real money, tell the user:** crypto coins are taxed at 30% in India without subtracting losses, for shares losses count (`findings.md`, "Tax and costs in India").
 
 **What each result means** (written before any score):

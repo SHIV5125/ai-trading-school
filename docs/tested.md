@@ -27,17 +27,18 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | Company accounts, 7 famous patterns | US groups, 1963-2026 | exam failed: +1.3% a year since 1995 (t 1.6, needed 2), nothing since 2011 |
 | Factory hires from 212 published signals | US groups, 1990-2007 | fail: +2.6% a year, but 17% of blind teams did as well |
 | Company bosses buying their own shares | US companies, 2014-2017 | fail: +6.9% a year, average company +8.2% |
-| Calm trader: shares, bonds and gold together | US, 1975-2026 | running: rules written on 30 December 2026 |
+| Calm trader: shares, bonds and gold together | US, 1975-1999 | fail: worst loss 7% instead of 30%, but +10% a year against +17% for shares |
 | Three AIs on 289 past days they cannot know | 160 coins | running: result expected on 30 December 2026 |
 | Daily contest of five ways to use an AI | 160 coins | running: judged after 30 and 90 days |
 | Evolving brain, a new grade every month | 2 and 20 coins | running: can pass in June 2027 at the earliest |
 
-**Still sealed exams:** all coins and futures from 11 February 2025; Indian shares from July 2023; the 212 published signals from 2008; bosses' purchases from October 2024.
+**Still sealed exams:** all coins and futures from 11 February 2025; Indian shares from July 2023; the 212 published signals from 2008; bosses' purchases from October 2024; the calm trader from 2000.
 
 **Lessons**
 - Prices and volume alone do not pay for the trading, in three markets and with about 42,000 traders. New ideas need other information.
 - Test on hundreds of coins or companies, dead ones included, never on two. Every year has to count. Compare the money with a rule without skill.
 - Hiring traders by their past results added nothing in three factories (coins, Indian shares, published signals).
+- Leaving what falls (below its 10-month average) really cut losses, but cost profit. It protects, it does not earn.
 - Let a second pair of eyes check prices too: splits missing after November 2017 would have made false crashes of up to 67%.
 - Famous patterns stopped working for big companies around 2010. Look at the years after 2010 separately.
 - Check first with made-up signals: without a link it must fail, with one it must be found. Let blind guessers have favourites.

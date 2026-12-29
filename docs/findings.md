@@ -1302,3 +1302,16 @@ here before the run: stage 1 is very hard, because cash paid about 7% a year: ma
 spreading**. A pass by A would show that spreading works, not that weights by calmness do; always a third in each is printed beside it. "Smaller drop than A" is weak, only
 "not luck" tests leaving. Mixes of only shares and cash never pass. The marks stay as they are, because the history is known.
 **A pass** goes to the `skeptic`. Then it becomes the yardstick on the dashboard that every AI trader has to beat, with pretend money.
+
+### Result of the calm trader, 30 December 2026: stage 1 FAIL for both. The exam (from 2000) stays sealed.
+
+| January 1975 to December 1999, after costs | A year | Worst drop | Sharpe |
+|---|---|---|---|
+| Shares alone | +17.5% | 30% | 0.70 |
+| A, spread | +9.2% | 12% | 0.31 |
+| B, spread and leave what falls | +10.2% | **7%** | 0.52 |
+| Always a third in each (for comparison) | +9.8% | 21% | 0.33 |
+| Cash | +6.9% | | |
+
+- Much smaller losses, but far too little profit: in those years cash paid 7% and shares were unusually good. As written before the run, this says little against spreading.
+- **Worth remembering:** leaving what falls was not luck here (2.5% of 2,000 random leavers as good, allowed 5%). It is the only part of tonight's tests that held, and it is protection, not profit.
