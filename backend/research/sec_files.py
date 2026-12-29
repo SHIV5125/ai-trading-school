@@ -18,6 +18,15 @@ def quarters(first: str, last: str) -> list[str]:
     return [f"{n // 4}q{n % 4 + 1}" for n in range(number(first), number(last) + 1)]
 
 
+def ask(client: httpx.Client, url: str) -> httpx.Response:
+    """A broken connection gets one more try after a minute. A refusal is an answer and is never asked again."""
+    try:
+        return client.get(url)
+    except httpx.TransportError:
+        time.sleep(60)
+        return client.get(url)
+
+
 def main(first: str, last: str) -> None:
     FOLDER.mkdir(exist_ok=True)
     with httpx.Client(timeout=120, headers={"User-Agent": "python-research-client/1.0"}) as client:
@@ -25,13 +34,13 @@ def main(first: str, last: str) -> None:
             file = FOLDER / f"{quarter}.zip"
             if file.exists():
                 continue
-            answer = client.get(URL.format(quarter))
+            answer = ask(client, URL.format(quarter))
             if answer.status_code != 200 or answer.content[:2] != b"PK":
                 raise SystemExit(f"{quarter}: the SEC answered {answer.status_code}")
             file.with_suffix(".part").write_bytes(answer.content)
             file.with_suffix(".part").rename(file)
             print(quarter, f"{len(answer.content) / 1e6:.0f} MB", flush=True)
-            time.sleep(1)
+            time.sleep(5)
 
 
 if __name__ == "__main__":
