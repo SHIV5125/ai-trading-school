@@ -1,0 +1,9 @@
+columns ['signalname', 'port', 'date', 'ret', 'signallag', 'Nlong', 'Nshort']
+the fifth called good is the one that is bought: 100.00% of 117,996 months agree
+172 signals, 196307 to 202512, trading measured for 100% of the months, no company data for []
+bought anew a month, middle signal: 6%, least 2%, most 94%
+1990 could be hired: 10
+2000 could be hired: 35
+2008 could be hired: 105
+2016 could be hired: 168
+2025 could be hired: 164
