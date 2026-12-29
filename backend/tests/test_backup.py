@@ -24,6 +24,7 @@ def second_database(empty_database):
     admin.dispose()
 
 
+@pytest.mark.skipif(not backup.TOOLS.exists(), reason="needs the PostgreSQL programs of the PC that makes the backups")
 def test_backup_can_be_restored(empty_database, second_database, tmp_path):
     from datetime import datetime, timezone
 

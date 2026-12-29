@@ -48,7 +48,10 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install -q -r requirements.txt
-      - run: python -m pytest -q
+      - name: Run the tests
+        shell: bash
+        run: |
+          python -m pytest -q -rfE | tee /tmp/tests.txt || { grep -E "^(FAILED|ERROR)" /tmp/tests.txt | sed 's/^/::error::/'; exit 1; }
 
   dashboard:
     runs-on: ubuntu-latest
