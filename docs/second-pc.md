@@ -30,8 +30,7 @@ Never touch other programs or files on this PC, never add anything to Windows st
 3. Get the project: `git clone https://github.com/SHIV5125/ai-trading-school`, best in the owner's own folder.
 4. In `backend`: `py -3.13 -m venv .venv`, then `.venv\Scripts\python.exe -m pip install -r requirements.txt`.
 5. Get the AI: `ollama serve` in the background, `ollama pull gpt-oss:20b`, then stop `ollama serve`.
-6. Get the answers folder: `git clone --single-branch --branch past-days https://SHIV5125@github.com/SHIV5125/ai-trading-school.git data/past-days`,
-   and in it set `user.name SHIV5125` and `user.email SHIV5125@users.noreply.github.com`.
+6. In `backend`: `.venv\Scripts\python.exe -m research.second_pc get` fetches the questions into `data/past-days`. Set `DB_PASSWORD=none` for this command.
 7. `git -C data/past-days push --dry-run origin HEAD:past-days`. GitHub opens a sign-in page: the owner signs in themselves.
 8. Run `second-pc\start.cmd`, wait for the first answered day, run `second-pc\stop.cmd`, and check that the graphics card is free. Then ask whether to start.
 9. Write a note into your memory on that PC: "start", "stop" and "ai trading school" mean this page.

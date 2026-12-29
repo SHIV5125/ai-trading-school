@@ -1,6 +1,6 @@
 """Starts and stops the big AI on a second PC, one with a strong graphics card that somebody also works on.
 
-Run from backend: python -m research.second_pc start | stop | status
+Run from backend: python -m research.second_pc start | stop | status | get     (get: only fetch the questions and answers)
 
 It only asks an AI about past days (past_days.py) and uploads the answers. It never trades. "stop" ends everything it started and frees the graphics
 card; an AI program that was already on the PC is left alone, because this one uses its own copy on another port. Nothing starts by itself.
@@ -25,6 +25,7 @@ ADDRESS = f"http://127.0.0.1:{PORT}"
 PATIENCE = 300  # seconds. On the laptop the search for the graphics card alone takes 2 minutes
 HOME = ROOT / "data" / "second-pc"  # what is running, and the logs
 ANSWERS = ROOT / "data" / "past-days"
+BRANCH = "https://SHIV5125@github.com/SHIV5125/ai-trading-school.git"
 HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
 
 
@@ -62,6 +63,16 @@ def end(pid: int) -> None:
     subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], capture_output=True, creationflags=HIDDEN)
 
 
+def get_answers() -> None:
+    """The newest questions and answers. Without the setting for line ends, Git on Windows changes every file and then refuses to update them."""
+    if not (ANSWERS / ".git").exists():
+        ANSWERS.parent.mkdir(exist_ok=True)
+        git(ROOT, "clone", "-q", "--config", "core.autocrlf=false", "--single-branch", "--branch", "past-days", BRANCH, str(ANSWERS))
+        git(ANSWERS, "config", "user.name", "SHIV5125")
+        git(ANSWERS, "config", "user.email", "SHIV5125@users.noreply.github.com")
+    git(ANSWERS, "pull", "-q", "--rebase", "origin", "past-days")
+
+
 def models_there(server: subprocess.Popen) -> list[str]:
     """Waits until the AI program answers, and returns the AIs on this PC."""
     until = time.monotonic() + PATIENCE
@@ -80,9 +91,8 @@ def start(model: str) -> None:
         raise SystemExit("This is the PC that trades. Start this on the other PC.")
     if "asking" in running():
         return status()
-    if not (ANSWERS / ".git").exists():
-        raise SystemExit("This PC is not set up yet. See docs/second-pc.md")
     stop(quiet=True)
+    get_answers()
     HOME.mkdir(parents=True, exist_ok=True)
     server = launch("ai", [find_ollama(), "serve"], OLLAMA_HOST=f"127.0.0.1:{PORT}")
     try:
@@ -90,7 +100,6 @@ def start(model: str) -> None:
         have = models_there(server)
         if model not in have:
             raise SystemExit(f"{model} is not on this PC yet. Get it with: ollama pull {model}")
-        git(ANSWERS, "pull", "-q", "--rebase", "origin", "past-days")
         (HOME / "asking.log").unlink(missing_ok=True)
         launch("asking", [sys.executable, "-u", "-m", "research.past_days", "ask", model, str(ANSWERS), "--address", ADDRESS])
     except BaseException:
@@ -126,6 +135,6 @@ def status() -> None:
 
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "status"
-    if what not in ("start", "stop", "status"):
+    if what not in ("start", "stop", "status", "get"):
         raise SystemExit(__doc__)
-    {"start": lambda: start(sys.argv[2] if len(sys.argv) > 2 else MODEL), "stop": stop, "status": status}[what]()
+    {"start": lambda: start(sys.argv[2] if len(sys.argv) > 2 else MODEL), "stop": stop, "status": status, "get": get_answers}[what]()

@@ -48,3 +48,21 @@ def test_it_refuses_to_start_on_the_pc_that_trades(home, monkeypatch, tmp_path):
     monkeypatch.setattr(second_pc, "ROOT", tmp_path)
     with pytest.raises(SystemExit, match="PC that trades"):
         second_pc.start("m")
+
+
+def test_the_answers_folder_stays_clean_whatever_git_is_set_to(home, monkeypatch, tmp_path):
+    run = lambda *command, cwd=tmp_path: subprocess.run(["git", *command], cwd=cwd, check=True, capture_output=True, text=True).stdout
+    source = tmp_path / "source"
+    run("init", "-q", "-b", "past-days", str(source))
+    run("config", "core.autocrlf", "false", cwd=source)
+    (source / "questions.jsonl").write_bytes(b"1\n2\n")
+    run("add", ".", cwd=source)
+    run("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", "x", cwd=source)
+    (tmp_path / "gitconfig").write_text("[core]\n\tautocrlf = true\n")  # the usual setting on Windows
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(tmp_path / "gitconfig"))
+    monkeypatch.setattr(second_pc, "ROOT", tmp_path)
+    monkeypatch.setattr(second_pc, "BRANCH", str(source))
+    monkeypatch.setattr(second_pc, "ANSWERS", tmp_path / "data" / "past-days")
+    second_pc.get_answers()
+    second_pc.get_answers()  # the second time it updates
+    assert (second_pc.ANSWERS / "questions.jsonl").read_bytes() == b"1\n2\n" and run("status", "--porcelain", cwd=second_pc.ANSWERS) == ""
