@@ -43,8 +43,10 @@ above 4, because guessers with favourite coins pass a mark of 3 too often. Do no
 
 **One learner on every coin** (`backend/research/big_learner.py`, details at the end of `findings.md`): met its marks on 2021 to 2025, NOT passed. It really
 tells better coins from worse ones (skill +0.13), mostly by preferring calm coins, but only buying lost to Bitcoin in 2022, 2023 and 2024. The `skeptic`
-REJECTED it as a money-maker and could not break the ranking skill. Buy-only is closed, its exam was never opened. Next: a new plan that also bets against the
-bad coins, with real futures prices and fees.
+REJECTED it as a money-maker and could not break the ranking skill. Betting on both sides (`both_sides.py`) then FAILED its first stage too: +44% in four
+years, but 2023 lost and the Sharpe ratio was 0.56 instead of 1. Both are closed, the exam period was never opened, and neither may be retried on 2021 to 2025.
+What stays: every coin's prices, futures and fees (`python -m research.all_coins`, then `all_futures`), which judge a new idea in about 5 minutes. Test new
+ideas on all coins, not on two, and compare the money with a rule without skill.
 
 **What each result means** (written before any score):
 - An AI passes: at once the trading test with costs (`python -m research.pick_trading FOLDER NAME day|week`, rules in `findings.md`). If gpt-oss passes, also

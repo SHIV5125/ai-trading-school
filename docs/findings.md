@@ -1017,3 +1017,21 @@ good result on the old years is expected and proves nothing. **The old years can
   because a rejected basket has already seen the exam with those 86.
 - Also reported, not judged: the simple rule "calm coins against wild coins" traded in the same way, and a rule without skill (most movement per dollar).
 - A pass goes to the `skeptic`, then live with pretend money. No second version on any of these years.
+
+**Result of stage 1, 30 December 2026: FAIL. The idea ends here and the exam period stays closed.** 1,491 days, 62 to 271 coins a day, real futures prices and fees.
+
+| After costs and fees | Whole | 2021 | 2022 | 2023 | 2024 | Sharpe | Worst drop |
+|---|---|---|---|---|---|---|---|
+| The learner | +44% | +12% | +22% | -4% | +9% | 0.56 | 23% |
+| Calm coins against wild coins | -24% | -28% | +4% | -14% | +8% | -0.15 | 53% |
+| Most movement per dollar, no skill | +68% | +57% | +22% | +2% | -5% | 0.73 | 31% |
+
+- Missed: a profit in every year (2023 lost 4%) and a Sharpe ratio of 1. Met: worst drop, double costs (+2%), without its best month (+26%), and luck (0.6%
+  of 500 blind learners did as well; the middle one lost 36%).
+- The skill at ranking is still there (+0.118, t +12.7). It just is not worth enough: costs took about half of the profit (about +100% without them).
+- **Why good ranking earns so little (reasoning, not tested):** a rank counts a coin that falls 5% and one that falls 50% almost the same, and a bet against a
+  coin that suddenly doubles loses more than many small correct bets earn. The calm-coins rule shows it: skill +0.098 and still a loss.
+- Checked: futures and spot prices agree (64 of 275,815 coin-days differ by more than 5%); 28 of 30 random days match the exchange's live history, and in the
+  other two our file agrees with the spot price.
+- Do not rescue it on these years with other numbers of coins, other holding times or stop losses.
+- **What stays useful:** daily prices, futures and fees of every coin, dead ones included, and a test that judges an idea on all of them in about 5 minutes.
