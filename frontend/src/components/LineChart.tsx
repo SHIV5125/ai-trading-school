@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { moment, usd } from '../format'
 
 export interface Line { name: string; color: string; points: [number, number][] }
@@ -10,9 +10,12 @@ export function LineChart({ lines }: { lines: Line[] }) {
   const box = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(800)
   const [hover, setHover] = useState<number | null>(null)
-  useEffect(() => {
-    const watcher = new ResizeObserver(([entry]) => entry && setWidth(Math.max(260, entry.contentRect.width)))
-    if (box.current) watcher.observe(box.current)
+  useLayoutEffect(() => {
+    if (!box.current) return
+    const fit = (space: number) => setWidth(Math.max(260, space))
+    fit(box.current.clientWidth) // before the first picture, so a phone never sees a chart wider than its screen
+    const watcher = new ResizeObserver(([entry]) => entry && fit(entry.contentRect.width))
+    watcher.observe(box.current)
     return () => watcher.disconnect()
   }, [])
 

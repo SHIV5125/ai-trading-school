@@ -20,7 +20,8 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 
 **No test is open.** The next date is 1-2 January 2027: the evolving brain's monthly run and first grade.
 
-**Failed on 29 December 2026**, all in `findings.md`: option gamma (GEX), order blocks with liquidity, following proven traders, old order books.
+**Failed on 29 and 30 December 2026**, all in `findings.md`: option gamma (GEX), order blocks with liquidity, following proven traders, old order books,
+price gaps with the US and Korea.
 
 **News:** finished on 27 December 2026 and failed, see `findings.md`. The Kaggle notebook is no longer needed.
 

@@ -27,6 +27,7 @@ from app.market_data.binance import BASE_URL, INTERVALS
 
 DASHBOARD = Path(__file__).parents[3] / "frontend" / "dist"
 PRICE_SECONDS = 5
+GRACE = timedelta(minutes=5)
 
 app = FastAPI(title="AI Trading School")
 # Refuses requests that reach this PC under another name (DNS rebinding).
@@ -59,17 +60,42 @@ def _holding(db, first_candle: datetime) -> dict[str, float] | None:
     return {symbol: each / float(price) for symbol, price in opens.items()}
 
 
+def _due(now: datetime) -> datetime:
+    """The newest candle that must be stored by now. A candle that has just closed gets a moment to be processed."""
+    forming = forming_candle(now)
+    return forming - INTERVALS[settings.interval] * (2 if now - forming < GRACE else 1)
+
+
+def _breaks(db, now: datetime) -> dict[int, datetime]:
+    """When each trader stopped by the drop limit may decide again.
+
+    The limit orders the sale of every coin, held or not, which nothing else does. The sale itself follows one candle later.
+    """
+    size, pause = INTERVALS[settings.interval], Rules().pause_candles
+    since = now - size * (pause + 2)
+    ends = [(row.trader_id, row.candle + size * (pause + 2)) for row in db.scalars(select(LiveCandle).where(LiveCandle.candle >= since, LiveCandle.orders != {}))
+            if any(order < 0 and symbol not in row.positions for symbol, order in row.orders.items())]
+    ends += [(trader_id, candle + size * (pause + 1)) for trader_id, candle in
+             db.execute(select(LiveFill.trader_id, LiveFill.candle).where(LiveFill.candle >= since, LiveFill.reason == "drop_limit"))]
+    result: dict[int, datetime] = {}
+    for trader_id, end in ends:
+        if end > now:
+            result[trader_id] = max(end, result.get(trader_id, end))
+    return result
+
+
 @app.get("/api/overview")
 def overview() -> dict:
     """Every live trader as of its last finished candle, plus whether the worker is keeping up."""
     now = datetime.now(timezone.utc)
-    forming, size = forming_candle(now), INTERVALS[settings.interval]
+    forming, size, due = forming_candle(now), INTERVALS[settings.interval], _due(now)
     traders = []
     with Session() as db:
+        decided = dict(db.execute(select(LiveDecision.trader_id, func.max(LiveDecision.candle)).group_by(LiveDecision.trader_id)).all())
+        breaks = _breaks(db, now)
         sales = dict(db.execute(select(LiveFill.trader_id, func.count()).where(LiveFill.quantity < 0).group_by(LiveFill.trader_id)).all())
         for trader in db.scalars(select(LiveTrader).order_by(LiveTrader.id)):
             last = db.scalar(select(LiveCandle).filter_by(trader_id=trader.id).order_by(LiveCandle.candle.desc()).limit(1))
-            due = trader.first_candle < forming
             members = db.get(Brain, trader.brain_id).members if trader.brain_id else []
             traders.append({
                 "id": trader.id, "name": trader.name, "brain_id": trader.brain_id, "analyst": trader.analyst,
@@ -78,7 +104,8 @@ def overview() -> dict:
                 "equity": last.equity if last else Rules().start_cash, "cash": last.cash if last else Rules().start_cash,
                 "positions": last.positions if last else {}, "orders": last.orders if last else {},
                 "trades": sales.get(trader.id, 0), "holding": _holding(db, trader.first_candle),
-                "up_to_date": not due or (last is not None and last.candle >= forming - size),
+                "last_decision": decided.get(trader.id), "break_until": breaks.get(trader.id),
+                "up_to_date": trader.first_candle > due or (last is not None and last.candle >= due),
             })
     return {"traders": traders, "next_decision": forming + size, "start_cash": Rules().start_cash, "cost": Rules().cost}
 
@@ -142,9 +169,7 @@ def practice() -> dict | None:
 def health() -> list[dict]:
     """Is every part doing its job? Each check says what is wrong in plain words."""
     now = datetime.now(timezone.utc)
-    forming, size = forming_candle(now), INTERVALS[settings.interval]
-    grace = now - forming < timedelta(minutes=5)  # a new candle needs a moment to be processed
-    due = forming - size * (2 if grace else 1)
+    size, due = INTERVALS[settings.interval], _due(now)
     with Session() as db:
         # One coin at a time, so the index answers at once instead of a scan over every candle.
         newest = [db.scalar(select(Candle.open_time).filter_by(symbol=s, interval=settings.interval).order_by(Candle.open_time.desc()).limit(1))
@@ -161,7 +186,7 @@ def health() -> list[dict]:
         ("Backups", saved is not None and now - saved < timedelta(days=2), saved, "no backup in the last two days."),
     ]
     if analysts:
-        checks.append(("AI traders", not missing, decided and decided + size, f"{' and '.join(missing)} missed the last decision."))
+        checks.append(("AI traders", not missing, decided and decided + size, f"{' and '.join([', '.join(missing[:-1])] * (len(missing) > 1) + missing[-1:])} missed the last decision."))
     return [{"name": name, "ok": ok, "last": last, "problem": "" if ok else problem} for name, ok, last, problem in checks]
 
 

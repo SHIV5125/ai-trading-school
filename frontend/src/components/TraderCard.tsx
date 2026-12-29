@@ -7,14 +7,15 @@ const FOUR_HOURS = 4 * 3600_000
 /** What the trader is doing, in plain words. */
 function doing(trader: Trader, prices: Prices | null): string {
   if (!trader.last_candle) return `Makes its first choice at ${clock(Date.parse(trader.first_candle) + FOUR_HOURS)}`
+  // An order is filled the moment the round is over, but the row that says so is only written one round later.
   const lines = Object.entries(trader.positions).map(([symbol, position]) => {
-    if ((trader.orders[symbol] ?? 0) < 0) return `Selling its ${coin(symbol)}`
+    if ((trader.orders[symbol] ?? 0) < 0) return `Just sold its ${coin(symbol)}`
     const price = prices?.[symbol]
     if (price === undefined) return `Owns ${coin(symbol)}`
     const change = price / position.paid_price - 1
     return `Owns ${coin(symbol)}, ${change >= 0 ? 'up' : 'down'} ${Math.abs(change * 100).toFixed(1)}% since buying`
   })
-  for (const [symbol, order] of Object.entries(trader.orders)) if (order > 0) lines.push(`Buying ${coin(symbol)}`)
+  for (const [symbol, order] of Object.entries(trader.orders)) if (order > 0) lines.push(`Just bought ${coin(symbol)}`)
   return lines.join('. ') || 'In cash'
 }
 
@@ -32,17 +33,16 @@ function Spark({ points, start, color }: { points: number[]; start: number; colo
   )
 }
 
-export function TraderCard({ trader, overview, prices, points, leading }: { trader: Trader; overview: Overview; prices: Prices | null; points: number[]; leading: boolean }) {
+export function TraderCard({ trader, overview, prices, points }: { trader: Trader; overview: Overview; prices: Prices | null; points: number[] }) {
   const value = valueNow(trader, prices, overview)
   const change = value / overview.start_cash - 1
   const holding = holdingNow(trader, prices, overview)
   const better = holding === null ? 0 : Math.round(value - holding)
   return (
-    <article className={`card ${leading ? 'leading' : ''}`} title={traderAbout(trader)}>
+    <article className="card" title={traderAbout(trader)}>
       <header>
         <Glyph name={traderGlyph(trader)} color={traderColor(trader.id)} />
         <h3>{traderName(trader)}</h3>
-        {leading && <span className="chip up">1st</span>}
       </header>
       <div className="money">{usd(value)}</div>
       <div className={tone(change)}>{Math.abs(change) < 0.00005 ? 'No change' : `${change > 0 ? '▲ Up' : '▼ Down'} ${usd(Math.abs(value - overview.start_cash))} (${percent(change, 2)})`}</div>

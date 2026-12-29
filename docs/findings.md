@@ -748,3 +748,21 @@ between countries open when Bitcoin rises strongly (https://personal.lse.ac.uk/m
 - Checked on wrong dates, where almost nothing may pass, and on a planted link of 0.1.
 - A pass goes to the `skeptic`, then takes the exam once. Only these two claims are tested, with these settings.
 - Weak spot: Binance prices are in USDT, not dollars, so part of a gap can be USDT itself being cheap or expensive.
+
+**Result: FAIL, both claims.** Another AI checked the program on made-up data before the result was seen and found no mistake that changes it.
+Wrong dates that passed: 0 of 300 for both. A planted link of 0.1 was found 89% (US) and 92% (Korea) of the time.
+
+| | Whole period | First half | Second half |
+|---|---|---|---|
+| 1 US gap high, price rises | +0.010 (t +0.5) | +0.008 | +0.027 |
+| 2 Korean gap high, price falls | +0.024 (t +1.6), the wrong way | +0.017 | +0.033 |
+
+| After costs, 2017 to February 2025 | Total | Sharpe | Worst drop | Simply holding, same days |
+|---|---|---|---|---|
+| US: hold only on days after an unusually high gap | +1,590% | 0.99 | 70% | +1,242%, 0.85, 89% |
+| Korea: hold only on days after an unusually low gap | +35% | 0.34 | 71% | +1,537%, 0.89, 89% |
+
+- The US trader earned more than holding, but the gap did not predict the next day (t +0.5, the mark was 3). It was invested on 49% of days,
+  so this can easily be luck in which days it was out. It is not a pass and must not be reported as one.
+- The US gap was mostly large from 2017 to 2019 (about 1% in 2018, 0.05% since 2021), so there is little left to use today.
+- Do not repeat this with other averages, other hours or only the US side.

@@ -159,7 +159,8 @@ def main():
         for _ in range(300):
             shift = int(random.integers(60, DAYS - 60))
             wrong += judge([np.roll(x, shift) for x in xs], ys, sign)[1]
-            planted += judge([random.standard_normal(DAYS) + sign * 0.1 * np.nan_to_num(y) / np.nanstd(y) for y in ys], ys, sign)[1]
+            noise = random.standard_normal(DAYS)  # one for both coins, because their real gaps move together too
+            planted += judge([noise + sign * 0.1 * np.nan_to_num(y) / np.nanstd(y) for y in ys], ys, sign)[1]
         print(f"\nCLAIM {title}. CHECK: wrong dates {wrong} of 300 passed, planted link of 0.1 found {planted / 3:.0f}%")
         if "--check" in sys.argv:
             continue

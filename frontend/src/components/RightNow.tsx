@@ -1,36 +1,18 @@
 import { useEffect, useState } from 'react'
 import { useLive, type NewsStory, type Overview } from '../api/client'
-import { ago, clock } from '../format'
+import { ago } from '../format'
 import { Glyph, type GlyphName } from './Glyph'
 
 interface Check { name: string; ok: boolean; last: string | null; problem: string }
-const FOUR_HOURS = 4 * 3600_000
 
-function useNow(): number {
+/** The time now, once a second. */
+export function useNow(): number {
   const [now, setNow] = useState(Date.now)
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000)
     return () => clearInterval(timer)
   }, [])
   return now
-}
-
-/** Time left until the traders decide, as words and as a filling bar. */
-export function Countdown({ overview }: { overview: Overview }) {
-  const left = Math.max(0, Date.parse(overview.next_decision) - useNow())
-  const hours = Math.floor(left / 3600_000)
-  const minutes = Math.floor(left / 60_000) % 60
-  const words = left === 0 ? 'Deciding now…' : hours ? `${hours} h ${minutes} min` : minutes ? `${minutes} min` : `${Math.ceil(left / 1000)} sec`
-  return (
-    <div className="countdown">
-      <span className="dim">Traders decide again in</span>
-      <b>{words}</b>
-      <div className="bar" role="progressbar" aria-label="Time until the next decision" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((1 - left / FOUR_HOURS) * 100)}>
-        <span style={{ width: `${(1 - left / FOUR_HOURS) * 100}%` }} />
-      </div>
-      <span className="dim">at {clock(overview.next_decision)}, then every 4 hours</span>
-    </div>
-  )
 }
 
 /** Anything that needs the user, shown at the top of the page. Nothing is shown when all is well. */

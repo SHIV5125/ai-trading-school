@@ -16,6 +16,8 @@ export interface Trader {
   orders: Record<string, number>
   trades: number
   holding: Record<string, number> | null
+  last_decision: string | null
+  break_until: string | null
   up_to_date: boolean
 }
 export interface Overview { traders: Trader[]; next_decision: string; start_cash: number; cost: number }
@@ -27,6 +29,7 @@ export interface Fill {
   price: number
   quantity: number
   profit: number | null
+  recorded_at: string
 }
 export interface Story { source: string; title: string; link: string }
 export interface Decision {
