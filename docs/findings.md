@@ -1055,3 +1055,40 @@ hired traders earned in the months AFTER they were hired. However many traders a
 - These years were used by many tests before, so they can only stop the idea. **Stage 2, only after stage 1:** the `skeptic`, then one look at the exam period with the same
   marks, a profit in 2025 and in 2026. Then live with pretend money, where the factory keeps hiring and firing by itself.
 - No second version on these years.
+
+**Checks, 30 December 2026, 3:05 IST.** 36 made-up signals: the hired teams lost 21%, so the factory does not fool itself. The same with one real link: +55%, and 99%
+of the hired used it. The fast calculation equals a slow, simple one (test).
+
+**Result of stage 1: FAIL. The idea ends here and the exam period stays closed.** 31,104 traders, built and judged in 42 seconds.
+
+| After costs and fees | Whole | 2021 (half) | 2022 | 2023 | 2024 | Sharpe | Worst drop |
+|---|---|---|---|---|---|---|---|
+| Hired teams | +6.2% | -2.2% | +1.1% | -5.7% | +8.3% | 0.30 | 11.4% |
+| Teams hired at random, middle of 500 | -25.8% | | | | | | |
+
+- Missed: a profit every year, Sharpe ratio, double costs (-20.7%). Met: worst drop, without its best month (+2.2%), luck (0 of 500 random teams did as well).
+- Only 21% of the traders earned anything after July 2021. Hiring on the record does help a lot, but not enough to pay for the trading.
+- **Lesson: the search is no longer the slow part. What is missing is information that is worth more than the costs of using it.**
+
+### What trading really costs, measured on 30 December 2026 at 3:07 IST
+
+Buying or selling $500 at once, three looks at the public order books of 194 coins, without the exchange's fee:
+
+| Middle coin, per side | Futures | Spot |
+|---|---|---|
+| Over $100 million a day | 0.008% | 0.000% (4 coins) |
+| $20 to $100 million | 0.019% | 0.012% |
+| $2 to $20 million | 0.044% | 0.051% |
+
+- The exchange's fee comes on top: 0.05% for futures (Binance support page), 0.10% for spot (other sites, not confirmed on Binance's own table).
+- So 0.15% per side is about right for spot and high for futures (about 0.06% to 0.10% now). One moment of one night; earlier years were probably dearer, not measured.
+- **This rescues no failed test.** From the two results above, the factory would earn very roughly 20% in 3.6 years at 0.08%: about 5% a year, still too little.
+  New plans may use a cost per group of coins, written down before the test.
+
+### Tax can decide more than the strategy
+
+- Some countries tax crypto so that frequent trading cannot pay. Example India, unchanged in the 2026 budget: 30% on every winning trade, losses may not be
+  subtracted, and 1% is held back at each sale (https://decrypt.co/356601, https://coindcx.com/blog/crypto-regulation-academy/crypto-budget-2026-india).
+- 50 trades that win 500 and 50 that lose 400 make 5,000, but 30% of the 25,000 won is 7,500: a good trader ends with a loss.
+- How crypto futures are taxed there was not found. To be asked of a tax adviser before any real money. From now on, prefer few, long trades, and markets where
+  losses count.

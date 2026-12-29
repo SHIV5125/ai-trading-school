@@ -48,6 +48,12 @@ years, but 2023 lost and the Sharpe ratio was 0.56 instead of 1. Both are closed
 What stays: every coin's prices, futures and fees (`python -m research.all_coins`, then `all_futures`), which judge a new idea in about 5 minutes. Test new
 ideas on all coins, not on two, and compare the money with a rule without skill.
 
+**The factory of traders** (`backend/research/factory.py`): builds 31,104 traders, hires the best on their record and fires the rest, all in 42 seconds. FAILED its
+first stage: +6.2% in 3.6 years, because costs eat the profit. The search is no longer the slow part. What is missing is better information, cheaper trading, or
+a market where losses can be subtracted from tax (see "Tax can decide more than the strategy" in `findings.md`; tell the user before any real money).
+**Next idea to prepare:** the same factory on shares, slow trades. First check if free daily prices of single companies exist, bankrupt ones included, and what
+trading and tax cost there. Then plan, pass marks, test.
+
 **What each result means** (written before any score):
 - An AI passes: at once the trading test with costs (`python -m research.pick_trading FOLDER NAME day|week`, rules in `findings.md`). If gpt-oss passes, also
   the untouched 195 days from 1 September 2025, then the `skeptic`. Only then a live trader with pretend money.
