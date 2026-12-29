@@ -43,10 +43,10 @@ above 4, because guessers with favourite coins pass a mark of 3 too often. Do no
 
 **Tonight (30 December) four tests of price-only traders failed**, see `tested.md`. The factory now builds and judges thousands of traders in a minute, so searching is not
 the slow part any more. What is missing is information that is not in the prices.
-**Next idea to prepare:** published company accounts with slow trades. SEC EDGAR is free, made for programs and has dead companies (it asks for a contact in the
-request: ask the user which one to use). US prices with dead companies exist here only from April 2014 to March 2018 (`data/shares_us/raw.npz`; spin-offs are booked
-as dividends, some tickers were reused, see its columns SplitRatio, Dividend, TrustedFrom). First question: is that long enough to notice a real skill? Measure it
-with a planted one before writing the plan.
+**Next idea to prepare:** published company accounts with slow trades (SEC, `backend/research/sec_files.py`). **It waits for the user:** the program needs a contact in
+SEC_CONTACT, which only the user may set and run (a privacy protection stops Claude from sending the email address; do not work around it). US prices with dead companies:
+April 2014 to March 2018 and from October 2024 (`data/shares_us`). First step when the files are there: measure the spread of the accounts' signals without their
+direction. If a skill of 0.04 would not be noticed, drop the idea ("Are the free US prices long enough" in `findings.md`).
 **Before any real money, tell the user:** crypto coins are taxed at 30% in India without subtracting losses, for shares losses count (`findings.md`, "Tax and costs in India").
 
 **What each result means** (written before any score):

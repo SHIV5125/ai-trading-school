@@ -1159,3 +1159,17 @@ rules out strong skill, not a small one. A helper checked the data, 97 changed n
 - **Same picture as with crypto:** hiring on the record is far better than chance (0 of 500 random teams did as well), but old prices alone do not hold enough to pay for the
   trading. That is now 3 markets (2 coins, all coins, shares) and about 42,000 traders. **Stop looking for skill in prices and volume alone.** The next idea must bring
   information that is not in the price history, for example the published accounts of companies.
+
+## 2026-12-30: Are the free US prices long enough to test company accounts? Measured before any plan.
+
+About 1,900 to 2,200 companies a day (above 5 dollars, more than 2 million dollars traded). The spread of six ordinary signals was measured, not their direction.
+
+| Held | Periods, April 2014 to March 2018 | Skill needed for t above 3 |
+|---|---|---|
+| 1 month | 47 | 0.037 to 0.083 |
+| 3 months | 15 | 0.051 to 0.115 |
+
+- So these years alone notice only a strong skill. A second honest window exists: from October 2024 on, dead companies are in the Yahoo collection too. That makes 74
+  months together: 0.030 to 0.067.
+- Company accounts change slowly and may have a smaller spread than these signals. That can be measured only with the accounts themselves, again without the direction.
+  If a skill of 0.04 would not be noticed in both windows together, do not build it.
