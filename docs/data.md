@@ -1,0 +1,25 @@
+# Data we can get, free
+
+Nothing here has to be used. The list exists so that no good source is forgotten. "Dead ones included" matters most: without them every test looks too good.
+
+| What | From when | Dead ones included | Where | Program |
+|---|---|---|---|---|
+| Coin prices, 86 coins to train with | 2017 | few | data-api.binance.vision | `app.market_data.ingest` |
+| Every coin's daily prices, 481 coins | 2017 | yes, 96 | data.binance.vision | `research.all_coins` |
+| Futures prices and fees, 363 coins | 2019 | yes | data.binance.vision | `research.all_futures` |
+| Order books, trades, open bets of futures | 2020 to 2023 | partly | data.binance.vision | `research/` |
+| Option trades (Bitcoin, Ethereum) | 2019 | yes | history.deribit.com | `research/` (gamma) |
+| Results of 4,048 traders' vaults | 2023 | yes | stats-data.hyperliquid.xyz | `research/follow_traders.py` |
+| Blockchain activity; stablecoins | 2010; 2017 | - | community-api.coinmetrics.io; stablecoins.llama.fi | `research/` |
+| US economy (interest rates, dollar, stress) | 1960s | - | fred.stlouisfed.org | `research/` |
+| US groups by accounts, size, industry | 1926 | yes | Kenneth French's library (Dartmouth) | `research/company_groups.py`, `shares.py` |
+| 212 published signals, fifths of US companies, months and days | 1926 | yes | huggingface.co/datasets/OpenSourceAP/CrossSection, CC BY 4.0 | `research/published_prepare.py` (on GitHub) |
+| The same signals for every single US company (no prices) | 1926 | yes | the same place, 2 GB | - |
+| US share prices, every company | 1962, honest only April 2014 to March 2018 | only then | Kaggle, Quandl WIKI | `data/shares_us/raw.npz` |
+| US share prices, every company | 1994, honest only from October 2024 | only then | Hugging Face, defeatbeta | `data/shares_us/raw_new.npz` |
+| All published accounts of US companies, as first filed | 2009 | yes | sec.gov (plain program name is accepted) | `research/sec_files.py`, `accounts.py` |
+| Indian share prices, 3,389 names | July 2017 | yes, 754 | huggingface.co/datasets/Abhishek9045/nse-bhavcopy-data, no licence: never republish | `research/shares_factory.py` |
+| Headlines of 6 coin news pages | live | - | their RSS pages | `app/` (news) |
+
+**Not tried yet:** trades of company bosses in their own shares (SEC, forms 3, 4 and 5 as data sets), holdings of big funds (SEC, 13F data sets), short sales (FINRA), bets of big traders in futures
+(CFTC), texts of company reports (Hugging Face, eloukas/edgar-corpus), attention (Wikipedia page views).

@@ -21,10 +21,14 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | Following proven traders | 4,048 vaults | fail |
 | Price gaps between countries, Bitcoin against US shares | 2 coins | fail |
 | One learner on every coin, buy only | 480 coins | ranks well (+0.13), money REJECTED by the skeptic |
-| The same, betting on both sides | 363 futures | fail: +44% in 4 years, 2023 lost, Sharpe 0.56 |
+| Learner on every coin, betting on both sides | 363 futures | fail: +44% in 4 years, 2023 lost, Sharpe 0.56 |
 | Factory of 31,104 traders | 363 futures | fail: +6% in 3.6 years |
 | Factory of 11,532 slow traders | 3,389 Indian companies | fail: +105%, average company +119% |
 | Company accounts, 7 famous patterns | US groups, 1963-2026 | exam failed: +1.3% a year since 1995 (t 1.6, needed 2), nothing since 2011 |
+| Factory hires from 212 published signals | US groups, 1990-2025 | running: result expected on 30 December 2026 |
+| Three AIs on 289 past days they cannot know | 160 coins | running: result expected on 30 December 2026 |
+| Daily contest of five ways to use an AI | 160 coins | running: judged after 30 and 90 days |
+| Evolving brain, a new grade every month | 2 and 20 coins | running: can pass in June 2027 at the earliest |
 
 **Still sealed exams:** all coins and futures from 11 February 2025; Indian shares from July 2023.
 
