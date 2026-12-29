@@ -998,3 +998,22 @@ code and got the same numbers.
 - **Where it is:** the worst fifth of the coins does 0.73% a week worse than the average, the best fifth 0.59% better. Only buying cannot use the first part.
 - Small mistake found: the list of coins leaves out JUP, because its name ends like a token with borrowing. To be corrected with the next data.
 - **So: buy-only is closed and has not earned a look at the exam period.** Lesson: compare money with a rule without skill, and let every year count.
+
+## 2026-12-30: The same learner, betting on both sides. Plan, written before running it with futures prices.
+
+The learner above ranks coins well, but only buying falls with the market. Here it buys its best coins and bets against its worst ones, with the same amount of
+money on each side. Known beforehand: with spot prices the worst fifth did 0.73% a week worse than the average and the best fifth 0.59% better, before costs. So a
+good result on the old years is expected and proves nothing. **The old years can only stop this idea. Only the exam period can pass it.**
+
+- **The learner stays as it is**: 22 signals, two learners, learned again every 91 days, from spot prices of all coins. One correction: JUP is no longer left out.
+- **Trading:** Binance futures, real futures prices and the real fees between buyers and sellers (funding). Coins as before that also have a futures contract
+  trading, at least 60 of them. Buy the 20 best, bet against the 20 worst, half the money on each side, never more than the account. 7 parts, each
+  trades once a week. Cost 0.15% per side. A contract that ends is closed at its last price.
+- **Stage 1, 1 January 2021 to 10 February 2025, all of it or the idea ends here:** after costs and fees 1. a profit in each of 2021, 2022, 2023 and 2024;
+  2. Sharpe ratio at least 1; 3. worst drop at most 25%; 4. above zero with double costs, and above zero without its best month; 5. at most 1% of 500 blind
+  learners earn as much.
+- **Stage 2, only after stage 1: one look at the exam period**, 11 February 2025 to the newest finished week, learning again every 91 days in the same way. PASS, all of
+  it: the five marks above, with a profit in 2025 and in 2026; the skill has t above 4; and on coins outside our 86 alone the skill also has t above 4,
+  because a rejected basket has already seen the exam with those 86.
+- Also reported, not judged: the simple rule "calm coins against wild coins" traded in the same way, and a rule without skill (most movement per dollar).
+- A pass goes to the `skeptic`, then live with pretend money. No second version on any of these years.
