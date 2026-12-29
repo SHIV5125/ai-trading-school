@@ -1,0 +1,134 @@
+import asyncio
+import json
+import subprocess
+from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
+
+import pytest
+from pydantic import ValidationError
+from sqlalchemy import delete, select
+
+from app.analyst import cloud, desk
+from app.analyst.model import Reply
+from app.analyst.news import save_stories
+from app.database.tables import LiveCandle, LiveDecision, LiveFill, LiveTrader, NewsStory
+from app.live.hire import forming_candle
+from app.live.paper_trader import update_all
+from app.market_data.ingest import save
+from tests.analyst.test_analyst import candles
+
+FOUR_HOURS, WAIT = timedelta(hours=4), {"action": "wait", "percent": 0}
+NOW = datetime.now(timezone.utc)
+FORMING = forming_candle(NOW)
+BUY = {"BTCUSDT": {"action": "buy", "percent": 25}, "ETHUSDT": WAIT}
+STORY = {"link": "https://a.example/1", "source": "A", "title": "Secret headline", "summary": "Secret summary", "published_at": NOW - timedelta(hours=1)}
+pytestmark = pytest.mark.skipif(not cloud.PRIVATE_KEY.exists(), reason="the private key only exists on one PC")
+
+
+@pytest.fixture
+def db(empty_database, monkeypatch):
+    """Two traders hired ten rounds ago. The one that reads news decided two rounds ago."""
+    monkeypatch.setattr(cloud, "LEARNERS_REASONS_ARE_PUBLIC", True)
+    for symbol in ("BTCUSDT", "ETHUSDT"):
+        save(candles(symbol))
+    save_stories([STORY])
+    with empty_database.begin() as session:
+        session.add(LiveTrader(id=5, name="reader", analyst={"model": "m", "reads_news": True}, first_candle=FORMING - 10 * FOUR_HOURS))
+        session.add(LiveTrader(id=7, name="learner", analyst={"model": "m", "reads_news": False, "learns": True}, first_candle=FORMING - 10 * FOUR_HOURS))
+        session.flush()
+        for trader, reason in ((5, "Secret reason"), (7, "Prices rose")):
+            session.add(LiveDecision(trader_id=trader, candle=FORMING - 2 * FOUR_HOURS, choices=BUY, reason=reason, prompt="Secret question",
+                                     story_ids=[1] if trader == 5 else [], recorded_at=FORMING - FOUR_HOURS - timedelta(minutes=5)))
+    return empty_database
+
+
+def forget(db, *tables):
+    with db.begin() as session:
+        for table in tables:
+            session.execute(delete(table))
+
+
+def decisions(db):
+    with db() as session:
+        return [(d.trader_id, d.candle, d.choices, d.reason, d.prompt, len(d.story_ids), d.recorded_at) for d in
+                session.scalars(select(LiveDecision).order_by(LiveDecision.candle, LiveDecision.trader_id))]
+
+
+def test_a_round_survives_the_trip_and_hides_the_news(db):
+    before, published = decisions(db), cloud.pack(FORMING - 2 * FOUR_HOURS)
+    assert "Secret" not in json.dumps(published) and "Prices rose" in json.dumps(published) and published["traders"]["5"]["choices"] == BUY
+    forget(db, LiveDecision, NewsStory)
+    assert (cloud.unpack(published), cloud.unpack(published)) == (2, 0)  # the second time there is nothing new
+    assert decisions(db) == before
+    with db() as session:
+        assert session.scalar(select(NewsStory.title)) == "Secret headline"
+
+
+def test_without_the_private_key_only_the_public_part_arrives(db, monkeypatch, tmp_path):
+    published = cloud.pack(FORMING - 2 * FOUR_HOURS)
+    forget(db, LiveDecision)
+    monkeypatch.setattr(cloud, "PRIVATE_KEY", tmp_path / "missing")
+    cloud.unpack(published)
+    assert [(d[0], d[3], d[4], d[5]) for d in decisions(db)] == [(5, "", "", 0), (7, "Prices rose", "", 0)]
+
+
+def test_a_learner_stays_home_until_its_reasons_may_be_public(db, monkeypatch):
+    monkeypatch.setattr(cloud, "LEARNERS_REASONS_ARE_PUBLIC", False)
+    published = cloud.pack(FORMING - 2 * FOUR_HOURS)
+    assert list(published["traders"]) == ["5"] and set(cloud.unlock(published["locked"])) == {"5"}
+
+
+def test_late_impossible_and_worked_out_decisions_do_not_count(db):
+    published = cloud.pack(FORMING - 2 * FOUR_HOURS)
+    forget(db, LiveDecision)
+    late = json.loads(json.dumps(published))
+    late["traders"]["5"]["decided_at"] = (FORMING - FOUR_HOURS).isoformat()
+    del late["traders"]["7"]
+    assert cloud.unpack(late) == 0
+    late["traders"]["5"]["choices"]["BTCUSDT"]["percent"] = 90
+    with pytest.raises(ValidationError):
+        cloud.unpack(late)
+    update_all()  # now these rounds are worked out as "did nothing"
+    assert cloud.unpack(published) == 0 and decisions(db) == []
+
+
+def test_the_whole_way_from_github_to_this_pc(db, monkeypatch, tmp_path):
+    """The PC publishes, GitHub decides with an empty database, and the PC catches up after days without power."""
+    async def answer(*_):
+        return Reply(reason="Because.", BTCUSDT={"action": "buy", "percent": 10}, ETHUSDT=WAIT)
+
+    async def nothing(*_):
+        return 0
+
+    async def ticker(*_):
+        return SimpleNamespace(json=lambda: [{"symbol": "BTCUSDT", "price": "110"}, {"symbol": "ETHUSDT", "price": "90"}])
+
+    for where, name, value in ((desk, "ask", answer), (desk, "collect_news", nothing), (desk, "get_with_retry", ticker), (cloud, "ingest", nothing),
+                               (cloud, "REPOSITORY", str(tmp_path / "public")), (cloud, "COPY", tmp_path / "pc")):
+        monkeypatch.setattr(where, name, value)
+    run = lambda *command, at=tmp_path: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *command], cwd=at, check=True, capture_output=True, text=True)
+    run("init", "-q", "--bare", "-b", "decisions", "public")
+    run("clone", "-q", "public", "first")
+    run("commit", "-q", "--allow-empty", "-m", "start", at=tmp_path / "first")
+    run("push", "-q", "origin", "HEAD:decisions", at=tmp_path / "first")
+    for name in ("GIT_AUTHOR_NAME", "GIT_COMMITTER_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_EMAIL"):
+        monkeypatch.setenv(name, "t")
+    cloud.publish()
+
+    before = decisions(db)
+    forget(db, LiveDecision, LiveTrader, NewsStory)
+    run("clone", "-q", "--branch", "decisions", "public", "github")
+    with monkeypatch.context() as on_github:
+        on_github.setattr(cloud, "PRIVATE_KEY", tmp_path / "missing")
+        asyncio.run(cloud.decide(tmp_path / "github", test=True))
+        with db() as session:
+            assert session.scalar(select(LiveFill.cash_change)) == pytest.approx(-2500)  # it knew the earlier purchase
+        forget(db, LiveFill, LiveCandle, LiveDecision)
+    run("fetch", "-q", "origin", at=tmp_path / "first")
+    run("push", "-q", "--force", "origin", "origin/decisions-test:decisions", at=tmp_path / "first")
+
+    assert asyncio.run(cloud.bring()) == 4  # both traders, the old round and the new one
+    after = decisions(db)
+    assert after[:2] == before and [(d[0], d[1], d[3]) for d in after[2:]] == [(5, FORMING, "Because."), (7, FORMING, "Because.")]
+    update_all()
+    assert asyncio.run(cloud.bring()) == 0

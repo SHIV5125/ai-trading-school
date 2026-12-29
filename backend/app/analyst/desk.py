@@ -1,11 +1,9 @@
-"""The analysts' working day: collect news, and decide shortly before every candle closes.
+"""What the analysts are asked and how they decide, shortly before every candle closes. It runs on GitHub, see cloud.py.
 
 A decision only counts if it is stored before the candle closes, because it is filled at the next open.
-When the PC was off or the model was too slow, the analyst simply did nothing for that candle.
+When no computer was free or the model was too slow, the analyst simply did nothing for that candle.
 """
-import asyncio
 import logging
-import time
 from datetime import datetime, timedelta, timezone
 
 import httpx
@@ -25,7 +23,6 @@ from app.market_data.history import History, load_history
 
 log = logging.getLogger("analyst")
 DECIDE_BEFORE_CLOSE = timedelta(minutes=15)
-NEWS_SECONDS, CHECK_SECONDS = 15 * 60, 30
 NEWS_CHARACTERS = 6000  # roughly 1,500 to 2,000 tokens, out of the 4,096 the model can hold
 NAMES = {"BTCUSDT": "Bitcoin", "ETHUSDT": "Ethereum"}
 RULES = Rules()
@@ -139,20 +136,3 @@ async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
         answer = await ask(trader.analyst["model"], INSTRUCTIONS, prompt)
         counted = save_decision(trader.id, candle, answer, stories, prompt)
         log.info("%s: %s%s", trader.name, answer.reason, "" if counted else " (too late, not counted)")
-
-
-async def work() -> None:
-    """Runs beside the trading loop. Problems here never stop the other traders."""
-    next_news = 0.0
-    while True:
-        try:
-            if time.monotonic() >= next_news:
-                next_news = time.monotonic() + NEWS_SECONDS
-                log.info("%s new stories", await collect_news())
-            now = datetime.now(timezone.utc)
-            candle = forming_candle(now)
-            if now >= candle + INTERVALS[settings.interval] - DECIDE_BEFORE_CLOSE and (traders := undecided(candle)):
-                await decide(candle, traders)
-        except Exception as error:
-            log.warning("Analysts: %s: %s. Trying again in %s seconds", type(error).__name__, error, CHECK_SECONDS)
-        await asyncio.sleep(CHECK_SECONDS)

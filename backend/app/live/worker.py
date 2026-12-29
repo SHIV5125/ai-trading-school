@@ -1,4 +1,6 @@
-"""The 24/7 paper trader. After every candle: save prices, let traders decide, store the results.
+"""The paper trader. After every candle: save prices, let traders decide, store the results.
+
+It may be off for hours: it catches up. The AI traders decide on GitHub (app/analyst/cloud.py) and only their choices are brought here.
 
 Run: python -m app.live.worker          keep running
      python -m app.live.worker --once   catch up and stop
@@ -11,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 import httpx
 from sqlalchemy import text
 
-from app.analyst import desk
+from app.analyst import cloud
 from app.config import settings
 from app.database import backup
 from app.database.connection import engine
@@ -31,6 +33,7 @@ async def catch_up() -> None:
     async with httpx.AsyncClient(timeout=30) as client:
         for symbol in settings.symbols:
             await ingest(client, symbol, settings.interval)
+    await cloud.bring()
     for line in update_all():
         log.info(line)
 
@@ -56,7 +59,7 @@ async def work(once: bool) -> None:
 
 
 async def run(once: bool) -> None:
-    beside = [] if once else [asyncio.create_task(job()) for job in (desk.work, backup.work)]
+    beside = [] if once else [asyncio.create_task(job()) for job in (cloud.work, backup.work)]
     if not once:
         stay_awake()
     try:

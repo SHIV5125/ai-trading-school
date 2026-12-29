@@ -1,0 +1,97 @@
+# The AI traders decide here shortly before every 4-hour candle closes (00:00, 04:00 ... UTC), so the laptop may be off.
+# Their choices are saved on the branch "decisions". Questions, reasons and headlines are locked there (backend/app/analyst/cloud.py).
+# Uses public prices, a free language model and a temporary database. No private passwords or secrets are needed.
+name: AI traders
+
+on:
+  schedule:
+    # Early, because GitHub often starts late. The second one is a spare: it stops at once when the round is already decided.
+    - cron: "43 2-22/4 * * *"
+    - cron: "13 3-23/4 * * *"
+  push:
+    branches: ["ai-traders/**"] # a test: decides at once and saves on the branch "decisions-test"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ai-traders-${{ github.event_name }}
+
+defaults:
+  run:
+    shell: bash
+    working-directory: backend
+
+env:
+  DB_PASSWORD: temporary
+  BINANCE_URL: https://data-api.binance.vision
+  TOKEN: ${{ github.token }}
+  OLLAMA_VERSION: 0.40.26
+  OLLAMA_MODELS: /home/runner/models
+  MODEL: qwen3.5:4b
+  MODEL_ID: d8b0f5e9760c # another version of the model would be another trader
+  TEST: ${{ github.event_name == 'push' && '--test' || '' }}
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: temporary
+          POSTGRES_DB: trading_school
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is this round still open?
+        id: round
+        run: |
+          git clone -q --single-branch --branch decisions "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" /tmp/decisions
+          OPENED=$(( $(date +%s) / 14400 * 14400 ))
+          FILE="/tmp/decisions/rounds/$(date -u -d "@$OPENED" +%Y-%m-%dT%H%MZ).json"
+          LEFT=$(( OPENED + 14400 - $(date +%s) ))
+          echo "$FILE closes in $(( LEFT / 60 )) minutes"
+          if [ ! -e "$FILE" ] && { [ $LEFT -lt 7200 ] || [ -n "$TEST" ]; }; then echo "open=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.round.outputs.open
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/cache@v4
+        if: steps.round.outputs.open
+        with:
+          path: ${{ env.OLLAMA_MODELS }}
+          key: ${{ env.MODEL }}-${{ env.MODEL_ID }}
+      - name: Get the language model ready
+        if: steps.round.outputs.open
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1
+          sudo systemctl stop ollama || true
+          mkdir -p "$OLLAMA_MODELS"
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for _ in $(seq 30); do curl -fsS http://127.0.0.1:11434/api/version && break; sleep 1; done
+          ollama list | grep -q "$MODEL_ID" || ollama pull "$MODEL" > /dev/null 2>&1
+          ollama list
+          ollama list | grep "$MODEL" | grep -q "$MODEL_ID"
+      - name: Get the prices ready
+        if: steps.round.outputs.open
+        run: |
+          pip install -q -r requirements.txt
+          python -m alembic upgrade head
+          python -m app.market_data.ingest
+      - name: Decide
+        if: steps.round.outputs.open
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -u -m app.analyst.cloud decide /tmp/decisions $TEST
+      - name: Keep the schedule switched on
+        # GitHub pauses schedules in public projects after 60 quiet days.
+        if: always() && github.event_name == 'schedule'
+        run: |
+          curl -fsS -X PUT -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/ai-traders.yml/enable"
