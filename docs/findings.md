@@ -1334,4 +1334,9 @@ profit in at least three of four years; still a profit when sold at the end of t
 at least 12% a year after tax on the most money that was ever blocked at once.
 **Changed before the run, no result seen:** the mark of 12% a year is only reported, not required. Blocked money stays in the own bank account and keeps its interest, so it is not invested money. The
 check with made-up listings showed that this mark alone would have refused an average gain of 10 to 15%. All other marks stay.
+**Second pair of eyes before the run (30 December), no result seen.** Repaired: two companies of 2007 that stood in 2019, one company that was in twice, four first prices that were missing or
+zero (one of them a bad listing, leaving it out would have helped us), one swapped date. **Stricter mark:** "half the chance" now means half the chance of a gain and twice the chance of a
+loss. Rules confirmed: lottery with one lot per person since 12 October 2012, applying possible until about 16:45, money only blocked (compulsory since 2016), selling at the first price possible
+with a low limit order. The first prices of three collections differ by more than 1% in a third of the cases, equally often up and down. Known from research before these years (Neupane and
+Poshakwale, 2012): small investors earned nothing on average after the lottery. The check now has as much chance in it as research found, so **a FAIL would be weak evidence.**
 **Honest limits:** it cannot grow: one person, one lot, so the profit is a small sum however good the percentage. It is no trader with skill. Rules can change.

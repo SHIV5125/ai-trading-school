@@ -48,7 +48,14 @@ def load() -> dict[str, np.ndarray]:
         a = asked.get(r["cg_ipo_id"], {})
         rows.append((r["company"], day(a.get("Closing Date") or issues.get(r["cg_ipo_id"], {}).get("Closing Date", "")), day(r["Listing Date"]), number(r["Issue Price (Rs.)"]),
                      number(r["Open Price on Listing (Rs.)"]), number(r["Close Price on Listing (Rs.)"]), number(a.get("Retail (x)")), lots.get(short(r["company"]), np.nan)))
-    d = {k: np.array(v) for k, v in zip(("name", "apply", "list", "issue", "open", "close", "asked", "lot"), zip(*rows))}
+    d = {k: np.array(v) for k, v in zip(("name", "apply", "list", "issue", "open", "close", "asked", "lot"), zip(*dict.fromkeys(rows)))}
+    with zipfile.ZipFile(FILE.with_name("manitmehta.zip")) as z:  # four first prices that are missing or 0
+        other = {short(r["IPO_Name"]): number(r["List Price (Rs.)"]) for r in csv.DictReader(io.StringIO(z.read("IPOs_2010_2025.csv").decode("utf-8-sig", "replace")))}
+    for name, there in (("Wonderla Holidays Ltd.", "wonderlaholidays"), ("Xelpmoc Design & Tech Ltd.", "xelpmocdesignandtechnologies"), ("DCX Systems Ltd.", "dcxsystems"), ("Udayshivakumar Infra Ltd.", "udayshivakumarinfosolutions")):
+        d["open"][d["name"] == name] = other[there]
+    d["list"][d["name"] == "Wonderla Holidays Ltd."] = np.datetime64("2014-05-09")  # day and month were swapped
+    wait = (d["list"] - d["apply"]).astype(int)
+    d = {k: v[(wait >= 0) & (wait <= 60) | np.isnat(d["apply"])] for k, v in d.items()}  # two companies of 2007 stand in 2019
     order = np.argsort(d["list"], kind="stable")
     return {k: v[order] for k, v in d.items()}
 
@@ -56,10 +63,10 @@ def load() -> dict[str, np.ndarray]:
 def expected(d: dict, price: str = "open", halved: bool = False) -> np.ndarray:
     """Rupees one application earns on average, before tax."""
     chance = np.where(d["asked"] > 0, np.minimum(1, 1 / np.maximum(d["asked"], 1e-9)), np.nan)
-    if halved:
-        chance = np.where(d["asked"] > 1, chance / 2, chance)
     paid = d["issue"] * d["lot"]
     won = (d[price] - d["issue"]) * d["lot"] - SALE * d[price] * d["lot"] - FIXED
+    if halved:  # half the chance of a gain, twice the chance of a loss
+        chance = np.where(d["asked"] > 1, np.where(won > 0, chance / 2, np.minimum(1, 2 * chance)), chance)
     return np.where(np.isfinite(chance), chance * won, np.where(d[price] > d["issue"], 0.0, won)) * (paid > 0)
 
 
@@ -89,7 +96,7 @@ def judge(d: dict, exam: bool) -> tuple[dict, str]:
 
 def part(d: dict, stage: int) -> dict:
     a, b = (np.datetime64(x) for x in STAGES[stage])
-    keep = (d["list"] >= a) & (d["list"] <= b) & np.isfinite(d["issue"]) & np.isfinite(d["open"]) & np.isfinite(d["close"]) & np.isfinite(d["lot"])
+    keep = (d["list"] >= a) & (d["list"] <= b) & np.isfinite(d["issue"]) & (d["open"] > 0) & (d["close"] > 0) & np.isfinite(d["lot"])
     return {k: v[keep] for k, v in d.items()}
 
 
@@ -104,11 +111,11 @@ def main(option: str) -> None:
                   + f", one lot costs {np.nanpercentile((d['issue'] * d['lot'])[inside], [0, 5, 50, 95, 100]).round()}")
     elif option == "--check":  # gains of our own making with the real numbers of requests: the more people ask, the better the listing
         luck, real = np.random.default_rng(1), part(d, 0)
-        for gain, link in ((0.0, 0.05), (0.05, 0.05), (0.10, 0.05), (0.15, 0.05), (0.0, 0.12), (0.10, 0.12), (0.20, 0.12)):
+        for gain, link in ((0.0, 0.05), (0.10, 0.05), (0.15, 0.05), (0.20, 0.05), (0.0, 0.09), (0.15, 0.09), (0.20, 0.09)):
             passed = []
             for _ in range(300):
                 wish = np.log(np.nan_to_num(real["asked"], nan=1.0) + 0.5)
-                g = gain + link * (wish - wish.mean()) / wish.std() + luck.normal(0, 0.15, len(wish))
+                g = gain + link * (wish - wish.mean()) / wish.std() + luck.normal(0, 0.28, len(wish))  # as much chance as research on Indian listings found
                 w = real | {"open": real["issue"] * (1 + np.maximum(g, -0.5)), "close": real["issue"] * (1 + np.maximum(g + luck.normal(0, 0.06, len(g)), -0.5))}
                 passed.append(all(judge(w, False)[0].values()))
             print(f"made-up listings that gain {gain:+.0%} on average, link with requests {link}: passed {np.mean(passed):.0%}")
