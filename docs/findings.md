@@ -685,10 +685,14 @@ random zones in 31 runs: https://www.tradingview.com/script/yFmy3VBi-Order-Block
 - **Trade:** buy when price first comes back to the top of the zone, within 100 candles. Stop at the bottom of the zone, target twice that
   distance, out after 100 candles. If stop and target fall in one candle, the stop counts. For falling prices everything upside down.
 - **Random zones:** every order block is compared with 50 zones of the same direction, size and distance, adjusted to how much
-  prices were moving, at random moments within 360 candles of it.
+  prices were moving, at random moments 250 to 750 candles away from it.
 - 4 combinations: 1 hour or 4 hours, with or without the liquidity condition.
 - PASS for a combination, all together: the result per trade is better than at the random zones with t above 3, counted by month, and better
   in both practice and picking; and after 0.15% costs per side the average trade makes money, t above 2, and more than zero in both.
 - Checked on shuffled candles, where almost nothing may pass, and with 0.1 of the risk per trade added as a planted advantage.
+- Changed before any real result was seen: the fake market turns each candle upside down at random. Shuffling candles inside a week gave
+  order blocks -0.03 and random zones +0.05 where nothing can be predicted, the trap described above.
+- Also changed before any real result: random zones moved from within 360 candles to at least 250 away. Close by, they won because of the
+  very rise that made the order block. A gap of about -0.02 stayed in every fake market, so the average of 40 fake markets is taken off.
 - A pass goes to the `skeptic`, then takes the exam once. No setting may be changed after seeing the result.
 - Weak spots: traders draw order blocks by eye and in many ways, so this tests one common written version, on coins instead of shares.
