@@ -1133,3 +1133,12 @@ companies, and prices that no test of ours has ever used. **Why slow:** costs at
 - **Two more marks in both stages:** still ahead 6. when every company that disappears loses half of its last price, because some ended worthless, and 7. when
   everything is traded at the close instead of the open, because opening prices can be extreme.
 - **The check:** the hidden real link has to fit slow traders. The first one looked only 7 days ahead and was not found. It now looks 63 days ahead.
+
+### Tax and costs in India, looked up on 30 December 2026 (general information, not advice; 4% cess comes on top)
+
+- **Shares with delivery:** 20% up to 12 months, then 12.5% above 125,000 rupees a year. Losses may be subtracted and carried forward 8 years if the return is on time
+  (Income-tax Act 2025, sections 196, 198, 108, 111, 121; read in a reprint: https://www.taxsutra.com/lsi/act/section/print/146698).
+- **Cost per side** without the gap between buyers and sellers: 0.12% to 0.15% for orders of 100,000 rupees, 0.14% to 0.25% for 25,000, 0.27% to 0.78% for 5,000, because about
+  15 to 24 rupees are due for every company sold (https://zerodha.com/charges/). So 0.25% fits orders from about 25,000 rupees, not small ones.
+- **Crypto coins:** 30%, losses may not be subtracted, not even between coins (section 194). **Crypto futures:** no official statement found, only opinions.
+- **Programs that trade shares:** up to 10 orders per second without registration, but with a fixed internet address registered at the broker, and a daily sign-in at some.
