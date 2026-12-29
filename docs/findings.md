@@ -888,3 +888,19 @@ after that date are as good as new ones, and hundreds of them can be asked at on
   A pass with t above 3 can therefore still be worthless: 0.02 is enough to pass and earns nothing.
 - **What the contest's test run showed (one day, no score):** the picks of all five AIs are alike (correlation 0.66 to 0.80), and they follow the simplest rule,
   "last week's winners" (0.49 to 0.67), and go against "yesterday's losers" (-0.52 to -0.62). So far they look like costly trend followers.
+
+### Second question to the same answers: held for a week. Plan, added on 30 December 2026 at 1:45 IST, before any score existed.
+
+Costs are paid once per trade, but prices move further in a week than in a day. Artificial pickers on the real days need a skill of 0.049 to pay the 0.3%
+costs when they hold for one day, 0.031 for three days and only 0.018 for a week. So a small skill that is worthless for a day can be worth money for a week.
+
+- **The same saved picks**, no new questions to the AIs. They were asked about 24 hours, but they mostly follow the trend of the last weeks, so what they
+  chose may hold longer. Score: as before, but with the price change over 7 days, from 09:00 to 09:00 a week later.
+- **Days:** the 282 days from 15 March to 21 December 2026, whose week is over.
+- **Three more claims:** each of the three AIs has skill over a week. Weeks that begin one day apart overlap, so days are not independent. Therefore t is
+  calculated from 20 blocks of 14 days. **PASS:** t above 3 and above zero in both halves.
+- **Checks before the look:** at most 1% of 500 blind guessers may pass, also those that like the same coins every day. The smallest skill that is found
+  90% of the time is reported, so that a FAIL says how much skill is excluded.
+- **Money, only after a pass:** the best picks must beat the average coin by more than 0.3% a week.
+- **For comparison only, no claims:** the two simple rules of the contest. An AI that is not better than "last week's winners" adds nothing to it.
+- Together with the five claims above these are eight. No other holding time will be tried on these answers.
