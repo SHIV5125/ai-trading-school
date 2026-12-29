@@ -670,3 +670,25 @@ the price. So this replaces the test planned for 27 March 2027 on our own record
   costs it earned far less than holding, so cheaper trading would not rescue it.
 - This answers the question our own recording was meant for. Do not repeat it on our recording in March 2027.
 - Our own recording stopped on 29 December 2026, agreed with the user. The rows saved until then stay in the database.
+
+## 2026-12-29: Do order blocks with liquidity work? Plan, written before measuring.
+
+The user found this in a trading video (Indian share options, one winning trade shown). The idea: big traders leave a price zone behind
+when a strong move starts, and price turns when it comes back there. The one other test we found, by a TradingView author, saw no difference from
+random zones in 31 runs: https://www.tradingview.com/script/yFmy3VBi-Order-Block-OB-Statistics-Real-Win-Rate-vs-Random-Levels/
+
+- Data already stored: 1-hour candles of 24 coins and 4-hour candles of 86 coins, dead ones included, to 10 February 2025. Exam not used.
+- **Swing:** a high above the 10 candles before and after it, only known 10 candles later. Lows the same way, upside down.
+- **Order block:** a candle closes above the last known swing high. The move started at the lowest price since that high. The zone
+  goes from that lowest price up to the high of the last falling candle at or before it, at most 20 candles back.
+- **Liquidity version:** only if that lowest price was below the last swing low known at that moment.
+- **Trade:** buy when price first comes back to the top of the zone, within 100 candles. Stop at the bottom of the zone, target twice that
+  distance, out after 100 candles. If stop and target fall in one candle, the stop counts. For falling prices everything upside down.
+- **Random zones:** every order block is compared with 50 zones of the same direction, size and distance, adjusted to how much
+  prices were moving, at random moments within 360 candles of it.
+- 4 combinations: 1 hour or 4 hours, with or without the liquidity condition.
+- PASS for a combination, all together: the result per trade is better than at the random zones with t above 3, counted by month, and better
+  in both practice and picking; and after 0.15% costs per side the average trade makes money, t above 2, and more than zero in both.
+- Checked on shuffled candles, where almost nothing may pass, and with 0.1 of the risk per trade added as a planted advantage.
+- A pass goes to the `skeptic`, then takes the exam once. No setting may be changed after seeing the result.
+- Weak spots: traders draw order blocks by eye and in many ways, so this tests one common written version, on coins instead of shares.
