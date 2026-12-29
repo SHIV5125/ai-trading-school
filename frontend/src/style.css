@@ -128,10 +128,12 @@ summary { cursor: pointer; color: var(--dim); }
 .switch { display: flex; gap: 4px; margin-left: auto; }
 .switch button { font: inherit; color: var(--dim); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
 .switch button[aria-pressed="true"] { color: var(--ink); background: var(--rule); font-weight: 600; }
-.brain svg { display: block; width: 100%; min-width: 640px; height: auto; margin-bottom: 8px; }
+.brain svg { display: block; width: 100%; height: auto; margin-bottom: 8px; }
 .brain svg text { fill: var(--dim); font-size: 14px; }
+.brain svg.narrow text { font-size: 17px; paint-order: stroke; stroke: var(--card); stroke-width: 5px; }
+.brain .legend { margin: 0; }
 .brain svg .number { fill: var(--ink); font-weight: 650; }
-.brain svg .big { font-size: 32px; }
+.brain svg .big.big { font-size: 32px; }
 .wire { fill: none; }
 .wire.busy { stroke-dasharray: 10 5; animation: flow 1.2s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -15; } }
@@ -196,3 +198,28 @@ summary { cursor: pointer; color: var(--dim); }
 .lane .below { right: 50%; border-radius: 4px 0 0 4px; background: var(--line-2); }
 @media (max-width: 600px) { .contest-row, .contest-scale { grid-template-columns: 96px minmax(0, 1fr) 52px; gap: 10px; } }
 .contest-row .number { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Every idea tested, one mark each. Colours checked for colour blindness against each other; the shape differs too. */
+.mark { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.200; stroke-linecap: round; stroke-linejoin: round; vertical-align: -5px; margin-right: 6px; }
+.mark.failed { color: #666; } .mark.close { color: var(--line-2); } .mark.now { color: var(--line-1); } .mark.passed { color: var(--line-3); fill: currentColor; }
+@media (prefers-color-scheme: dark) { .mark.failed { color: #6e6e6e; } }
+.mark.empty { color: var(--dim); fill: none; stroke-width: 1.500; stroke-dasharray: 2.500 3; }
+.legend .mark { margin-right: 4px; } .legend b { color: var(--ink); }
+.ideas { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px -6px; }
+.ideas label { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; }
+.ideas input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.ideas .mark { width: 28px; height: 28px; margin: 0; }
+.ideas label:has(:checked) { background: var(--rule); }
+.ideas label:has(:focus-visible) { outline: 2px solid var(--line-1); }
+.idea { min-height: 3em; max-width: none; }
+
+@media (max-width: 600px) {
+  .card { padding: 14px; }
+  .idea { min-height: 6em; }
+  .wall { gap: 14px 12px; } .wall .board { order: -1; }
+  .window { width: 88px; } .wall-clock { gap: 10px; } .wall-clock svg { width: 72px; }
+  .floor { padding: 12px 6px 14px; gap: 14px 3px; }
+  .desk { flex: 0 1 calc((100% - 6px) / 3); padding: 2px; font-size: 13px; line-height: 1.35; } .desk .worth { font-size: 17px; }
+  .bubble { font-size: 12.500px; padding: 3px 6px; }
+  .figures b { font-size: 21px; white-space: nowrap; }
+}

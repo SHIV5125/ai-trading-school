@@ -17,7 +17,10 @@ def main() -> None:
     LOGS.mkdir(parents=True, exist_ok=True)
     log = LOGS / f"{name}.log"
     if log.exists() and log.stat().st_size > LARGEST_LOG:
-        log.replace(log.with_suffix(".old.log"))
+        try:
+            log.replace(log.with_suffix(".old.log"))
+        except PermissionError:  # Windows: someone is reading it. The next start tries again.
+            pass
     # pythonw has no window, so without this every message would be lost.
     sys.stdout = sys.stderr = open(log, "a", encoding="utf-8", buffering=1)
     sys.argv = [name]

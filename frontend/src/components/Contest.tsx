@@ -25,7 +25,7 @@ export function Contest() {
           <span className="number">{skillText(row.skill)}</span>
         </div>
       ))}
-      <p className="dim"><s className="sample" /> Past this line it earns more than trading costs. {data.judged_on ? `Judged on day ${data.judged_on}.` : `160 coins a day. Before day ${goal}, any lead can be luck.`}</p>
+      <p className="dim"><s className="sample" /> Pays the trading costs from here. {data.judged_on ? `Judged on day ${data.judged_on}.` : `Before day ${goal}, any lead can be luck.`}</p>
     </section>
   )
 }

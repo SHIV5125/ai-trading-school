@@ -188,7 +188,7 @@ export function Office({ overview, prices, equity }: { overview: Overview; price
       {fills.error && <p className="warning" role="alert">Showing the last known trades: {fills.error}.</p>}
       {chosen
         ? <div className="cards"><TraderCard trader={chosen} overview={overview} prices={prices} points={(equity?.[chosen.id] ?? []).map((p) => p[1])} /></div>
-        : <p className="dim hint"><i style={{ background: '#f2a600' }} />Bitcoin <i style={{ background: '#8a9bf0' }} />Ethereum. Click a trader to see more.</p>}
+        : <p className="dim hint"><i style={{ background: '#f2a600' }} />Bitcoin <i style={{ background: '#8a9bf0' }} />Ethereum. Click a trader.</p>}
     </section>
   )
 }

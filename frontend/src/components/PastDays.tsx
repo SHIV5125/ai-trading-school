@@ -34,7 +34,7 @@ export function PastDays() {
             <span className="number">{ai.done}/{data.days}</span>
           </div>
         ))}
-        <p className="dim">{judged ? <><s className="sample" /> Past this line it earns more than trading costs. {data.days} past days that no AI can know.</> : 'Past days answered. The result comes when all are done.'}</p>
+        <p className="dim">{judged ? <><s className="sample" /> Pays the trading costs from here. {data.days} past days that no AI can know.</> : 'Past days answered. Result when all are done.'}</p>
       </section>
     </>
   )

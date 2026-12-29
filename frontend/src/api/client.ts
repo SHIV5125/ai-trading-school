@@ -72,13 +72,18 @@ export function useLive<T>(path: string, seconds: number): { data: T | null; err
   useEffect(() => {
     let stopped = false
     let timer = 0
+    let shown = '' // the last answer, so that the same answer again redraws nothing
     const load = async () => {
       try {
         const reply = await fetch(`/api/${path}`)
         if (!reply.ok) throw new Error(`The server answered ${reply.status}`)
-        const data = (await reply.json()) as T
-        if (!stopped) setState({ data, error: null, loading: false })
+        const text = await reply.text()
+        if (!stopped && text !== shown) {
+          setState({ data: JSON.parse(text) as T, error: null, loading: false })
+          shown = text
+        }
       } catch (problem) {
+        shown = ''
         if (!stopped) setState((old) => ({ ...old, loading: false, error: problem instanceof Error ? problem.message : String(problem) }))
       }
       if (!stopped) timer = window.setTimeout(load, seconds * 1000)

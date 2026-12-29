@@ -26,6 +26,10 @@ export function LineChart({ lines }: { lines: Line[] }) {
   const padding = (Math.max(...values) - Math.min(...values)) * 0.08 || 50
   const low = Math.min(...values) - padding
   const high = Math.max(...values) + padding
+  const rough = (high - low) / 4, power = 10 ** Math.floor(Math.log10(rough))
+  const step = power * ([1, 2, 2.5, 5].find((n) => n * power >= rough) ?? 10) // round numbers on the axis
+  const marks: number[] = []
+  for (let value = Math.ceil(low / step) * step; value <= high; value += step) marks.push(value)
   const x = (t: number) => EDGE.left + ((t - first) / (last - first || 1)) * (width - EDGE.left - EDGE.right)
   const y = (v: number) => EDGE.top + ((high - v) / (high - low)) * (HEIGHT - EDGE.top - EDGE.bottom)
   const nearest = (event: PointerEvent<SVGSVGElement>) => {
@@ -41,15 +45,12 @@ export function LineChart({ lines }: { lines: Line[] }) {
       </div>
       <svg width={width} height={HEIGHT} role="img" aria-label={`Account value of ${lines.map((l) => l.name).join(', ')}`}
         onPointerMove={nearest} onPointerLeave={() => setHover(null)}>
-        {[0, 1, 2, 3, 4].map((step) => {
-          const value = low + ((high - low) * step) / 4
-          return (
-            <g key={step}>
-              <line x1={EDGE.left} x2={width - EDGE.right} y1={y(value)} y2={y(value)} className="grid-line" />
-              <text x={EDGE.left - 8} y={y(value) + 4} textAnchor="end">{usd(value)}</text>
-            </g>
-          )
-        })}
+        {marks.map((value) => (
+          <g key={value}>
+            <line x1={EDGE.left} x2={width - EDGE.right} y1={y(value)} y2={y(value)} className="grid-line" />
+            <text x={EDGE.left - 8} y={y(value) + 4} textAnchor="end">{usd(value)}</text>
+          </g>
+        ))}
         <text x={EDGE.left} y={HEIGHT - 6}>{moment(first)}</text>
         {last > first && <text x={width - EDGE.right} y={HEIGHT - 6} textAnchor="end">{moment(last)}</text>}
         {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={EDGE.top} y2={HEIGHT - EDGE.bottom} className="cross" />}

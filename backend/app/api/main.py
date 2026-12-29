@@ -2,6 +2,7 @@
 
 Run: python -m app.api.main   then open http://localhost:8000
 """
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -29,6 +30,7 @@ from app.live.verdict import verdicts
 from app.market_data.binance import BASE_URL, INTERVALS
 
 DASHBOARD = Path(__file__).parents[3] / "frontend" / "dist"
+TESTED = Path(__file__).parents[3] / "docs" / "tested.md"
 PRICE_SECONDS = 5
 GRACE = timedelta(minutes=5)
 
@@ -162,6 +164,34 @@ def past_days() -> dict | None:
     return read_progress()
 
 
+def _idea_status(result: str, nothing_passed: bool) -> str:
+    """Failed unless the words clearly say something else. Passed also needs the skeptic's SURVIVED."""
+    text = result.lower()
+    if re.match(r"(running|being tested|waiting)\b", text):
+        return "now"
+    if re.match(r"pass(ed)?\b", text) and not re.search(r"fail|reject|narrow|\bnot?\b", text):
+        return "passed" if re.search(r"\bsurvived\b", text) and not nothing_passed else "now"
+    return "close" if re.search(r"narrow|ranks well", text) else "failed"
+
+
+@app.get("/api/ideas")
+def ideas() -> list[dict] | None:
+    """Every idea tested so far, from the table in docs/tested.md. Nothing when the file is missing or its table looks different."""
+    try:
+        text = TESTED.read_text(encoding="utf-8")
+    except (OSError, ValueError):
+        return None
+    table = [[re.sub(r"[*`]", "", cell).strip() for cell in row.strip()[1:-1].split("|")] for row in text.splitlines() if row.startswith("|")]
+    if len(table) < 3 or table[0] != ["Idea", "Market", "Result"] or any(len(row) != 3 or not all(row) for row in table):
+        return None
+    found = []
+    for idea, market, result in table[2:]:
+        names, results = idea.split("; "), result.split("; ")  # "one idea; another" with "its result; the other result"
+        for name, said in zip(names, results) if len(names) == len(results) else [(idea, result)]:
+            found.append({"name": name[0].upper() + name[1:], "market": market, "result": said, "status": _idea_status(said, "passed: nothing" in text.lower())})
+    return found
+
+
 @app.get("/api/evolution")
 def evolution() -> dict | None:
     """How the brain that trains itself on GitHub is doing."""
@@ -195,9 +225,13 @@ def health() -> list[dict]:
         decided = db.scalar(select(func.max(LiveDecision.candle)))
         up_to_date = set(db.scalars(select(LiveDecision.trader_id).where(LiveDecision.candle >= due)))
         missing = [t.name for t in analysts if t.id not in up_to_date]
-    saved = last_backup()
+        moved = select(LiveCandle.trader_id).where(LiveCandle.candle >= due)
+        standing_still = db.scalar(select(LiveTrader.id).where(LiveTrader.first_candle <= due, LiveTrader.id.not_in(moved)).limit(1)) is not None
+    saved, arriving = last_backup(), candle is not None and candle >= due
     checks = [
-        ("Prices and trading", candle is not None and candle >= due, candle and candle + size, "no new prices are arriving. The worker may have stopped."),
+        ("Prices and trading", arriving and not standing_still, candle and candle + size,
+         "prices arrive, but the traders do not move on. GitHub may be unreachable, or see data/logs/worker.log." if arriving else
+         "no new prices are arriving. The worker may have stopped."),
         ("News", story is not None and now - story < timedelta(hours=12), story, "no new headlines for 12 hours."),
         ("Backups", saved is not None and now - saved < timedelta(days=2), saved, "no backup in the last two days."),
     ]

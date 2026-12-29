@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.api import main
-from app.database.tables import LiveDecision, LiveTrader, NewsStory
+from app.database.tables import LiveCandle, LiveDecision, LiveTrader, NewsStory
 from app.live import laptop
 from app.live.hire import forming_candle
 from app.market_data.ingest import save
@@ -35,6 +35,12 @@ def test_healthy_system_and_a_missed_decision(checks, empty_database):
     with empty_database.begin() as db:
         db.add(NewsStory(link="https://a.example", source="A", title="t", summary="", published_at=now))
         db.add(LiveTrader(id=1, name="ai", analyst={"model": "m", "reads_news": True}, first_candle=last - 3 * FOUR_HOURS))
+        db.flush()
+        db.add(LiveCandle(trader_id=1, candle=last - FOUR_HOURS, equity=1, cash=1, positions={}, orders={}))
+    assert checks()["Prices and trading"] is False  # prices arrive, but this trader stands still, as when GitHub cannot be reached
+    with empty_database.begin() as db:
+        db.add(LiveCandle(trader_id=1, candle=last, equity=1, cash=1, positions={}, orders={}))
+        db.add(LiveTrader(id=2, name="hired just now", analyst={"model": "m", "reads_news": True}, first_candle=last + FOUR_HOURS))
     assert checks() == {"Prices and trading": True, "News": True, "Backups": True, "Laptop": True, "AI traders": False}
     with empty_database.begin() as db:
         for candle in (last - FOUR_HOURS, last):

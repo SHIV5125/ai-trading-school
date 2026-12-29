@@ -98,7 +98,9 @@ function Dots({ data }: { data: Practice }) {
 
 /** The training going on right now, as a picture. */
 export function TrainingSchool() {
-  const { data } = useLive<Practice | null>('practice', 2)
+  const [pace, setPace] = useState(2)
+  const { data } = useLive<Practice | null>('practice', pace)
+  useEffect(() => setPace(data && !data.running ? 20 : 2), [data])
   const latest = data?.history.at(-1)
   if (!data || !latest) return <section className="card"><p className="dim">No training to show yet.</p></section>
   const bad = failing(latest.scores)
@@ -130,7 +132,7 @@ export function TrainingSchool() {
           <div className="groups" role="img" aria-label={`${good} of the last ${data.finished.length} groups beat holding on new prices`}>
             {data.finished.map((g) => <span key={g.seed} className={g.unseen > 0 ? 'up' : 'down'} title={`${STYLE[g.style] ?? g.style}: ${gain(g.practice)} in practice, ${gain(g.unseen)} on new prices`}>{g.unseen > 0 ? '✓' : '✗'}</span>)}
           </div>
-          <span className="dim">Finished groups on new prices: {good} ✓ and {data.finished.length - good} ✗. A few ✓ can be luck.</span>
+          <span className="dim">Finished groups. A few ✓ can be luck.</span>
         </>
       )}
     </section>
