@@ -64,10 +64,11 @@ jobs:
           answered = lambda name: len(list(Path("/tmp/past-days/picks", name).glob("*.json")))
           small = {"qwen3.5:4b": "qwen-4b", "qwen3.5:9b": "qwen-9b"}
           open_small = [m for m, name in small.items() if answered(name) < 289]
-          # Together at most 16 of the 20 computers, so that the AI traders and the contest never have to wait
+          # Together at most 16 of the 20 computers, so that the AI traders and the contest do not have to wait. Only when the small ones are
+          # nearly done do the two chains overlap for a few minutes.
           parts = {"try": {**dict.fromkeys(small, 1), "gpt-oss:20b": 1},
                    "small": {m: {"qwen3.5:4b": 4, "qwen3.5:9b": 8}[m] for m in open_small},
-                   "big": {"gpt-oss:20b": 4 if open_small else 14}}[os.environ["WHICH"]]
+                   "big": {"gpt-oss:20b": 4 if 578 - sum(map(answered, small.values())) > 60 else 14}}[os.environ["WHICH"]]
           print("work=" + json.dumps([{"model": m, "part": f"{k}/{n}"} for m, n in parts.items() for k in range(n)]))
           print("done=" + str(answered("gpt-oss-20b") if os.environ["WHICH"] == "big" else sum(map(answered, small.values()))))
           END
