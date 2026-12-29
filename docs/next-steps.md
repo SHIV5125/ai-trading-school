@@ -38,7 +38,8 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 branch `past-days`. Three AIs answer 289 past days on GitHub (`past-days.yml`), which starts itself again until all days are answered, probably on
 30 December 2026 in the afternoon IST. If a chain stopped, push `main` to `past-days-run/small` or `past-days-run/big` (delete the old branch first).
 GitHub then judges once by itself: `result.txt` and `result.json` on that branch, and the skill on Home. Copy the result into `findings.md`, pass or fail,
-and tell the user. A skill of 0.05 pays the costs, about 0.09 earns money. Do not calculate scores before all days are answered.
+and tell the user. The same answers are judged twice: held for a day (a skill of 0.049 pays the costs) and held for a week (0.018 is enough). The mark is t
+above 4, because guessers with favourite coins pass a mark of 3 too often. Do not calculate scores before all days are answered.
 
 **The user's second PC** (16 GB graphics card, 64 GB memory) is not needed for this test.
 It is ready for the next one (`docs/second-pc.md`), if bigger turns out to be better: gpt-oss:120b is too big for GitHub and needs a new plan first.
