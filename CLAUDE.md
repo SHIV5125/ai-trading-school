@@ -6,6 +6,8 @@ Starting a new chat: read `docs/next-steps.md` first, and keep it up to date.
 If `git remote get-url origin` is not SHIV5125's repository, you are helping a contributor in their own copy: follow `CONTRIBUTING.md` and ignore
 the parts below about the live traders, the database backup and the Windows tasks.
 
+No `backend/.env` here? Then this is not the PC that trades. Use it for research, code and GitHub work, and never start a worker or run `publish`.
+
 ## New system (`backend/`, see README.md for the layout)
 - Run from `backend/` with `.venv\Scripts\python.exe`: `-m pytest -q` · `-m alembic upgrade head` · `-m app.market_data.ingest` (`--all` = 86 training coins)
 - `-m app.training.train` trains a council (~30 min, run in background) · `-m app.live.hire --brain N --name X` · `-m app.live.worker` runs 24/7
@@ -17,7 +19,8 @@ the parts below about the live traders, the database backup and the Windows task
 - `app/training/fast.py` is a 9 times faster copy of the engine for evolution only. If the engine or `decide` changes, change it too (`test_fast.py` compares them).
 - `app/analyst/`: AI traders. Free model through Ollama (the user does not want paid services yet). They decide on GitHub, not here, because the laptop is on at irregular times: `ai-traders.yml` runs `cloud.py` before every close, choices go to the branch `decisions` (never edit it), the worker brings them back. After hiring one: `-m app.analyst.cloud publish`. Headlines, prompts and reasons are public only in locked form; the key is `data/decisions-private-key.asc`. One reads news, its twin does not, a third is shown how its own past choices turned out (`memory.py`). `-m app.live.hire --analysts MODEL`, `--learner MODEL`. Decisions must be stored before the candle closes.
 - The worker also backs up the database daily to `data/backups` (no candles, keeps 14) and keeps the PC awake (`app/live/power.py`).
-- `/api/health` feeds the warnings on Home; `app/live/verdict.py` judges skill or luck (|t| > 3, no opinion before 30 days).
+- `app/analyst/contest.py`: every day on GitHub (`contest.yml`) five ways of using an AI predict 160 coins; scores and report on the branch `contest`. Its plan is in `findings.md`. Changing a model, question or the coins ends the record. Judged only after 30 and 90 days.
+- `/api/health` feeds the warnings on Home (also low memory and disk space, `app/live/laptop.py`); `app/live/verdict.py` judges skill or luck (|t| > 3, no opinion before 30 days).
 - Changing the analysts' model, instructions or prompt ends the running news experiment: hire a new pair.
 - Dashboard: `frontend/`, build with `npm.cmd run build` (`C:\Program Files\nodejs` on PATH).
 - `-m app.training.practice` trains group after group and shows every trader live on Home (`data/practice`). For watching only: never hire from it, the best of many groups is luck. Pauses around live decisions.

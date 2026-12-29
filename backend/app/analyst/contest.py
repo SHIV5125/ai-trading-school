@@ -1,6 +1,6 @@
 """A daily contest between ways of using an AI: which one predicts best, if any?
 
-Two coins give two answers a day, so skill takes years to prove. 80 coins give an answer within months. The plan and the pass mark are in
+Two coins give two answers a day, so skill takes years to prove. 160 coins give an answer within weeks or months. The plan and the pass mark are in
 docs/findings.md. It runs on GitHub (.github/workflows/contest.yml) and needs no database. Only new prices count, because an AI may remember old ones.
 
 Run: python -m app.analyst.contest FOLDER [--test]     score the finished days, then predict the next 24 hours
@@ -28,10 +28,10 @@ from app.market_data.binance import BASE_URL, get_with_retry, to_ms
 
 log = logging.getLogger("contest")
 SMALL, BIG = "qwen3.5:4b", "qwen3.5:9b"
-COINS, GROUP, PICKS = 80, 20, 5
+COINS, GROUP, PICKS = 160, 20, 5
 HOUR, DAY = timedelta(hours=1), timedelta(days=1)
 HEAD_START = timedelta(minutes=5)  # predictions are public at least this long before their 24 hours begin
-JUDGED_AFTER = (60, 120)  # scored days
+JUDGED_AFTER = (30, 90)  # scored days
 COST_THERE_AND_BACK = 0.003
 
 TASK = f"""You compare {GROUP} coins. Decide which {PICKS} will do best and which {PICKS} will do worst over the next 24 hours, compared with each other.
@@ -226,27 +226,38 @@ def t_value(values: list[float]) -> float:
     return float(np.mean(values)) / spread * len(values) ** 0.5 if spread else 0.0
 
 
-def report(scores: dict[str, dict[str, dict[str, float]]]) -> str:
+def summary(scores: dict[str, dict[str, dict[str, float]]]) -> dict:
+    """Everything the report and the dashboard show. Verdicts only exist at the agreed looks and only use the days up to that look."""
     days = [scores[d] for d in sorted(scores)]
     looks = [n for n in JUDGED_AFTER if len(days) >= n]
     counted = days[: looks[-1]] if looks else days
-    verdict = lambda t: "PASS, now the skeptic" if t > 3 else "no skill shown"
+    contestants, questions = [], []
+    for name, how in (CONTESTANTS | SIMPLE).items():
+        own = [d[name] for d in counted if name in d]
+        t = t_value([d["skill"] for d in own])
+        contestants.append({"name": name, "how": how, "ai": name in CONTESTANTS, "days": len(own), "t": t,
+                            "skill": float(np.mean([d["skill"] for d in own])) if own else None, "profit": float(np.mean([d["profit"] for d in own])) if own else None,
+                            "passed": t > 3 if looks and name in CONTESTANTS else None})
+    for better, than, question in CLAIMS:
+        gap = [d[better]["skill"] - d[than]["skill"] for d in counted if better in d and than in d]
+        questions.append({"question": question, "gap": float(np.mean(gap)) if gap else None, "t": t_value(gap), "passed": t_value(gap) > 3 if looks else None})
+    return {"days": len(days), "judged_on": looks[-1] if looks else None, "next_look": next((n for n in JUDGED_AFTER if len(days) < n), None),
+            "contestants": contestants, "questions": questions}
+
+
+def report(scores: dict[str, dict[str, dict[str, float]]]) -> str:
+    result = summary(scores)
+    verdict = lambda row: "for comparison" if not row.get("ai", True) else "too early" if row["passed"] is None else "PASS, now the skeptic" if row["passed"] else "not shown"
     lines = ["# Which way of using an AI predicts best?", "",
              f"Every day each contestant looks at {COINS} coins and picks the ones it expects to do best and worst over the next 24 hours. The picks are published",
              "before those 24 hours begin. Pretend only, nothing is bought.", "",
-             f"**{len(days)} days scored.** " + (f"Judged on the first {looks[-1]}." if looks else f"It is judged after {JUDGED_AFTER[0]} days. Until then every number here can be luck."), "",
+             f"**{result['days']} days scored.** " + (f"Judged on the first {result['judged_on']}." if result["judged_on"] else
+                                                      f"It is judged after {JUDGED_AFTER[0]} days. Until then every number here can be luck."), "",
              "| Contestant | How it works | Days | Skill (0 = guessing) | t (mark: 3) | Best picks against the average coin, a day | Verdict |", "|---|---|---|---|---|---|---|"]
-    for name, how in (CONTESTANTS | SIMPLE).items():
-        own = [d[name] for d in counted if name in d]
-        if own:
-            skill = [d["skill"] for d in own]
-            judged = "for comparison" if name in SIMPLE else verdict(t_value(skill)) if looks else "too early"
-            lines.append(f"| {name} | {how} | {len(own)} | {np.mean(skill):+.3f} | {t_value(skill):+.1f} | {np.mean([d['profit'] for d in own]):+.2%} | {judged} |")
-    lines += ["", f"Buying and selling again costs {COST_THERE_AND_BACK:.1%}, so the best picks must beat the average coin by more than that.", "", "| Question | Difference in skill | t (mark: 3) | Answer |", "|---|---|---|---|"]
-    for better, than, question in CLAIMS:
-        gap = [d[better]["skill"] - d[than]["skill"] for d in counted if better in d and than in d]
-        if gap:
-            lines.append(f"| {question} | {np.mean(gap):+.3f} | {t_value(gap):+.1f} | {'too early' if not looks else 'yes, now the skeptic' if t_value(gap) > 3 else 'not shown'} |")
+    lines += [f"| {r['name']} | {r['how']} | {r['days']} | {r['skill']:+.3f} | {r['t']:+.1f} | {r['profit']:+.2%} | {verdict(r)} |" for r in result["contestants"] if r["days"]]
+    lines += ["", f"Buying and selling again costs {COST_THERE_AND_BACK:.1%}, so the best picks must beat the average coin by more than that.", "",
+              "| Question | Difference in skill | t (mark: 3) | Answer |", "|---|---|---|---|"]
+    lines += [f"| {q['question']} | {q['gap']:+.3f} | {q['t']:+.1f} | {verdict(q)} |" for q in result["questions"] if q["gap"] is not None]
     return "\n".join(lines + ["", "The rules were written before the first prediction: `docs/findings.md` on the branch `main`.", ""])
 
 

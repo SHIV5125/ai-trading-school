@@ -14,6 +14,7 @@ from sqlalchemy import func, select
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from app.api.brain import read_brain
+from app.api.contest import read_contest
 from app.api.evolution import read_report
 from app.api.practice import read_practice
 from app.config import settings
@@ -146,6 +147,12 @@ def brains() -> list[dict]:
              "members": [{k: v for k, v in m.items() if k != "weights"} for m in b.members]}
             for b in db.scalars(select(Brain).order_by(Brain.id.desc()))
         ]
+
+
+@app.get("/api/contest")
+def contest() -> dict:
+    """Standings of the daily contest between several kinds of AI, from GitHub."""
+    return read_contest()
 
 
 @app.get("/api/evolution")

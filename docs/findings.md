@@ -835,10 +835,10 @@ They decided in only 5 of their first 18 rounds, because the laptop was off, and
 
 ## 2026-12-30: A daily contest between ways of using an AI. Plan, written before the first prediction.
 
-Three AI traders on two coins need years to show skill. A contest on about 80 coins gives 80 answers a day instead of 2, so skill or its absence
-shows within months. It runs on GitHub (`backend/app/analyst/contest.py`, branch `contest`), with new prices only, because an AI may remember old ones.
+Three AI traders on two coins need years to show skill. A contest on 160 coins gives 160 answers a day instead of 2, so skill or its absence
+shows within weeks or months. It runs on GitHub (`backend/app/analyst/contest.py`, branch `contest`), with new prices only, because an AI may remember old ones.
 
-- Every day the 80 coins with the most trading against USDT in the last 24 hours are shuffled into groups of 20. Left out: coins younger than 30 days
+- Every day the 160 coins with the most trading against USDT in the last 24 hours are shuffled into groups of 20. Left out: coins younger than 30 days
   and coins that hardly move (usual daily move below 0.5%, so stablecoins). (Changed before the first prediction: only 49 training coins still trade.)
   For each group a contestant picks the 5 coins it expects to do best and the 5
   worst over the next 24 hours, from the same table of numbers (changes over 4 hours, 1 day, 1 week, 1 month, trading volume, usual daily move).
@@ -849,8 +849,11 @@ shows within months. It runs on GitHub (`backend/app/analyst/contest.py`, branch
   the groups. Zero means guessing.
 - **Eight claims:** each of the 5 has skill (average score above zero), and three comparisons on the same days: headlines beat no headlines, debate
   beats averaging, bigger beats smaller.
-- **PASS:** t above 3 over the days. Judged only twice, after 60 and after 120 scored days. Numbers in between are shown but mean nothing.
-- With a usual day-to-day spread of 0.13, a true score of 0.05 reaches t 3 in about 60 days, 0.03 in about 170.
+- **PASS:** t above 3 over the days. Judged only twice, after 30 and after 90 scored days. Numbers in between are shown but mean nothing.
+- Pure guessing on the last 91 real days had a day-to-day spread of 0.11 with 80 coins and 0.075 with 160. So with 160 coins a true score of 0.05
+  reaches t 3 in about 3 weeks and 0.03 in about 2 months, half the time of 80 coins. That is why the plan went from 80 to 160 coins, and from
+  60 and 120 days to 30 and 90, before the first real prediction.
+- Weak spot: the last coins trade only about $0.7 million a day, so real costs there are higher than 0.3%.
 - A pass goes to the `skeptic`. Then it still has to earn money after costs in a trading test, because a small skill can be smaller than the costs.
 - Changing a model, a question or the coins ends a contestant's record. A new one starts at zero.
 - Expected: most or all fail. Small models have shown no skill so far, and studies found no steady gain from debates (see above).

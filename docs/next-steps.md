@@ -1,6 +1,10 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/findings.md`. Last updated 30 December 2026, about 0:40 IST.
+Read this first in a new chat, then `docs/findings.md`. Last updated 30 December 2026, about 1:10 IST.
+
+**When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
+new files on the branches `decisions` and `contest`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
+then continue. They want steady work, decisions made for them, short plain words, and free tools only.
 
 ## The goal
 Find a trader with real skill, prove it on live prices with pretend money for at least 6 months, and only then think
@@ -12,8 +16,12 @@ prices by more than the trading costs.
   always on. The four number-based traders catch up when it is on again.
 - The AI traders decide on GitHub (`.github/workflows/ai-traders.yml`), laptop on or off. Their choices are on the branch `decisions`.
   Do not change their model, prompts, engine or signals: that ends the experiment.
-- First opinion about skill or luck: after 30 days.
-- **To do about 6 January 2027:** count how many rounds GitHub decided in time (files in `rounds` on the branch `decisions`, 6 a day).
+- **The daily contest** (`.github/workflows/contest.yml`, `backend/app/analyst/contest.py`, plan in `findings.md`): five ways of using an AI predict 160 coins
+  every day, first on 30 December 2026. The report is the README of the branch `contest`, and Home shows it. It finds skill much faster than the
+  live traders. Judged after 30 scored days (about 30 January 2027) and after 90 (about the end of March). Do not judge earlier, and change nothing.
+- First opinion about skill or luck of the live traders: after 30 days.
+- **To do about 6 January 2027:** count how many rounds GitHub decided in time (files in `rounds` on the branch `decisions`, 6 a day), and how many
+  contest days were saved (files in `days` on the branch `contest`, 1 a day).
 - The evolving brain (`.github/workflows/evolve.yml`): trained and graded on GitHub on the 1st of every month, laptop off or
   on. It keeps two records, Bitcoin + Ethereum and 20 coins. Shown on Home; the full report is the README of the branch `evolution`. It can pass at the end of June 2027 at the earliest.
 
@@ -25,7 +33,7 @@ the `skeptic`, and tell the user what you think. Only the user decides to merge,
 ## Waiting for results
 Pass marks are already written in `findings.md`. Read each result once and record it, pass or fail.
 
-**No test is open.** The next date is 1-2 January 2027: the evolving brain's monthly run and first grade.
+**Open: the daily contest** (see above). The next date is 1-2 January 2027: the evolving brain's monthly run and first grade.
 
 **Failed on 29 and 30 December 2026**, all in `findings.md`: option gamma (GEX), order blocks with liquidity, following proven traders, old order books,
 price gaps with the US and Korea, Bitcoin moving apart from US shares.

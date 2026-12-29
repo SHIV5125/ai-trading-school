@@ -176,3 +176,20 @@ summary { cursor: pointer; color: var(--dim); }
 @keyframes breathe { to { transform: translateY(1.5px); } }
 @media (max-width: 760px) { .wall { justify-content: center; padding: 14px; } .window { width: 130px; } }
 @media (prefers-reduced-motion: reduce) { .person *, .zzz text, .dots circle { animation: none !important; } }
+
+/* The daily AI contest */
+.contest-head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.contest-head progress { flex: 1; min-width: 80px; }
+.contest-days { font-size: 17px; }
+.contest-days b { font-size: 24px; }
+.contest-row, .contest-scale { display: grid; grid-template-columns: minmax(88px, 200px) minmax(90px, 1fr) 56px; gap: 14px; align-items: center; }
+.contest-row { padding: 6px 0; }
+.contest-scale { font-size: 13px; }
+.contest-scale .ends { display: flex; justify-content: space-between; }
+.lane { position: relative; height: 14px; border-radius: 4px; background: var(--rule); }
+.lane::after { content: ''; position: absolute; left: 50%; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--edge); }
+.lane b { position: absolute; top: 0; bottom: 0; }
+.lane .above { left: 50%; border-radius: 0 4px 4px 0; background: var(--line-1); }
+.lane .below { right: 50%; border-radius: 4px 0 0 4px; background: var(--line-2); }
+@media (max-width: 600px) { .contest-row, .contest-scale { grid-template-columns: 96px minmax(0, 1fr) 52px; gap: 10px; } }
+.contest-row .number { text-align: right; font-variant-numeric: tabular-nums; }

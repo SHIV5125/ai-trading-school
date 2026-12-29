@@ -1,5 +1,6 @@
 import { useLive, type Equity, type Overview, type Prices } from '../api/client'
 import { BrainPicture } from '../components/BrainPicture'
+import { Contest } from '../components/Contest'
 import { LineChart } from '../components/LineChart'
 import { Office } from '../components/Office'
 import { NeedsYou } from '../components/RightNow'
@@ -22,6 +23,9 @@ export function Home({ overview, prices }: { overview: Overview; prices: Prices 
       <section className="card">
         {lines.length ? <LineChart lines={lines} /> : <p className="dim">Starts at {clock(overview.next_decision)}.</p>}
       </section>
+
+      <h2>Which AI predicts best?</h2>
+      <Contest />
 
       <h2>The brain we are making</h2>
       <BrainPicture />

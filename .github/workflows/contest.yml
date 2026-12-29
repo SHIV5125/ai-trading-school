@@ -1,4 +1,4 @@
-# Once a day several kinds of AI predict 80 coins (backend/app/analyst/contest.py). The report is the README of the branch "contest".
+# Once a day several kinds of AI predict 160 coins (backend/app/analyst/contest.py). The report is the README of the branch "contest".
 # Uses public prices and free language models. No private passwords or secrets are needed.
 name: Daily contest
 

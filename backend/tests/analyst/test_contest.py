@@ -9,8 +9,8 @@ import pytest
 from app.analyst import contest
 from app.analyst.contest import CONTESTANTS, GROUP, SIMPLE, average, numbers, pick, report, score_day, simple_picks, t_value
 
-COINS = [f"C{i}" for i in range(80)]
-GROUPS = [COINS[i : i + GROUP] for i in range(0, 80, GROUP)]
+COINS = [f"C{i}" for i in range(contest.COINS)]
+GROUPS = [COINS[i : i + GROUP] for i in range(0, contest.COINS, GROUP)]
 random = np.random.default_rng(1)
 FACTS = {c: {k: float(random.normal(0, 0.05)) for k in ("4h", "1d", "1w", "1m")} | {"volume": 1.0, "daily": 0.04} for c in COINS}
 CHANGES = {c: float(random.normal(0, 0.05)) for c in COINS}
@@ -39,7 +39,7 @@ def test_guessing_scores_zero_on_average():
     for _ in range(400):
         guess = {c: v for g in GROUPS for c, v in zip(random.permutation(g), [1.0] * 5 + [-1.0] * 5 + [0.0] * 10)}
         skill.append(score_day(day(guess), CHANGES)["x"]["skill"])
-    assert abs(t_value(skill)) < 3.5 and 0.08 < np.std(skill) < 0.16
+    assert abs(t_value(skill)) < 3.5 and 0.05 < np.std(skill) < 0.12
 
 
 def test_answers_become_scores(monkeypatch):
@@ -68,11 +68,11 @@ def scored(days, skill):
     return {f"2027-01-{d:03}": {name: {"skill": skill + float(random.normal(0, 0.1)), "profit": 0.001} for name in [*CONTESTANTS, *SIMPLE]} for d in range(days)}
 
 
-def test_no_verdict_before_sixty_days():
-    assert "too early" in report(scored(59, 0.3)) and "PASS" not in report(scored(59, 0.3))
-    assert "PASS" in report(scored(60, 0.3)) and "no skill shown" in report(scored(60, 0.0))
-    late = scored(60, 0.0) | {f"2028-{d}": v for d, v in scored(30, 0.9).items()}
-    assert "PASS" not in report(late)  # between the two looks only the first 60 days count
+def test_no_verdict_before_thirty_days():
+    assert "too early" in report(scored(29, 0.3)) and "PASS" not in report(scored(29, 0.3))
+    assert "PASS" in report(scored(30, 0.3)) and "not shown" in report(scored(30, 0.0))
+    late = scored(30, 0.0) | {f"2028-{d}": v for d, v in scored(30, 0.9).items()}
+    assert "PASS" not in report(late)  # between the two looks only the first 30 days count
 
 
 def test_a_whole_day_is_published_before_it_begins_and_scored_after(monkeypatch, tmp_path):
@@ -104,7 +104,7 @@ def test_a_whole_day_is_published_before_it_begins_and_scored_after(monkeypatch,
     asyncio.run(contest.main(copy, test=False))
     published = json.loads(run("show", "contest:days/2027-01-05.json", at=tmp_path / "public"))
     assert set(published["picks"]) == {*CONTESTANTS, *SIMPLE} and "Secret" not in json.dumps(published)
-    assert len(seen) == 4 * (1 + 1 + 3 + 3 + 1) and sum("Secret headline" in f for _, f in seen) == 4 and sum(m == contest.BIG for m, _ in seen) == 4
+    assert len(seen) == 8 * (1 + 1 + 3 + 3 + 1) and sum("Secret headline" in f for _, f in seen) == 8 and sum(m == contest.BIG for m, _ in seen) == 8
     count = len(seen)
     asyncio.run(contest.main(copy, test=False))  # the spare run does nothing
     assert len(seen) == count and run("rev-list", "--count", "contest", at=tmp_path / "public").strip() == "1"
