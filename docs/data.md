@@ -18,8 +18,9 @@ Nothing here has to be used. The list exists so that no good source is forgotten
 | US share prices, every company | 1962, honest only April 2014 to March 2018 | only then | Kaggle, Quandl WIKI | `data/shares_us/raw.npz` |
 | US share prices, every company | 1994, honest only from October 2024 | only then | Hugging Face, defeatbeta | `data/shares_us/raw_new.npz` |
 | All published accounts of US companies, as first filed | 2009 | yes | sec.gov (plain program name is accepted) | `research/sec_files.py`, `accounts.py` |
+| Trades of company bosses in their own shares | 2006 | yes | sec.gov, Insider Transactions Data Sets | `research/insiders.py` |
 | Indian share prices, 3,389 names | July 2017 | yes, 754 | huggingface.co/datasets/Abhishek9045/nse-bhavcopy-data, no licence: never republish | `research/shares_factory.py` |
 | Headlines of 6 coin news pages | live | - | their RSS pages | `app/` (news) |
 
-**Not tried yet:** trades of company bosses in their own shares (SEC, forms 3, 4 and 5 as data sets), holdings of big funds (SEC, 13F data sets), short sales (FINRA), bets of big traders in futures
+**Not tried yet:** holdings of big funds (SEC, 13F data sets), short sales (FINRA), bets of big traders in futures
 (CFTC), texts of company reports (Hugging Face, eloukas/edgar-corpus), attention (Wikipedia page views).

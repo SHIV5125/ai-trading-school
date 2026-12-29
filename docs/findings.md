@@ -1272,3 +1272,29 @@ at most 1% of 1,000 blind lists as good (the same number of companies, chosen by
 companies: 12 splits and payments that the price never made or felt, 7 handed-out company parts that were not booked. (4) Blind doubles must still be buyable and are never used twice.
 (5) The check now swings as much as the real list. (6) Reports are published to March 2026 only, so the exam ends there (18 periods). (7) Funds called "Trust" are left out.
 Not repaired: bosses who buy automatically every month count like everybody else; companies that vanish keep their last price.
+
+### Result of the bosses' purchases, 30 December 2026: stage 1 FAIL. The exam (from October 2024) stays sealed.
+
+Check before: planted lead of 0.8% a month found in 89% of the cases, 0.4% in 11%, no lead 0%.
+
+43 periods, April 2014 to November 2017, 212 to 474 companies: +6.9% a year after costs, all companies +8.2% without costs; ahead -1.3% a year (t -0.45), against look-alikes t -0.35,
+halves -0.27% and +0.12% a period, 21.9% of the blind lists as good. A lead of 0.8% a month, as in the old research, is not there for companies of this size. A lead
+of 0.4% would probably not have been noticed. Closed.
+
+## 2026-12-30: Plan: the calm trader: about the profit of shares with half the losses (written before calculating anything)
+
+**Why:** eight tests in one night say that beating a market by choosing well does not work with free information. The goal has a second half: no big losses. For that no
+prediction is needed: things that fall at different times are held together, and what is falling is left.
+**Honest first:** this is not blind. The history of shares, bonds and gold is well known, also to me. So a pass here means "worked for 50 years", not "has skill", and only new
+months can confirm it.
+
+**Three things, monthly, last day of the month:** US shares with dividends (French's market), 10-year US government bonds (result worked out from the yield DGS10, FRED), gold in dollars (London
+afternoon price, LBMA). Cash earns the rate of French's table. Costs 0.1% of everything traded, and 0.2% a year for holding funds.
+**Trader A (spread):** weights by calmness: 1 / swing of the last 36 months, together 100%, never borrowed money, renewed every month.
+**Trader B (spread and leave):** as A, but the share of anything below its own average of the last 10 month ends goes to cash until it is above again.
+Decisions use prices up to a month's end and earn from the next month on. No other settings will be tried.
+
+**Stage 1, January 1975 to December 1999; exam, January 2000 to the last full month**, opened once for a trader that passed stage 1. Marks in both, all together, compared with holding only shares: worst drop at
+most half as deep; result per unit of risk (Sharpe) higher by at least 0.2; at least 3% a year more than cash; growth at most 2 points a year below shares; still so with double costs.
+**Only for B:** leaving must be worth it: worst drop smaller than A's, and at most 5% of 2,000 random leavers (the same number and length of absences, shifted in time) with a better Sharpe.
+**A pass** goes to the `skeptic`. Then it becomes the yardstick on the dashboard that every AI trader has to beat, with pretend money.
