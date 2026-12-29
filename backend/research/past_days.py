@@ -195,6 +195,9 @@ def ask_all(model: str, folder: Path, part: str, minutes: float) -> None:
                 break
     except KeyboardInterrupt:
         print("Stopping. Saving what is done.", flush=True)
+    except httpx.TransportError:
+        print("The AI program was stopped. Saving what is done.", flush=True)
+        raise SystemExit(1) from None
     finally:
         save(folder, f"{model}: part {part}")
 

@@ -111,3 +111,20 @@ def test_nothing_is_judged_before_every_day_is_answered(tmp_path, capsys):
     past_days.judge(tmp_path)
     result = json.loads((tmp_path / "result.json").read_text())
     assert [result[n]["passed"] for n in past_days.MODELS.values()] == [False, False, True] and result["gpt-oss-20b"]["skill"] > 0.8
+
+
+def test_when_the_ai_is_stopped_the_finished_days_are_saved(monkeypatch, tmp_path):
+    days, saved = [{"date": "2026-03-15"}, {"date": "2026-03-16"}], []
+
+    async def ask_day(model, day):
+        if day["date"].endswith("16"):
+            raise past_days.httpx.ReadError("gone")
+        return {"picks": {}, "left_out": 0, "seconds": 1}
+
+    monkeypatch.setattr(past_days, "read", lambda folder, name: days)
+    monkeypatch.setattr(past_days, "ask_day", ask_day)
+    monkeypatch.setattr(past_days, "stay_awake", lambda: None)
+    monkeypatch.setattr(past_days, "save", lambda folder, message: saved.append(sorted(f.name for f in folder.rglob("*.json"))))
+    with pytest.raises(SystemExit):
+        past_days.ask_all("qwen3.5:4b", tmp_path, "0/1", 60)
+    assert saved == [["2026-03-15.json"]]

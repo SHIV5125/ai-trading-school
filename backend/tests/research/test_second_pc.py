@@ -35,7 +35,7 @@ def test_stop_ends_what_was_started_and_nothing_else(home):
 def test_a_reused_number_is_not_ours(home):
     other = subprocess.Popen(sleeper())
     try:
-        (home / "running.json").write_text(json.dumps({"ai": {"pid": other.pid, "who": "ollama.exe 123"}}))
+        (home / "running.json").write_text(json.dumps({"ai": {"pid": other.pid, "who": "python.exe 123"}}))
         second_pc.stop()
         assert other.poll() is None
     finally:

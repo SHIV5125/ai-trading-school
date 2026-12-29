@@ -6,12 +6,14 @@ It only asks an AI about past days (past_days.py) and uploads the answers. It ne
 card; an AI program that was already on the PC is left alone, because this one uses its own copy on another port. Nothing starts by itself.
 Setting up: docs/second-pc.md
 """
+import ctypes
 import json
 import os
 import shutil
 import subprocess
 import sys
 import time
+from ctypes import wintypes
 from pathlib import Path
 
 import httpx
@@ -30,9 +32,24 @@ HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "CREAT
 
 
 def who_is(pid: int) -> str | None:
-    """Name and start time of a program, so that a number Windows has given to another program is never mistaken for ours."""
-    ask = f"$p = Get-CimInstance Win32_Process -Filter 'ProcessId={int(pid)}'; if ($p) {{ $p.Name + ' ' + $p.CreationDate.Ticks }}"
-    return subprocess.run(["powershell", "-NoProfile", "-Command", ask], capture_output=True, text=True, creationflags=HIDDEN).stdout.strip() or None
+    """Name and start time of a running program, so that a number Windows has given to another program is never mistaken for ours."""
+    windows = ctypes.WinDLL("kernel32", use_last_error=True)
+    windows.OpenProcess.restype = wintypes.HANDLE
+    windows.OpenProcess.argtypes = wintypes.DWORD, wintypes.BOOL, wintypes.DWORD
+    windows.GetExitCodeProcess.argtypes = wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)
+    windows.GetProcessTimes.argtypes = wintypes.HANDLE, *[ctypes.POINTER(wintypes.FILETIME)] * 4
+    windows.QueryFullProcessImageNameW.argtypes = wintypes.HANDLE, wintypes.DWORD, wintypes.LPWSTR, ctypes.POINTER(wintypes.DWORD)
+    windows.CloseHandle.argtypes = (wintypes.HANDLE,)
+    if not (process := windows.OpenProcess(0x1000, False, pid)):  # only allowed to ask for basic facts
+        return None
+    try:
+        code, path, size, times = wintypes.DWORD(), ctypes.create_unicode_buffer(1024), wintypes.DWORD(1024), [wintypes.FILETIME() for _ in range(4)]
+        known = windows.GetExitCodeProcess(process, code) and windows.GetProcessTimes(process, *times) and windows.QueryFullProcessImageNameW(process, 0, path, size)
+        if not known or code.value != 259:  # 259: still running
+            return None
+        return f"{Path(path.value).name} {(times[0].dwHighDateTime << 32) + times[0].dwLowDateTime}"
+    finally:
+        windows.CloseHandle(process)
 
 
 def running() -> dict[str, int]:
@@ -116,7 +133,7 @@ def stop(quiet: bool = False) -> None:
     if "asking" in ours:
         until = time.monotonic() + 60
         while time.monotonic() < until and "asking" in running():
-            time.sleep(1)
+            time.sleep(0.2)
         if "asking" in (left := running()):
             end(left["asking"])
     if left := running():
