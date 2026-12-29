@@ -954,3 +954,17 @@ The spread comes from four ordinary signals; whether they work was not looked at
   favourite coins earn as much. The check must first find a planted skill and refuse blind ones.
 - **After a pass:** one look at the exam period, only on coins outside our 86, because the basket has already seen the exam with those. Then the `skeptic`,
   then live with pretend money. This plan allows no second version on the same years.
+
+**Result of the first stage, 30 December 2026, 2:15 IST: every mark was met. Under review, NOT passed yet.** 1,491 days, 81 to 351 coins a day.
+
+| | Whole | First half | Second half |
+|---|---|---|---|
+| Skill | +0.131 (t +16.5) | +0.119 | +0.142 |
+| The learner's 20 coins, after costs | +482% | +228% | +73% |
+| All those coins, after costs | +111% | +95% | +7% |
+| Holding Bitcoin | +228% | | |
+
+- 0 of 500 blind learners earned as much; 0.2% of them looked skilled; a planted skill of about 0.05 was found every time.
+- **Order changed, to be stricter:** the review comes before the exam period is opened, so that a mistake does not use up the only look.
+- Known weakness, not in the plan: three signals (number of trades, trade size, aggressive buying) were found earlier on 64 coins in these same years, and that
+  calm coins do better is widely published. So these years are not completely unseen for the choice of signals. Only the exam period and live prices are.
