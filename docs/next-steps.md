@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/findings.md`. Last updated 29 December 2026, about 23:40 IST.
+Read this first in a new chat, then `docs/findings.md`. Last updated 30 December 2026, about 0:30 IST.
 
 ## The goal
 Find a trader with real skill, prove it on live prices with pretend money for at least 6 months, and only then think
@@ -11,6 +11,8 @@ prices by more than the trading costs.
 - Worker and dashboard (http://localhost:8000): 7 live traders with pretend money, from 26 December 2026. They need the
   laptop on. Do not change their model, prompts, engine or signals: that ends the experiment.
 - First opinion about skill or luck: after 30 days.
+- **Biggest weakness:** the AI traders decided in only 5 of their first 18 rounds, because the laptop was off. They cannot catch up.
+  The user was asked whether to try their decisions on GitHub's free computers. Do not start that without a yes.
 
 - The evolving brain (`.github/workflows/evolve.yml`): trained and graded on GitHub on the 1st of every month, laptop off or
   on. It keeps two records, Bitcoin + Ethereum and 20 coins. Shown on Home; the full report is the README of the branch `evolution`. It can pass at the end of June 2027 at the earliest.
@@ -18,7 +20,7 @@ prices by more than the trading costs.
 ## Waiting for results
 Pass marks are already written in `findings.md`. Read each result once and record it, pass or fail.
 
-**No test is open.** The next date is 1-2 January 2027: the evolving brain's monthly run and first grade.
+**Open: Bitcoin moving apart from US shares** (`research/correlation.py`, plan of 30 December). The next date is 1-2 January 2027: the evolving brain's monthly run and first grade.
 
 **Failed on 29 and 30 December 2026**, all in `findings.md`: option gamma (GEX), order blocks with liquidity, following proven traders, old order books,
 price gaps with the US and Korea.

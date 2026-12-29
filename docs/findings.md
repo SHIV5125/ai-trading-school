@@ -766,3 +766,41 @@ Wrong dates that passed: 0 of 300 for both. A planted link of 0.1 was found 89% 
   so this can easily be luck in which days it was out. It is not a pass and must not be reported as one.
 - The US gap was mostly large from 2017 to 2019 (about 1% in 2018, 0.05% since 2021), so there is little left to use today.
 - Do not repeat this with other averages, other hours or only the US side.
+
+## 2026-12-30: What others measured: AI teams that debate (TradingAgents)
+
+From a video. TradingAgents (https://github.com/TauricResearch/TradingAgents) lets several AIs argue for and against a trade before one decides.
+Another AI read the studies; the numbers of the second one were checked again at the source.
+
+- The authors' own test (https://arxiv.org/html/2412.20138): three shares, three months, trading costs not mentioned, never tested without the debate.
+- An independent test on 35 share scenarios (https://arxiv.org/html/2609.29701): the debate returned 4.47%, simply averaging the same
+  roles 4.63%. It beat an equal split over all shares only 33% of the time.
+- A live test on Bitcoin and Ethereum in 2025 (https://arxiv.org/html/2510.11695): a TradingAgents-style team mostly did worse than one AI alone.
+- The video: $100 became $157 in 30 trades with 5 times borrowed money. Too few trades to tell skill from luck.
+- Decision: not used. A live comparison on our PC would need years to reach the mark of t 3, and the newest version no longer has the debate.
+
+## 2026-12-30: Does Bitcoin moving apart from US shares predict its price? Plan, written before measuring.
+
+A published study says that when the correlation between Bitcoin and the S&P 500 falls, Bitcoin rises the next day, and the other way round
+(Yae and Tian, 2024, https://ideas.repec.org/a/eee/finsta/v73y2024ics1572308924000706.html). Its slides are from 2022
+(http://www.aeaweb.org/conference/2022/preliminary/paper/5sZAyAkS), so the later years here are new to it. Only the abstract and slides could be read.
+The idea came from a search for new ideas; no link with later prices was measured before writing this.
+
+- Data: S&P 500 closes from FRED, Binance prices, 17 August 2017 to 10 February 2025. The exam is not used.
+- Signal per coin, at 00:00 UTC after every US trading day: the correlation between its returns and those of the S&P 500 from one US trading
+  day to the next, recent days counting most (each older day weighs 0.94 of the one after it), minus the same number one trading day earlier.
+  It starts after 60 trading days.
+- Outcome: the price change over 24 hours, starting one hour after the signal.
+- **One claim:** a falling correlation is followed by a rising price, for Bitcoin and Ethereum together.
+- PASS: t beyond -3 over the whole period, counted by month, the same direction in both halves, and at most 1% of 500 wrong dates pass.
+  It must also earn after 0.15% costs: hold a coin only after its correlation fell, until the next signal, and beat simply holding in
+  profit and Sharpe.
+- Checked on wrong dates, on a planted link of 0.1, and by changing later prices, which may not change earlier signals.
+- A pass goes to the `skeptic`, then takes the exam once. No other weights, periods or share indexes will be tried.
+- Weak spots: the study uses a more complicated correlation (DCC-GARCH), and the signal flips often, so costs weigh heavily.
+
+**Looked at and not tested:**
+- Hedge funds changing their Bitcoin bets (weekly CFTC reports, 356 weeks): a link of 0.1 would be noticed only about 13% of the time, so a
+  failure would say nothing and a pass would probably be luck.
+- Bitcoin's computing power: studies contradict each other, and only about 19 separate events since 2018.
+- Economic policy uncertainty, Wikipedia and Google searches, central bank money: no steady evidence, or only blogs.
