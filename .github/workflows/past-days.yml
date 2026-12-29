@@ -1,0 +1,87 @@
+# Asks free AIs about past days that they cannot know (backend/research/past_days.py; plan in docs/findings.md).
+# Push a branch past-days-run/try for one question per AI, or past-days-run/all for every day. Answers are saved on the branch "past-days".
+# It continues where it stopped. Uses public prices and free language models. No private passwords or secrets are needed.
+name: Past days
+
+on:
+  push:
+    branches: ["past-days-run/**"]
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+    working-directory: backend
+
+env:
+  DB_PASSWORD: temporary
+  BINANCE_URL: https://data-api.binance.vision
+  TOKEN: ${{ github.token }}
+  OLLAMA_VERSION: 0.40.26
+  OLLAMA_MODELS: /mnt/models
+
+jobs:
+  questions:
+    if: github.repository == 'SHIV5125/ai-trading-school'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Prepare the questions once
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q --single-branch --branch past-days "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" /tmp/past-days
+          if [ ! -e /tmp/past-days/questions.jsonl ]; then
+            python -u -m research.past_days prepare /tmp/past-days
+            cd /tmp/past-days && git add . && git commit -q -m "Questions and answers" && git push -q origin HEAD:past-days
+          fi
+
+  ask:
+    needs: questions
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 12 # of 20, so that the AI traders and the contest never have to wait
+      matrix:
+        model: ["qwen3.5:4b", "qwen3.5:9b", "gpt-oss:20b"]
+        part: [0, 1, 2, 3, 4, 5]
+        try: ["${{ endsWith(github.ref, '/try') }}"]
+        exclude:
+          - { try: "true", part: 1 }
+          - { try: "true", part: 2 }
+          - { try: "true", part: 3 }
+          - { try: "true", part: 4 }
+          - { try: "true", part: 5 }
+          - { try: "false", model: "gpt-oss:20b" } # too slow here: it runs on a computer with a graphics card
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Get the language model ready
+        run: |
+          sudo mkdir -p "$OLLAMA_MODELS" && sudo chown "$USER" "$OLLAMA_MODELS"
+          curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1
+          sudo systemctl stop ollama || true
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for _ in $(seq 30); do curl -fsS http://127.0.0.1:11434/api/version && break; sleep 1; done
+          ollama pull "${{ matrix.model }}" > /dev/null 2>&1
+          ollama list
+      - name: Ask
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q --single-branch --branch past-days "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" /tmp/past-days
+          if [ "${{ matrix.try }}" = "true" ]; then python -u -m research.past_days try "${{ matrix.model }}" /tmp/past-days
+          else python -u -m research.past_days ask "${{ matrix.model }}" /tmp/past-days --part ${{ matrix.part }}/6 --minutes 325; fi
