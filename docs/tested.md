@@ -28,6 +28,7 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | Factory hires from 212 published signals | US groups, 1990-2007 | fail: +2.6% a year, but 17% of blind teams did as well |
 | Company bosses buying their own shares | US companies, 2014-2017 | fail: +6.9% a year, average company +8.2% |
 | Calm trader: shares, bonds and gold together | US, 1975-1999 | fail: worst loss 7% instead of 30%, but +10% a year against +17% for shares |
+| The lottery of new listings (IPOs), small investors' part | India, 2013-2026 | running: rules written on 30 December 2026 |
 | Three AIs on 289 past days they cannot know | 160 coins | running: result expected on 30 December 2026 |
 | Daily contest of five ways to use an AI | 160 coins | running: judged after 30 and 90 days |
 | Evolving brain, a new grade every month | 2 and 20 coins | running: can pass in June 2027 at the earliest |

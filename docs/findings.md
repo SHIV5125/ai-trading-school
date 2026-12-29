@@ -1315,3 +1315,21 @@ spreading**. A pass by A would show that spreading works, not that weights by ca
 
 - Much smaller losses, but far too little profit: in those years cash paid 7% and shares were unusually good. As written before the run, this says little against spreading.
 - **Worth remembering:** leaving what falls was not luck here (2.5% of 2,000 random leavers as good, allowed 5%). It is the only part of tonight's tests that held, and it is protection, not profit.
+
+## 2026-12-30: Plan: the lottery of new listings (written after reading only the column names)
+
+**Why this is different:** nothing has to be predicted. In India a part of every new listing on the main market is reserved for small investors. When too many apply, since late 2012 a lottery gives
+one smallest lot (about 10,000 to 15,000 rupees) to as many people as possible. Big money cannot use this advantage. **The catch (Rock, 1986):** everybody wants the good ones, so a
+small investor wins mostly the bad ones. Average first-day gains, as shown everywhere, therefore say nothing about what one person earns.
+
+**Data:** main market listings since 2005 (Kaggle rohandeogaonkar/india-mainboard-ipos-20yr, CC BY 4.0, collected from Chittorgarh), compared with two other collections. Listings that were
+withdrawn cost nothing, because the money only stays blocked in the own bank account.
+**The trader:** one person applies for one lot in every listing with a part for small investors, no choice, no opinion, and sells everything at the first price of the first day.
+**Expected result of each application** = chance of the lot x (first price - issue price) x lot - costs. Chance = 1 / how often the small investors' part was asked for, at most 1. (Careful: some
+ask for more than one lot, so the real chance is a little higher.) Missing number of requests: a gain counts as nothing, a loss counts fully. Costs of a sale: 0.15% and 40 rupees. Tax
+20% on the profit of a year.
+
+**Stage 1, listings from January 2013 to December 2019; exam, January 2020 to the newest.** Marks in both, all together: average result above zero with t above 3 (exam 2), counted by month; a
+profit in at least three of four years; still a profit when sold at the end of the first day, with half the chance whenever the part was oversubscribed, and without the five best listings;
+at least 12% a year after tax on the most money that was ever blocked at once.
+**Honest limits:** it cannot grow: one person, one lot, so the profit is a small sum however good the percentage. It is no trader with skill. Rules can change.
