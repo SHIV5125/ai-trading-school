@@ -28,12 +28,12 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | Factory hires from 212 published signals | US groups, 1990-2007 | fail: +2.6% a year, but 17% of blind teams did as well |
 | Company bosses buying their own shares | US companies, 2014-2017 | fail: +6.9% a year, average company +8.2% |
 | Calm trader: shares, bonds and gold together | US, 1975-1999 | fail: worst loss 7% instead of 30%, but +10% a year against +17% for shares |
-| The lottery of new listings (IPOs), small investors' part | India, 2013-2026 | running: rules written on 30 December 2026 |
+| The lottery of new listings (IPOs), small investors' part | India, 2013-2019 | fail: listings start 14% up, but lottery winners get 5%, pocket money and not certain |
 | Three AIs on 289 past days they cannot know | 160 coins | running: result expected on 30 December 2026 |
 | Daily contest of five ways to use an AI | 160 coins | running: judged after 30 and 90 days |
 | Evolving brain, a new grade every month | 2 and 20 coins | running: can pass in June 2027 at the earliest |
 
-**Still sealed exams:** all coins and futures from 11 February 2025; Indian shares from July 2023; the 212 published signals from 2008; bosses' purchases from October 2024; the calm trader from 2000.
+**Still sealed exams:** all coins and futures from 11 February 2025; Indian shares from July 2023; the 212 published signals from 2008; bosses' purchases from October 2024; the calm trader from 2000; new listings from 2020.
 
 **Lessons**
 - Prices and volume alone do not pay for the trading, in three markets and with about 42,000 traders. New ideas need other information.

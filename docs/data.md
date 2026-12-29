@@ -20,6 +20,8 @@ Nothing here has to be used. The list exists so that no good source is forgotten
 | All published accounts of US companies, as first filed | 2009 | yes | sec.gov (plain program name is accepted) | `research/sec_files.py`, `accounts.py` |
 | Trades of company bosses in their own shares | 2006 | yes | sec.gov, Insider Transactions Data Sets | `research/insiders.py` |
 | Indian share prices, 3,389 names | July 2017 | yes, 754 | huggingface.co/datasets/Abhishek9045/nse-bhavcopy-data, no licence: never republish | `research/shares_factory.py` |
+| New listings in India: prices, requests, 1,036 companies | 2005 | yes | Kaggle, rohandeogaonkar/india-mainboard-ipos-20yr, CC BY 4.0 | `research/listings.py` |
+| US bond yields; gold month ends; gold and bond funds | 1962; 1968 | - | FRED DGS10; Kaggle lbronchal and lsind18; defeatbeta | `research/calm.py` |
 | Headlines of 6 coin news pages | live | - | their RSS pages | `app/` (news) |
 
 **Not tried yet:** holdings of big funds (SEC, 13F data sets), short sales (FINRA), bets of big traders in futures

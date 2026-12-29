@@ -1340,3 +1340,10 @@ loss. Rules confirmed: lottery with one lot per person since 12 October 2012, ap
 with a low limit order. The first prices of three collections differ by more than 1% in a third of the cases, equally often up and down. Known from research before these years (Neupane and
 Poshakwale, 2012): small investors earned nothing on average after the lottery. The check now has as much chance in it as research found, so **a FAIL would be weak evidence.**
 **Honest limits:** it cannot grow: one person, one lot, so the profit is a small sum however good the percentage. It is no trader with skill. Rules can change.
+
+### Result of the lottery of new listings, 30 December 2026: stage 1 FAIL. The exam (from 2020) stays sealed.
+
+131 listings, 2013 to 2019: +153 rupees per application (t +2.01, needed 3), 57% of the years positive (needed 75%), +228 when sold at the end of the first day, +46 without the best five, **-80** with
+half the chance of gains and twice the chance of losses. After tax about 2,265 rupees a year, with at most 87,400 rupees blocked.
+- **The catch is real and measured:** the average listing began 13.9% above its price, but what lottery winners got was 5.0%. Everybody who quotes average listing gains leaves this out.
+- As written before the run, a FAIL is weak evidence here: a small advantage may exist. But even then it is pocket money, one lot per person, and it cannot grow.
