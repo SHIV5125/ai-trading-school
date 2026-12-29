@@ -857,3 +857,23 @@ shows within weeks or months. It runs on GitHub (`backend/app/analyst/contest.py
 - A pass goes to the `skeptic`. Then it still has to earn money after costs in a trading test, because a small skill can be smaller than the costs.
 - Changing a model, a question or the coins ends a contestant's record. A new one starts at zero.
 - Expected: most or all fail. Small models have shown no skill so far, and studies found no steady gain from debates (see above).
+
+## 2026-12-30: Does a bigger AI predict better? Test on past days no AI can know. Plan, written before any prediction.
+
+The daily contest needs months, because an AI may remember old prices. But an AI cannot know prices from after its files were published. So past days
+after that date are as good as new ones, and hundreds of them can be asked at once.
+
+- **Contestants:** qwen3.5:4b and qwen3.5:9b (files last changed 2 March 2026) and gpt-oss:20b (files from August 2025; its maker states that its
+  knowledge ends on 1 June 2024). The question, the table and the picks are those of the daily contest. gpt-oss cannot answer without thinking first,
+  so it thinks at its normal level ("medium"); the two others answer directly, as in the contest.
+- **Days:** all 289 days from 15 March to 28 December 2026. This is inside the exam period, so there is one look, when all days are answered.
+- **Each day:** the numbers known at 08:00 UTC, for the 160 coins with the most trading in the 24 hours before, chosen with the contest's rules from all
+  coins that traded then, also those that have vanished since. Picks count from 09:00 to 09:00 the next day. A coin that stops trading counts with its last price.
+- **Score:** as in the contest. Zero means guessing.
+- **Five claims:** each of the three has skill; 9b beats 4b; gpt-oss beats 9b. **PASS:** t above 3 over the days, and above zero in both halves.
+- **Money, only looked at after a pass:** the best picks must beat the average coin by more than 0.3% a day, the cost of buying and selling again.
+- **Checks before the look:** of 500 blind guessers at most 1% may pass; a planted skill of 0.03 must be found at least 90% of the time.
+- An answer that cannot be read is asked once more, then left out. If more than 5% of a contestant's groups are left out, its result does not count.
+- **If gpt-oss passes:** the same test once more on the 195 days from 1 September 2025 to 14 March 2026, which stay untouched until then. Then the `skeptic`.
+- What it decides: if bigger is not better here, stronger computers and paid AIs are not worth it for this question.
+- Expected: no skill, or one smaller than the costs.
