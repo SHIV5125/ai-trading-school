@@ -14,6 +14,8 @@ import numpy as np
 SITE = "https://huggingface.co/datasets/OpenSourceAP/CrossSection/resolve/Data-Release-2026.10/"
 FILES = ("SignalDoc.csv", "Portfolios/Full Sets Alt/PredictorAltPorts_QuintilesVW.parquet", "Firm Level Characteristics/signed_predictors_dl_wide.parquet")
 FEWEST = 20  # companies in a fifth, otherwise its result does not count
+LEFT_OUT = {"DelBreadth", "IO_ShortInterest", "Activism1", "Activism2",  # use the holdings of big investors up to 45 days before they were public
+            "Price", "Size", "STreversal"}  # not in the company file, so their trading cannot be measured
 
 
 def download(folder: Path) -> list[Path]:
@@ -47,6 +49,16 @@ def bought(company: np.ndarray, month: np.ndarray, signal: np.ndarray, months: i
     return out
 
 
+def held(company: np.ndarray, number: np.ndarray, signal: np.ndarray, months: int, period: int, begin: int) -> np.ndarray:
+    """`bought` for a list that is renewed every `period` months, counted from calendar month `begin`. `number`: year x 12 + month - 1."""
+    first = int(number.min())
+    start = (begin - 1 - first) % period
+    on = (number - first) % period == start
+    out = np.zeros(months)
+    out[start::period] = bought(company[on], (number[on] - first) // period, signal[on], len(out[start::period]))
+    return out
+
+
 def main() -> None:
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pyarrow"], check=True)
     import pyarrow.parquet as pq
@@ -55,7 +67,9 @@ def main() -> None:
     folder.mkdir(exist_ok=True)
     doc, ports, firms = download(folder)
     with open(doc, encoding="utf-8-sig") as f:
-        year = {r["Acronym"]: int(r["Year"]) for r in csv.DictReader(f) if r["Cat.Signal"] == "Predictor"}
+        doc = {r["Acronym"]: r for r in csv.DictReader(f) if r["Cat.Signal"] == "Predictor" and r["Acronym"] not in LEFT_OUT}
+    year = {n: int(r["Year"]) for n, r in doc.items()}
+    renewed = {n: (min(int(float(r["Portfolio Period"] or 1)), 12), int(float(r["Start Month"] or 6))) for n, r in doc.items()}
     t = pq.read_table(ports)
     print("columns", t.schema.names, flush=True)
     names, port = np.array(t["signalname"].to_pylist()), np.array(t["port"].to_pylist())
@@ -85,7 +99,7 @@ def main() -> None:
     order = np.lexsort((stamp, company))
     number = (stamp // 100) * 12 + stamp % 100 - 1
     start = int(number.min())
-    company, number = company[order], number[order] - start
+    company, number = company[order], number[order]
     of_return = np.array([(m // 100) * 12 + m % 100 - 1 - start - 1 for m in months.tolist()])  # a month's trades follow from the signals at the end of the month before
     traded, missing = np.full(good.shape, np.nan), []
     for n in signals:
@@ -93,10 +107,10 @@ def main() -> None:
             missing.append(n)
             continue
         values = np.asarray(file.read(columns=[n])[n].to_numpy(), dtype=float)[order]
-        b = np.append(bought(company, number, values, int(number.max()) + 1), np.nan)
+        b = np.append(held(company, number, values, int(number.max()) - start + 1, *renewed[n]), np.nan)
         inside = (of_return >= 0) & (of_return < len(b) - 1)
         traded[row[n], inside] = b[of_return[inside]]
-    own = np.isfinite(traded).mean()
+    own = np.isfinite(traded)[np.isfinite(good)].mean()
     # A new list once a year or an unknown month: the signal's own average so far would hide it, so the dearest signal of the month counts.
     dearest = np.nanmax(traded, axis=0)
     traded = np.where(np.isfinite(traded), traded, dearest)

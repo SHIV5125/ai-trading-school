@@ -1214,6 +1214,11 @@ March 1999); better than 95% of 10,000 blind teams that hire as many of the same
 **Stage 2, the exam, January 2008 to the last month**, opened once and only after a pass: ahead by at least 1% a year after costs; t above 2; ahead in both halves; worst drop at most 5
 points deeper than the market's; still ahead with double costs.
 **Before stage 1:** made-up results without skill must fail, planted skill must be found. A second pair of eyes checks the program first.
+**Second pair of eyes before the run (30 December): six corrections, made before any real result was seen.** (1) 4 signals about big investors' holdings used them up to 45 days before
+they were public: left out. (2) Price, Size and STreversal have no company data here, so their trading cannot be measured: left out. So 172 of the 212 signals remain; 33 others cannot be
+sorted into fifths. (3) Blind teams are now exactly as big as ours. (4) Changing the team in July costs a sale and a purchase for every new trader; blind teams get this for free.
+(5) Lists that are renewed every 3, 6 or 12 months pay only then. (6) The made-up results now have a swing shared by all signals, otherwise the check looks too kind.
+Cannot be fixed: trades happen at the closing price the signal uses, and some price filters are not followed when the trading is measured.
 **Known weakness:** the exam years overlap with the plan above (63 years of groups) and partly the same patterns. If both pass, that is one success, not two.
 
 ### Result of the 63 years of groups, 30 December 2026: stage 1 PASS, exam FAIL. Closed.
