@@ -968,3 +968,22 @@ The spread comes from four ordinary signals; whether they work was not looked at
 - **Order changed, to be stricter:** the review comes before the exam period is opened, so that a mistake does not use up the only look.
 - Known weakness, not in the plan: three signals (number of trades, trade size, aggressive buying) were found earlier on 64 coins in these same years, and that
   calm coins do better is widely published. So these years are not completely unseen for the choice of signals. Only the exam period and live prices are.
+
+**Own attack on it, before the reviewer's answer:**
+- **No sign of a leak:** learned and graded on shuffled results the skill is +0.003 (t +1.5). Bought a day later it is still +0.112. Changing future prices does
+  not change a vote (test). With double costs +217%, without its 5 best coins +314%, only coins above $10 million a day: skill +0.149.
+- **Most of the skill is one known rule: calm coins do better than wild ones.** A small daily range alone has +0.106 (t +11.6) and earned +261%.
+- **The money is not proof. Almost all of the lead over Bitcoin comes from 2021:**
+
+| Year | Skill | Learner | All coins | Bitcoin |
+|---|---|---|---|---|
+| 2021 | +0.093 | +860% | +693% | +47% |
+| 2022 | +0.158 | -72% | -81% | -64% |
+| 2023 | +0.128 | +54% | +86% | +165% |
+| 2024 | +0.139 | +100% | +16% | +123% |
+
+- From 2022 on, the learner lost about 14% while Bitcoin about doubled. A rule without skill (coins that move most per dollar, skill +0.004) earned +472%,
+  because small coins exploded in 2021. The marks "beats all coins" and "beats Bitcoin" over the whole time were too easy: next time every year counts.
+- **What it means:** it can tell better coins from worse ones, every year. Only buying does not turn that into dependable money, because all coins fall together.
+- **Next, only if the reviewer does not break it:** buy the good ones and bet against the bad ones with futures, so that the fall of the whole market matters
+  less. That is a new plan with real futures prices and fees, and it has to be judged on prices this learner has never seen, not on these years again.
