@@ -1092,3 +1092,30 @@ Buying or selling $500 at once, three looks at the public order books of 194 coi
 - 50 trades that win 500 and 50 that lose 400 make 5,000, but 30% of the 25,000 won is 7,500: a good trader ends with a loss.
 - How crypto futures are taxed there was not found. To be asked of a tax adviser before any real money. From now on, prefer few, long trades, and markets where
   losses count.
+
+## 2026-12-30: The factory on company shares, slow trades. Plan, written before any trader was built.
+
+**Why shares:** losses should count against wins for tax (rates found: 20% up to a year, 12.5% after; the rule for losses still needs a source), more than a thousand
+companies, and prices that no test of ours has ever used. **Why slow:** costs ate the profit of the fast traders.
+
+- **Data:** India's stock exchange (NSE), daily, 3 July 2017 to 5 August 2026, 3,389 names, 754 of them gone before the end. Collected by somebody else from the exchange's
+  daily files (https://huggingface.co/datasets/Abhishek9045/nse-bhavcopy-data, no licence given, so it is not published again here). To be compared with a second source
+  first. Looked at so far: only how complete it is.
+- **Splits and bonus shares:** the prices are raw. Most shares there may not move more than 20% a day, so a night with a fall of more than 19% or a rise of more than 25%
+  counts as a split: no profit and no loss that night. Known weakness: a real crash of that size overnight is lost too, and small bonuses look like falls.
+- **Companies:** a year of history, more than 50 million rupees traded a day on average over 63 days, price above 20 rupees. No funds. Usually several hundred.
+- **Trading:** only buying, because betting against single companies is not open to small accounts there. Bought at the next open. 0.25% per side: 0.1% transaction tax,
+  about 0.02% other charges, the rest for the gap between buyers and sellers. When a share has one single price all day, it is locked and cannot be traded.
+  A company that disappears is sold at its last price. Dividends are not counted.
+- **The traders:** 31 signals from prices and trading, every one and every pair, both ways round; the 20 best; held 21, 63 or 126 trading days; all companies or only
+  those with more than 500 million rupees a day: 11,532 traders.
+- **Hiring:** records from 1 July 2018, first hiring 1 July 2019, then every 63 trading days. The best 30 by the Sharpe ratio of their LEAD over the average of all
+  those companies, no two alike (correlation of the leads above 0.7). Equal risk.
+- **Compared with:** the average of all those companies, bought without any costs. That is a hard opponent.
+- **Checks first:** made-up signals must not beat the average; one real link must be found.
+- **Stage 1, 1 July 2019 to 30 June 2023, all of it or the idea ends here:** after costs 1. more than the average over the whole time and in at least 3 of the 4 years;
+  2. Sharpe ratio of the lead at least 0.7; 3. a profit, and a worst drop not deeper than the average's; 4. still ahead with double costs, and without its best month;
+  5. at most 1% of 500 teams hired at random lead as much.
+- **Stage 2, the exam, one look, only after stage 1 and the `skeptic`:** 1 July 2023 to 5 August 2026, hiring goes on in the same way. The five marks again, ahead in at
+  least 2 of 3 years, and t of the lead over all seven years above 3.
+- The program refuses to calculate anything after 30 June 2023 until stage 1 is met. No second version on these years.
