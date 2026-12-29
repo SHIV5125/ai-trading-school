@@ -832,3 +832,23 @@ They decided in only 5 of their first 18 rounds, because the laptop was off, and
 - The short reasons of "AI that learns" are public too, with the user's agreement, because it must read them again. It never sees news.
 - To check after a week: how many of the 42 rounds were decided in time. GitHub starts scheduled work late at busy hours, so every round has
   two starting times, 77 and 47 minutes before the close.
+
+## 2026-12-30: A daily contest between ways of using an AI. Plan, written before the first prediction.
+
+Three AI traders on two coins need years to show skill. A contest on about 80 coins gives 80 answers a day instead of 2, so skill or its absence
+shows within months. It runs on GitHub (`backend/app/analyst/contest.py`, branch `contest`), with new prices only, because an AI may remember old ones.
+
+- Every day the training coins that still trade are shuffled into groups of 20. For each group a contestant picks the 5 coins it expects to do best and the 5
+  worst over the next 24 hours, from the same table of numbers (changes over 4 hours, 1 day, 1 week, 1 month, trading volume, usual daily move).
+- The predictions are published before the 24 hours begin at the next full hour. All prices come from Binance.
+- **Contestants:** 1 one AI (qwen3.5:4b); 2 the same AI with headlines; 3 three AIs with different views, averaged; 4 a debate: one argues for, one
+  argues against, then one decides; 5 a bigger AI (qwen3.5:9b), too large for the laptop. For comparison only: last week's winners, yesterday's losers.
+- **Score of a day:** in each group, the correlation between the picks (+1, 0, -1) and the ranking of the 24-hour price changes; then the average of
+  the groups. Zero means guessing.
+- **Eight claims:** each of the 5 has skill (average score above zero), and three comparisons on the same days: headlines beat no headlines, debate
+  beats averaging, bigger beats smaller.
+- **PASS:** t above 3 over the days. Judged only twice, after 60 and after 120 scored days. Numbers in between are shown but mean nothing.
+- With a usual day-to-day spread of 0.13, a true score of 0.05 reaches t 3 in about 60 days, 0.03 in about 170.
+- A pass goes to the `skeptic`. Then it still has to earn money after costs in a trading test, because a small skill can be smaller than the costs.
+- Changing a model, a question or the coins ends a contestant's record. A new one starts at zero.
+- Expected: most or all fail. Small models have shown no skill so far, and studies found no steady gain from debates (see above).
