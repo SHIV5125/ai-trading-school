@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/findings.md`. Last updated 30 December 2026, about 1:10 IST.
+Read this first in a new chat, then `docs/findings.md`. Last updated 30 December 2026, about 1:40 IST.
 
 **When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
 new files on the branches `decisions`, `contest` and `past-days`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
@@ -14,7 +14,8 @@ prices by more than the trading costs.
 ## Runs without Claude
 - Worker and dashboard (http://localhost:8000): 7 live traders with pretend money, from 26 December 2026. The laptop is not
   always on. The four number-based traders catch up when it is on again.
-- The AI traders decide on GitHub (`.github/workflows/ai-traders.yml`), laptop on or off. Their choices are on the branch `decisions`.
+- The AI traders decide on GitHub (`.github/workflows/ai-traders.yml`), laptop on or off, from the round that closes on 30 December 2026 at 00:00 UTC.
+  First thing to check: is there a file `rounds/2026-12-29T2000Z.json` on that branch, and one for every round after it? Their choices are on the branch `decisions`.
   Do not change their model, prompts, engine or signals: that ends the experiment.
 - **The daily contest** (`.github/workflows/contest.yml`, `backend/app/analyst/contest.py`, plan in `findings.md`): five ways of using an AI predict 160 coins
   every day, first on 30 December 2026. The report is the README of the branch `contest`, and Home shows it. It finds skill much faster than the
