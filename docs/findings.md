@@ -728,3 +728,23 @@ the risk per trade, after taking off the gap above. A planted 0.1 was found 97% 
 - The video itself: nine winning days in the list, and the line "1 trading day P&Ls not shared" for 22 December. A record its owner can leave
   days out of proves nothing.
 - Do not repeat this with other settings.
+
+## 2026-12-30: Does the price gap between countries predict Bitcoin and Ethereum? Plan, written before downloading.
+
+The same coin costs slightly more or less in the US (Coinbase) and in Korea (Upbit) than on Binance. Free hourly prices from 2017.
+Others: a data seller's own analysis says the US gap being above zero did not predict returns by itself
+(https://cryptoquant.com/blog/6b045e2925900016f066580b-Coinbase-Premium-Index-Explained-How-to-Read-US-Spot-Demand-for-Bitcoin). A study found that gaps
+between countries open when Bitcoin rises strongly (https://personal.lse.ac.uk/makarov1/index_files/CryptocurrencyMarkets.pdf).
+
+- Gap per hour: the other exchange's price in dollars against Binance. Korean money is turned into dollars with the central bank rate
+  of the day before, so nothing from the future is used.
+- Signal per coin, every day at 00:00 UTC: the middle value of the last 24 hourly gaps (at least 12 known), minus its average over the 30 days
+  before (at least 15 known). So it measures an unusual gap, not a lasting one.
+- Outcome: the price change over 24 hours, starting one hour after the signal. Data to 10 February 2025, exam not used.
+- **Claim 1, US:** an unusually high gap means American buyers are eager, so the price rises.
+- **Claim 2, Korea:** an unusually high gap means small buyers are overheated, so the price falls.
+- PASS for a claim: |t| above 3 over the whole period in the direction written here, counted by month, and that direction in both halves.
+  It must also earn after 0.15% costs: hold each coin only on the good side of zero, and beat simply holding in profit and Sharpe.
+- Checked on wrong dates, where almost nothing may pass, and on a planted link of 0.1.
+- A pass goes to the `skeptic`, then takes the exam once. Only these two claims are tested, with these settings.
+- Weak spot: Binance prices are in USDT, not dollars, so part of a gap can be USDT itself being cheap or expensive.
