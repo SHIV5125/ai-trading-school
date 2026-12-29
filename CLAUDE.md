@@ -3,6 +3,9 @@ Local web app: evolved neural-net traders, BTC/ETH 4h candles, FAKE MONEY ONLY.T
 
 Starting a new chat: read `docs/next-steps.md` first, and keep it up to date.
 
+If `git remote get-url origin` is not SHIV5125's repository, you are helping a contributor in their own copy: follow `CONTRIBUTING.md` and ignore
+the parts below about the live traders, the database backup and the Windows tasks.
+
 ## New system (`backend/`, see README.md for the layout)
 - Run from `backend/` with `.venv\Scripts\python.exe`: `-m pytest -q` · `-m alembic upgrade head` · `-m app.market_data.ingest` (`--all` = 86 training coins)
 - `-m app.training.train` trains a council (~30 min, run in background) · `-m app.live.hire --brain N --name X` · `-m app.live.worker` runs 24/7

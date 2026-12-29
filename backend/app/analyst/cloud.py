@@ -174,7 +174,8 @@ def publish() -> None:
     for candle in candles:
         file, here = round_file(COPY, candle), pack(candle)
         old = json.loads(file.read_text(encoding="utf-8")) if file.exists() else {"traders": {}}
-        if here and set(here["traders"]) > set(old["traders"]):  # a trader that joins later brings its earlier rounds
+        # A trader that joins later brings its earlier rounds, and the accounts here are built from the choices here.
+        if here and set(here["traders"]) >= set(old["traders"]) and here["traders"] != old["traders"]:
             write(file, {**old, **here})
     git(COPY, "add", ".")
     if git(COPY, "status", "--porcelain"):

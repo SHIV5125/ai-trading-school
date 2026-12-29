@@ -2,6 +2,8 @@
 
 AI traders learn from price history, then practise on live prices with **fake money only**.
 
+Want to join in? See [CONTRIBUTING.md](CONTRIBUTING.md). Nothing has to be installed to test an idea.
+
 ## Folder structure
 
 ```
@@ -24,7 +26,7 @@ D:\Claude
 │       ├── pages\            One file per screen
 │       ├── components\       Reusable UI pieces
 │       └── api\              Calls to the backend
-├── docs\                     next-steps.md (start here) and findings.md (every test, failures included)
+├── docs\                     next-steps.md (start here), findings.md (every test, failures included) and ideas\ (tests by others)
 └── .github\workflows\        Runs training and research on GitHub's free computers
 ```
 

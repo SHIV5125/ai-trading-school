@@ -120,6 +120,10 @@ def test_the_whole_way_from_github_to_this_pc(db, monkeypatch, tmp_path):
     monkeypatch.setattr(cloud, "LEARNERS_REASONS_ARE_PUBLIC", True)
     cloud.publish()  # the learner joins later and brings its earlier round
     assert list(published()) == ["5", "7"]
+    commits = lambda: cloud.git(cloud.COPY, "rev-list", "--count", "HEAD")
+    count = commits()
+    cloud.publish()
+    assert commits() == count  # nothing new, so nothing is changed
 
     before = decisions(db)
     forget(db, LiveDecision, LiveTrader, NewsStory)

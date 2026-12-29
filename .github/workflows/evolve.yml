@@ -29,6 +29,7 @@ env:
 
 jobs:
   evolve:
+    if: github.repository == 'SHIV5125/ai-trading-school' # copies of the project must not run this
     runs-on: ubuntu-latest
     timeout-minutes: 340
     services:
