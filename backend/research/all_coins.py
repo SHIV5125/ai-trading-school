@@ -19,7 +19,7 @@ from research.toolkit import DAYS, FIRST, STOP
 FILE = Path(__file__).parents[2] / "data" / "daily_all.npz"
 LIST, FILES = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision", "https://data.binance.vision"
 FIELDS = {"open": 1, "high": 2, "low": 3, "close": 4, "dollars": 7, "trades": 8, "bought": 10}  # bought = dollars of aggressive buying
-NOT_COINS = re.compile(r"(UP|DOWN|BULL|BEAR)USDT$")  # tokens with built-in borrowing
+BORROWED = (("UP", "DOWN"), ("DOWN", "UP"), ("BULL", "BEAR"), ("BEAR", "BULL"))  # tokens with built-in borrowing always come in pairs
 STABLE = {"USDC", "TUSD", "BUSD", "USDP", "PAX", "FDUSD", "DAI", "USDS", "USDSB", "SUSD", "UST", "USTC", "AEUR", "EUR", "EURI", "GBP", "AUD", "XUSD", "USD1", "USDE", "BFUSD", "RLUSD", "PAXG", "XAUT", "WBTC", "WBETH", "BNSOL"}
 client = httpx.Client(timeout=60, follow_redirects=True)
 
@@ -50,7 +50,13 @@ def folders(prefix: str) -> list[str]:
 
 def symbols() -> list[str]:
     names = {n.rstrip("/").split("/")[-1] for n in folders("data/spot/monthly/klines/")}
-    return sorted(n for n in names if n.endswith("USDT") and n.isascii() and not NOT_COINS.search(n) and n[:-4] not in STABLE)
+    return sorted(n for n in names if n.endswith("USDT") and n.isascii() and not borrowed(n, names) and n[:-4] not in STABLE)
+
+
+def borrowed(name: str, names: set[str]) -> bool:
+    """BTCUP is one, because BTCDOWN exists. JUP is a coin."""
+    coin = name[:-4]
+    return any(coin.endswith(a) and coin[: -len(a)] + b + "USDT" in names for a, b in BORROWED)
 
 
 def candles(symbol: str) -> list[list]:
