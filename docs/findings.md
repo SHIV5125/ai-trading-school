@@ -877,3 +877,9 @@ after that date are as good as new ones, and hundreds of them can be asked at on
 - **If gpt-oss passes:** the same test once more on the 195 days from 1 September 2025 to 14 March 2026, which stay untouched until then. Then the `skeptic`.
 - What it decides: if bigger is not better here, stronger computers and paid AIs are not worth it for this question.
 - Expected: no skill, or one smaller than the costs.
+- **Seen in a trial of one question, before any score:** six computers asked the same question. gpt-oss:20b gave the same ten coins on five of them and one
+  coin less on the sixth. The small models chose clearly different coins on different computers, although nothing in them is random. Tiny rounding
+  differences of the processors are enough to change their mind, so their choices rest on very little. The test is fair anyway: every answer is saved.
+- All three run on GitHub's computers. The questions were checked against Binance's own 4-hour and 1-minute candles: 35 random rows, all correct. 49 of the
+  509 coins used have vanished since, so the test does not only contain survivors. On the real days no blind guesser of 500 passed, and a planted skill
+  of 0.03 was always found.
