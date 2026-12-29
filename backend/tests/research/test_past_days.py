@@ -86,16 +86,19 @@ def test_the_fast_scores_are_the_contest_scores_and_the_test_can_tell_skill_from
     names = np.array([f"C{k}" for k in range(COINS)]).reshape(-1, GROUP)
     day = {"groups": names.tolist(), "picks": {"it": dict(zip(names.ravel(), picks[0].ravel()))}}
     assert contest.score_day(day, dict(zip(names.ravel(), changes[0].ravel())))["it"]["skill"] == pytest.approx(past_days.fast_scores(picks, truth)[0], abs=1e-4)
-    blind, found, size = past_days.check(changes)
-    assert blind <= 0.01 and found >= 0.9 and size == pytest.approx(0.03, abs=0.003)
+    coins = np.broadcast_to(np.arange(COINS).reshape(-1, GROUP), changes.shape)
+    blind, size, found = past_days.check(changes, coins)
+    assert blind <= 0.01 and found >= 0.9 and size <= 0.03
 
 
 def test_nothing_is_judged_before_every_day_is_answered(tmp_path, capsys):
     rng, names = np.random.default_rng(1), [f"C{k}" for k in range(COINS)]
     days = past_days.dates()
     groups = [names[i : i + GROUP] for i in range(0, COINS, GROUP)]
-    (tmp_path / "questions.jsonl").write_text("".join(json.dumps({"date": d, "groups": groups, "facts": {}}) + "\n" for d in days))
+    facts = {c: {"1w": k / 100, "1d": -k / 100} for k, c in enumerate(names)}
+    (tmp_path / "questions.jsonl").write_text("".join(json.dumps({"date": d, "groups": groups, "facts": facts}) + "\n" for d in days))
     (tmp_path / "answers.jsonl").write_text("".join(json.dumps({"date": d, "changes": dict(zip(names, rng.normal(size=COINS)))}) + "\n" for d in days))
+    (tmp_path / "answers_week.jsonl").write_text("".join(json.dumps({"date": d, "changes": dict(zip(names, rng.normal(size=COINS)))}) + "\n" for d in days[:-7]))
     with pytest.raises(SystemExit, match="Too early"):
         past_days.judge(tmp_path)
     assert len(days) == 289 and "skill +" not in capsys.readouterr().out and not (tmp_path / "result.json").exists()
@@ -111,6 +114,7 @@ def test_nothing_is_judged_before_every_day_is_answered(tmp_path, capsys):
     past_days.judge(tmp_path)
     result = json.loads((tmp_path / "result.json").read_text())
     assert [result[n]["passed"] for n in past_days.MODELS.values()] == [False, False, True] and result["gpt-oss-20b"]["skill"] > 0.8
+    assert not any(result[n]["week"]["passed"] for n in past_days.MODELS.values())  # it knew the days, not the weeks
 
 
 def test_when_the_ai_is_stopped_the_finished_days_are_saved(monkeypatch, tmp_path):
@@ -128,3 +132,12 @@ def test_when_the_ai_is_stopped_the_finished_days_are_saved(monkeypatch, tmp_pat
     with pytest.raises(SystemExit):
         past_days.ask_all("qwen3.5:4b", tmp_path, "0/1", 60)
     assert saved == [["2026-03-15.json"]]
+
+
+def test_a_week_is_a_week_and_overlapping_days_do_not_count_as_many():
+    table = np.ones((200, 3))
+    table[10, 0], table[34, 0], table[178, 0] = 2, 3, 5
+    assert past_days.outcome(["A"], {"A": table}, 10) == {"A": 0.5} and past_days.outcome(["A"], {"A": table}, 10, 24 * 7) == {"A": 1.5}
+    slow = np.repeat(np.random.default_rng(4).normal(0.3, 1, 20), 14)  # the same luck for 14 days in a row looks strong only when every day counts
+    assert past_days.strength(list(slow), 1) > 2 * past_days.strength(list(slow), 14) > 0
+    assert past_days.strength([1.0, 3.0, 5.0, 7.0, 100.0], 2) == pytest.approx(past_days.t_value([2.0, 6.0]))

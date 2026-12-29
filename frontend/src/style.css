@@ -184,6 +184,7 @@ summary { cursor: pointer; color: var(--dim); }
 .contest-days b { font-size: 24px; }
 .contest-row, .contest-scale { display: grid; grid-template-columns: minmax(88px, 200px) minmax(90px, 1fr) 56px; gap: 14px; align-items: center; }
 .contest-row { padding: 6px 0; }
+.contest-row.last { margin-bottom: 10px; }
 .contest-scale { font-size: 13px; }
 .contest-scale .ends { display: flex; justify-content: space-between; }
 .lane { position: relative; height: 14px; border-radius: 4px; background: var(--rule); }

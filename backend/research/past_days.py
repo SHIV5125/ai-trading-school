@@ -3,6 +3,7 @@
 The plan and the pass marks are in docs/findings.md ("Test on past days no AI can know"). FOLDER is a copy of the public branch "past-days".
 
 Run from backend: python -m research.past_days prepare FOLDER             the questions, and separately the answers
+                  python -m research.past_days week FOLDER                the answers when held for a week
                   python -m research.past_days ask MODEL FOLDER           continues where it stopped; --part 0/8 for one of 8 computers
                   python -m research.past_days try MODEL FOLDER           one question only, nothing is saved
                   python -m research.past_days judge FOLDER               refuses until every day is answered
@@ -31,6 +32,7 @@ FIRST, LAST = datetime(2026, 3, 15, tzinfo=timezone.utc), datetime(2026, 12, 28,
 KNOWN_AT, BEGINS_AT = 8, 9  # hours of the day, UTC
 HOUR_MS, NEEDED = 3_600_000, 181 * 4  # a coin needs 181 candles of 4 hours, as in the contest
 MOST_LEFT_OUT, TRIES = 0.05, 500
+WEEK, BLOCK = 7, 14  # days held in the second question, and days per block, because weeks that begin one day apart overlap
 
 
 def dates() -> list[str]:
@@ -83,21 +85,28 @@ def question(date: str, prices: dict[str, np.ndarray], known: int) -> dict:
     return {"date": date, "groups": [coins[i : i + GROUP] for i in range(0, COINS, GROUP)], "facts": facts}
 
 
-def outcome(coins: list[str], prices: dict[str, np.ndarray], begins: int) -> dict[str, float]:
-    """The change over 24 hours. A coin that stopped trading counts with its last price."""
+def outcome(coins: list[str], prices: dict[str, np.ndarray], begins: int, hours: int = 24) -> dict[str, float]:
+    """The change over 24 hours, or longer. A coin that stopped trading counts with its last price."""
     changes = {}
     for coin in coins:
-        day = prices[coin][begins : begins + 25]
+        day = prices[coin][begins : begins + hours + 1]
         before = prices[coin][begins - 1, 1]
         start = day[0, 0] if np.isfinite(day[0, 0]) else before
-        closes = day[:24, 1][np.isfinite(day[:24, 1])]
-        end = day[24, 0] if len(day) == 25 and np.isfinite(day[24, 0]) else closes[-1] if len(closes) else start
+        closes = day[:hours, 1][np.isfinite(day[:hours, 1])]
+        end = day[hours, 0] if len(day) == hours + 1 and np.isfinite(day[hours, 0]) else closes[-1] if len(closes) else start
         changes[coin] = round(float(end / start - 1), 6)
     return changes
 
 
+def write(folder: Path, name: str, rows: list[dict]) -> None:
+    (folder / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8", newline="\n")
+
+
+def hour(moment: datetime) -> int:
+    return int(moment.timestamp()) // 3600
+
+
 def prepare(folder: Path) -> None:
-    hour = lambda moment: int(moment.timestamp()) // 3600
     first, last = hour(FIRST - timedelta(days=32)), hour(LAST + timedelta(days=1)) + BEGINS_AT + 1
     prices = asyncio.run(download(first, last))
     questions, answers = [], []
@@ -105,9 +114,24 @@ def prepare(folder: Path) -> None:
         midnight = hour(FIRST) + 24 * k - first
         questions.append(question(date, prices, midnight + KNOWN_AT))
         answers.append({"date": date, "changes": outcome([c for g in questions[-1]["groups"] for c in g], prices, midnight + BEGINS_AT)})
-    for name, rows in (("questions", questions), ("answers", answers)):
-        (folder / f"{name}.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8", newline="\n")
+    write(folder, "questions", questions)
+    write(folder, "answers", answers)
     print(f"::notice::{len(prices)} coins, {len(questions)} days, {len({c for q in questions for c in q['facts']})} coins used")
+
+
+def prepare_week(folder: Path) -> None:
+    """The results of the same questions when held for a week. The one-day results are calculated again and must be the saved ones."""
+    first, last = hour(FIRST), hour(LAST + timedelta(days=1)) + BEGINS_AT + 1
+    prices, weeks, different = asyncio.run(download(first, last)), [], 0
+    for k, (q, saved) in enumerate(zip(read(folder, "questions"), read(folder, "answers"))):
+        coins, begins = [c for g in q["groups"] for c in g], 24 * k + BEGINS_AT
+        different += sum(abs(v - saved["changes"][c]) > 1e-6 for c, v in outcome(coins, prices, begins).items())
+        if k + WEEK < len(dates()):
+            weeks.append({"date": q["date"], "changes": outcome(coins, prices, begins, 24 * WEEK)})
+    if different:
+        raise SystemExit(f"{different} one-day results are not the saved ones. Nothing was written.")
+    write(folder, "answers_week", weeks)
+    print(f"{len(weeks)} weeks, from {weeks[0]['date']} to {weeks[-1]['date']}. All one-day results are the saved ones.")
 
 
 def read(folder: Path, name: str) -> list[dict]:
@@ -222,13 +246,22 @@ def fast_scores(picks: np.ndarray, truth: np.ndarray) -> np.ndarray:
     return (standard(picks) * truth).mean((-1, -2))
 
 
-def passes(skills: list[float]) -> bool:
+def strength(skills: list[float], block: int) -> float:
+    """t over the days, or over blocks of days when the results of neighbouring days overlap."""
+    whole = len(skills) // block * block
+    return t_value(list(np.reshape(skills[:whole], (-1, block)).mean(axis=1)))
+
+
+def passes(skills: list[float], block: int = 1) -> bool:
     half = len(skills) // 2
-    return t_value(skills) > 3 and np.mean(skills[:half]) > 0 and np.mean(skills[half:]) > 0
+    return strength(skills, block) > 3 and np.mean(skills[:half]) > 0 and np.mean(skills[half:]) > 0
 
 
-def check(changes: np.ndarray) -> tuple[float, float, float]:
-    """How many blind guessers pass, and how often a planted skill of 0.03 is found. Half of the guessers like the same places every day."""
+def check(changes: np.ndarray, coins: np.ndarray, block: int = 1) -> tuple[float, float, float]:
+    """How many blind guessers pass, and the smallest planted skill that is found at least 90% of the time, with how often it is found.
+
+    `coins` holds the number of each coin. Every second guesser likes the same coins every day.
+    """
     rng, truth = np.random.default_rng(0), standard(np.argsort(np.argsort(changes)).astype(float))
 
     def picks(liking: np.ndarray) -> np.ndarray:
@@ -237,49 +270,69 @@ def check(changes: np.ndarray) -> tuple[float, float, float]:
         np.put_along_axis(out, order[..., :PICKS], -1.0, -1)
         return out
 
-    blind = [passes(list(fast_scores(picks(rng.normal(size=changes.shape) + (k % 2) * 2 * rng.normal(size=changes.shape[1:])), truth))) for k in range(TRIES)]
-    planted = [fast_scores(picks(0.034 * truth + rng.normal(size=changes.shape)), truth) for _ in range(TRIES)]
-    return float(np.mean(blind)), float(np.mean([passes(list(p)) for p in planted])), float(np.mean(planted))
+    blind = [passes(list(fast_scores(picks(rng.normal(size=changes.shape) + (k % 2) * 2 * rng.normal(size=coins.max() + 1)[coins]), truth)), block) for k in range(TRIES)]
+    for planted in np.arange(0.01, 0.3, 0.01):
+        tries = [fast_scores(picks(planted * truth + rng.normal(size=changes.shape)), truth) for _ in range(TRIES // 5)]
+        if (found := float(np.mean([passes(list(t), block) for t in tries]))) >= 0.9:
+            break
+    return float(np.mean(blind)), float(np.mean(tries)), found
+
+
+def judge_one(title: str, questions: list[dict], answers: dict[str, dict], results: dict[str, list[dict]], block: int, needed: float) -> dict[str, dict]:
+    """One question: did each AI have skill? Returns the verdicts, and prints everything the plan asks for."""
+    questions = [q for q in questions if q["date"] in answers]
+    changes = np.array([[[answers[q["date"]][c] for c in g] for g in q["groups"]] for q in questions])
+    numbers = {c: k for k, c in enumerate(sorted({c for q in questions for c in q["facts"]}))}
+    blind, size, found = check(changes, np.array([[[numbers[c] for c in g] for g in q["groups"]] for q in questions]), block)
+    fine = blind <= 0.01 and size <= needed
+    print(f"\n{title}, {len(questions)} days\nCHECK: {blind:.1%} of blind guessers pass (at most 1%), a planted skill of {size:.3f} is found {found:.0%} of the time "
+          f"(at most {needed} allowed): {'fine' if fine else 'NOT FINE, so nothing below counts'}")
+    score = lambda name, picks: {q["date"]: s["it"] for q, p in zip(questions, picks) if (s := score_day({"picks": {"it": p}, "groups": q["groups"]}, answers[q["date"]]))}
+    verdicts, skills = {}, {}
+    for model, days in results.items():
+        scored = score(model, [d["picks"] for d in days])
+        own, half = [s["skill"] for s in scored.values()], len(scored) // 2
+        left_out = sum(d["left_out"] for d in days[: len(questions)]) / (len(questions) * COINS / GROUP)
+        valid = fine and left_out <= MOST_LEFT_OUT
+        passed = bool(valid and passes(own, block))
+        skills[model] = {d: s["skill"] for d, s in scored.items()}
+        verdicts[MODELS[model]] = {"skill": round(float(np.mean(own)), 5), "t": round(strength(own, block), 2), "passed": passed}
+        print(f"{model}: skill {np.mean(own):+.4f}, t {strength(own, block):+.1f}, halves {np.mean(own[:half]):+.4f} and {np.mean(own[half:]):+.4f}, "
+              f"left out {left_out:.1%}: {'PASS' if passed else 'FAIL' if valid else 'DOES NOT COUNT'}")
+        if passed:
+            profit = [s["profit"] - COST_THERE_AND_BACK for s in scored.values()]
+            print(f"   best picks against the average coin after costs: {np.mean(profit):+.2%} each time, t {strength(profit, block):+.1f}")
+    if block == 1:
+        for small, big in zip(list(MODELS), list(MODELS)[1:]):
+            gap = [skills[big][d] - skills[small][d] for d in skills[big] if d in skills[small]]
+            print(f"{big} against {small}: {np.mean(gap):+.4f}, t {t_value(gap):+.1f}: {('PASS' if passes(gap) else 'FAIL') if fine else 'DOES NOT COUNT'}")
+    else:
+        for name in contest.SIMPLE:
+            own = [s["skill"] for s in score(name, [{c: v for g in q["groups"] for c, v in contest.simple_picks(g, q["facts"], name).items()} for q in questions]).values()]
+            print(f"for comparison, no AI, {name.lower()}: skill {np.mean(own):+.4f}, t {strength(own, block):+.1f}")
+    return verdicts
 
 
 def judge(folder: Path) -> None:
-    questions, answers = read(folder, "questions"), {a["date"]: a["changes"] for a in read(folder, "answers")}
-    groups = np.array([[[answers[q["date"]][c] for c in g] for g in q["groups"]] for q in questions])
-    blind, found, size = check(groups)
-    fine = blind <= 0.01 and found >= 0.9
-    print(f"CHECK: {blind:.1%} of blind guessers pass (at most 1%), a planted skill of {size:.3f} is found {found:.0%} of the time (at least 90%): {'fine' if fine else 'NOT FINE'}")
-    results, left_out = {}, {}
+    questions, results = read(folder, "questions"), {}
     for model, name in MODELS.items():
         files = [folder / "picks" / name / f"{q['date']}.json" for q in questions]
         if missing := sum(not f.exists() for f in files):
             print(f"{model}: {missing} of {len(files)} days are not answered yet")
-            continue
-        results[model] = [json.loads(f.read_text(encoding="utf-8")) for f in files]
-        left_out[model] = sum(r["left_out"] for r in results[model]) / (len(files) * COINS / GROUP)
-    if len(results) < len(MODELS) or not fine:
-        raise SystemExit("Too early to judge." if fine else "The test itself does not work, so it says nothing.")
-    skills, verdicts = {}, {}
-    for model, days in results.items():
-        scored = [score_day({"picks": {"it": r["picks"]}, "groups": q["groups"]}, answers[q["date"]]).get("it") for q, r in zip(questions, days)]
-        skills[model] = {q["date"]: s["skill"] for q, s in zip(questions, scored) if s}
-        own = list(skills[model].values())
-        valid = left_out[model] <= MOST_LEFT_OUT
-        passed = bool(valid and passes(own))
-        verdicts[MODELS[model]] = {"skill": round(float(np.mean(own)), 5), "t": round(t_value(own), 2), "passed": passed}
-        print(f"{model}: skill {np.mean(own):+.4f}, t {t_value(own):+.1f}, halves {np.mean(own[:len(own) // 2]):+.4f} and {np.mean(own[len(own) // 2:]):+.4f}, "
-              f"left out {left_out[model]:.1%}: {'PASS' if passed else 'FAIL' if valid else 'DOES NOT COUNT'}")
-        if passed:
-            profit = [s["profit"] - COST_THERE_AND_BACK for s in scored if s]
-            print(f"   best picks against the average coin after costs: {np.mean(profit):+.2%} a day, t {t_value(profit):+.1f}")
-    for small, big in zip(list(MODELS), list(MODELS)[1:]):
-        gap = [skills[big][d] - skills[small][d] for d in skills[big] if d in skills[small]]
-        print(f"{big} against {small}: {np.mean(gap):+.4f}, t {t_value(gap):+.1f}: {'PASS' if passes(gap) else 'FAIL'}")
+        else:
+            results[model] = [json.loads(f.read_text(encoding="utf-8")) for f in files]
+    if len(results) < len(MODELS):
+        raise SystemExit("Too early to judge.")
+    changes = lambda name: {a["date"]: a["changes"] for a in read(folder, name)}
+    day = judge_one("Held for a day", questions, changes("answers"), results, 1, 0.03)
+    week = judge_one("Held for a week", questions, changes("answers_week"), results, BLOCK, 1.0)
+    verdicts = {name: {**day[name], "week": week[name]} for name in day}
     (folder / "result.json").write_text(json.dumps(verdicts, indent=1) + "\n", encoding="utf-8", newline="\n")  # shown on the dashboard once uploaded
 
 
 if __name__ == "__main__":
     options = argparse.ArgumentParser()
-    options.add_argument("what", choices=["prepare", "ask", "try", "judge"])
+    options.add_argument("what", choices=["prepare", "week", "ask", "try", "judge"])
     options.add_argument("model", nargs="?", choices=list(MODELS))
     options.add_argument("folder", type=Path)
     options.add_argument("--part", default="0/1")
@@ -289,5 +342,5 @@ if __name__ == "__main__":
     if o.what in ("ask", "try") and not o.model:
         options.error("name a model")
     contest.OLLAMA = OLLAMA = o.address
-    {"prepare": lambda: prepare(o.folder), "ask": lambda: ask_all(o.model, o.folder, o.part, o.minutes),
+    {"prepare": lambda: prepare(o.folder), "week": lambda: prepare_week(o.folder), "ask": lambda: ask_all(o.model, o.folder, o.part, o.minutes),
      "try": lambda: asyncio.run(try_one(o.model, o.folder)), "judge": lambda: judge(o.folder)}[o.what]()

@@ -17,13 +17,14 @@ def github(monkeypatch):
 
 def test_answered_days_are_counted_and_nothing_is_judged_early(github):
     rows = past_days.read_progress()["ais"]
-    assert [r["done"] for r in rows] == [7, 0, 1] and all(r["skill"] is None and r["passed"] is None for r in rows)
+    assert [r["done"] for r in rows] == [7, 0, 1] and all(r["day"] is None and r["week"] is None for r in rows)
 
 
 def test_the_result_is_shown_once_it_exists(github):
     github["files"] = httpx.Response(200, json={"tree": [*FILES["tree"], {"path": "result.json"}]})
-    github["result"] = httpx.Response(200, json={"qwen-4b": {"skill": 0.01, "passed": False}, "qwen-9b": {"skill": 0.02, "passed": True}})
-    assert [(r["skill"], r["passed"]) for r in past_days.read_progress()["ais"]] == [(0.01, False), (0.02, True), (None, None)]
+    github["result"] = httpx.Response(200, json={"qwen-4b": {"skill": 0.01, "passed": False, "t": 1, "week": {"skill": 0.03, "passed": True, "x": "<b>"}}})
+    rows = past_days.read_progress()["ais"]
+    assert rows[0]["day"] == {"skill": 0.01, "passed": False} and rows[0]["week"] == {"skill": 0.03, "passed": True} and rows[1]["day"] is None
 
 
 def test_the_last_good_answer_survives_a_failure(github):

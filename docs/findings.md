@@ -889,7 +889,7 @@ after that date are as good as new ones, and hundreds of them can be asked at on
 - **What the contest's test run showed (one day, no score):** the picks of all five AIs are alike (correlation 0.66 to 0.80), and they follow the simplest rule,
   "last week's winners" (0.49 to 0.67), and go against "yesterday's losers" (-0.52 to -0.62). So far they look like costly trend followers.
 
-### Second question to the same answers: held for a week. Plan, added on 30 December 2026 at 1:45 IST, before any score existed.
+### Second question to the same answers: held for a week. Plan, added on 30 December 2026 at 1:40 IST, before any score existed.
 
 Costs are paid once per trade, but prices move further in a week than in a day. Artificial pickers on the real days need a skill of 0.049 to pay the 0.3%
 costs when they hold for one day, 0.031 for three days and only 0.018 for a week. So a small skill that is worthless for a day can be worth money for a week.

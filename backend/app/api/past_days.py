@@ -14,6 +14,11 @@ FRESH, RETRY = 900, 600  # seconds. GitHub answers only 60 questions an hour
 _saved: dict = {"next": 0.0, "value": None}
 
 
+def verdict(found: dict) -> dict:
+    """Only what the dashboard shows, checked, because the file comes from the internet."""
+    return {"skill": float(found["skill"]), "passed": found["passed"] is True}
+
+
 def read_progress() -> dict | None:
     """Answered days of each AI, and the skill once it is judged. The last good answer when GitHub cannot be reached."""
     if time.time() < _saved["next"]:
@@ -23,7 +28,7 @@ def read_progress() -> dict | None:
             paths = [str(f["path"]) for f in client.get(FILES).raise_for_status().json()["tree"]]
             judged = client.get(RESULT).raise_for_status().json() if "result.json" in paths else {}
         rows = [{"name": label, "done": min(DAYS, sum(p.startswith(f"picks/{name}/") and p.endswith(".json") for p in paths)),
-                 "skill": float(judged[name]["skill"]) if name in judged else None, "passed": judged[name]["passed"] is True if name in judged else None}
+                 "day": verdict(judged[name]) if name in judged else None, "week": verdict(judged[name]["week"]) if name in judged else None}
                 for name, label in AIS.items()]
         _saved.update(value={"days": DAYS, "ais": rows}, next=time.time() + FRESH)
     except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError) as error:
