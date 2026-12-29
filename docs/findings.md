@@ -1266,3 +1266,9 @@ of look-alikes with t above 2 (for every company held: the average of companies 
 at most 1% of 1,000 blind lists as good (the same number of companies, chosen by chance among the same groups of look-alikes, kept as long as ours).
 **Exam**, once, only for a claim that passed: ahead of the average and of the look-alikes, each with t above 1.65; still ahead with double costs.
 **Before stage 1:** spread measured without the direction (a lead of 0.8% a month must be noticeable, otherwise drop it), made-up purchases without and with skill, and a second pair of eyes.
+
+**Changed before the run (30 December), nobody has seen a direction:** (1) Claim B is dropped by the rule above: with 51 to 199 companies only a lead of 0.90% a month would be noticed.
+(2) Stage 1 ends on 9 November 2017: after that day the price list no longer says when shares were split (at least 12 false falls of 25 to 67%). 43 periods. (3) Price repairs for all
+companies: 12 splits and payments that the price never made or felt, 7 handed-out company parts that were not booked. (4) Blind doubles must still be buyable and are never used twice.
+(5) The check now swings as much as the real list. (6) Reports are published to March 2026 only, so the exam ends there (18 periods). (7) Funds called "Trust" are left out.
+Not repaired: bosses who buy automatically every month count like everybody else; companies that vanish keep their last price.

@@ -9,6 +9,8 @@ from research.accounts import AT_THE_END, DURING, FILE
 from research.big_learner import before, window
 
 PRICES = [FILE.parents[1] / "shares_us" / n for n in ("raw.npz", "raw_new.npz")]  # April 2014 to March 2018, October 2024 to today
+NOT_BOOKED = [("SLM", "2014-05-01"), ("NYLD", "2015-05-15"), ("AWI", "2016-04-04"), ("LMCA", "2016-04-18"), ("PNK", "2016-04-29"), ("HTZ", "2016-07-01"),
+              ("ASH", "2017-05-15")]  # a part of the company was handed out or shares were changed, and the price list does not say so
 NO_COMPANIES = (6221, 6770)  # funds of raw materials, and empty shells looking for a company to buy
 OLDEST = 200  # days after which a report no longer counts as known
 SIGNALS = ("profit to price", "book to price", "sales to price", "cash to price", "gross profit", "profit", "paper profit", "growth of assets", "growth of sales",
@@ -80,7 +82,14 @@ def prices(file, wanted: set[str]) -> dict:
 
     close, volume, split, paid = table("Close", np.nan), table("Volume", np.nan), table("SplitRatio", 1.0), table("Dividend", 0.0)
     close[close <= 0] = np.nan
-    move = (close * split + paid) / before(close, 1)
+    old = before(close, 1)
+    jump, by = np.log((close + paid) / old), np.log(split)
+    split[(np.abs(by) > 0.2) & (np.abs(jump) < np.abs(jump + by))] = 1  # a split that the price never made
+    paid[(split == 1) & (paid > 0.05 * old) & (close > old - paid / 3)] = 0  # a payment that the price never felt
+    move = (close + paid) * split / old
+    for name, when in NOT_BOOKED:
+        if name in names and days[0] <= np.datetime64(when) <= days[-1]:
+            move[names.index(name), np.searchsorted(days, np.datetime64(when))] = 1
     move[(move > 3) | (move < 0.02)] = np.nan  # the same name taken over by another company
     move = np.log(move)
     money = np.nan_to_num(window(close * volume, 63, np.mean))

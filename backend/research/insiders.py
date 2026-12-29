@@ -19,12 +19,13 @@ from research.sec_files import ask, quarters
 
 FOLDER = Path(__file__).parents[2] / "data" / "insiders"
 URL = "https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/{0}_form345.zip"
-YEARS = [("2014q1", "2018q1"), ("2024q3", "2026q3")]  # the two periods with dead companies in the prices
+YEARS = [("2014q1", "2018q1"), ("2024q3", "2026q1")]  # the two periods with dead companies in the prices
+LAST_DAY = np.datetime64("2017-11-09")  # after this day the prices of the first period no longer say when shares were split
 HOLD, LIST = 21, 63  # trading days between two renewals, and how long a purchase counts
 LEAST = 10_000  # dollars a person must spend
 COST = 0.002  # for every buy and every sale
-NO_SHARES = re.compile(r"PREF|NOTE|DEBENTURE|WARRANT|BOND|UNIT|OPTION", re.I)
-FUND = re.compile(r"\bFUNDS?\b|\bMUNI|\bETF\b", re.I)
+NO_SHARES = re.compile(r"\bPREF|\bNOTES?\b|DEBENTURE|WARRANT|\bBONDS?\b|\bUNITS?\b|\bOPTIONS?\b", re.I)
+FUND = re.compile(r"\bFUNDS?\b|\bMUNI|\bETF\b|^(BLACKROCK|EATON VANCE|GABELLI|GAMCO|MFS|INVESCO|CALAMOS|ANGEL OAK)\b.*\bTRUST\b", re.I)
 
 
 def download() -> None:
@@ -44,7 +45,7 @@ def download() -> None:
 
 def symbol(text: str) -> str:
     """One way to write a symbol: 'NYSE: brk.b' and 'BRK_B' become 'BRK-B'."""
-    return re.sub(r"[._/ ]+", "-", text.upper().split(":")[-1].strip(" ()\"'"))
+    return re.sub(r"[._/ ]+", "-", text.upper().split(":")[-1].strip(" ()[]\"'"))
 
 
 def date(text: str) -> np.datetime64:
@@ -132,18 +133,25 @@ def groups(m: dict, t: int) -> np.ndarray:
     return out
 
 
+def month(m: dict, t: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, float]:
+    """What everything did in the 21 days after day t: every company, its look-alike group, the average of the groups and of all. Kept, because every blind list needs it."""
+    saved = m.setdefault("months", {})
+    if t not in saved:
+        result, group = np.exp(m["sum"][:, t + HOLD] - m["sum"][:, t]) - 1, groups_of(m, t)[0]
+        can = group >= 0
+        saved[t] = (result, group, np.bincount(group[can], result[can], 25) / np.maximum(np.bincount(group[can], minlength=25), 1), float(result[can].mean()))
+    return saved[t]
+
+
 def follow(m: dict, held: list[tuple[int, np.ndarray]]) -> dict[str, np.ndarray]:
     """Monthly results before costs, what is traded, the average of all companies and of the look-alikes."""
     out = {k: np.zeros(len(held)) for k in ("mine", "traded", "all", "alike")}
     money = np.zeros(len(m["names"]))  # share of the money in every company, after a month of moving prices
     for k, (t, who) in enumerate(held):
-        result = np.exp(m["sum"][:, t + HOLD] - m["sum"][:, t]) - 1
-        group, can = groups(m, t), m["usable"][:, t]
-        out["all"][k] = result[can].mean()
+        result, group, average, out["all"][k] = month(m, t)
         want = np.zeros(len(money))
         if len(who):
             want[who] = 1 / len(who)
-            average = np.bincount(group[can], result[can], 25) / np.maximum(np.bincount(group[can], minlength=25), 1)
             out["mine"][k], out["alike"][k] = result[who].mean(), average[group[who]].mean()
         out["traded"][k] = np.abs(want - money).sum()
         money = want * (1 + result) / (1 + out["mine"][k])
@@ -155,11 +163,17 @@ def blind(m: dict, held: list[tuple[int, np.ndarray]], luck) -> list[tuple[int, 
     double: dict[int, int] = {}
     out = []
     for t, who in held:
-        group = groups_of(m, t)
-        double = {w: d for w, d in double.items() if w in set(who.tolist())}
-        for w in who.tolist():
-            if w not in double:
-                double[w] = int(luck.choice(group[1][group[0][w]]))
+        group, members = groups_of(m, t)
+        now = set(who.tolist())
+        double = {w: d for w, d in double.items() if w in now and m["usable"][d, t]}
+        used = set(double.values())
+        for w in now - set(double):
+            like = members[group[w]]
+            pick = int(like[luck.integers(len(like))])
+            while pick in used and len(used.intersection(like.tolist())) < len(like):
+                pick = int(like[luck.integers(len(like))])
+            double[w] = pick
+            used.add(pick)
         out.append((t, np.unique(np.fromiter(double.values(), dtype=np.int64, count=len(double)))))
     return out
 
@@ -201,9 +215,9 @@ def main(option: str) -> None:
     if option not in ("", "--exam", "--spread", "--check"):
         raise SystemExit(f"unknown option {option}")
     m = world(0)
-    end = len(m["days"]) - HOLD
+    end = int(np.searchsorted(m["days"], LAST_DAY, side="right")) - HOLD
     passed = []
-    for name, people in (("A, one boss bought", 1), ("B, two or more bosses bought", 2)):
+    for name, people in (("A, one boss bought", 1),):  # B, two bosses, was dropped before the run: too few companies to notice a lead of 0.8% a month
         held = lists(m, people, end)
         real = follow(m, held)
         sizes = [len(w) for _, w in held]
@@ -216,8 +230,10 @@ def main(option: str) -> None:
         doubles = [follow(m, blind(m, held, luck)) for _ in range(1000 if option != "--check" else 300)]
         chance = np.array([growth(r) for r in doubles])
         if option == "--check":  # the blind lists play the bosses, with a planted lead
-            for skill in (0, 0.004, 0.008, 0.012):
-                ok = [all(judge(r | {"mine": r["mine"] + skill}, chance, False)[0].values()) for r in doubles]
+            swing = lambda r: float((r["mine"] - r["all"]).std(ddof=1))
+            more = max(swing(real) ** 2 - np.mean([swing(r) ** 2 for r in doubles]), 0) ** 0.5  # the real list swings more than its doubles
+            for skill in (0, 0.004, 0.006, 0.008):
+                ok = [all(judge(r | {"mine": r["mine"] + skill + luck.normal(0, more, len(held))}, chance, False)[0].values()) for r in doubles]
                 print(f"{name}: planted lead {skill:.1%} a period, passed {np.mean(ok):.0%}", flush=True)
             continue
         marks, text = judge(real, chance, False)
