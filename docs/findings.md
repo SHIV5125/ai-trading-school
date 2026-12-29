@@ -927,3 +927,30 @@ Only for an AI and a holding time that passed above, with the same saved picks (
 - **What luck earns on these days** (1,000 blind guessers, no AI looked at): held for a day the middle one ends at -82% and the best 1% at -73%; held for a
   week -54% and -43%. None ended above zero. Holding Bitcoin lost 32%, all 160 coins 82% (day) and 53% (week) after costs. So trading every day
   is ruinous without real skill, and buying only has to fight a falling market: "more than zero" is a hard condition here, and it stays.
+
+## 2026-12-30: One learner on every coin Binance ever had. Plan, written before any result.
+
+**Why:** most tests asked about 2 coins, training used 86. Measured on real prices, choosing once a week, years needed to recognise a skill (t above 4):
+
+| Skill | 2 coins, when to buy | Our 86 coins, which to buy | All coins, which to buy |
+|---|---|---|---|
+| 0.03 | 350 | 18 | 10 |
+| 0.05 | 126 | 6.6 | 3.5 |
+
+The spread comes from four ordinary signals; whether they work was not looked at. Data: `backend/research/all_coins.py`, 480 coins to 10 February 2025,
+96 of them had stopped trading, so the dead ones count. 45 random days matched Binance's hourly files.
+
+- **Difference to the rejected basket (86 coins, ridge regression, 13 signals):** 480 coins, order flow signals too, and a learner that can combine signals.
+- **Coins:** each day those with 90 days of history and more than $2 million a day over the last 30 days. No stablecoins.
+- **Signals, 22, fixed now** (`backend/research/big_learner.py`): price changes over 1, 3, 7, 14, 28, 56, 90 and 180 days, distance from the 28- and 90-day
+  high, swings over 7 and 28 days, best day of the month, daily range, dollars traded and its change, number of trades and size of trades against their month,
+  aggressive buying over 7 and 28 days, how far the price moves per dollar, age. Each is a rank among the coins of that day.
+- **Learning:** what to predict is the rank of the price change from the next open to the open 7 days later. Two learners vote: ridge regression and boosted
+  trees. Settings are fixed in advance and never tuned. Learned again every 91 days, only from weeks that had ended by then. First choice 1 January 2021.
+- **Trading:** only buying. The 20 best coins, the money in 7 parts, each part trades once a week. 0.25% per side, because small coins cost more. A coin that
+  stops trading is sold at its last price.
+- **PASS, all of it, 1 January 2021 to 10 February 2025:** 1. t of the skill above 4 in blocks of 14 days; 2. skill above zero in both halves; 3. after costs
+  more than the average of all those coins, in both halves; 4. more than holding Bitcoin over the whole time; 5. at most 1% of 500 blind learners with
+  favourite coins earn as much. The check must first find a planted skill and refuse blind ones.
+- **After a pass:** one look at the exam period, only on coins outside our 86, because the basket has already seen the exam with those. Then the `skeptic`,
+  then live with pretend money. This plan allows no second version on the same years.
