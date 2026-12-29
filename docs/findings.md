@@ -826,7 +826,6 @@ They decided in only 5 of their first 18 rounds, because the laptop was off, and
   15 minutes, so a few may be missing.
 - Test on 29 December, 18:51 UTC: both accounts were rebuilt exactly, 18 of 19 headlines were the same as on this PC, and two decisions took
   130 seconds in total.
-- "AI that learns" stays off GitHub until the user agrees that its short reasons are public too, because it must read them again. Until then it
-  misses rounds, which weakens the comparison with "AI without news". Count only rounds in which both decided.
+- The short reasons of "AI that learns" are public too, with the user's agreement, because it must read them again. It never sees news.
 - To check after a week: how many of the 42 rounds were decided in time. GitHub starts scheduled work late at busy hours, so every round has
   two starting times, 77 and 47 minutes before the close.

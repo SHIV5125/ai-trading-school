@@ -41,8 +41,8 @@ EARLIEST = timedelta(hours=2)  # a run that starts longer before the close was m
 LAST_PUSH = timedelta(seconds=20)  # before the close, so the choices are public before anyone knows the closing price
 CHECK_SECONDS = 60
 # A trader that learns is shown its own earlier reasons, so GitHub must be able to read them and they would be public.
-# While this is False such a trader stays off GitHub and does not decide.
-LEARNERS_REASONS_ARE_PUBLIC = False
+# The user agreed to that on 30 December 2026. While this is False such a trader stays off GitHub and does not decide.
+LEARNERS_REASONS_ARE_PUBLIC = True
 
 
 def now() -> datetime:

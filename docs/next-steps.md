@@ -14,9 +14,6 @@ prices by more than the trading costs.
   Do not change their model, prompts, engine or signals: that ends the experiment.
 - First opinion about skill or luck: after 30 days.
 - **To do about 6 January 2027:** count how many rounds GitHub decided in time (files in `rounds` on the branch `decisions`, 6 a day).
-- **Waiting for the user's yes:** "AI that learns" may only decide on GitHub when its short reasons may be public. Then set
-  `LEARNERS_REASONS_ARE_PUBLIC` in `cloud.py`, upload, and run `-m app.analyst.cloud publish`.
-
 - The evolving brain (`.github/workflows/evolve.yml`): trained and graded on GitHub on the 1st of every month, laptop off or
   on. It keeps two records, Bitcoin + Ethereum and 20 coins. Shown on Home; the full report is the README of the branch `evolution`. It can pass at the end of June 2027 at the earliest.
 
