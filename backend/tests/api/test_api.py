@@ -40,7 +40,8 @@ def test_overview_shows_the_latest_account(client):
     assert (new["equity"], new["last_candle"], new["holding"], new["up_to_date"]) == (10000, None, None, True)
 
 
-def test_trader_that_missed_a_candle_is_not_up_to_date(client, empty_database):
+def test_trader_that_missed_a_candle_is_not_up_to_date(client, empty_database, monkeypatch):
+    monkeypatch.setattr(main, "GRACE", FOUR_HOURS * 0)  # otherwise it fails in the first minutes after a round
     with empty_database.begin() as db:
         db.query(LiveCandle).filter_by(candle=NOW - FOUR_HOURS).delete()
     assert client.get("/api/overview").json()["traders"][0]["up_to_date"] is False
