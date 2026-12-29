@@ -193,7 +193,8 @@ def health() -> list[dict]:
         story = db.scalar(select(func.max(NewsStory.first_seen)))
         analysts = db.scalars(select(LiveTrader).where(LiveTrader.analyst.is_not(None), LiveTrader.first_candle <= due)).all()
         decided = db.scalar(select(func.max(LiveDecision.candle)))
-        missing = [t.name for t in analysts if db.get(LiveDecision, (t.id, due)) is None]
+        up_to_date = set(db.scalars(select(LiveDecision.trader_id).where(LiveDecision.candle >= due)))
+        missing = [t.name for t in analysts if t.id not in up_to_date]
     saved = last_backup()
     checks = [
         ("Prices and trading", candle is not None and candle >= due, candle and candle + size, "no new prices are arriving. The worker may have stopped."),

@@ -51,3 +51,14 @@ def test_a_full_laptop_is_reported(monkeypatch, memory, disk, words):
 
 def test_the_real_numbers_can_be_read():
     assert laptop.free_disk() > 0 and (laptop.free_memory() is None or laptop.free_memory() > 0)
+
+
+def test_right_after_a_round_a_missed_older_round_is_no_alarm(checks, empty_database, monkeypatch):
+    last = forming_candle(datetime.now(timezone.utc)) - FOUR_HOURS
+    monkeypatch.setattr(main, "_due", lambda now: last - FOUR_HOURS)  # as in the first minutes after a round
+    with empty_database.begin() as db:
+        db.add(LiveTrader(id=1, name="ai", analyst={"model": "m", "reads_news": True}, first_candle=last - 3 * FOUR_HOURS))
+    assert checks()["AI traders"] is False
+    with empty_database.begin() as db:
+        db.add(LiveDecision(trader_id=1, candle=last, choices={}, reason="r", story_ids=[], prompt="p"))
+    assert checks()["AI traders"] is True
