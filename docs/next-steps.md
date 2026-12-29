@@ -41,6 +41,12 @@ GitHub then judges once by itself: `result.txt` and `result.json` on that branch
 and tell the user. The same answers are judged twice: held for a day (a skill of 0.049 pays the costs) and held for a week (0.018 is enough). The mark is t
 above 4, because guessers with favourite coins pass a mark of 3 too often. Do not calculate scores before all days are answered.
 
+**What each result means** (written before any score):
+- gpt-oss passes: test it once more on the untouched 195 days from 1 September 2025, then the `skeptic`, then a trading test with costs. Only then a live trader.
+- Bigger is clearly better, but none earns its costs: plan the same test with gpt-oss:120b on the user's second PC.
+- Bigger is not better and none passes: stop trying language models for picking coins from price tables, and say so to the user. Better computers or paid
+  AIs would not help with this question. What stays are the contest (news, debate) and the evolving brain.
+
 **The user's second PC** (16 GB graphics card, 64 GB memory) is not needed for this test.
 It is ready for the next one (`docs/second-pc.md`), if bigger turns out to be better: gpt-oss:120b is too big for GitHub and needs a new plan first.
 
