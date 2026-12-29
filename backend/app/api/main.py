@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from app.api import github_jobs
 from app.api.brain import read_brain
 from app.api.contest import read_contest
 from app.api.evolution import read_report
@@ -237,6 +238,8 @@ def health() -> list[dict]:
     ]
     full = laptop.problem()
     checks.append(("Laptop", not full, now, full))
+    asleep = github_jobs.problem(now)
+    checks.append(("Jobs on GitHub", not asleep, now, asleep))
     if analysts:
         checks.append(("AI traders", not missing, decided and decided + size, f"{' and '.join([', '.join(missing[:-1])] * (len(missing) > 1) + missing[-1:])} missed the last decision."))
     return [{"name": name, "ok": ok, "last": last, "problem": "" if ok else problem} for name, ok, last, problem in checks]

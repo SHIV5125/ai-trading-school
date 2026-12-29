@@ -17,12 +17,13 @@ def checks(empty_database, monkeypatch):
     monkeypatch.setattr(main, "last_backup", lambda: datetime.now(timezone.utc))
     monkeypatch.setattr(laptop, "free_memory", lambda: 2.0)
     monkeypatch.setattr(laptop, "free_disk", lambda: 100.0)
+    monkeypatch.setattr(main.github_jobs, "problem", lambda now: "")
     client = TestClient(main.app, base_url="http://localhost")
     return lambda: {c["name"]: c["ok"] for c in client.get("/api/health").json()}
 
 
 def test_empty_system_reports_problems(checks):
-    assert checks() == {"Prices and trading": False, "News": False, "Backups": True, "Laptop": True}
+    assert checks() == {"Prices and trading": False, "News": False, "Backups": True, "Laptop": True, "Jobs on GitHub": True}
 
 
 def test_healthy_system_and_a_missed_decision(checks, empty_database):
@@ -41,7 +42,7 @@ def test_healthy_system_and_a_missed_decision(checks, empty_database):
     with empty_database.begin() as db:
         db.add(LiveCandle(trader_id=1, candle=last, equity=1, cash=1, positions={}, orders={}))
         db.add(LiveTrader(id=2, name="hired just now", analyst={"model": "m", "reads_news": True}, first_candle=last + FOUR_HOURS))
-    assert checks() == {"Prices and trading": True, "News": True, "Backups": True, "Laptop": True, "AI traders": False}
+    assert checks() == {"Prices and trading": True, "News": True, "Backups": True, "Laptop": True, "Jobs on GitHub": True, "AI traders": False}
     with empty_database.begin() as db:
         for candle in (last - FOUR_HOURS, last):
             db.add(LiveDecision(trader_id=1, candle=candle, choices={}, reason="r", story_ids=[], prompt="p"))

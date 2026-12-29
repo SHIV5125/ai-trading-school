@@ -6,6 +6,7 @@ name: Evolving brain
 on:
   schedule:
     - cron: "17 21 1 * *"
+    - cron: "17 21 2 * *" # a spare: it stops at once when this month is done
   workflow_dispatch:
   push:
     branches: ["evolve/**"]
@@ -28,8 +29,23 @@ env:
   TOKEN: ${{ github.token }}
 
 jobs:
-  evolve:
+  look:
     if: github.repository == 'SHIV5125/ai-trading-school' # copies of the project must not run this
+    runs-on: ubuntu-latest
+    outputs:
+      open: ${{ steps.month.outputs.open }}
+    steps:
+      - name: Is this month still open?
+        id: month
+        working-directory: /tmp
+        run: |
+          git clone -q --depth 1 --branch evolution "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" evolution || true
+          LAST=$(TZ=UTC git -C evolution log -1 --date=format-local:%Y-%m --format=%cd || true)
+          if [ "$GITHUB_EVENT_NAME" != schedule ] || [ "$LAST" != "$(date -u +%Y-%m)" ]; then echo "open=yes" >> "$GITHUB_OUTPUT"; fi
+
+  evolve:
+    needs: look
+    if: needs.look.outputs.open == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     services:
@@ -68,7 +84,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .
           git commit -q -m "Evolving brain, $(date -u +%Y-%m-%d)"
-          git push origin evolution
+          for wait in 5 30 120 300 0; do git push origin evolution && exit 0; sleep $wait; done
+          exit 1
       - name: Keep the schedule switched on
         # GitHub pauses schedules in public projects after 60 quiet days.
         if: always()

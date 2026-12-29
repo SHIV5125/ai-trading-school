@@ -24,7 +24,8 @@ def read_contest() -> dict:
         try:
             with httpx.Client(timeout=8) as client:
                 answer = client.get(SCORES)
-            _saved["value"] = summary({} if answer.status_code == 404 else clean(answer.raise_for_status().json()))
+            scores = {} if answer.status_code == 404 else clean(answer.raise_for_status().json())
+            _saved["value"] = {**summary(scores), "newest": max(scores, default=None)}
             _saved["next"] = time.time() + FRESH
         except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError) as error:
             log.warning("The contest could not be read: %r", error)
