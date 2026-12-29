@@ -35,3 +35,14 @@ def test_twins_are_not_hired_twice_and_costs_are_paid():
     assert all((2 in t) + (3 in t) == 1 for _, t in teams)
     free = p.trade(d, 199007, 199512, 0.0)[1]
     assert when[0] == 199007 and when[-1] == 199512 and np.allclose(free[0] - mine[0], 2 * p.COST * 0.1)
+
+
+def test_new_companies_in_the_best_fifth_are_counted():
+    from research.published_prepare import bought
+
+    companies, months = 100, 4
+    company, month = np.repeat(np.arange(companies), months), np.tile(np.arange(months), companies)
+    signal = company.astype(float)  # companies 80 to 99 are the best fifth
+    signal[(company == 99) & (month >= 2)] = -1.0  # one leaves, number 79 takes its place
+    part = bought(company, month, signal, months)
+    assert np.isnan(part[0]) and np.allclose(part[1:], [0, 1 / 20, 0])

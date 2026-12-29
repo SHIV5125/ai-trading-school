@@ -1215,3 +1215,16 @@ March 1999); better than 95% of 10,000 blind teams that hire as many of the same
 points deeper than the market's; still ahead with double costs.
 **Before stage 1:** made-up results without skill must fail, planted skill must be found. A second pair of eyes checks the program first.
 **Known weakness:** the exam years overlap with the plan above (63 years of groups) and partly the same patterns. If both pass, that is one success, not two.
+
+### Result of the 63 years of groups, 30 December 2026: stage 1 PASS, exam FAIL. Closed.
+
+| | Ahead of the market a year, after costs | t | Worst drop (market) |
+|---|---|---|---|
+| Stage 1, July 1963 to December 1994 | +3.12% | +4.46 | 40% (47%) |
+| Exam, January 1995 to October 2026 | +1.30% | +1.60 | 51% (50%) |
+| exam, to December 2010 | +2.70% | | |
+| exam, from 2011 | **-0.16%** | | |
+
+- The patterns were real and strong until about 2010 and then disappeared for groups weighted by company size: everybody knows them. Failed marks: t above 2, both halves.
+- **What follows for our own files:** the same signals from the SEC accounts could only be tested from April 2014 on, exactly the years without a lead, and only for 6 years. So
+  this is dropped too. The reader (`accounts.py`, `account_signals.py`) stays for later; no signal from it was ever compared with later prices.
