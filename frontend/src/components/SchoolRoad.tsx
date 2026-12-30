@@ -24,7 +24,7 @@ export function SchoolRoad({ practice, exam, live }: { practice: number; exam: E
             return <li key={mark} className={ok === undefined ? 'dim' : ''}><i className={ok ? 'up' : ok === false ? 'down' : ''} aria-label={ok ? 'yes' : ok === false ? 'no' : 'not known yet'}>{ok ? '✓' : ok === false ? '✗' : '○'}</i>{mark}</li>
           })}
         </ul>
-        <p className="dim dice" title={`1 of ${DICE} traders that only roll dice would pass too. Skill shows only live.`}>🎲<i>{'🎲'.repeat(DICE - 1)}</i> 1 of {DICE} dice traders passes too</p>
+        <p className="dim dice" title={`1 of ${DICE} traders that only roll dice would pass too. Skill shows only live.`}>🎲<span>{'🎲'.repeat(DICE - 1)}</span> 1 of {DICE} dice traders passes too</p>
         {exam && (
           <ul className="results">
             {[{ name: exam.name, value: exam.result }, { name: 'Like the live one', value: exam.small }, { name: 'Simple rule, no AI', value: exam.rule }, { name: 'Just holding', value: exam.holding, dim: true }]
