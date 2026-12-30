@@ -1701,3 +1701,12 @@ companies and look-alike groups as in the test of short sales.
 **Claims, costs, marks and exam** exactly as in the test of short sales: A, only buying "same", against the average company; B, also betting against "changed"; 0.2% per trade, 2% a year for lent shares; t above 3, at least 3% a year, both
 halves, double costs, at most 1% of 1,000 blind lists as good. Exam only after a pass: October 2024 to March 2026.
 **Before the run:** counts, made-up skill, a second pair of eyes.
+
+## 2026-12-30: Reading test for AI models. Plan, written before any answer.
+
+**Why:** the small AI traders misread their own account (see above). Whether a model can trade takes months to find out. Whether it can read takes hours, because the right answers are known.
+**The test** (`research/reading_test.py`): 48 made-up accounts, every mix of Bitcoin and Ethereum (not owned, just bought, gain, loss) and the last sale (none, own, automatic stop), in exactly the words the live traders get. Each model gets each
+account twice: once to fill in what it owns, once to trade as it does live.
+**Marks, both:** 1. at least 95% of the accounts read without any mistake; 2. at most 2% impossible choices (buying a coin it owns, selling one it does not own). An unreadable answer counts as wrong.
+**Models:** qwen3.5:4b (the three live traders) and qwen3.5:9b first. gpt-oss:20b after the test on past days has ended, so that it takes no computers away from the live rounds.
+**What a pass means:** only that the model may be hired. It says nothing about profit. **What a fail means:** no new trader with this model. The three running ones stay for the news experiment, with this weakness known.
