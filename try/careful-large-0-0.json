@@ -1,0 +1,203 @@
+{
+ "equity": [
+  10000.0,
+  9999.4552,
+  10029.5664,
+  9986.3302,
+  10012.1548,
+  10133.4127,
+  10228.1082,
+  10239.8254
+ ],
+ "market": [
+  0.00105916,
+  0.00289747,
+  0.00602189,
+  -0.00858826,
+  0.00518493,
+  0.02417454,
+  0.01837632,
+  0.00217742
+ ],
+ "rounds": [
+  {
+   "candle": "2026-03-15T00:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "buy",
+     "percent": 25
+    },
+    "ETHUSDT": {
+     "action": "buy",
+     "percent": 25
+    }
+   },
+   "reason": "I have no coins yet, so I am staying in cash to avoid trading fees and risk.",
+   "tries": 1,
+   "seconds": 64.6
+  },
+  {
+   "candle": "2026-03-15T04:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins were just bought recently, so their current value is still near the purchase price. The market is slightly up today, but short-term moves can go either way. We will wait to see if prices continue rising or start falling before deciding to sell.",
+   "tries": 1,
+   "seconds": 62.7
+  },
+  {
+   "candle": "2026-03-15T08:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently profitable. Bitcoin is up 0.5% and Ethereum is up 1.0% since purchase. The market is moving slightly up today, but we must avoid selling too often because each trade costs 0.15%.",
+   "tries": 1,
+   "seconds": 64.1
+  },
+  {
+   "candle": "2026-03-15T12:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin is currently up since you bought it, so it is in gain. Ethereum is down slightly since purchase, so it is in loss. Both coins are volatile and can drop further.",
+   "tries": 1,
+   "seconds": 63.6
+  },
+  {
+   "candle": "2026-03-15T16:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both Bitcoin and Ethereum are currently profitable since you bought them. The market is slightly up today, but prices can drop quickly. You should keep holding to let your gains grow.",
+   "tries": 1,
+   "seconds": 64.0
+  },
+  {
+   "candle": "2026-03-15T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both Bitcoin and Ethereum are currently profitable for you. The market is moving up, but remember that prices can drop quickly.",
+   "tries": 1,
+   "seconds": 58.2
+  },
+  {
+   "candle": "2026-03-16T00:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently profitable. Bitcoin is up 2.9% and Ethereum is up 6.5%. The market is moving up today, but we must remember that prices can drop quickly.",
+   "tries": 1,
+   "seconds": 59.5
+  },
+  {
+   "candle": "2026-03-16T04:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently profitable. Bitcoin is slightly down today but still up since purchase. Ethereum is up today and since purchase. Past history shows buying these coins has been successful recently.",
+   "tries": 1,
+   "seconds": 66.9
+  }
+ ],
+ "fills": [
+  {
+   "trader_id": 0,
+   "number": 0,
+   "candle": "2026-03-15T04:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_buy",
+   "price": 71363.13,
+   "quantity": 0.034979547561885246,
+   "cash_change": -2500.0
+  },
+  {
+   "trader_id": 0,
+   "number": 1,
+   "candle": "2026-03-15T04:00:00+00:00",
+   "symbol": "ETHUSDT",
+   "reason": "trader_buy",
+   "price": 2096.15,
+   "quantity": 1.1908737447224673,
+   "cash_change": -2500.0
+  }
+ ]
+}
