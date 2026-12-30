@@ -237,3 +237,22 @@ def test_what_becomes_public(monkeypatch, tmp_path):
     assert run("all-skills-news", [wait] * 24) == "" and run("all-skills", [wait] * 24) == "A headline"
     with pytest.raises(SystemExit, match="2 of 24 rounds missed"):
         run("daily", [wait] * 22 + [None] * 2)
+
+
+def test_the_one_trader_is_chosen_by_the_written_rule():
+    def found(**t):
+        names = ("weekly", "all-skills", "words-large", "experienced-large", "mirror", "thinks")
+        pairs = {"weekly against all-skills": 0, "all-skills against words-large": 0, "all-skills against experienced-large": 0, "mirror against all-skills": 0, "thinks against weekly": 0}
+        return {"accounts": 24, "traders": {n: {"accounts": 24} for n in names}, "compared": {k: {"t": t.get(k.split(" ")[0].replace("-", "_") + "_" + k.split(" ")[2].replace("-", "_"), v)} for k, v in pairs.items()}}
+
+    weekly = {"careful", "daily", "weekly", "words", "experience"}
+    assert s.choose(found(), True) == weekly
+    assert s.choose(found(weekly_all_skills=-1.9, mirror_all_skills=1.9), True) == weekly  # not clear enough
+    assert s.choose(found(weekly_all_skills=-2.1), True) == weekly - {"weekly"}
+    assert s.choose(found(all_skills_words_large=-2.1), True) == weekly - {"experience"}
+    assert s.choose(found(), False) == weekly - {"words"}
+    assert s.choose(found(mirror_all_skills=2.1, thinks_weekly=2.1), True) == weekly | {"mirror", "thinks"}
+    half = found()
+    half["traders"]["mirror"]["accounts"] = 23
+    with pytest.raises(SystemExit):
+        s.choose(half, True)

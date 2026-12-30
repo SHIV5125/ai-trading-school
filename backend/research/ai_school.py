@@ -274,6 +274,28 @@ def report(folder: Path) -> dict:
     return result
 
 
+def choose(found: dict, does_what_it_says: bool) -> set[str]:
+    """The skills of the one trader that goes to the exam, by the rule in docs/findings.md ("The choosing rule, made complete"), so that nobody can bend it afterwards. `does_what_it_says`: did that skill pass its own exam?
+    Start with the weekly one. A skill leaves only when the version without it is better with t above 2; "mirror" and "thinks" come in only when they are better with t above 2."""
+    def t(better: str, than: str) -> float:
+        if min(found["traders"].get(n, {}).get("accounts", 0) for n in (better, than)) < found["accounts"]:
+            raise SystemExit(f"{better} or {than} has not lived all its days, so nothing is chosen yet")
+        return found["compared"][f"{better} against {than}"]["t"]
+
+    skills = {"careful", "daily", "weekly", "words", "experience"}
+    if t("weekly", "all-skills") < -2:
+        skills.remove("weekly")
+    if t("all-skills", "words-large") < -2:
+        skills.remove("experience")
+    if t("all-skills", "experienced-large") < -2 or not does_what_it_says:
+        skills.remove("words")
+    if t("mirror", "all-skills") > 2:
+        skills.add("mirror")
+    if "thinks" in found["traders"] and t("thinks", "weekly") > 2:  # it only lives there if a decision is fast enough
+        skills.add("thinks")
+    return skills
+
+
 def judge(found: dict, name: str) -> dict[str, bool]:
     """The marks of the exam, fixed on 30 December 2026 before any practice result of the large model (docs/findings.md). A pass means: this one may
     trade live with pretend money. It makes nobody ready for real money."""
@@ -290,7 +312,7 @@ def judge(found: dict, name: str) -> dict[str, bool]:
 
 async def main() -> None:
     options = argparse.ArgumentParser()
-    options.add_argument("what", choices=["live", "report", "judge"])
+    options.add_argument("what", choices=["live", "report", "choose", "judge"])
     options.add_argument("where", nargs="+")
     options.add_argument("--exam", action="store_true", help="only for the one version chosen in practice, once")
     options.add_argument("--rounds", type=int, default=ROUNDS, help="fewer, for a try")
@@ -298,6 +320,10 @@ async def main() -> None:
     chosen = options.parse_args()
     if chosen.what == "report":
         return print(json.dumps(report(Path(chosen.where[0]))))
+    if chosen.what == "choose":  # FOLDER yes|no: did "does what it says" pass its own exam?
+        skills = choose(report(Path(chosen.where[0])), {"yes": True, "no": False}[chosen.where[1]])
+        same = [n for n, v in VARIANTS.items() if v.get("model") == LARGE and not v.get("news") and {k for k in v if k != "model"} == skills]
+        return print("skills:", ", ".join(sorted(skills)), "\nversion:", same[0] if same else "none has exactly these, add it to VARIANTS before the exam")
     if chosen.what == "judge":  # FOLDER NAME, only for the exam
         marks = judge(report(Path(chosen.where[0])), chosen.where[1])
         return print("\n".join(f"{'yes' if ok else 'NO '} {mark}" for mark, ok in marks.items()), "\nPASSED" if all(marks.values()) else "\nFAILED")
