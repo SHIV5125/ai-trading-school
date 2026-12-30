@@ -1720,6 +1720,7 @@ copy an index, so a share that joins an index gets new owners without any opinio
 short sales test.
 **Signal:** the part of all funds that own the share now, minus the part that owned it the quarter before. Only funds that reported both quarters, so that a new fund is no new owner. A quarter counts from the trading day after its last allowed
 day (45 days after its end); reports that came later are left out. Bets with options (puts, calls) are no ownership.
+A share needs at least 5 owners in both quarters: a new listing or a new share number is no purchase. (Added with the program, no result seen.)
 **The test and the marks:** the same as for short sales: 25 look-alike groups, every 21 trading days, April 2014 to November 2017; list "entering" (the fifth with the largest rise) and "leaving" (the fifth with the largest fall). Two claims: A, only
 buying "entering"; B, also betting against "leaving". All five marks for each claim, the same costs.
 **Exam**, only after a pass and the `skeptic`: October 2024 to March 2026, not loaded. **Before the run:** counts, made-up skill, and a second pair of eyes on data and program.
