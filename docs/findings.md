@@ -1352,3 +1352,23 @@ half the chance of gains and twice the chance of losses. After tax about 2,265 r
 
 GitHub's timer did not fire at 22:43 and 23:13 UTC on 29 December, so the round that closed on 30 December at 00:00 UTC has no choice by any of the three AI traders. They kept what they
 had. It counts as a missed round for all three alike, so the comparison between them stays fair, but the number of rounds is one lower. Nothing was added afterwards.
+
+## 2026-12-30: Collecting the futures fee on every coin. Plan, written before any result.
+
+**Why:** the test on Bitcoin and Ethereum ("Funding fees with real futures prices") was the steadiest income found so far: +11.6% and +4.7% a year on all the money, worst drop 1.0%. It failed because
+4.7% was below its 5% mark and one price jump would have closed a position by force. Smaller coins often pay more. Nothing is predicted: people who borrow to bet on rising prices pay
+a fee every 8 hours to those on the other side. **Known beforehand:** fees were very high in the first half of 2021 and are said to shrink. So one good year must not carry the result.
+
+**The trader, the old rule unchanged, so nothing is tuned:** own the coin and bet against it with futures for the same money, so the price does not matter, and collect the fee. Start when the fee
+of the last 30 days was above 10% a year, stop below 3%. Every position needs 1.5 times its size in money (half of it as security for the futures). 0.15% costs for each of the four trades. When the price has
+moved 25%, both sides are brought back to size. **New, because there are many coins:** at most 20 at once, each a twentieth of the money; when more qualify, the highest fee first; a held coin is not
+swapped for a better one; only coins with more than $5 million of trading a day (30-day average, spot). Decided with fees until midnight, traded at the first price of the new day.
+**Forced closing counts as a real loss now:** when the day's highest price, plus 2%, is 40% above the last adjustment, the security is gone and the coin is sold on the next day. A contract or coin that ends
+is closed at its last price. Money that waits earns nothing. Profit is compared with short US government bonds (bills), which need no exchange.
+
+**Data:** `data/daily_all.npz` and `data/daily_futures.npz`, 715 coins, ended ones included, to 10 February 2025.
+**Stage 1, 1 January 2021 to 10 February 2025, all of it or the idea ends here:** 1. at least 3 points a year more than bills; 2. no losing year, and more than bills in at least three of the four years 2021 to
+2024; 3. months against bills: t above 3; 4. worst drop at most 10%; 5. more than bills also a) with double costs, b) without its best three months, c) without its three best coins, d) when everything is done a
+day later; 6. at most 1% of 500 blind choosers do as well (each sees the fees of another coin, but gets the real ones).
+**Stage 2, only after stage 1 and the `skeptic`:** one look at 11 February 2025 to the newest finished month: more than bills, no losing year, worst drop at most 10%, at most 1% of blind choosers as good.
+**What no test can show:** the exchange can fail and take everything (FTX, 2022), rules differ by country, and where losses of one side cannot be subtracted from gains of the other, taxes can eat it all.
