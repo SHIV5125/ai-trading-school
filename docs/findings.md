@@ -1835,6 +1835,17 @@ All six are written in the program (`judge` in `ai_school.py`), which refuses to
 **For comparison, no AI:** "rule" owns 40% of a coin while it is above its average of the last 33 days, looked at once a day. On the 24 practice accounts it made -11.2% while holding made -17.3% (extra -18% a year, t -0.8: no skill). An AI that is not better
 than this rule is not worth its electricity.
 
+**The three forms, result (30 December, larger model, the same 12 made-up accounts, one try each):**
+
+| Form | Right at its only try | Decisions against its own words | Words without a clear decision | Seconds |
+|---|---|---|---|---|
+| A, a sentence that ends with the decision, with examples | 8% | 29% | 0% | 64 |
+| **B, first the reason, then the decision in a field of its own** | **83%** | **0%** | 29% | 60 |
+| C, what speaks for and against owning, then the decision | 67% | 8% | 67% | 72 |
+
+By the rule written before (fewest decisions against its own words, then right more often) **B is chosen** and built into `careful.py`. "Without a clear decision" is no fault in B and C, because the decision stands in its own field. Only 24 decisions each, so the size of the differences is rough, their order is clear.
+All versions with `words` start again from the beginning with it.
+
 **A safety net for the weekly trader (30 December).** A blocked round used to count as its decision for the whole week, so on 22 March it had to keep coins it wanted to sell. Now a blocked or missed
 round is no decision: it is asked again 4 hours later, until it has decided, and the next week is counted from there on at midnight UTC. The same rule holds live (`desk.decide`, `desk.undecided`).
 Traders that decide once a day are unchanged. All weekly versions start again from the beginning, together with the repaired form.
@@ -1916,6 +1927,32 @@ Six rules, purchases only, 0.30% costs there and back: after 15 minutes buy what
 from shares as the drift before the Fed).
 **Pass mark for each rule:** t > 3 after costs, better than the same rule on ordinary days with t > 2, and a gain both before and after March 2023. First the strength on ordinary days with a made-up gain. A pass goes
 to the `skeptic` and then once to the exam days. Script: `research/news_times.py`.
+
+**Corrected before any result:** dates of Fed meetings that run over two months, and archive days on which only old numbers were corrected. 90 jobs, 89 inflation and 59 interest days, 365 ordinary ones.
+**Strength:** a gain of 1% a trade after costs is found in 98% of cases when held 4 hours, about half of the cases when held a day, 81% for the day before all news, only 13% for the day before the Fed alone.
+
+**Is the video right? Yes.** Usual size of the move after the news:
+
+| | 1 minute | 5 | 15 | 60 | 4 hours |
+|---|---|---|---|---|---|
+| Jobs | 0.17% | 0.22% | 0.32% | 0.49% | 0.79% |
+| Inflation | 0.20% | 0.28% | 0.42% | 0.69% | 1.25% |
+| Interest rates | 0.20% | 0.38% | 0.40% | 0.68% | 1.36% |
+| Ordinary day, same minute | 0.06% | 0.13% | 0.19% | 0.34% | 0.87% |
+
+**Can it be traded? FAIL, 0 of 6 rules.** Average result of a trade after costs:
+
+| Rule | Trades | Each | t | Better than on ordinary days, t | Before / after March 2023 |
+|---|---|---|---|---|---|
+| Rose at first, buy, 4 hours | 139 | -0.21% | -1.2 | -0.4 | -0.26% / -0.06% |
+| Rose at first, buy, a day | 139 | +0.10% | 0.3 | -0.9 | +0.16% / -0.09% |
+| Fell at first, buy, 4 hours | 120 | -0.14% | -0.6 | 0.6 | +0.07% / -0.75% |
+| Fell at first, buy, a day | 120 | -0.40% | -1.0 | -0.6 | -0.36% / -0.53% |
+| Buy the day before all news | 238 | +0.11% | 0.5 | 0.3 | +0.22% / -0.19% |
+| Buy the day before the Fed | 59 | +0.71% | 1.6 | 1.4 | +0.97% / +0.02% |
+
+The first move does not go on and does not turn back. The day before the Fed looks best, but this test is too weak for it (59 cases) and nearly all of the gain lies before March 2023. Our live traders buy at 0, 4, 8, 12, 16 and 20 o'clock UTC,
+never in the first 60 minutes after such news, so the empty order book does not hurt them.
 
 ## How many different bets are there among the coins?
 

@@ -54,8 +54,6 @@ jobs:
           if exam:
               assert chosen in names and "news" not in chosen, "write the chosen version at CHOSEN first"
               names = {n: names[n] for n in (chosen, "small", "rule")}
-          # The form of "does what it says" is being repaired (backend/research/form_test.py). Until then nobody who uses it goes to school.
-          names = {n: m for n, m in names.items() if n not in ("weekly", "all-skills", "mirror", "words-large", "all-skills-news")}
           with_news = lambda n, p, c: not n.endswith("-news") or (whole and not few and p < 3 and c == 0)
           # The quick versions come first. Pair after pair, so that an evening that is too short still leaves complete pairs for every version.
           print("work=" + json.dumps([{"name": n, "model": m, "part": p, "pair": c} for quick in ((True,) if few else (True, False)) for c in range((2 if few else 4) if whole else 1) for p in (range(6, 12) if exam else range(6 if whole else 1)) for n, m in names.items() if (n != "small") == quick and with_news(n, p, c)]))

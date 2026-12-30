@@ -44,6 +44,7 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | First break after the New York opening (video) | BTC, ETH, 7 years | fail: a coin toss before costs, -0.3% a trade after |
 | Alike coins: does their last week reach the next? | 715 coins | fail: 0 of 3 marks |
 | Leave the market when it turns wild (Markov model) | US shares, coins | too weak to test |
+| Before and after big US news (jobs, inflation, Fed) | BTC, ETH, 238 days | fail, 0 of 6: prices jump 3 times as much, but not in a direction one can know |
 | Three AIs on 289 past days they cannot know | 160 coins | running: result expected on 30 December 2026 |
 | Daily contest of five ways to use an AI | 160 coins | running: judged after 30 and 90 days |
 | Evolving brain, a new grade every month | 2 and 20 coins | running: can pass in June 2027 at the earliest |

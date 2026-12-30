@@ -68,8 +68,8 @@ def test_an_answer_that_was_cut_off_is_asked_for_in_new_words(monkeypatch):
     assert problems[0].startswith("unreadable") and "Bitcoin: you own it" in problems[1] and len(problems) == 2
 
 
-def worded(bitcoin="It fell and the week is weak, so I sell.", ethereum="It is quiet, so I stay in cash.", action="stay in cash", percent=0):
-    return json.dumps({"BTCUSDT_now": "loss", "ETHUSDT_now": "not owned", "BTCUSDT": {"why": bitcoin, "action": "sell"}, "ETHUSDT": {"why": ethereum, "action": action, "percent": percent}})
+def worded(bitcoin="It fell and the week is weak.", ethereum="It is quiet.", so="so I stay in cash", percent=0):
+    return json.dumps({"BTCUSDT_now": "loss", "ETHUSDT_now": "not owned", "BTCUSDT": {"why": bitcoin, "so": "so I sell"}, "ETHUSDT": {"why": ethereum, "so": so, "percent": percent}})
 
 
 def with_words():
@@ -79,16 +79,16 @@ def with_words():
 def test_one_that_does_what_it_says_may_trade(monkeypatch):
     talks = model(monkeypatch, worded())
     reply, tries = with_words()
-    assert (reply.BTCUSDT.action, reply.ETHUSDT.action, tries) == ("sell", "wait", 1) and "Bitcoin: It fell" in reply.reason and "Ethereum: It is quiet" in reply.reason
-    assert '"so I stay in cash"' in talks[0][0]["content"] and "at most three short sentences" not in talks[0][0]["content"]
+    assert (reply.BTCUSDT.action, reply.ETHUSDT.action, tries) == ("sell", "wait", 1) and reply.reason == "Bitcoin: It fell and the week is weak, so I sell. Ethereum: It is quiet, so I stay in cash."
+    assert 'Then "so"' in talks[0][0]["content"] and "at most three short sentences" not in talks[0][0]["content"]
 
 
 def test_words_and_choices_must_fit(monkeypatch):
-    for broken, said in ((worded(action="buy", percent=30), 'you wrote "so I stay in cash" but chose "buy"'), (worded(ethereum="I will wait.", action="buy", percent=30), "does not end with a decision"),
-                         (worded(ethereum="Up, so I will buy", action="buy", percent=0), "with 0 percent")):
+    for broken, said in ((worded(ethereum="Weak, so I stay in cash.", so="so I buy", percent=30), 'you wrote "so I stay in cash" but decided "so I buy"'),
+                         (worded(ethereum="Up", so="so I buy", percent=0), "with 0 percent")):
         talks = model(monkeypatch, broken, worded())
         assert with_words()[1] == 2 and said in talks[1][-1]["content"]
-    model(monkeypatch, worded(action="buy", percent=30))
+    model(monkeypatch, worded(ethereum="Weak, so I stay in cash.", so="so I buy", percent=30))
     reply, tries = with_words()
     assert (reply.BTCUSDT.action, tries) == ("wait", 0)
     model(monkeypatch, worded(ethereum="I first thought so I buy, but no, so I stay in cash."))
