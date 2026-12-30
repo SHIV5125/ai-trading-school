@@ -1,4 +1,5 @@
 """Asks a language model running on this PC (through Ollama) for a trading decision. Free and private."""
+import os
 from typing import Literal
 
 import httpx
@@ -7,7 +8,7 @@ from pydantic import BaseModel, Field, create_model
 from app.config import settings
 from app.engine.rules import Rules
 
-OLLAMA = "http://127.0.0.1:11434"
+OLLAMA = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")  # another address only when several run side by side (research/graphics_card.py)
 CONTEXT, ANSWER = 4096, 400  # tokens it can hold in total, and at most in its answer; small, to fit this PC
 THOUGHTS = 3000  # tokens for thinking before the answer, when a trader may do that
 
