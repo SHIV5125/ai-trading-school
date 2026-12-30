@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 15:10 UTC. Keep it short: finished things leave this page.
+Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 15:40 UTC. Keep it short: finished things leave this page.
 
 **When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
 new files on the branches `decisions`, `contest` and `past-days`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
@@ -39,13 +39,12 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 
 **What the tests say so far:** small effects exist (order flow, futures fees, a big sale that does not move the price), but buying and selling costs more (0.30%). Asked the way we asked it, the AI does not see the direction either: 39% of its 408 forecasts at school were right. What everybody can read stops paying.
 
-**Running now (30 December 2026, 13:50 UTC), look at these first:**
+**Running now (30 December 2026, 15:40 UTC), look at these first:**
 1. **Can an AI forecast at all?** (`research/past_days.py`, branch `past-days`; findings: "Test on past days no AI can know"). Three AIs answer 289 past days about 160 coins on GitHub. The small and the middle one are done, the largest had 253 at 13:31 UTC. It starts itself again and judges once by itself: `result.txt` and `result.json` there, and the skill on Home.
    If the chain stopped: push `main` to `past-days-run/big` (delete the old branch first). The mark is t above 4. Never calculate scores before all days are answered.
-2. **The school of the AI traders** (`research/ai_school.py`; findings: plan, choosing rule and exam marks). Traders live through 144 past days in 6 parts with 4 pairs of coins = 24 accounts each. All versions run on Kaggle's graphics cards, private notebook dfa2691b45:
-   Version 1 in the background lives weekly, all-skills, words-large, experienced-large, daily-large and mirror (until about 16:30 UTC). Then `bash research/checks_on_card.sh /kaggle/working` (about an hour: `rule`, the check of the thinking trader, the words test of number 4). The forecaster is finished: no skill.
-   Then `python -m research.ai_school choose FOLDER yes|no` (yes = "does what it says" passed number 4; with no, nobody goes), then the exam **once** on Kaggle (about 3 hours): `bash research/graphics_card.sh 8 /kaggle/working/school exam NAME`, files into `exam-1`, then `python -m research.ai_school judge FOLDER NAME` (six marks; Home shows them after `school_results --upload`) and `python -m research.right_days FOLDER exam` (skill or luck: 1 in 5 dice traders passes the money marks). If Kaggle fails, GitHub can do it: write the name at `CHOSEN` in `ai-school.yml`, push `main` to `ai-school/exam`. After a pass: the `skeptic`, then hire it.
-   Not needed for the choice, only for the picture on Home: `experienced daily small` (up to 6 hours, after the exam). The versions without "does what it says" always buy (findings: "Faults that looked like trading").
+2. **The school of the AI traders: practice is over (30 December, 15:33 UTC), nobody showed skill** (`findings.md`, "The practice of the AI traders is over"). The written rule chose **`weekly`** (all skills, once a week). All accounts are on the branch `school`.
+   What is left: the words test of number 4 (Version 3 of the private Kaggle notebook dfa2691b45, running since 15:21 UTC). Passed: the exam **once** on Kaggle, `bash research/graphics_card.sh 8 /kaggle/working/school exam weekly`, then `python -m research.school_results school.zip --upload` (six marks and the luck number, Home shows them), then the `skeptic`.
+   Not passed: nobody goes to the exam. A pass is most likely luck (1 in 5 dice traders pass the money marks), so nobody is hired without the luck number and the skeptic.
 3. **449 public strategies: done, no verdict** (the test is too weak, `findings.md`). Nothing to do.
 4. **Do the AI traders do what they say?** The run on Kaggle or on Google Colab counts, whichever finishes first (`words-9b.txt`, last line "new form ... passed"); the one on GitHub does not, because its judge could read the decision. Marks in `findings.md` under that name; the speed is read from the school accounts that lived on GitHub.
 5. **The thinking trader is broken as built**: all 16 test decisions failed (`findings.md`, "The thinking trader does not work as built"). `research/think_check.py` runs in the check run on Kaggle (output `think.txt`) and shows why. It is repaired in the program (thinking is a step of its own now); it may go to school when that check shows readable forms, and be hired when a decision on GitHub takes less than 10 minutes.

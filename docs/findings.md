@@ -2160,3 +2160,20 @@ coins, amounts, holding times and costs. If its trades do as well on other days,
 
 ## 2026-12-30, 15:16 UTC: Which run of the repeated words test counts (written before any answer)
 The repeated test "Do the AI traders do what they say?" waits in the queue on Kaggle. To save time it is also started on Google Colab, with the same program and the same model (qwen3.5:9b). **The run that finishes first counts, the other one is only noted, whatever it says.** The marks stay the same.
+
+## 2026-12-30, 15:33 UTC: The practice of the AI traders is over, and what the rule chose
+168 whole accounts: seven versions, 24 accounts each (6 parts of 24 days, 4 pairs of coins). Not one round was missed or blocked. Whoever only held the coins lost 17.3% on average over all the parts.
+
+| Version | Result | Against holding as much as it had in coins, a year | t | In coins | As good on other days |
+|---|---|---|---|---|---|
+| All skills, once a week | -3.4% | -6% | -0.9 | 14% | 87% |
+| Does what it says, larger model | -4.1% | -9% | -1.5 | 14% | 70% |
+| All skills | -5.0% | -10% | -1.7 | 23% | 79% |
+| Once a day, larger model | -6.7% | -5% | -0.4 | 77% | 28% |
+| With experience, larger model | -8.5% | -8% | -0.8 | 84% | 50% |
+| Knows its habits | -9.0% | -21% | -3.5 | 22% | 100% |
+| Forecaster | -15.0% | -21% | -1.0 | 73% | 51% |
+
+**None of them made money, and none chose its days better than chance** ("as good on other days" would have to be under 5%, see "Right days or any days?"). They lost less than the market because they mostly stayed out of it. "Knows its habits" is the only clear difference: it is worse, so that skill is not used again.
+**The rule written before chose "weekly"** (all skills, once a week): no skill was taken out, because no version without one was better with t above 2. It goes to the exam if "does what it says" passes the words test; otherwise nobody goes.
+**What to expect, written before the exam:** no skill was seen here, so a pass would most likely be luck (1 in 5 dice traders pass the three money marks). A pass therefore needs the luck number of the exam days and the skeptic as well before anybody is hired.
