@@ -6,7 +6,8 @@ Needs data/daily_all.npz, data/daily_futures.npz and data/french, like research/
 import re
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from functools import lru_cache
 
 import httpx
 import numpy as np
@@ -133,8 +134,23 @@ def planted(p: all_fees.Prices, usual: np.ndarray, may: np.ndarray, a: int, b: i
     return ends, ts
 
 
+@lru_cache(1)
+def loaded() -> tuple:
+    p = load()
+    return p, *all_fees.signal(p)
+
+
+def blind(job: tuple[int, int, int]) -> float:
+    return all_fees.blind(*loaded(), *job)
+
+
 def judge(p: all_fees.Prices, a: int, b: int) -> tuple[dict, str]:
+    alone = all_fees.blind
+    with ProcessPoolExecutor(4) as pool:  # one after another the blind choosers take many minutes
+        luck = list(pool.map(blind, [(a, b, n) for n in range(all_fees.GUESSERS)], chunksize=10))
+    all_fees.blind = lambda p, usual, may, a, b, number: luck[number]
     marks, text = all_fees.judge(p, a, b)
+    all_fees.blind = alone
     path = all_fees.trade(p, *all_fees.signal(p), a, b)["path"]
     interest, (year, grown), names = all_fees.bills(), all_fees.by(path, a, 4), all_fees.by(path, a, 7)[0]
     beat = [g > np.prod([1 + interest[f"{y}-{m:02}"] for m in range(1, 13)]) - 1 for y, g in zip(year, grown) if f"{y}-01" in names and f"{y}-12" in names]

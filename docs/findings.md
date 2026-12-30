@@ -2249,3 +2249,16 @@ A coin needs more than $5 million of trading a day (30 days) in the coin at Bina
 **Marks, all of them or it ends here:** at least 3 points a year above bills; no losing year and more than bills in all whole years but one; months against bills t above 3; worst drop at most 10%; more than bills
 also with double costs, a day later, without its three best months and without its three best coins; at most 1% of 500 blind choosers as good. After a pass: the `skeptic`, then one look at the sealed days.
 **What no test can show:** either exchange can fail or stop withdrawals, and moving money between them takes time.
+
+### Result of the same coin on two exchanges, 30 December 2026, 16:40 UTC: stage 1 FAIL, 7 of 9 marks missed. The sealed days stay sealed.
+| | December 2021 | 2022 | 2023 | 2024 | 40 days of 2025 | A year | Worst drop |
+|---|---|---|---|---|---|---|---|
+| The trader, on all the money | -0.4% | -0.5% | -1.8% | +1.4% | +0.1% | **-0.4%** | 3.3% |
+
+- 4.1 points a year less than bills (t -4.5); double costs -2.5%, a day later -1.0%. 378 positions, 14 held on average, 3 forced closings.
+- Met: the worst drop, and luck: none of 500 blind choosers did as well (the middle one -1.9%). **So past differences do say something about the next ones, but they shrink before they have paid for the four trades.** Four trades cost 0.3% of all the money in a position.
+- **Checks before the look:** start 1 December 2021 (46 to 119 coins could be started, on only 5 to 10 of them the difference was above 10% a year). Ten random coin-days were added up by hand from both exchanges and agreed. Prices of all 358 coins agree within 0.2%.
+  Without fees blind choices lose 1.3% a year, a planted income of 5 points was seen in all 40 cases.
+- **The assumed costs were fair:** in today's order books an order of $1,000 at once costs 0.07% at Binance and 0.09% at Bybit in the middle, fee included, and at most 0.12% and 0.17% for nine of ten coins with $5 to 50 million of trading a day. The test uses 0.15%.
+- Before the result was seen, the 500 blind choosers were shared among four processor cores, because the first run did not finish in time. That changes no number.
+- What it teaches: income without prediction exists where people borrow to bet (the fee against the coin itself), not between two exchanges. Professional traders have already closed that gap.
