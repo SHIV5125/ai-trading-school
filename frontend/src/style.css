@@ -149,7 +149,9 @@ summary { cursor: pointer; color: var(--dim); }
 .wall-clock svg { width: 92px; } .wall-clock div { display: grid; min-width: 104px; } .wall-clock b { font-size: 22px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .wall-clock .dim { color: var(--ink); opacity: 0.75; }
 .floor { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 4px; padding: 16px 12px 18px; background: linear-gradient(var(--wall) 34px, var(--ground) 34px); }
-.desk { font: inherit; color: var(--ink); background: none; border: 0; border-radius: 8px; padding: 4px; cursor: pointer; flex: 1 1 122px; max-width: 200px; display: grid; justify-items: center; align-content: end; }
+.desk { font: inherit; color: var(--ink); background: none; border: 0; border-radius: 8px; padding: 4px; cursor: pointer; flex: 1 1 122px; min-width: 0; max-width: 200px; display: grid; justify-items: center; align-content: end; }
+.desk b { font-size: 16px; white-space: nowrap; }
+@media (min-width: 601px) and (max-width: 1100px) { .floor:has(.desk:nth-child(8)) .desk { flex: 0 1 calc(25% - 4px); } } /* two full rows instead of one lonely desk */
 .desk:hover, .desk[aria-pressed="true"] { background: color-mix(in srgb, var(--card) 45%, transparent); }
 .desk .worth { font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.25; }
 .desk > .dim { color: var(--ink); opacity: 0.8; } .desk > .up, .desk > .down { font-weight: 600; background: var(--card); border-radius: 5px; padding: 0 7px; }
@@ -219,7 +221,7 @@ summary { cursor: pointer; color: var(--dim); }
   .wall { gap: 14px 12px; } .wall .board { order: -1; }
   .window { width: 88px; } .wall-clock { gap: 10px; } .wall-clock svg { width: 72px; }
   .floor { padding: 12px 6px 14px; gap: 14px 3px; }
-  .desk { flex: 0 1 calc((100% - 6px) / 3); padding: 2px; font-size: 13px; line-height: 1.35; } .desk .worth { font-size: 17px; }
+  .desk { flex: 0 1 calc((100% - 6px) / 3); padding: 2px; font-size: 13px; line-height: 1.35; } .desk .worth { font-size: 17px; } .desk b { font-size: 13px; }
   .bubble { font-size: 12.500px; padding: 3px 6px; }
   .figures b { font-size: 21px; white-space: nowrap; }
 }
