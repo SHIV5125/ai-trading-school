@@ -222,6 +222,8 @@ def _idea_status(result: str, nothing_passed: bool) -> str:
     text = result.lower()
     if re.match(r"(running|being tested|waiting)\b", text):
         return "now"
+    if re.match(r"(not run|no verdict|too weak)\b", text):
+        return "unknown"
     if re.match(r"pass(ed)?\b", text) and not re.search(r"fail|reject|narrow|\bnot?\b", text):
         return "passed" if re.search(r"\bsurvived\b", text) and not nothing_passed else "now"
     return "close" if re.search(r"narrow|ranks well", text) else "failed"

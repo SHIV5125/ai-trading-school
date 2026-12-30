@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { useLive } from '../api/client'
 
-type Status = 'failed' | 'close' | 'now' | 'passed'
+type Status = 'failed' | 'unknown' | 'close' | 'now' | 'passed'
 interface Idea { name: string; market: string; result: string; status: Status }
 
-const LABEL: Record<Status, string> = { failed: 'Failed', close: 'Close, but failed', now: 'Being tested', passed: 'Passed' }
+const LABEL: Record<Status, string> = { failed: 'Failed', unknown: 'Too little data to tell', close: 'Close, but failed', now: 'Being tested', passed: 'Passed' }
 // Every state has its own shape, so colour is never the only sign.
 const SHAPE: Record<Status, string> = {
   failed: 'M5.500 5.500l13 13M18.500 5.500l-13 13',
+  unknown: 'M5 12h14',
   close: 'M12 2.500l9.500 9.500-9.500 9.500L2.500 12zM8 13q2-3 4-1t4-1',
   now: 'M12 3.500a8.500 8.500 0 1 0 .01 0M12 8v4l3 2',
   passed: 'M12 2.500l2.900 6.100 6.600.900-4.800 4.600 1.200 6.700-5.900-3.300-5.900 3.300 1.200-6.700L2.500 9.500l6.600-.900z',

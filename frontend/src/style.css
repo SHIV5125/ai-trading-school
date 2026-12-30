@@ -203,8 +203,8 @@ summary { cursor: pointer; color: var(--dim); }
 
 /* Every idea tested, one mark each. Colours checked for colour blindness against each other; the shape differs too. */
 .mark { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.200; stroke-linecap: round; stroke-linejoin: round; vertical-align: -5px; margin-right: 6px; }
-.mark.failed { color: #666; } .mark.close { color: var(--line-2); } .mark.now { color: var(--line-1); } .mark.passed { color: var(--line-3); fill: currentColor; }
-@media (prefers-color-scheme: dark) { .mark.failed { color: #6e6e6e; } }
+.mark.failed, .mark.unknown { color: #666; } .mark.close { color: var(--line-2); } .mark.now { color: var(--line-1); } .mark.passed { color: var(--line-3); fill: currentColor; }
+@media (prefers-color-scheme: dark) { .mark.failed, .mark.unknown { color: #6e6e6e; } }
 .mark.empty { color: var(--dim); fill: none; stroke-width: 1.500; stroke-dasharray: 2.500 3; }
 .legend .mark { margin-right: 4px; } .legend b { color: var(--ink); }
 .ideas { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 12px -6px; }

@@ -39,6 +39,7 @@ def test_every_row_is_one_idea_and_a_double_row_is_two(ask):
     ("ranks well, money REJECTED by the skeptic", "close"), ("exam failed narrowly", "close"), ("running since 30 December", "now"),
     ("passed, SURVIVED the skeptic", "passed"), ("passed, the skeptic still has to look", "now"),
     ("passed 2 marks, failed 3", "failed"), ("passed, not SURVIVED", "failed"), ("nobody knows", "failed"),
+    ("not run: too weak, found in 27% of cases", "unknown"), ("no verdict: the test is too weak", "unknown"), ("too weak to test", "unknown"), ("weak, and not run again", "failed"),
 ])
 def test_only_a_clear_pass_is_shown_as_one(ask, result, status):
     assert ask(f"| A | B | {result} |", passed="one idea")[0]["status"] == status
@@ -57,4 +58,4 @@ def test_a_changed_or_missing_file_gives_nothing(ask, text):
 
 def test_the_real_file_can_be_read():
     found = main.ideas()
-    assert found and {i["status"] for i in found} <= {"failed", "close", "now", "passed"}
+    assert found and {i["status"] for i in found} <= {"failed", "close", "unknown", "now", "passed"}
