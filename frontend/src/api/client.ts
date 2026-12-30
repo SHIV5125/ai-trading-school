@@ -35,6 +35,8 @@ export interface Fill {
 }
 export interface Story { source: string; title: string; link: string }
 export interface Decision {
+  /** What came after it. `right` is null until 24 hours are over. `path`: prices as a difference to the price at the choice, which is number `at`. */
+  after: Record<string, { did: 'bought' | 'kept' | 'sold' | 'stayed in cash'; move: number | null; right: boolean | null; path: number[]; at: number }>
   trader_id: number
   candle: string
   choices: Record<string, { action: 'buy' | 'sell' | 'wait'; percent: number; chance?: number }>

@@ -17,6 +17,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from app.analyst.desk import blocked, missed_this_week, undecided
 from app.api import github_jobs
 from app.api.brain import read_brain
+from app.api.choices import what_came_after
 from app.api.contest import read_contest
 from app.api.evolution import read_report
 from app.api.past_days import read_progress
@@ -306,13 +307,14 @@ def skill_or_luck() -> dict:
 
 
 @app.get("/api/decisions")
-def decisions(limit: int = 40) -> list[dict]:
-    """What the AI analysts chose and why, newest first, with the headlines each one was shown."""
+def decisions(limit: int = 120) -> list[dict]:
+    """What the AI analysts chose and why, newest first, with the headlines each one was shown and what the prices did after it."""
     with Session() as db:
         rows = db.scalars(select(LiveDecision).order_by(LiveDecision.candle.desc(), LiveDecision.trader_id).limit(max(1, min(limit, 200)))).all()
         ids = {i for d in rows for i in d.story_ids}
         stories = {s.id: {"source": s.source, "title": s.title, "link": s.link} for s in db.scalars(select(NewsStory).where(NewsStory.id.in_(ids)))}
-        return [{"trader_id": d.trader_id, "candle": d.candle, "choices": d.choices, "reason": d.reason, "recorded_at": d.recorded_at,
+        after = what_came_after(db, rows)
+        return [{"trader_id": d.trader_id, "candle": d.candle, "after": after[d.trader_id, d.candle], "choices": d.choices, "reason": d.reason, "recorded_at": d.recorded_at,
                  "stories": [stories[i] for i in d.story_ids if i in stories]} for d in rows]
 
 

@@ -46,14 +46,14 @@ Pass marks are already written in `findings.md`. Read each result once and recor
    Version 1 in the background lives weekly, all-skills, words-large, experienced-large, daily-large and mirror (until about 16:30 UTC). Then `bash research/checks_on_card.sh /kaggle/working` (about an hour: `rule`, the check of the thinking trader, the words test of number 4). The forecaster is finished: no skill.
    Then `python -m research.ai_school choose FOLDER yes|no` (yes = "does what it says" passed number 4; with no, nobody goes), then the exam **once** on Kaggle (about 3 hours): `bash research/graphics_card.sh 8 /kaggle/working/school exam NAME`, files into `exam-1`, then `python -m research.ai_school judge FOLDER NAME` (six marks; Home shows them after `school_results --upload`) and `python -m research.right_days FOLDER exam` (skill or luck: 1 in 5 dice traders passes the money marks). If Kaggle fails, GitHub can do it: write the name at `CHOSEN` in `ai-school.yml`, push `main` to `ai-school/exam`. After a pass: the `skeptic`, then hire it.
    Not needed for the choice, only for the picture on Home: `experienced daily small` (up to 6 hours, after the exam). The versions without "does what it says" always buy (findings: "Faults that looked like trading").
-3. **449 public strategies** (`research/public_strategies.py`, a video): the trial worked (52 of 65 can be judged, 6 look into the future), the full run began at 13:42 UTC, answer on `results/public_strategies-3`, about 70 minutes. The strangers' scripts run only there, never on our PCs.
+3. **449 public strategies: done, no verdict** (the test is too weak, `findings.md`). Nothing to do.
 4. **Do the AI traders do what they say?** The run on Kaggle or on Google Colab counts, whichever finishes first (`words-9b.txt`, last line "new form ... passed"); the one on GitHub does not, because its judge could read the decision. Marks in `findings.md` under that name; the speed is read from the school accounts that lived on GitHub.
 5. **The thinking trader is broken as built**: all 16 test decisions failed (`findings.md`, "The thinking trader does not work as built"). `research/think_check.py` runs in the check run on Kaggle (output `think.txt`) and shows why. It is repaired in the program (thinking is a step of its own now); it may go to school when that check shows readable forms, and be hired when a decision on GitHub takes less than 10 minutes.
 6. **The daily contest** and **the evolving brain**: see "Runs without Claude". The next date is 1-2 January 2027, the brain's monthly run. It only grades then: the last training was on 26 December and the rule asks for 20 days between two, so the next training is in February.
 
 **All of this goes on without this PC.** Nothing is lost when it is off, for however long. When it is on again, in this order:
 1. Dashboard and worker start when the owner signs in; look at the warnings on Home. The worker brings back the AI traders' decisions, and the number-based traders catch up.
-2. Branch `past-days`: `result.txt`. Branch `results/public_strategies-3`: `public_strategies.txt`. Record each once.
+2. Branch `past-days`: `result.txt`. Record it once.
 3. Kaggle, notebook dfa2691b45, Output of every finished version: load each `school.zip` (keep them apart), `think.txt` and `words-9b.txt`, then `research.school_results ... --upload` for each.
 4. Branch `decisions`: is there a file for every round (6 a day)? `2026-12-29T2000Z` is missing, from before the second timer. Is a run "Clock" waiting?
 
@@ -66,7 +66,7 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 (branch `ai-traders/careful`), restart worker and dashboard. The whole way is tested in `test_cloud.py`.
 
 **Videos the owner sent:** what came out is in `findings.md` under that name; look there before watching one again. **Real cost of a trade:** measured, same file.
-**Ideas left:** `docs/data.md` ("Not tried yet"); telling the traders that Bitcoin and Ethereum together are only about 1.1 bets; replaying one decision on the Thinking page. A version where the AI may only refuse a rule's signal is not worth building without skill. From SSRN: bonds or cash by four signals in six countries, choosing countries once a year (both papers are so young that a test would be weak).
+**Ideas left:** `docs/data.md` ("Not tried yet"); telling the traders that Bitcoin and Ethereum together are only about 1.1 bets. A version where the AI may only refuse a rule's signal is not worth building without skill. From SSRN: bonds or cash by four signals in six countries, choosing countries once a year (both papers are so young that a test would be weak).
 
 **Only on this PC, not on GitHub:** all of `data/` (`docs/data.md` says where to load it again), old programs in `data/old_scripts`, the backups, and the key `data/decisions-private-key.asc`. Without the key nobody can open the locked reasons of the AI traders again. The owner has a private second copy of the backups and the key since 30 December.
 **Taxes can decide more than the strategy:** see "Tax and costs in India" in `findings.md`. Say this before any real money.

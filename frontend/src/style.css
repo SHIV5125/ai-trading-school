@@ -286,3 +286,15 @@ details.card[open] summary { margin-bottom: 12px; }
 .luck { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 14px; } .luck .bar { flex: 1; }
 .road .results { margin: 10px 0 0; } .road .results li { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 54px; }
 @media (max-width: 760px) { .road { grid-template-columns: minmax(0, 1fr); } }
+
+/* The price around one choice, and every choice of a trader in a row */
+.choices li { align-items: center; gap: 12px; } .choices li > span:first-child { flex: 1 0 auto; } .around { width: 130px; height: 32px; flex: none; }
+.choices li > b { min-width: 118px; text-align: right; }
+@media (max-width: 480px) { .choices li > b { min-width: 0; } .around { width: 84px; } }
+.strip { margin-top: 16px; } .strip-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-bottom: 6px; } .strip-head svg { width: 22px; height: 22px; }
+.strip-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: start; gap: 10px; margin: 4px 0; font-size: 14px; }
+.cells { display: inline-flex; flex-wrap: wrap; gap: 3px; vertical-align: middle; }
+.cells > span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; font-size: 11px; border: 1px solid var(--edge); color: var(--ink); }
+.cells > .right { background: var(--up); border-color: var(--up); color: var(--card); }
+.cells > .wrong { border-color: var(--down); background: linear-gradient(to top right, transparent 46%, var(--down) 47% 53%, transparent 54%); }
+.key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 13px; } .key > span { white-space: nowrap; } .every { margin-top: 12px; } .every h3 { margin-top: 0; }

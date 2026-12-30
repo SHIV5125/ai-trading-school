@@ -51,6 +51,7 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | Owning a coin after a week with friendlier news than usual (GDELT, all newspapers) | BTC, ETH, Sept 2017 to Feb 2025 | fail: -25% a year against always owning the same share, t -2.1 (needed +3) |
 | AI that only says how likely a rise is, a rule trades (forecaster) | school, 144 days, 4 pairs | 39% of 408 forecasts right, no skill; -15.0%, doing nothing -17.3%. It mostly repeated a number from its question |
 | Very big single orders ("bubbles", video): buying when the price follows, or when a big sale does not move it | BTC, ETH, 2019 to Feb 2025 | fail, 0 of 4: at best +0.17% before costs in 4 hours, costs are 0.30% |
+| 449 public strategies, the most liked ones on TradingView | BTC, ETH, 4h, 2017 to 2025 | no verdict: the test is too weak (built-in skill found in 0 to 43% of cases). After costs 52% beat holding, after March 2023 only 26% |
 | Three AIs on 289 past days they cannot know | 160 coins | running: result expected on 30 December 2026 |
 | Daily contest of five ways to use an AI | 160 coins | running: judged after 30 and 90 days |
 | Evolving brain, a new grade every month | 2 and 20 coins | running: can pass in June 2027 at the earliest |

@@ -1,4 +1,5 @@
 import { useLive, type Decision, type NewsStory, type Overview, type Story, type Trader } from '../api/client'
+import { ChoiceStrip, PriceAround } from '../components/ChoicePicture'
 import { Glyph } from '../components/Glyph'
 import { ago, clock, coin, moment, traderColor, traderGlyph, traderName } from '../format'
 
@@ -20,7 +21,7 @@ function Card({ trader, decision: d }: { trader?: Trader; decision: Decision }) 
         <div><h3>{trader ? traderName(trader) : `Trader ${d.trader_id}`}</h3><span className="dim">{ago(d.recorded_at)}</span></div>
       </header>
       <ul className="choices">
-        {Object.entries(d.choices).map(([symbol, c]) => <li key={symbol}><span>{coin(symbol)}{c.chance !== undefined && <span className="dim"> {c.chance}% up</span>}</span><b className={color(c)}>{label(c)}</b></li>)}
+        {Object.entries(d.choices).map(([symbol, c]) => <li key={symbol}><span>{coin(symbol)}{c.chance !== undefined && <span className="dim"> {c.chance}% up</span>}</span>{d.after[symbol] && <PriceAround after={d.after[symbol]} />}<b className={color(c)}>{label(c)}</b></li>)}
       </ul>
       <p>“{d.reason}”</p>
       {d.stories.length > 0 && (
@@ -54,6 +55,17 @@ export function Thinking({ overview }: { overview: Overview }) {
       {analysts.length === 0 && <section className="card"><p>The AI traders have not started yet.</p></section>}
       {analysts.length > 0 && decisions.data?.length === 0 && <section className="card"><p>No choices yet. The first ones appear shortly before {clock(overview.next_decision)}.</p></section>}
       {candles.slice(0, 1).map((candle) => <section className="cards wide" key={candle}>{cards(candle)}</section>)}
+      {all.length > 0 && (
+        <section className="card every">
+          <h3>Every choice so far</h3>
+          <p className="dim key">
+            {[['▲', 'bought', ''], ['▼', 'sold', ''], ['●', 'kept', ''], ['○', 'stayed in cash', ''], ['', 'right a day later', 'right'], ['', 'wrong', 'wrong']].map(([sign, text, look]) => (
+              <span key={text}><span className="cells"><span className={look}>{sign}</span></span> {text}</span>
+            ))}
+          </p>
+          {analysts.map((t) => <ChoiceStrip key={t.id} trader={t} decisions={all} />)}
+        </section>
+      )}
       {candles.length > 1 && (
         <details>
           <summary>Earlier choices</summary>

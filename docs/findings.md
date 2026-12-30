@@ -1927,6 +1927,11 @@ were only supplied as "1D": corrected before anything was judged (97 of the 449 
 (60 strategies) shows where. Candles of 1, 3 and 5 minutes are not supplied, so about ten strategies that need them are left out. One strategy bought once on Ethereum and never sold: it buys at candle
 9, before its stop exists. That is how its author wrote it, so it stays as it is.
 
+**Result (30 December, 15:21 UTC, branch `results/public_strategies-3`): no verdict, the test is too weak.** 347 of 449 strategies can be judged; 23 look into the future, 48 buy too rarely, 28 did not run, 3 were left out for other reasons. The strength check decides first, as planned: a built-in skill of 20% a year in all
+strategies is found in 1% of cases (question 1), 40% a year in one of ten in 0% (question 2) and 43% (question 3). All are below 60%, so none of the three questions was looked at. Seven years of two coins that move together are not enough to see a skill of that size with marks this strict.
+For information only, it cannot pass: 52% of the strategies beat holding the same share after costs (66% before), as many as a coin toss, and after March 2023 only 26%. The middle one earns 0.9% a year after costs. So costs eat nearly everything, and there is no sign that liked strategies keep working.
+**What follows:** no trader is built from them. Not repeated with softer marks. More coins would make the test stronger, but the same scripts were chosen by people who knew these years, so a pass would still mean little.
+
 ## Big US news
 
 **Where it comes from.** A video (30 December): at the US jobs, inflation and interest rate news the big trading firms take their orders away seconds before, the order book is nearly empty, and one small
