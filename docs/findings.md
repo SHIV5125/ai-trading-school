@@ -2337,3 +2337,12 @@ The money is shared so that every skill brings the same risk, measured on the pa
 - **What changes:** until now every idea had to prove itself alone, which needs about 50 years for a modest one. From now on a **team of skills** is judged as one trader. This is only honest when 1. the members are chosen by evidence from others and by reason,
   **before** any of them is calculated on our data; 2. all chosen members stay in, also the ones that turn out bad; 3. the team as a whole meets the old marks; 4. ideas that already failed here do not come back in through this door because they "nearly" passed.
 - Real skills move together more in crashes than in this calculation. The numbers are an upper limit.
+
+### The marks for a team of skills, written 30 December 2026, 17:20 UTC, before any real skill was calculated
+The judge is `judge` in `research/one_trader.py`. Made-up teams of six: with a quality of 0.6 each most pass in 30 years, without skill or with a skill that ended when it became public none did.
+1. **A skill counts only from the month after its source was published.** Results before that only measure its risk. The trader begins when at least three of its skills are public.
+2. Results are counted above short US government bonds, after each skill's own trading costs, plus 0.15% for money moved between skills.
+3. **PASS only when all of these are met:** t above 3 (good times follow good times, so neighbouring months count for less); above zero in both halves; worst drop at most 20%; at most 3 of 10 years below zero; without its best skill still t above 2;
+   above zero with double costs.
+4. All chosen skills stay in. The list, the exact rules, the dates of publication and the sources are written here before the first calculation. One look.
+5. After a pass: the `skeptic`. Then the trader runs live with pretend money for at least 6 months.
