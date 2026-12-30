@@ -1407,3 +1407,6 @@ trades once a week. Real futures prices and fees between buyers and sellers, 0.1
 4. above zero with double costs, without its best month, and without the three coins that earned most; 5. at most 1% of 500 blind traders as good: they bet against equally many old coins chosen by luck, and buy the same.
 **Stage 2, only after stage 1 and the `skeptic`:** one look at 11 February 2025 to the newest finished week with the same marks, a profit in 2025 and in 2026.
 Also reported, not judged: only days 14 to 90, only days 91 to 365, and without buying the old coins.
+**Before the run, no result seen:** the true first day comes from the exchange (any pair, not only against dollars), because many "new" coins had traded there for years or only got a new name (31 names
+by hand). Young coins with futures on a middle day: 34 in 2021, 13 in 2022, 10 in 2023, 36 in 2024. The account equals a separate simple one (test). Check: blind bets passed 0 of 60 times; made to
+fall 1%, 2% or 3% more a week, they passed 27%, 77% and 97%. No second reader this time: the prices were checked by one an hour earlier, and a pass goes to the `skeptic` before anything else.
