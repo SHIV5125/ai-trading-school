@@ -1710,3 +1710,16 @@ account twice: once to fill in what it owns, once to trade as it does live.
 **Marks, both:** 1. at least 95% of the accounts read without any mistake; 2. at most 2% impossible choices (buying a coin it owns, selling one it does not own). An unreadable answer counts as wrong.
 **Models:** qwen3.5:4b (the three live traders) and qwen3.5:9b first. gpt-oss:20b after the test on past days has ended, so that it takes no computers away from the live rounds.
 **What a pass means:** only that the model may be hired. It says nothing about profit. **What a fail means:** no new trader with this model. The three running ones stay for the news experiment, with this weakness known.
+
+## 2026-12-30: What the big funds buy. Plan, written while the files were loading.
+
+**Why:** every fund manager in the US with more than 100 million dollars must publish once a quarter which shares it owns. When more funds than before own a share, many people who work on this full time came to the same opinion. The study on this
+(Chen, Hong, Stein; Journal of Financial Economics, 2002) found that shares which funds were entering did better than those they were leaving. **Against it:** public since 2002; the lists are up to 45 days old when they appear; many funds only
+copy an index, so a share that joins an index gets new owners without any opinion.
+**Data, new, official and free** (`research/fund_holdings_data.py`): SEC form 13F, third quarter of 2013 to 2017, and the SEC's lists of undelivered shares, only to translate share numbers into short names. Prices and usable companies as in the
+short sales test.
+**Signal:** the part of all funds that own the share now, minus the part that owned it the quarter before. Only funds that reported both quarters, so that a new fund is no new owner. A quarter counts from the trading day after its last allowed
+day (45 days after its end); reports that came later are left out. Bets with options (puts, calls) are no ownership.
+**The test and the marks:** the same as for short sales: 25 look-alike groups, every 21 trading days, April 2014 to November 2017; list "entering" (the fifth with the largest rise) and "leaving" (the fifth with the largest fall). Two claims: A, only
+buying "entering"; B, also betting against "leaving". All five marks for each claim, the same costs.
+**Exam**, only after a pass and the `skeptic`: October 2024 to March 2026, not loaded. **Before the run:** counts, made-up skill, and a second pair of eyes on data and program.
