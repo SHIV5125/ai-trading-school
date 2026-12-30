@@ -180,6 +180,25 @@ def test_the_skills_from_school_arrive_in_the_live_question(empty_database, monk
     assert not any("situations like this" in o for o in others)
 
 
+@pytest.mark.parametrize("weekly", [True, False])
+def test_a_blocked_weekly_one_is_asked_again(empty_database, monkeypatch, weekly):
+    hired(empty_database, daily=True, weekly=weekly)
+    with empty_database.begin() as db:
+        db.execute(delete(LiveDecision).filter_by(trader_id=3))
+    asked = []
+
+    async def blocked(*_, **__):
+        asked.append(1)
+        return careful.Reply(reason="Blocked.", BTCUSDT=WAIT, ETHUSDT=WAIT), 0
+
+    monkeypatch.setattr(desk, "ask_carefully", blocked)
+    monkeypatch.setattr(desk, "CAREFUL_ENDS", timedelta(0))
+    asyncio.run(shown_to_analysts(monkeypatch))
+    with empty_database() as db:
+        assert asked == [1] and (db.scalar(select(LiveDecision).filter_by(trader_id=3)) is None) == weekly
+    assert (3 in [t.id for t in desk.undecided(FORMING)]) == weekly
+
+
 def test_a_slow_one_does_not_make_the_others_late(empty_database, monkeypatch):
     hired(empty_database)
 

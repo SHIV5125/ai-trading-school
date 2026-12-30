@@ -1835,6 +1835,10 @@ All six are written in the program (`judge` in `ai_school.py`), which refuses to
 **For comparison, no AI:** "rule" owns 40% of a coin while it is above its average of the last 33 days, looked at once a day. On the 24 practice accounts it made -11.2% while holding made -17.3% (extra -18% a year, t -0.8: no skill). An AI that is not better
 than this rule is not worth its electricity.
 
+**A safety net for the weekly trader (30 December).** A blocked round used to count as its decision for the whole week, so on 22 March it had to keep coins it wanted to sell. Now a blocked or missed
+round is no decision: it is asked again 4 hours later, until it has decided, and the next week is counted from there on at midnight UTC. The same rule holds live (`desk.decide`, `desk.undecided`).
+Traders that decide once a day are unchanged. All weekly versions start again from the beginning, together with the repaired form.
+
 ## 2026-12-30: Do the AI traders do what they say? Plan, written before any answer.
 
 **Why:** reading the answers of the entrance exam and the school's trial showed that both models often write one thing and do another: "it is wise to wait for a clearer sign", then buying both coins; "I will wait to see if the trend continues before

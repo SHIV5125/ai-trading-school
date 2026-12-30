@@ -162,6 +162,9 @@ async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
             left = (candle + INTERVALS[settings.interval] - CAREFUL_ENDS - datetime.now(timezone.utc)).total_seconds()
             answer, tries = await asyncio.wait_for(ask_carefully(trader.analyst["model"], prompt, states(owned_now(last), prices), rules_for(trader.analyst), bool(trader.analyst.get("words")),
                                                                     **({"think": True} if trader.analyst.get("thinks") else {})), max(1, left))
+            if not tries and trader.analyst.get("weekly"):
+                log.warning("%s: blocked. It is asked again, because otherwise it would have to sit still for a week", trader.name)
+                continue
             prompt += f"\n\n(Read its account correctly at try {tries}.)" if tries else "\n\n(Never read its account correctly.)"
         else:
             answer = await ask(trader.analyst["model"], INSTRUCTIONS, prompt)

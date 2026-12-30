@@ -207,6 +207,18 @@ def test_the_patient_one_decides_on_the_first_midnight_and_every_seventh_after_i
     assert len(at) == 2 and at[1] - at[0] == timedelta(days=7) and at[0].hour == s.MIDNIGHT and "only once a week" in rules[0]
 
 
+def test_a_blocked_patient_one_is_asked_again_and_does_not_sit_still_for_a_week(monkeypatch):
+    answers = iter([1, 0, 0, 1, 1])  # tries: 0 is blocked
+
+    async def carefully(*_, **__):
+        return await planned([])("m", "", ""), next(answers)
+
+    monkeypatch.setattr(s, "ask_carefully", carefully)
+    done = asyncio.run(s.live(s.VARIANTS["weekly"], prices(320), 210))
+    at = [s.datetime.fromisoformat(n["candle"]) for n in done["rounds"]]
+    assert [b - a for a, b in zip(at, at[1:])] == [timedelta(days=7), timedelta(hours=4), timedelta(hours=4), timedelta(days=6, hours=16)] and at[4].hour == s.MIDNIGHT
+
+
 def test_what_becomes_public(monkeypatch, tmp_path):
     """No words of a trader that read news, and no account in which the model hardly ever answered."""
     async def load(*_):

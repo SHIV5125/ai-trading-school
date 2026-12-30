@@ -147,15 +147,24 @@ async def patiently(*asked) -> dict:
     return await decide(*asked)
 
 
+def is_asked(kind: dict, at: datetime, newest: datetime | None, asked_before: bool) -> bool:
+    """The same days as live (desk.undecided). One that decides once a week is asked again 4 hours later when it was blocked or missed its round."""
+    if not kind.get("weekly"):
+        return not kind.get("daily") or at.hour == MIDNIGHT
+    if newest is None:
+        return asked_before or at.hour == MIDNIGHT
+    return newest < desk.midnight_round(at) - timedelta(days=6)
+
+
 async def live(kind: dict, history: History, start: int, earlier: list[dict] = (), until: float = float("inf")) -> dict:
     """One trader through one part: decide, let the engine fill it at the next open, look at the account, decide again.
     `earlier` are the rounds of a computer that had to stop, they are not asked again. After `until` only the rounds so far come back."""
     before = {n["candle"]: n for n in earlier}
     market, orders = market_of(history), np.zeros((len(settings.symbols), len(history.time)))
-    decisions, held, notes, last, fills = [], {}, [], None, []
+    decisions, held, notes, last, fills, newest = [], {}, [], None, [], None
     for i in range(start, len(history.time)):
         at = moment(history.time[i])
-        if not kind.get("daily") or (at.hour == MIDNIGHT and (not kind.get("weekly") or (i - start) // 6 % 7 == 0)):
+        if is_asked(kind, at, newest, bool(notes)):
             note = before.get(at.isoformat())
             if not note:
                 if time.monotonic() > until:
@@ -168,7 +177,8 @@ async def live(kind: dict, history: History, start: int, earlier: list[dict] = (
                     log.warning("stopped: %s", error)
                     return {"rounds": notes}
             notes.append(note)
-            if note["choices"]:
+            if note["choices"] and (note["tries"] or not kind.get("weekly")):
+                newest = at
                 decisions.append(SimpleNamespace(candle=at, choices=note["choices"], reason=note["reason"]))
                 orders[:, i] = analyst_orders(decisions[-1:], history)[:, i]
         result = follow(orders, market, start, i + 1, record=True)
