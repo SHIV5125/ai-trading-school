@@ -1662,3 +1662,16 @@ In % of the index a year after costs (t by month). Nifty 2001 to June 2023, Bank
   years are not opened for it. If options are tried again, this is a claim for new months only.
 - The mark "refused entries as losses" was made for sellers and is unfair to buyers; every strategy also fails without it.
 - Only options that end with the month, held to the end. Weekly options and options closed early were not tested.
+
+## 2026-12-30: Rewritten yearly reports. Plan, written before the texts were loaded.
+
+**Why:** US companies copy most of their yearly report (10-K) from the year before. When they rewrite it, something has usually got worse, and hardly anybody compares the texts. The study "Lazy Prices" (Cohen, Malloy, Nguyen; Journal of
+Finance 2020; reports of 1995 to 2014) found that buying companies that changed least and betting against those that changed most earned up to 1.9% a month. This is information outside the price list. **Against it:** known since about 2010 as
+a working paper, found mostly before our years, and the largest number of many versions.
+**Data, new:** the texts of all yearly reports, huggingface.co/datasets/eloukas/edgar-corpus (Apache 2.0), filed 2012 to 2017. Filing days from the SEC's accounts files, company numbers from its reports on bosses' purchases. Prices, usable
+companies and look-alike groups as in the test of short sales.
+**The measure, one only:** cosine of the word counts of two reports in a row, numbers left out, reports under 1,000 words left out. It counts from the trading day after the filing, for 252 trading days or until the next report.
+**The test:** every 21 trading days, April 2014 to November 2017. In each of the 25 look-alike groups the fifth with the most alike reports goes into "same", the fifth with the least alike into "changed". Equal money, bought at the close.
+**Claims, costs, marks and exam** exactly as in the test of short sales: A, only buying "same", against the average company; B, also betting against "changed"; 0.2% per trade, 2% a year for lent shares; t above 3, at least 3% a year, both
+halves, double costs, at most 1% of 1,000 blind lists as good. Exam only after a pass: October 2024 to March 2026.
+**Before the run:** counts, made-up skill, a second pair of eyes.

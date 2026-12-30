@@ -60,7 +60,7 @@ Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner
 **In work now (30 December, 13:15 IST), go on here:**
 1. Done: option strategies on Nifty and Bank Nifty, 0 of 26 passed.
 2. **Short sales of US shares** (`research/short_sales.py`, data complete in `data/short_sales`): plan is written. Next: `--data`, `--check`, a second pair of eyes, ONE run, record it.
-3. Then: bets of big traders in futures (CFTC, files are open; futures prices still have to be found).
+3. **Rewritten yearly reports** (`research/report_changes.py`, texts are loading with `research/report_changes_data.py`): plan is written. Then the same steps as 2.
 
 **Only on this PC, not on GitHub:** all of `data/` (prices can be loaded again, `docs/data.md` says where), the programs of the helpers in `data/old_scripts`, the backups, and the key `data/decisions-private-key.asc`. Without the key nobody can
 open the locked reasons of the AI traders again.

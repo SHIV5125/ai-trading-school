@@ -34,4 +34,4 @@ Nothing here has to be used. The list exists so that no good source is forgotten
 | Headlines of 6 coin news pages | live | - | their RSS pages | `app/` (news) |
 
 **Not tried yet:** holdings of big funds (SEC, 13F data sets), bets of big traders in futures
-(CFTC), texts of company reports (Hugging Face, eloukas/edgar-corpus), attention (Wikipedia page views).
+(CFTC: files are open, but free futures prices are missing; the collection paperswithbacktest is locked), attention (Wikipedia page views).
