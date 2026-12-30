@@ -1498,3 +1498,22 @@ Years: 2017 +50,962, 2018 -186,164, 2019 +8,687, 2020 +160,781, 2021 +239,255, 2
 **What it teaches:** the accepted shares do bring money (about 7,800 rupees per offer against accepting nothing), but the shares that come back lost about 3% while the average company gained 2.4%. The price already contains the offer
 and falls once the right to it is gone. A rule that keeps big money out does not leave a free gift behind. As written before the run, a small advantage (below about 5% above the market) is not disproved, but it would not be worth
 the work. The offers after June 2023 stay sealed, and nothing is tried again on these offers.
+
+## 2026-12-30: Coins that are diluted. Plan, written before any result.
+
+**Why it could work:** many coins keep creating or releasing new coins, for their makers, early investors and helpers. These often sell. If the number of coins grows by a fifth in three months, a fifth more money must come in only to
+hold the price. For company shares the same is known: companies that issue many new shares do worse later (Pontiff and Woodgate, 2008). This is information that is not in the prices, and it was never tested here.
+**Known beforehand:** since 2024 traders talk a lot about "low float" coins and calendars of unlocks, and it is widely reported that several diluted coins of 2022 to 2024 fell. So a good stage 1 is partly expected and only the sealed
+years can pass it. The related test "young coins" failed; there the reason was guessed from the age, here it is measured. Most diluted coins here are older than a year in 2022 to 2025.
+**Data:** estimated market value divided by price, both from Coin Metrics' free community data, gives the number of coins, daily, dead coins included. For more than 90% of the futures of any day a number is known. A coin counts only if its
+price agrees with the future's price. Seen before the plan: the numbers and their jumps, no result. Large real events are in it (Arbitrum's release of March 2024, shown three days later; Terra's collapse).
+
+**The trader:** at every daily close, with futures: growth of the number of coins over 90 days, both ends the middle of 5 days, known 2 days late. **Bet against** every coin that grew by 10% or more, **buy** for the same money every coin
+between -5% and +1% (bigger falls are mostly moves to a new coin). Equal parts, at most 5% of the money per coin, at most half the money on each side, at least 5 coins on each side or no trade. Which coins can be traded: as in "young
+coins" (futures for at least 7 days, more than $5 million of spot trading a day). 7 parts, each trades once a week. Real futures prices and fees between buyers and sellers, 0.15% per side.
+**Stage 1, 1 January 2021 to 10 February 2025, the marks of "young coins", all of them or the idea ends here:** after costs and fees 1. a profit in each of 2021, 2022, 2023 and 2024; 2. Sharpe ratio at least 1; 3. worst drop at most
+25%; 4. above zero with double costs, without its best month, and without the three coins that earned most; 5. at most 1% of 500 blind traders as good: they choose equally many coins on both sides by luck.
+**Stage 2, only after stage 1 and the `skeptic`:** one look at 11 February 2025 to the newest finished week with the same marks, a profit in 2025 and in 2026.
+Also reported, not judged: only coins older than a year, only the bets against, only the purchases.
+**Counts:** on a middle day 23, 12, 10, 22 coins to bet against and 43, 40, 37, 52 to buy (2021 to 2024). 58 days of 2023 without a trade. **Check with made-up skill:** luck alone passed 0 of 100 times; made to fall 0.5%, 1%, 1.5%, 2% more
+a week, the bets against passed 26%, 68%, 80%, 90%. The account equals a separate simple one (test).
