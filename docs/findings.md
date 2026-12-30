@@ -1851,3 +1851,16 @@ choices. **Marks for the new form:** at most 3% of the choices against its own w
 **The idea of the test:** traders that decide by dice trade the same choices twice, once with 30% of the account and once with 30% times usual swings / swings of the last 30 days, with the live rules and costs, compared with the same sizes on wrong dates.
 **Strength check first, on made-up prices:** with two coins it passed 3 of 12 times when the skill truly helped, with twelve coins 3 of 8 times; when it did not help it passed 0 of 12 and 0 of 8. The gain is about +0.05 to +0.1 in Sharpe ratio, smaller than
 the luck of a few years. So a run on real prices could not have answered the question, and it was not started. The size of a purchase stays the choice of the AI, at most 50% per coin.
+
+## 2026-12-30: Robots that pass the test of a "prop firm". Four videos, checked.
+
+**Where it comes from:** four videos the owner sent (one series, parts 1 to 4). A prop firm sells a test: pay a fee, trade a pretend account, reach a profit target before a loss limit, then you may trade their account and keep part of the profit. The series wants robots with a
+high share of wins, about one trade a day, later five unrelated ones together. Part 4 builds one: the New York opening rule (below).
+**His result screen, recalculated:** Nasdaq futures, 1 January to 20 October 2026, 195 trades, 73.3% wins, average win $196, average loss $399, profit $7,280, no slippage counted. With losses twice as large as wins, 67.1% wins are needed just to end at zero. t = 2.0 for one try;
+a rule worth nothing looks at least this good in 3.4% of cases, and in about half of all cases when the best of 20 settings is kept (our calculation; the video changes settings until the result looks better, the number of tries is not told). His own program shows 10.7% for "luck".
+Slippage of $10 per trade takes 27% of the profit. Nothing after 20 October is shown.
+**His simulation, rebuilt:** 80%, 68% and 56% of accounts pass when $300, $500 or $1,000 is risked per trade, in 110, 45 and 12 trades. We get 79%, 65% and 55% in 110, 45 and 12 trades with a target of $3,000 and a loss limit of $2,000 that stays where it is (our guess of his
+settings, it fits all six numbers). It takes for granted that the robot wins 70% forever.
+- With a robot that is worth nothing (66.7% wins, half the risk as profit) **40% to 42% still pass**. So passing proves no skill, just as one good month proves none here.
+- When the loss limit moves up with the account, as many of these firms do it, 70% wins pass only 58%, 46% and 38% of the time, and the worthless robot 26% to 28%.
+**What we take from it:** nothing for the brain. A high share of wins is not the goal (rule in `CLAUDE.md`), and five unrelated systems help only when each one earns something by itself. The opening rule is new for us and is tested below.
