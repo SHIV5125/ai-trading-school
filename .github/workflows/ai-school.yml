@@ -1,5 +1,6 @@
 # The AI traders live through past days, round by round (backend/research/ai_school.py). Every computer saves its days at once on the branch "school".
-# Push the branch "ai-school/practice" (all versions, all practice days) or "ai-school/try" (8 rounds each, to see how fast it is).
+# Push the branch "ai-school/practice" (all versions, all practice days), "ai-school/quick" (only the versions that decide once a day, half of the
+# coins, on two computers while other work is running) or "ai-school/try" (8 rounds each, to see how fast it is).
 # Days that are already saved are not repeated, so a night that was interrupted can simply be started again.
 # Uses public prices and free language models. No private passwords or secrets are needed.
 name: AI school
@@ -25,8 +26,8 @@ env:
   DB_PASSWORD: unused
   OLLAMA_VERSION: 0.40.26
   OLLAMA_MODELS: /home/runner/models
-  ROUNDS: ${{ github.ref_name == 'ai-school/practice' && 144 || 8 }}
-  CLASS: ${{ github.ref_name == 'ai-school/practice' && 'practice-1' || 'try' }} # a new number when a version changes: its old days no longer count
+  ROUNDS: ${{ github.ref_name == 'ai-school/try' && 8 || 144 }}
+  CLASS: ${{ github.ref_name == 'ai-school/try' && 'try' || 'practice-1' }} # a new number when a version changes: its old days no longer count
 
 jobs:
   plan:
@@ -41,10 +42,10 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'END'
           import json, os
-          whole = os.environ["ROUNDS"] == "144"
+          whole, few = os.environ["ROUNDS"] == "144", os.environ["GITHUB_REF_NAME"] == "ai-school/quick"
           names = {"small": "qwen3.5:4b", "learns": "qwen3.5:4b", "careful-small": "qwen3.5:4b", "careful-large": "qwen3.5:9b", "daily": "qwen3.5:4b", "experienced": "qwen3.5:4b"}
           # The quick versions come first. Pair after pair, so that an evening that is too short still leaves complete pairs for every version.
-          print("work=" + json.dumps([{"name": n, "model": m, "part": p, "pair": c} for quick in (True, False) for c in range(4 if whole else 1) for p in range(6 if whole else 1) for n, m in names.items() if (n in ("daily", "experienced")) == quick]))
+          print("work=" + json.dumps([{"name": n, "model": m, "part": p, "pair": c} for quick in ((True,) if few else (True, False)) for c in range((2 if few else 4) if whole else 1) for p in range(6 if whole else 1) for n, m in names.items() if (n in ("daily", "experienced")) == quick]))
           END
 
   live:
@@ -55,7 +56,7 @@ jobs:
       contents: write # to save the days on the branch "school"
     strategy:
       fail-fast: false
-      max-parallel: 12 # of 20 computers, so that the live rounds and the contest never have to wait
+      max-parallel: ${{ github.ref_name == 'ai-school/quick' && 2 || 12 }} # of 20 computers, so that the live rounds and the contest never have to wait
       matrix:
         include: ${{ fromJson(needs.plan.outputs.work) }}
     steps:
