@@ -17,8 +17,8 @@ prices by more than the trading costs.
 - **GitHub's timer:** until 30 December 2026, 00:15 UTC it had never fired in this project, so the first round there was missed by all three AI traders. Since then the worker
   starts a missing job itself whenever this PC is on (`backend/app/live/start_jobs.py`, branches `start/...`). **Check first in a new chat** whether any run was started by "schedule"
   (api.github.com/repos/SHIV5125/ai-trading-school/actions/runs?event=schedule). Still none at 03:40 UTC on 30 December.
-  A second timer is ready but **off**: `.github/workflows/clock.yml`. The owner has to switch it on once: on GitHub, Settings > Environments > New environment `clock` > Wait timer 30 minutes
-  > Save. Then push `main` to the branch `start/clock`. Without the wait timer it stops itself at once. Only with the owner's yes, because it changes a setting of their account.
+  A second timer is **on**: `.github/workflows/clock.yml`. The owner has to switch it on once: on GitHub, Settings > Environments > New environment `clock` > Wait timer 30 minutes
+  > Save. Then push `main` to the branch `start/clock`. **Done on 30 December, 12:09 IST; first tick 07:10 UTC, it started the AI traders and the contest.** Without the wait timer it stops itself at once. Only with the owner's yes, because it changes a setting of their account.
 - The AI traders decide on GitHub (`.github/workflows/ai-traders.yml`), laptop on or off, from the round that closes on 30 December 2026 at 00:00 UTC.
   First thing to check: is there a file `rounds/2026-12-29T2000Z.json` on that branch, and one for every round after it? Their choices are on the branch `decisions`.
   Do not change their model, prompts, engine or signals: that ends the experiment.
@@ -55,7 +55,8 @@ but half the profit of shares. **The lottery of new listings (IPOs)** failed too
 drop 1.2%, but outside 2021 it only paid what government bonds pay. It is the steadiest income found so far. **Betting against young coins** (`research/young_coins.py`) failed clearly. **Five famous
 timing rules** (`research/published_timing.py`): +3.0% a year before they were published, +0.3% after. What everybody can read stops paying.
 **Company buybacks** (`research/buybacks.py`, 167 offers with the official papers) failed clearly: the gain on the accepted shares is eaten by the fall of those that come back.
-**Coins that are diluted** (`research/dilution.py`) failed clearly too: releases of new coins are known long before. **Next: coins against their income** (`research/coin_income.py`), plan written, needs `data/coin_income.npz`.
+**Coins that are diluted** (`research/dilution.py`) failed clearly too: releases of new coins are known long before. **The five setups of Quant OS** (a video the owner sent, `research/five_setups.py`): 0 of 10 passed.
+**Being tested: buying in a panic** (`research/panic.py`, `data/hourly`), plan written. **Next: coins against their income** (`research/coin_income.py`), plan written, needs `data/coin_income.npz`.
 **Nothing is running on this PC now.** Ideas left are in `docs/data.md` ("Not tried yet").
 **Taxes can decide more than the strategy:** they differ by country and by market. Example with numbers: "Tax and costs in India" in `findings.md`. Say this before any real money.
 

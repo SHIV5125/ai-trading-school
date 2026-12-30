@@ -1578,3 +1578,18 @@ most 0.1% of 1,000 blind buyers as good (0.1%, because there are ten tests): the
 the sealed years. Also reported: the same rules only on the 15 names that rose most, with its own costs, to show what a test on famous winners looks like.
 **Repaired before the run, no result seen:** nine coins changed their units after a break (1,000 old for 1 new), and some companies return after months at another price. A series ends there at its last price and a new one begins.
 **Counts:** 53702 trades with companies, 19637 with coins. The rules equal a second version written separately (test). No second reader this time: the prices were checked in earlier tests.
+
+### Result of the five setups of Quant OS, 30 December 2026: 0 of 10 passed.
+
+| R per trade after costs (t by month) | Indian companies | coins | only the 15 that rose most, its own costs |
+|---|---|---|---|
+| breakout | -0.05 (-1.0), 20,358 trades | +0.14 (+1.2), 7,394 | +0.45 / +0.32 |
+| pullback | +0.05 (+0.9), 16,144 | +0.16 (+1.2), 4,783 | +0.36 / +0.29 |
+| mean reversion | -0.01 (-0.2), 6,903 | +0.03 (+0.6), 2,008 | +0.13 / +0.07 |
+| liquidity sweep | +0.01 (+0.2), 6,683 | +0.14 (+1.4), 2,631 | +0.14 / +0.15 |
+| long term | +0.16 (+1.0), 3,614 | +0.10 (+0.6), 2,821 | +0.66 / +0.24 |
+
+- No rule reaches t 3 (the best has 1.4), none earned in three of four years in any market. Good years were years in which everything rose.
+- **Tested only on later winners the same rules look excellent:** breakout +0.45 R instead of -0.05 R. That is what a test on Apple, Nvidia and Tesla shows. It proves that these companies rose, not that the rule works.
+- **Weak point of our comparison, seen afterwards:** blind days near a breakout also lie before it, in the rise that caused it, so they look too good; near a dip they lie before the fall and look too bad. So mark 5 counts neither against the
+  trend rules nor for the liquidity sweep. All ten fail without it. Next time blind days must come only after the signal, or from other names on the same day.
