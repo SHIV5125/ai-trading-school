@@ -1,0 +1,106 @@
+{
+ "strategy_20_200_sma_strategy_ZqnuKIAw": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "8 s",
+  "ETHUSDT half": "9 s",
+  "BTCUSDT all": "9 s",
+  "ETHUSDT all": "9 s"
+ },
+ "strategy_b_xtrender_backtest_edition_quanttherapy_uCWPAPT2": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "ETHUSDT half": "5 s",
+  "BTCUSDT all": "6 s",
+  "ETHUSDT all": "6 s"
+ },
+ "strategy_buying_dip_strategy_with_take_profit_and_stop_loss_racer8_AHxkEMXm": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "5 s",
+  "BTCUSDT half": "5 s",
+  "ETHUSDT half": "5 s",
+  "ETHUSDT all": "5 s"
+ },
+ "strategy_double_ai_super_trend_trading_strategy_presenttrading_hLZPT7it": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "12 s",
+  "ETHUSDT half": "11 s",
+  "BTCUSDT all": "15 s",
+  "ETHUSDT all": "15 s"
+ },
+ "strategy_fractal_breakout_strategy_kl_agyP7x3R": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "BTCUSDT all": "6 s",
+  "ETHUSDT all": "3 s",
+  "ETHUSDT half": "2 s"
+ },
+ "strategy_ichimoku_backtester_with_tp_sl_and_cloud_confirmation_option_fsYSuQGL": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "6 s",
+  "ETHUSDT half": "6 s",
+  "BTCUSDT all": "7 s",
+  "ETHUSDT all": "7 s"
+ },
+ "strategy_macd_bb_rsi_strategy_alorse_6xo9yMmT": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "4 s",
+  "BTCUSDT all": "4 s",
+  "ETHUSDT all": "4 s",
+  "ETHUSDT half": "4 s"
+ },
+ "strategy_on_balance_volume_oscillator_strategy_quantnomad_VQjItUaK": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "4 s",
+  "BTCUSDT all": "5 s",
+  "ETHUSDT all": "4 s",
+  "ETHUSDT half": "4 s"
+ },
+ "strategy_reversal_trading_bot_strategy_bullbyte_cXVnf1WH": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "BTCUSDT all": "6 s",
+  "ETHUSDT half": "5 s",
+  "ETHUSDT all": "6 s"
+ },
+ "strategy_ssl_hybrid_exit_arrow_strategy_Sso2cdEm": {
+  "not allowed": "",
+  "looks ahead": false,
+  "ETHUSDT all": "pynecore.errorcodes.DecimalInvalidError: `process_orders`: the decimal calculation has no result (division by zero).",
+  "ETHUSDT half": "pynecore.errorcodes.DecimalInvalidError: `process_orders`: the decimal calculation has no result (division by zero).",
+  "BTCUSDT half": "pynecore.errorcodes.DecimalInvalidError: `process_orders`: the decimal calculation has no result (division by zero).",
+  "BTCUSDT all": "pynecore.errorcodes.DecimalInvalidError: `process_orders`: the decimal calculation has no result (division by zero)."
+ },
+ "strategy_sweep_reverse_liquidity_sweep_reversal_strategy_GoeqO1ev": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "ETHUSDT half": "6 s",
+  "BTCUSDT all": "6 s",
+  "ETHUSDT all": "6 s"
+ },
+ "strategy_tsi_cci_hull_with_profit_qwN8CGrU": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "6 s",
+  "ETHUSDT half": "6 s",
+  "BTCUSDT all": "8 s",
+  "ETHUSDT all": "8 s"
+ },
+ "strategy_yesterdays_high_breakout_trend_following_strategy_JoYgHVFj": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:BTCUSDT on the D timeframe, and none was given.",
+  "ETHUSDT half": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:ETHUSDT on the D timeframe, and none was given.",
+  "BTCUSDT all": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:BTCUSDT on the D timeframe, and none was given.",
+  "ETHUSDT all": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:ETHUSDT on the D timeframe, and none was given."
+ }
+}

@@ -1,0 +1,21 @@
+10 strategies can be judged. Left out: 2 did not run, 1 too few purchases
+purchases at a price that existed in their candle: 100.0% on average, worst strategy 100.0%
+{
+ "did not run": [
+  [
+   "strategy_ssl_hybrid_exit_arrow_strategy_Sso2cdEm",
+   "did not run: pynecore.errorcodes.DecimalInvalidError: `process_orders`: the decimal calculation has no "
+  ],
+  [
+   "strategy_yesterdays_high_breakout_trend_following_strategy_JoYgHVFj",
+   "did not run: pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE"
+  ]
+ ],
+ "too few purchases": [
+  [
+   "strategy_sweep_reverse_liquidity_sweep_reversal_strategy_GoeqO1ev",
+   "too few purchases"
+  ]
+ ]
+}
+{'strategy_20_200_sma_strategy_ZqnuKIAw': {'BTCUSDT': 614, 'ETHUSDT': 159}, 'strategy_b_xtrender_backtest_edition_quanttherapy_uCWPAPT2': {'BTCUSDT': 1467, 'ETHUSDT': 696}, 'strategy_buying_dip_strategy_with_take_profit_and_stop_loss_racer8_AHxkEMXm': {'BTCUSDT': 587, 'ETHUSDT': 1}, 'strategy_double_ai_super_trend_trading_strategy_presenttrading_hLZPT7it': {'BTCUSDT': 179, 'ETHUSDT': 173}, 'strategy_fractal_breakout_strategy_kl_agyP7x3R': {'BTCUSDT': 660, 'ETHUSDT': 636}, 'strategy_ichimoku_backtester_with_tp_sl_and_cloud_confirmation_option_fsYSuQGL': {'BTCUSDT': 75, 'ETHUSDT': 85}, 'strategy_macd_bb_rsi_strategy_alorse_6xo9yMmT': {'BTCUSDT': 72, 'ETHUSDT': 62}, 'strategy_on_balance_volume_oscillator_strategy_quantnomad_VQjItUaK': {'BTCUSDT': 812, 'ETHUSDT': 747}, 'strategy_reversal_trading_bot_strategy_bullbyte_cXVnf1WH': {'BTCUSDT': 573, 'ETHUSDT': 567}, 'strategy_tsi_cci_hull_with_profit_qwN8CGrU': {'BTCUSDT': 760, 'ETHUSDT': 797}}
