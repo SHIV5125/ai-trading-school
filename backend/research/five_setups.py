@@ -117,17 +117,20 @@ def markets() -> dict[str, dict]:
 
 
 def series(m: dict):
-    """Every company or coin without its missing days: number, days, prices, trading, whether enough is traded, last day that may be used."""
+    """Every company or coin without its missing days: number, days, prices, trading, whether enough is traded, last day that may be used.
+    After a break of more than 10 days, or a break with a price that doubled or halved (new units, 1,000 old for 1 new), a new series begins."""
     for k in range(len(m["names"])):
         ok = np.isfinite(m["prices"][3][k]) & np.isfinite(m["prices"][0][k]) & (np.nan_to_num(m["money"][k]) > 0)
-        at = np.flatnonzero(ok)
-        if len(at) < 215:
-            continue
-        o, h, l, c = (np.ascontiguousarray(p[k, at], dtype=float) for p in m["prices"])
-        money = m["money"][k, at].astype(float)
-        usual = np.convolve(money, np.ones(20) / 20)[: len(at)]
-        ended = at[-1] < len(m["days"]) - 10
-        yield k, at, o, h, l, c, money / c, (usual > m["least"]) & (np.arange(len(at)) >= 19), 10**6 if ended else len(at) - 1
+        days = np.flatnonzero(ok)
+        gap, jump = np.diff(days), m["prices"][0][k, days[1:]] / m["prices"][3][k, days[:-1]]
+        for at in np.split(days, np.flatnonzero((gap > 10) | (gap > 1) & ((jump > 2) | (jump < 0.5))) + 1):
+            if len(at) < 215:
+                continue
+            o, h, l, c = (np.ascontiguousarray(p[k, at], dtype=float) for p in m["prices"])
+            money = m["money"][k, at].astype(float)
+            usual = np.convolve(money, np.ones(20) / 20)[: len(at)]
+            ended = at[-1] < len(m["days"]) - 10
+            yield k, at, o, h, l, c, money / c, (usual > m["least"]) & (np.arange(len(at)) >= 19), 10**6 if ended else len(at) - 1
 
 
 def run(m: dict, rule: int, cost: float, guessers: int = 0, only: set | None = None, lift: float = 0.0):

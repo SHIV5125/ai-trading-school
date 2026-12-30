@@ -55,3 +55,12 @@ def test_an_order_is_filled_next_day_and_the_stop_comes_first():
     assert f.play(o, h, l, c, 0, 9.0, 8.0, 20.0, 4)[0] == 0  # never came down to the order
     assert f.play(o, h, l, c, 0, 10.0, 5.0, 20.0, 252) == (4, 10.0, 9.0)  # the company ends: last price
     assert f.gained(10.0, 9.0, 10.0, 12.0, 0.0) == pytest.approx(2.0) and f.gained(10.0, 9.9, 10.0, 10.2, 0.0) == pytest.approx(0.5)  # at most a quarter of the account
+
+
+def test_new_units_after_a_break_begin_a_new_series():
+    price = np.full((1, 700), 10.0)
+    price[0, 300:303] = np.nan
+    price[0, 303:] = 0.01  # 1,000 new for 1 old
+    m = {"names": ["X"], "days": np.arange(700).astype("datetime64[D]"), "prices": (price,) * 4, "money": np.full((1, 700), 1e9), "least": 1.0}
+    found = list(f.series(m))
+    assert [(x[1][0], x[1][-1], x[8]) for x in found] == [(0, 299, 10**6), (303, 699, 396)]

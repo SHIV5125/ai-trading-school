@@ -1576,4 +1576,5 @@ Profit in R: 1 R = 1% of the account, lost at the stop; at most a quarter of the
 **Marks, each rule in each market alone, all of them:** 1. average profit above zero after costs, t above 3 by month; 2. above zero in three of four years; 3. above zero in the last three years; 4. above zero without the best month; 5. at
 most 0.1% of 1,000 blind buyers as good (0.1%, because there are ten tests): they buy the same company or coin on a day within 60 days of the real one, chosen by luck, with the same stop and target. A pass goes to the `skeptic`, then to
 the sealed years. Also reported: the same rules only on the 15 names that rose most, with its own costs, to show what a test on famous winners looks like.
-**Counts:** 58,214 trades with companies, 19,700 with coins. The rules equal a second version written separately (test). No second reader this time: the prices were checked in earlier tests.
+**Repaired before the run, no result seen:** nine coins changed their units after a break (1,000 old for 1 new), and some companies return after months at another price. A series ends there at its last price and a new one begins.
+**Counts:** 53702 trades with companies, 19637 with coins. The rules equal a second version written separately (test). No second reader this time: the prices were checked in earlier tests.
