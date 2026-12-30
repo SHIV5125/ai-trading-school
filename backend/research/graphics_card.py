@@ -2,6 +2,7 @@
 Kaggle gives about 30 free hours a week. Start it with research/graphics_card.sh. Days that are already on the branch `school` are not lived again, unfinished ones go on.
 
     python -m research.graphics_card HOURS OUT NAME...      for example: 8 /kaggle/working/school experienced-large daily-large
+    python -m research.graphics_card HOURS OUT exam NAME    only for the one version that `ai_school choose` has named, once: the exam days, with the small trader and the rule to compare
 """
 import os
 import shutil
@@ -15,20 +16,21 @@ from queue import Empty, Queue
 import httpx
 
 from app.analyst.model import CONTEXT
-from research.ai_school import PRACTICE, VARIANTS
+from research.ai_school import EXAM, PRACTICE, VARIANTS
 
 SAVED = "https://raw.githubusercontent.com/SHIV5125/ai-trading-school/school"
-CLASS, PAIRS, ROUNDS = "practice-1", 4, 144  # as in ai-school.yml
+PAIRS, ROUNDS = 4, 144
+PRACTICE_CLASS, EXAM_CLASS = "practice-1", "exam-1"  # as in ai-school.yml
 PER_CARD = 1  # copies of the model on one card. Four copies at once took more than two minutes to load and blocked each other
 
 
-def work(names: list[str], saved) -> list[tuple[str, int, int]]:
+def work(names: list[str], saved, parts=PRACTICE) -> list[tuple[str, int, int]]:
     """Pair after pair and part after part, so that a stop always leaves whole comparisons."""
-    return [(n, p, c) for c in range(PAIRS) for p in PRACTICE for n in names if not saved(f"{n}-{p}-{c}")]
+    return [(n, p, c) for c in range(PAIRS) for p in parts for n in names if not saved(f"{n}-{p}-{c}")]
 
 
-def is_saved(account: str) -> bool:
-    return httpx.head(f"{SAVED}/{CLASS}/{account}.json", timeout=30).status_code == 200
+def is_saved(account: str, folder: str = PRACTICE_CLASS) -> bool:
+    return httpx.head(f"{SAVED}/{folder}/{account}.json", timeout=30).status_code == 200
 
 
 def start_model(card: int, port: int) -> str:
@@ -53,6 +55,11 @@ def warm_up(address: str, model: str) -> str:
 
 
 def main(hours: float, out: Path, names: list[str]) -> None:
+    exam = names[0] == "exam"
+    if exam:
+        assert len(names) == 2 and VARIANTS[names[1]].get("daily") and not VARIANTS[names[1]].get("rule"), "The exam is for one version only"
+        names = [names[1], "small", "rule"]
+    folder = EXAM_CLASS if exam else PRACTICE_CLASS
     end = time.time() + hours * 3600
     cards = max(1, subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout.count("GPU "))
     models = [start_model(card, 11434 + PER_CARD * card + copy) for card in range(cards) for copy in range(PER_CARD)]
@@ -61,7 +68,7 @@ def main(hours: float, out: Path, names: list[str]) -> None:
         for address in models:
             print(warm_up(address, model), flush=True)
     waiting = Queue()
-    for account in work(names, is_saved):
+    for account in work(names, lambda account: is_saved(account, folder), EXAM if exam else PRACTICE):
         waiting.put(account)
     print(cards, "cards,", len(models), "traders at the same time,", waiting.qsize(), "accounts to live", flush=True)
 
@@ -72,11 +79,11 @@ def main(hours: float, out: Path, names: list[str]) -> None:
             except Empty:
                 return
             file, began = f"{name}-{part}-{pair}.json", time.time()
-            half = httpx.get(f"{SAVED}/{CLASS}-unfinished/{file}", timeout=30)
+            half = httpx.get(f"{SAVED}/{folder}-unfinished/{file}", timeout=30)
             if half.status_code == 200:
-                (out / f"{CLASS}-unfinished").mkdir(parents=True, exist_ok=True)
-                (out / f"{CLASS}-unfinished" / file).write_text(half.text, encoding="utf-8")
-            done = subprocess.run([sys.executable, "-m", "research.ai_school", "live", name, str(part), str(pair), str(out / CLASS), "--rounds", str(ROUNDS), "--minutes", str(int(left))],
+                (out / f"{folder}-unfinished").mkdir(parents=True, exist_ok=True)
+                (out / f"{folder}-unfinished" / file).write_text(half.text, encoding="utf-8")
+            done = subprocess.run([sys.executable, "-m", "research.ai_school", "live", name, str(part), str(pair), str(out / folder), "--rounds", str(ROUNDS), "--minutes", str(int(left)), *(["--exam"] if exam else [])],
                                   env={**os.environ, "OLLAMA_URL": model, "BINANCE_URL": "https://data-api.binance.vision", "DB_PASSWORD": "unused"}, capture_output=True, text=True)
             print(f"{(time.time() - began) / 60:.0f} min:", (done.stdout.strip().splitlines() or [""])[-1][:300], done.stderr.strip()[-300:] if done.returncode else "", flush=True)
 
