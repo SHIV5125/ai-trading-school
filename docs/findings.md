@@ -1593,3 +1593,22 @@ the sealed years. Also reported: the same rules only on the 15 names that rose m
 - **Tested only on later winners the same rules look excellent:** breakout +0.45 R instead of -0.05 R. That is what a test on Apple, Nvidia and Tesla shows. It proves that these companies rose, not that the rule works.
 - **Weak point of our comparison, seen afterwards:** blind days near a breakout also lie before it, in the rise that caused it, so they look too good; near a dip they lie before the fall and look too bad. So mark 5 counts neither against the
   trend rules nor for the liquidity sweep. All ten fail without it. Next time blind days must come only after the signal, or from other names on the same day.
+
+## 2026-12-30: Option strategies on Nifty and Bank Nifty. Plan, written before any result.
+
+**Where it comes from:** a video the owner sent about a free tool, "Options Strategy Radar": it calls the market rising, falling, sideways or wild (20 and 50 day averages, how dear options are, open interest) and ranks 12 option strategies.
+The video shows no results and says itself that 9 in 10 private traders lose with options. The code it names is not public (account without repositories, the one copy is empty), so its exact ranking cannot be rebuilt.
+**Why it could work all the same:** options are insurance, and buyers of insurance usually pay more than the damage. Selling them earned money in many countries. **Against it:** rare, huge losses, and costs.
+**Data, new:** every daily option price of Nifty (June 2001 to June 2026) and Bank Nifty (June 2005 on), 12.5 million rows from the exchange's own daily files, collected at huggingface.co/datasets/rissin/nse-options-intraday
+(exchange data, never republished here). Read up to June 2023 only; **July 2023 to June 2026 stays sealed.** Checked: no doubles, the index read from put and call prices is within 0.16% of the settlement price in 41 months that have both.
+**The test:** options that end with the month (the most traded ones). Entry at the closing prices 20, 15, 10 and 5 trading days before the end, held to the end; the result of a month is the average of the four. Only options with at least 10
+contracts traded that day. Strikes: the middle one, and one or two prices of the straddle away from it. Twelve strategies in fixed form, plus the **radar** in our reading: price above the 20 above the 50 day average = rising, the reverse =
+falling, else sideways; options dearer than in the middle of the last 12 months are sold (put spread, call spread, iron condor), else bought (call spread, put spread, straddle).
+**Costs per option:** 1% of its price plus 0.005% of the index (fees, tax on sales, the gap between buyer and seller); 0.125% tax on bought options that end with a value. Profits are in % of the index, without borrowed money.
+**Marks, each strategy in each index, all of them:** 1. average month above zero, t above 3; 2. t above 3 also after its share in the index's own rise and fall is taken out; 3. above zero in three of four years; 4. above zero from July 2020
+to June 2023; 5. worst fall smaller than three average years of profit. 26 tests, so one false pass by luck is about 1 in 20 (many are mirror images). A pass goes to the `skeptic`, then to the sealed years.
+**Strength, with made-up months:** options 0/5/10/15/20/30% dearer than the later moves pass in 0/3/13/27/42/75%. So a small reward can be missed; a fail does not prove that there is none.
+**Before the run:** a helper checks program and data.
+
+**Coins against their income: not run.** The data came (`data/coin_income.npz`), but with the rule "only numbers that were public then" it has 7 to 41 coins and hardly two years. Made-up skill of even 2% a week passes in 0%. A run would only
+use up the data. Again when there are more years.
