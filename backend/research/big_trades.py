@@ -5,9 +5,11 @@
 """
 import io
 import sys
+import time as clock
 import zipfile
 from pathlib import Path
 
+import httpx
 import numpy as np
 
 COINS, FIRST, STOP = ("BTCUSDT", "ETHUSDT"), np.datetime64("2019-01-01"), np.datetime64("2025-02-11")
@@ -31,8 +33,17 @@ def minutes(price: np.ndarray, time: np.ndarray, midnight: int) -> np.ndarray:
     return np.where(last >= 0, price[np.maximum(last, 0)], np.nan)
 
 
+def get(url: str) -> httpx.Response | None:
+    for attempt in range(7):
+        try:
+            reply = httpx.get(url, timeout=120)
+            return None if reply.status_code == 404 else reply.raise_for_status()
+        except httpx.HTTPError:
+            clock.sleep(2**attempt)
+    raise SystemExit(f"could not download {url}")
+
+
 def day(coin: str, when: np.datetime64) -> tuple[np.ndarray, np.ndarray] | None:
-    from research.order_books import get
     reply = get(f"https://data.binance.vision/data/spot/daily/aggTrades/{coin}/{coin}-aggTrades-{when}.zip")
     if reply is None:
         return None
