@@ -143,6 +143,9 @@ def describe(coins: list[str], facts: dict[str, dict[str, float]]) -> str:
     return "Coin: change in 4 hours, 1 day, 1 week, 1 month, trading today against normal, usual daily move\n" + "\n".join(lines)
 
 
+NO_NEWS = "- Nothing new"
+
+
 async def headlines(client: httpx.AsyncClient) -> str:
     stories, moment = [], now()
     for source, reply in zip(FEEDS, await asyncio.gather(*(client.get(url, follow_redirects=True) for url in FEEDS.values()), return_exceptions=True)):
@@ -153,7 +156,7 @@ async def headlines(client: httpx.AsyncClient) -> str:
         except Exception as error:
             log.warning("%s skipped: %s", source, type(error).__name__)
     fresh = sorted((s for s in stories if moment - s["published_at"] < DAY), key=lambda s: s["published_at"], reverse=True)[:25]
-    return "News\n" + ("\n".join(f"- {(moment - s['published_at']).total_seconds() / 3600:.0f}h ago, {s['source']}: {s['title'][:120]}" for s in fresh) or "- Nothing new")
+    return "News\n" + ("\n".join(f"- {(moment - s['published_at']).total_seconds() / 3600:.0f}h ago, {s['source']}: {s['title'][:120]}" for s in fresh) or NO_NEWS)
 
 
 def simple_picks(coins: list[str], facts: dict[str, dict[str, float]], name: str) -> dict[str, float]:
@@ -172,10 +175,12 @@ async def predict_day(date: str) -> dict:
     random.Random(date).shuffle(coins)  # the same for every contestant, and not ordered by anything the AI could lean on
     groups = [coins[i : i + GROUP] for i in range(0, COINS, GROUP)]
     picks = {name: average([{c: s for g in groups for c, s in simple_picks(g, facts, name).items()}]) for name in SIMPLE}
-    seconds = {}
+    seconds, arrived = {}, news.count("\n- ") - news.count(NO_NEWS)
     for name in CONTESTANTS:  # the bigger model comes last, so only one model has to be in memory
         began, scores = time.monotonic(), {}
         try:
+            if name == "One AI with news" and not arrived:
+                raise RuntimeError("no headlines arrived")  # without them it would only be the first contestant again
             for group in groups:
                 scores |= await predict(name, describe(group, facts), news, group)
             picks[name] = scores
@@ -185,7 +190,7 @@ async def predict_day(date: str) -> dict:
         log.info("%s: %s seconds", name, seconds[name])
     made = now()
     begins = (made + HEAD_START).replace(minute=0, second=0, microsecond=0) + HOUR
-    return {"made_at": made.isoformat(), "begins_at": begins.isoformat(), "groups": groups, "picks": picks, "seconds": seconds}
+    return {"made_at": made.isoformat(), "begins_at": begins.isoformat(), "groups": groups, "picks": picks, "seconds": seconds, "headlines": arrived}
 
 
 async def price_changes(coins: list[str], begins: datetime) -> dict[str, float]:

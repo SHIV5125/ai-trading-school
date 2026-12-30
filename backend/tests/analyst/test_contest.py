@@ -110,7 +110,7 @@ def test_a_whole_day_is_published_before_it_begins_and_scored_after(monkeypatch,
         monkeypatch.setattr(contest, name, value)
     asyncio.run(contest.main(copy, test=False))
     published = json.loads(run("show", "contest:days/2027-01-05.json", at=tmp_path / "public"))
-    assert set(published["picks"]) == {*CONTESTANTS, *SIMPLE} and "Secret" not in json.dumps(published)
+    assert set(published["picks"]) == {*CONTESTANTS, *SIMPLE} and "Secret" not in json.dumps(published) and published["headlines"] == 1
     assert len(seen) == 8 * (1 + 1 + 3 + 3 + 1) and sum("Secret headline" in f for _, f in seen) == 8 and sum(m == contest.BIG for m, _ in seen) == 8
     count = len(seen)
     asyncio.run(contest.main(copy, test=False))  # the spare run does nothing
@@ -119,3 +119,19 @@ def test_a_whole_day_is_published_before_it_begins_and_scored_after(monkeypatch,
     asyncio.run(contest.main(copy, test=False))
     assert set(json.loads(run("show", "contest:scores.json", at=tmp_path / "public"))) == {"2027-01-05"}
     assert "**1 days scored.**" in run("show", "contest:README.md", at=tmp_path / "public")
+
+
+def test_without_headlines_the_reader_takes_no_part(monkeypatch):
+    async def predict(name, *_):
+        return dict.fromkeys(COINS, 0.0)
+
+    async def facts(_):
+        return FACTS
+
+    async def nothing(_):
+        return f"News\n{contest.NO_NEWS}"
+
+    for name, value in (("predict", predict), ("gather_numbers", facts), ("headlines", nothing)):
+        monkeypatch.setattr(contest, name, value)
+    day = asyncio.run(contest.predict_day("2027-01-05"))
+    assert day["headlines"] == 0 and "One AI with news" not in day["picks"] and {"One AI", "Debate"} <= set(day["picks"])

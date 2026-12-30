@@ -2132,8 +2132,8 @@ At school no account of "thinks" was finished, so nothing wrong was saved, and t
    without that table would be a new trader with a new plan.
 4. **The forecaster had vanished from the school's report** and from Home, because an older program on GitHub rewrote the report without it. The accounts are safe; the next report has them again, and an unknown version is now named.
 5. **Live, one unreadable answer would have stopped every trader after it.** It has not happened. Now each trader decides on its own.
-6. **The contest's profit column** counted coins the AI had said nothing about when it named fewer than 5. Repaired before the first scoring. Skill and verdicts were never touched.
+6. **The contest's profit column** counted coins the AI had said nothing about when it named fewer than 5. Repaired before the first scoring. Skill and verdicts were never touched. The contest also saves how many headlines arrived now, and the news reader takes no part on a day without any.
 7. **"Buy" with 0 percent** counts as a purchase in the forms without "does what it says" (3 of 35 in "daily-large"). Those forms are out.
 8. **Every reason of the live traders stood in GitHub's public log,** although the branch `decisions` has them only in locked form, because they may repeat headlines. Closed on 30 December; error messages now show only their first line there too.
 **Checked and right:** no finished account has a missed or blocked round. All 52 accounts give the same money when they are worked out again, 5,760 prices match a second source, nothing from the future was found in a question, and no question was cut off.
-**Left for later:** save with every answer whether it was cut off; the contest should save how many headlines arrived; a careful trader is told that its blocked rounds were "right", so leave them out of its memory before hiring one.
+**Left for later:** save with every answer whether it was cut off; a careful trader is told that its blocked rounds were "right", so leave them out of its memory before hiring one.
