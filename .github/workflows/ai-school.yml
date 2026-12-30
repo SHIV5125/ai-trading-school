@@ -1,5 +1,6 @@
-# The AI traders live through past days, round by round (backend/research/ai_school.py). The report arrives on a results/ai-school-... branch.
+# The AI traders live through past days, round by round (backend/research/ai_school.py). Every computer saves its days at once on the branch "school".
 # Push the branch "ai-school/practice" (all versions, all practice days) or "ai-school/try" (8 rounds each, to see how fast it is).
+# Days that are already saved are not repeated, so a night that was interrupted can simply be started again.
 # Uses public prices and free language models. No private passwords or secrets are needed.
 name: AI school
 
@@ -25,6 +26,7 @@ env:
   OLLAMA_VERSION: 0.40.26
   OLLAMA_MODELS: /home/runner/models
   ROUNDS: ${{ github.ref_name == 'ai-school/practice' && 144 || 8 }}
+  CLASS: ${{ github.ref_name == 'ai-school/practice' && 'practice-1' || 'try' }} # a new number when a version changes: its old days no longer count
 
 jobs:
   plan:
@@ -49,6 +51,8 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 345
+    permissions:
+      contents: write # to save the days on the branch "school"
     strategy:
       fail-fast: false
       max-parallel: 12 # of 20 computers, so that the live rounds and the contest never have to wait
@@ -56,12 +60,21 @@ jobs:
         include: ${{ fromJson(needs.plan.outputs.work) }}
     steps:
       - uses: actions/checkout@v4
+      - name: Are these days already saved?
+        id: done
+        env:
+          FILE: ${{ matrix.name }}-${{ matrix.part }}-${{ matrix.pair }}.json
+        run: |
+          if [ "$CLASS" != try ] && curl -fsS -o /dev/null "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/school/$CLASS/$FILE"; then echo "saved=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
+        if: steps.done.outputs.saved != 'yes'
         with:
           python-version: "3.13"
           cache: pip
       - run: pip install -q -r requirements.txt
+        if: steps.done.outputs.saved != 'yes'
       - name: Get the language model ready
+        if: steps.done.outputs.saved != 'yes'
         run: |
           curl -fsSL https://ollama.com/install.sh | sh > /dev/null 2>&1
           sudo systemctl stop ollama || true
@@ -71,40 +84,23 @@ jobs:
           ollama pull "${{ matrix.model }}" > /dev/null 2>&1
           ollama list
       - name: Live through the days
+        if: steps.done.outputs.saved != 'yes'
         run: python -u -m research.ai_school live "${{ matrix.name }}" "${{ matrix.part }}" "${{ matrix.pair }}" /tmp/school --rounds "$ROUNDS"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.name }}-${{ matrix.part }}-${{ matrix.pair }}
-          path: /tmp/school
-
-  report:
-    needs: live
-    if: always() && needs.live.result != 'skipped'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: pip
-      - run: pip install -q -r requirements.txt
-      - uses: actions/download-artifact@v4
-        with:
-          path: /tmp/school
-          merge-multiple: true
-      - name: Report and save on a new results branch
+      - name: Save them
+        if: steps.done.outputs.saved != 'yes'
         env:
           TOKEN: ${{ github.token }}
         run: |
-          python -m research.ai_school report /tmp/school | tee /tmp/report.json
-          mkdir /tmp/results && cp /tmp/school/*.json /tmp/results/ && mv /tmp/report.json /tmp/results/report.json
-          cd /tmp/results
-          git init -q -b results
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .
-          git commit -q -m "AI school ${GITHUB_REF_NAME} for ${GITHUB_SHA::7}"
-          git push "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "results:refs/heads/results/ai-school-$GITHUB_RUN_NUMBER"
+          URL="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          for try in $(seq 20); do # another computer may save at the same moment
+            rm -rf /tmp/branch
+            git clone -q --depth 1 --branch school "$URL" /tmp/branch 2> /dev/null || git init -q -b school /tmp/branch
+            mkdir -p "/tmp/branch/$CLASS" && cp /tmp/school/*.json "/tmp/branch/$CLASS/"
+            cd /tmp/branch
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add . && git commit -q -m "$CLASS: $(basename /tmp/school/*.json .json)"
+            git push -q "$URL" school:refs/heads/school && exit 0
+            cd / && sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
