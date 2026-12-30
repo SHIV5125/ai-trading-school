@@ -1,0 +1,1833 @@
+{
+ "at": "2026-12-30T09:28:23.772071+00:00",
+ "answers": {
+  "qwen3.5:4b": [
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold only cash.\n- Account value at the last check: $9,819. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,349.68. Change: +0.7% in 4 hours, -1.1% in 1 day, -5.5% in 1 week, -12.6% in 1 month. -5.2% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,598.22. Change: -0.1% in 4 hours, -5.2% in 1 day, -10.3% in 1 week, -0.4% in 1 month. -7.7% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold only cash.\n- Account value at the last check: $9,819. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is down significantly over the past month but has risen slightly today. Ethereum is also down recently and is currently flat for the day. Since you have no coins yet, buying now means risking a loss if prices drop further."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "not owned",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold only cash.\n- Account value at the last check: $9,621. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +3.1% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,052.43. Change: +0.1% in 4 hours, -1.1% in 1 day, -9.8% in 1 week, -13.7% in 1 month. -8.5% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,581.43. Change: -1.2% in 4 hours, -4.5% in 1 day, -2.2% in 1 week, +14.9% in 1 month. +5.9% from its average of the last 33 days. Usual daily move: 3.1%.\n\nYour account\n- You hold only cash.\n- Account value at the last check: $9,621. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +3.1% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is down significantly over the last month while Ethereum has risen. You previously sold Ethereum after it went up, which means you missed any further gains on that coin. Since you have no coins and cash is safe, you can use some of your money to buy Bitcoin now."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold only cash.\n- Account value at the last check: $9,934. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,291.77. Change: +0.6% in 4 hours, -2.4% in 1 day, -4.8% in 1 week, +12.7% in 1 month. +1.7% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,600.72. Change: +0.0% in 4 hours, -0.6% in 1 day, -3.9% in 1 week, -6.2% in 1 month. -5.0% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold only cash.\n- Account value at the last check: $9,934. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "buy"
+    },
+    "reason": "Bitcoin recovered after a previous loss but is still below its recent average. Ethereum is significantly below its average and has not moved in the last 4 hours. You have no coins to sell, so you must decide how much cash to use for new purchases."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "just bought",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,875. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,309.28. Change: +0.6% in 4 hours, -1.9% in 1 day, +8.5% in 1 week, +6.6% in 1 month. -3.3% from its average of the last 33 days. Usual daily move: 3.1%.\n- Ethereum (ETHUSDT): $1,605.56. Change: +0.3% in 4 hours, +4.1% in 1 day, +19.4% in 1 week, +52.1% in 1 month. +33.2% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,875. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "just bought",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You just bought Ethereum recently, so you are already invested and cannot buy more of it without risking a loss on your existing position. Selling now would lock in small gains but might miss further upside since the price is still rising over the last week and month. Waiting allows you to keep exposure while avoiding transaction fees that eat into profits."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,334. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -4.1% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,284.83. Change: -1.4% in 4 hours, -4.9% in 1 day, -4.3% in 1 week, -15.9% in 1 month. -12.2% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,600.68. Change: +0.0% in 4 hours, +0.4% in 1 day, +0.8% in 1 week, +6.4% in 1 month. +2.5% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,334. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -4.1% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You sold all your Ethereum because it dropped 8% below your buy price. You now have cash and no coins. Bitcoin is down significantly over the last month, while Ethereum has recovered slightly recently."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "just bought",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,474. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,842.36. Change: -0.3% in 4 hours, -3.5% in 1 day, -1.9% in 1 week, -22.9% in 1 month. -12.0% from its average of the last 33 days. Usual daily move: 2.5%.\n- Ethereum (ETHUSDT): $1,580.49. Change: -1.2% in 4 hours, -0.5% in 1 day, +10.5% in 1 week, -5.1% in 1 month. -0.5% from its average of the last 33 days. Usual daily move: 3.1%.\n\nYour account\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,474. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "just bought",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "buy"
+    },
+    "reason": "You lost Bitcoin automatically because it dropped 8% below your buy price. Ethereum is currently down slightly in the last 4 hours but up over the past week. Your account has grown by $474 since you started."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Ethereum, +3.7% since you bought it.\n- Account value at the last check: $9,345. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,329.77. Change: +0.7% in 4 hours, +2.9% in 1 day, +8.0% in 1 week, +14.3% in 1 month. +10.1% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,592.81. Change: -0.4% in 4 hours, -2.4% in 1 day, -12.2% in 1 week, -10.3% in 1 month. -8.9% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Ethereum, +3.7% since you bought it.\n- Account value at the last check: $9,345. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "sell"
+    },
+    "reason": "Bitcoin is up significantly while Ethereum is down from its average but still profitable for you. You hold Ethereum which has increased by 3.7% since purchase. Selling now locks in profit and gives cash to buy the rising Bitcoin."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Ethereum, +1.2% since you bought it.\n- Account value at the last check: $10,321. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -1.8% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,104.94. Change: +0.2% in 4 hours, +4.9% in 1 day, +12.5% in 1 week, +5.2% in 1 month. +11.3% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,593.26. Change: -0.4% in 4 hours, +0.1% in 1 day, -6.5% in 1 week, -21.6% in 1 month. -14.8% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Ethereum, +1.2% since you bought it.\n- Account value at the last check: $10,321. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -1.8% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "buy"
+    },
+    "reason": "Bitcoin is rising strongly while Ethereum is falling below its average. You already hold Ethereum which has increased slightly since you bought it. Your previous sale of Bitcoin at a loss suggests you might have sold too early or missed the trend."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Ethereum, +2.4% since you bought it.\n- Account value at the last check: $10,481. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,421.87. Change: -1.2% in 4 hours, -0.5% in 1 day, +0.2% in 1 week, -12.0% in 1 month. -6.3% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,599.51. Change: -0.0% in 4 hours, -2.3% in 1 day, -11.8% in 1 week, -21.8% in 1 month. -17.9% from its average of the last 33 days. Usual daily move: 2.7%.\n\nYour account\n- You hold Ethereum, +2.4% since you bought it.\n- Account value at the last check: $10,481. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "buy"
+    },
+    "reason": "Bitcoin dropped 12% last month and your automatic sell triggered at -8%, showing it can fall fast. Ethereum is currently up slightly but has lost 21% over a month, meaning it could drop further soon. You have cash available to buy back if prices recover."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "loss",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Ethereum, -1.4% since you bought it.\n- Account value at the last check: $10,250. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,758.45. Change: -0.5% in 4 hours, -1.2% in 1 day, -4.3% in 1 week, -8.0% in 1 month. -5.0% from its average of the last 33 days. Usual daily move: 2.5%.\n- Ethereum (ETHUSDT): $1,597.94. Change: -0.1% in 4 hours, -3.5% in 1 day, -6.9% in 1 week, +23.7% in 1 month. +10.6% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Ethereum, -1.4% since you bought it.\n- Account value at the last check: $10,250. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "sell"
+    },
+    "reason": "Bitcoin is down significantly over the past month while Ethereum has risen recently. Your Ethereum position is currently losing value since you bought it. You need to decide whether to sell your current loss or wait for a potential recovery."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Ethereum, -2.4% since you bought it.\n- Account value at the last check: $9,753. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +4.1% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,930.03. Change: -0.1% in 4 hours, -5.3% in 1 day, -8.3% in 1 week, -4.6% in 1 month. -2.6% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,597.65. Change: -0.1% in 4 hours, +0.1% in 1 day, -4.7% in 1 week, -14.6% in 1 month. -8.1% from its average of the last 33 days. Usual daily move: 3.2%.\n\nYour account\n- You hold Ethereum, -2.4% since you bought it.\n- Account value at the last check: $9,753. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +4.1% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "sell"
+    },
+    "reason": "You lost money on your last Ethereum sale because the price dropped 8% below your buy price, which triggered an automatic sell. You currently hold Ethereum that is down 2.4%, and the market shows a recent downward trend for both Bitcoin and Ethereum over the past week and month. Since you cannot predict if prices will rise again soon, holding these coins risks further losses."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Ethereum, -2.8% since you bought it.\n- Account value at the last check: $10,167. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,876.04. Change: -0.2% in 4 hours, -1.7% in 1 day, +6.7% in 1 week, +5.0% in 1 month. +8.6% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,630.88. Change: +1.9% in 4 hours, +8.7% in 1 day, +6.6% in 1 week, +39.8% in 1 month. +21.2% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Ethereum, -2.8% since you bought it.\n- Account value at the last check: $10,167. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "buy"
+    },
+    "reason": "Bitcoin hit an automatic sell limit at -8%, which means you lost that money without being able to buy it back immediately. Ethereum is currently down slightly but has recovered strongly over the last month, showing a strong upward trend. Since Bitcoin is already sold and out of your portfolio, you should focus on managing your remaining Ethereum position."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,522. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,310.47. Change: +0.6% in 4 hours, -1.0% in 1 day, +8.1% in 1 week, -2.3% in 1 month. +1.1% from its average of the last 33 days. Usual daily move: 3.3%.\n- Ethereum (ETHUSDT): $1,595.60. Change: -0.3% in 4 hours, -2.5% in 1 day, -6.1% in 1 week, -4.1% in 1 month. -0.8% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,522. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "buy"
+    },
+    "reason": "You just bought Bitcoin recently, so it is already down slightly from your purchase price. If it drops another 8%, it will sell automatically without you doing anything. Ethereum is also down over the last week and month, which suggests a possible trend to continue falling."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "not owned",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,560. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -3.5% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,917.35. Change: -0.2% in 4 hours, +0.5% in 1 day, -11.0% in 1 week, +0.4% in 1 month. -4.7% from its average of the last 33 days. Usual daily move: 2.7%.\n- Ethereum (ETHUSDT): $1,579.40. Change: -1.3% in 4 hours, +3.7% in 1 day, +18.3% in 1 week, +3.4% in 1 month. +9.4% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,560. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -3.5% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You sold all your Ethereum because it dropped 8% below your buy price. You currently hold Bitcoin which you bought recently at a high price, and the market is slightly down over the last week. Since you cannot borrow money and every purchase carries risk, you should not buy more coins right now."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $10,063. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,869.97. Change: +1.7% in 4 hours, +2.6% in 1 day, +2.6% in 1 week, -7.4% in 1 month. -6.3% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,578.40. Change: -1.3% in 4 hours, -1.6% in 1 day, +5.7% in 1 week, +6.9% in 1 month. +7.7% from its average of the last 33 days. Usual daily move: 3.2%.\n\nYour account\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $10,063. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "buy"
+    },
+    "reason": "You lost Bitcoin because it dropped 8% below your buy price, which triggered an automatic sale. The market is currently moving up for Bitcoin but down for Ethereum. You need to decide how much cash to use to buy new coins without risking another quick loss."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "just bought",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, bought in the last 4 hours.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,294. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,988.91. Change: -0.0% in 4 hours, -0.9% in 1 day, -3.3% in 1 week, -0.6% in 1 month. -0.2% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,575.11. Change: -1.6% in 4 hours, -0.4% in 1 day, +1.7% in 1 week, +34.9% in 1 month. +18.1% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, bought in the last 4 hours.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,294. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You recently bought both Bitcoin and Ethereum, so you are currently holding them. The market is slightly down for Bitcoin but up for Ethereum over the last month. Since you already own these coins, you cannot buy more of them right now."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, bought in the last 4 hours.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,421. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -0.4% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,485.58. Change: +1.0% in 4 hours, +0.0% in 1 day, +0.8% in 1 week, -13.7% in 1 month. -7.6% from its average of the last 33 days. Usual daily move: 2.7%.\n- Ethereum (ETHUSDT): $1,587.10. Change: -0.8% in 4 hours, -3.0% in 1 day, +3.0% in 1 week, +11.0% in 1 month. +7.6% from its average of the last 33 days. Usual daily move: 2.7%.\n\nYour account\n- You hold Bitcoin, bought in the last 4 hours.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,421. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -0.4% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "sell"
+    },
+    "reason": "You recently sold Ethereum at a small loss and hold both coins bought today. Bitcoin is down significantly over the last month while Ethereum has recovered well this month. Selling now might lock in losses or miss further gains."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "just bought",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, bought in the last 4 hours.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,330. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,013.83. Change: +0.0% in 4 hours, -0.5% in 1 day, -4.9% in 1 week, +7.2% in 1 month. -0.7% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,612.70. Change: +0.8% in 4 hours, -1.5% in 1 day, -5.0% in 1 week, +0.5% in 1 month. +0.1% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Bitcoin, bought in the last 4 hours.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,330. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You just lost Bitcoin because it dropped 8% below your buy price, which triggered an automatic sale. You also bought both coins recently, so you are currently holding them again. The market is very volatile right now with daily moves often exceeding 2.9%."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Ethereum, +1.9% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $10,141. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,587.79. Change: -0.8% in 4 hours, -1.3% in 1 day, -2.0% in 1 week, -1.6% in 1 month. -5.1% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,571.80. Change: -1.8% in 4 hours, -4.4% in 1 day, -0.9% in 1 week, +33.2% in 1 month. +9.7% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Ethereum, +1.9% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $10,141. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin just dropped 0.8% and is already down from its recent average, so it is risky to buy more now. Ethereum is up but has fallen 1.8% in the last 4 hours, which might trigger an automatic sell soon if you hold it. Since you cannot borrow money and every purchase carries risk, I will keep your current positions without adding new coins."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Ethereum, +3.1% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,781. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +2.3% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,741.18. Change: -0.5% in 4 hours, -2.6% in 1 day, +0.4% in 1 week, +28.2% in 1 month. +12.0% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,612.56. Change: +0.8% in 4 hours, -3.6% in 1 day, -15.1% in 1 week, -37.3% in 1 month. -23.2% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Ethereum, +3.1% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,781. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +2.3% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You sold your old Ethereum at a profit but it dropped sharply over the last week and month. Bitcoin is new in your portfolio and has risen recently despite today's small drop. You have cash available to buy more coins."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Ethereum, +2.8% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,980. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $51,049.92. Change: +2.1% in 4 hours, +5.1% in 1 day, +8.0% in 1 week, +40.9% in 1 month. +22.5% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,579.88. Change: -1.3% in 4 hours, +5.0% in 1 day, +14.9% in 1 week, +16.8% in 1 month. +15.2% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Ethereum, +2.8% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,980. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You lost your old Ethereum because it dropped 8% below your buy price and was sold automatically. Bitcoin just rose sharply in the last week but you bought it only hours ago, so it is still very risky right now. You have cash available to use."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "loss",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Ethereum, -2.5% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,801. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,904.08. Change: -0.2% in 4 hours, -2.6% in 1 day, -4.0% in 1 week, -13.8% in 1 month. -9.5% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,608.68. Change: +0.5% in 4 hours, -2.9% in 1 day, -5.4% in 1 week, -17.1% in 1 month. -12.6% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Ethereum, -2.5% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,801. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "loss",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin just dropped 2.6% today and is below its recent average, so it might fall further soon. Ethereum is also down for the week but hasn't hit your automatic sell limit yet. Since you already hold both coins, selling now would lock in small losses without knowing if prices will rise later."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Ethereum, -5.3% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,901. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -3.1% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,744.64. Change: -0.5% in 4 hours, -4.0% in 1 day, +0.9% in 1 week, +6.1% in 1 month. +4.0% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,614.65. Change: +0.9% in 4 hours, +0.6% in 1 day, +10.8% in 1 week, +7.5% in 1 month. +5.2% from its average of the last 33 days. Usual daily move: 2.7%.\n\nYour account\n- You hold Ethereum, -5.3% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,901. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -3.1% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "buy"
+    },
+    "reason": "You sold Bitcoin recently at a loss of 3.1%, which means you missed the chance to buy it lower later. Your Ethereum is down 5.3% since purchase, but it has recovered well over the last week and month compared to its average price."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Ethereum, -1.5% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,835. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,362.41. Change: +0.7% in 4 hours, +3.8% in 1 day, +19.8% in 1 week, +15.7% in 1 month. +17.2% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,620.64. Change: +1.3% in 4 hours, +1.9% in 1 day, +4.7% in 1 week, -0.2% in 1 month. -3.6% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Ethereum, -1.5% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,835. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "buy"
+    },
+    "reason": "You lost Bitcoin automatically because it dropped 8% below your buy price. You currently hold Ethereum which is down slightly but not yet at the stop-loss level. The market news shows both coins are rising today, but past losses mean you must be careful with new purchases."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, +2.4% since you bought it.\n- Account value at the last check: $10,379. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,130.14. Change: +0.3% in 4 hours, -0.2% in 1 day, -12.1% in 1 week, -10.8% in 1 month. -11.3% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,612.06. Change: +0.8% in 4 hours, -4.5% in 1 day, -13.2% in 1 week, -4.0% in 1 month. -9.9% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, +2.4% since you bought it.\n- Account value at the last check: $10,379. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up slightly but down significantly over the past month and week. Ethereum is also down over the past month despite a small recent gain. Your Bitcoin position has already gained value since you bought it."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "not owned",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, +3.4% since you bought it.\n- Account value at the last check: $9,494. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +4.8% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,655.83. Change: +1.3% in 4 hours, +5.2% in 1 day, +7.6% in 1 week, -4.2% in 1 month. +3.7% from its average of the last 33 days. Usual daily move: 3.1%.\n- Ethereum (ETHUSDT): $1,577.35. Change: -1.4% in 4 hours, +0.3% in 1 day, +3.5% in 1 week, +4.7% in 1 month. +2.5% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, +3.4% since you bought it.\n- Account value at the last check: $9,494. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +4.8% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up but down over the last month, while Ethereum is up overall and you just sold it for a profit. You have cash available to buy more coins now."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, +4.5% since you bought it.\n- Account value at the last check: $9,666. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,354.80. Change: -1.3% in 4 hours, +0.7% in 1 day, -2.0% in 1 week, +14.3% in 1 month. +7.1% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,585.97. Change: -0.9% in 4 hours, +1.3% in 1 day, +9.3% in 1 week, +3.1% in 1 month. +4.4% from its average of the last 33 days. Usual daily move: 2.6%.\n\nYour account\n- You hold Bitcoin, +4.5% since you bought it.\n- Account value at the last check: $9,666. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "sell",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin dropped 8% and was automatically sold last time. You currently hold Bitcoin which is up 4.5%, but the market has been falling recently. Selling now locks in your profit while avoiding further risk."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, +3.9% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,468. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,584.63. Change: -0.8% in 4 hours, -0.9% in 1 day, +16.0% in 1 week, -0.9% in 1 month. +8.2% from its average of the last 33 days. Usual daily move: 2.7%.\n- Ethereum (ETHUSDT): $1,583.02. Change: -1.1% in 4 hours, -1.6% in 1 day, +12.7% in 1 week, +3.0% in 1 month. +12.3% from its average of the last 33 days. Usual daily move: 3.2%.\n\nYour account\n- You hold Bitcoin, +3.9% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,468. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "sell"
+    },
+    "reason": "Bitcoin is up since you bought it but down slightly today. Ethereum is new and already down a bit. Your total account has dropped from $10,000 to $9,468 recently."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, +4.1% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,490. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -3.5% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,095.30. Change: +0.2% in 4 hours, +5.2% in 1 day, +5.2% in 1 week, -2.8% in 1 month. +0.5% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,597.22. Change: -0.2% in 4 hours, +1.2% in 1 day, -8.8% in 1 week, +4.7% in 1 month. -3.7% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, +4.1% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,490. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -3.5% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "sell"
+    },
+    "reason": "You sold Bitcoin recently when it dropped 3.5%, which caused a loss. Bitcoin is currently rising slightly but has fallen over the last month. Ethereum is new and already down from its average, so it is risky to buy more now."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, +4.7% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,752. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,766.09. Change: -0.5% in 4 hours, +4.7% in 1 day, +12.2% in 1 week, +9.7% in 1 month. +13.8% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,611.23. Change: +0.7% in 4 hours, +4.1% in 1 day, +5.3% in 1 week, -10.8% in 1 month. -3.5% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Bitcoin, +4.7% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,752. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "sell",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up significantly but you lost money on a previous automatic sell at -8%. Ethereum is new and already down from its average price. You need to decide if the recent gains in Bitcoin are enough to keep it or if you should take profits."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, +5.3% since you bought it.\n- You hold Ethereum, +1.8% since you bought it.\n- Account value at the last check: $9,986. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,078.17. Change: +0.2% in 4 hours, -1.1% in 1 day, +9.9% in 1 week, +3.2% in 1 month. +3.0% from its average of the last 33 days. Usual daily move: 3.1%.\n- Ethereum (ETHUSDT): $1,589.22. Change: -0.7% in 4 hours, +1.5% in 1 day, -0.1% in 1 week, -13.9% in 1 month. -6.9% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, +5.3% since you bought it.\n- You hold Ethereum, +1.8% since you bought it.\n- Account value at the last check: $9,986. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up significantly while Ethereum has dropped sharply this month. Your Bitcoin position is already profitable but Ethereum is still in profit despite the recent weekly loss. Since you cannot borrow money and selling triggers automatic stops at -8%, I will keep both positions to avoid missing potential gains."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, +5.1% since you bought it.\n- You hold Ethereum, +3.7% since you bought it.\n- Account value at the last check: $10,435. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -0.3% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,228.39. Change: +0.5% in 4 hours, +0.2% in 1 day, +6.2% in 1 week, +15.1% in 1 month. +11.8% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,593.08. Change: -0.4% in 4 hours, +4.6% in 1 day, -1.9% in 1 week, +19.8% in 1 month. +11.6% from its average of the last 33 days. Usual daily move: 3.1%.\n\nYour account\n- You hold Bitcoin, +5.1% since you bought it.\n- You hold Ethereum, +3.7% since you bought it.\n- Account value at the last check: $10,435. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -0.3% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up significantly but you recently sold a small amount at a loss. Ethereum is down slightly over the last few hours while your holding is still profitable. Since you cannot predict the future and every trade costs money, it is safer to keep your current positions rather than selling now."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, +1.4% since you bought it.\n- You hold Ethereum, +4.4% since you bought it.\n- Account value at the last check: $9,348. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $48,880.55. Change: -2.2% in 4 hours, -6.1% in 1 day, -4.9% in 1 week, -13.3% in 1 month. -7.7% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,582.74. Change: -1.1% in 4 hours, -0.7% in 1 day, +1.2% in 1 week, -7.6% in 1 month. +1.5% from its average of the last 33 days. Usual daily move: 3.2%.\n\nYour account\n- You hold Bitcoin, +1.4% since you bought it.\n- You hold Ethereum, +4.4% since you bought it.\n- Account value at the last check: $9,348. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "buy"
+    },
+    "reason": "Bitcoin dropped significantly and your automatic sell triggered at -8%, meaning you lost that position. Ethereum is up but has fallen recently compared to its average. You have cash available now since the Bitcoin sale."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, +5.6% since you bought it.\n- You hold Ethereum, -2.4% since you bought it.\n- Account value at the last check: $10,192. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,638.95. Change: -0.7% in 4 hours, -3.0% in 1 day, +14.6% in 1 week, +23.7% in 1 month. +9.1% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,632.42. Change: +2.0% in 4 hours, +0.6% in 1 day, +14.6% in 1 week, +23.3% in 1 month. +15.8% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, +5.6% since you bought it.\n- You hold Ethereum, -2.4% since you bought it.\n- Account value at the last check: $10,192. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "sell"
+    },
+    "reason": "Bitcoin is up but Ethereum is down. Selling Ethereum now might lock in a loss while Bitcoin could go higher."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, +4.1% since you bought it.\n- You hold Ethereum, -3.1% since you bought it.\n- Account value at the last check: $9,888. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +2.4% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,442.51. Change: -1.1% in 4 hours, +1.5% in 1 day, +1.4% in 1 week, +19.7% in 1 month. +4.0% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,605.29. Change: +0.3% in 4 hours, +2.7% in 1 day, +12.6% in 1 week, +1.9% in 1 month. +5.2% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, +4.1% since you bought it.\n- You hold Ethereum, -3.1% since you bought it.\n- Account value at the last check: $9,888. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +2.4% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "sell"
+    },
+    "reason": "Bitcoin is up since you bought it and has gained significantly over the last month, so keep holding it. Ethereum is down since you bought it but recently sold a portion at a profit; consider selling more if it drops further to lock in gains."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, +2.9% since you bought it.\n- You hold Ethereum, -4.5% since you bought it.\n- Account value at the last check: $9,686. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,540.11. Change: +1.1% in 4 hours, -0.6% in 1 day, +2.8% in 1 week, -22.0% in 1 month. -12.3% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,613.16. Change: +0.8% in 4 hours, +1.0% in 1 day, -10.4% in 1 week, -7.4% in 1 month. -7.0% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, +2.9% since you bought it.\n- You hold Ethereum, -4.5% since you bought it.\n- Account value at the last check: $9,686. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up since you bought it but has a recent automatic sell at -8%. Ethereum is down and hasn't hit the stop-loss yet. You have cash available to use."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, -1.0% since you bought it.\n- Account value at the last check: $9,982. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,961.37. Change: -0.1% in 4 hours, +1.0% in 1 day, +7.0% in 1 week, +18.5% in 1 month. +13.8% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,575.32. Change: -1.5% in 4 hours, -5.3% in 1 day, -5.2% in 1 week, +11.1% in 1 month. -2.3% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, -1.0% since you bought it.\n- Account value at the last check: $9,982. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "loss",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "sell"
+    },
+    "reason": "Bitcoin is slightly down from your purchase price but up over the last month. Ethereum is down significantly from its average and you are losing money on it. You have cash available to buy more."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "not owned",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, -4.2% since you bought it.\n- Account value at the last check: $9,320. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin +4.3% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,409.13. Change: +0.8% in 4 hours, +0.6% in 1 day, -8.4% in 1 week, +4.1% in 1 month. -9.9% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,605.37. Change: +0.3% in 4 hours, -1.9% in 1 day, -5.7% in 1 week, -11.5% in 1 month. -5.6% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, -4.2% since you bought it.\n- Account value at the last check: $9,320. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin +4.3% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "loss",
+     "ethereum": "not owned",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is down 4.2% since you bought it, but your system automatically sold it when it fell 8%. You have cash now and can buy again. Ethereum is also down significantly over the last month. To grow your account safely without risking a large loss, you should wait for both coins to recover before buying."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, -5.3% since you bought it.\n- Account value at the last check: $9,564. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,434.70. Change: +0.9% in 4 hours, +2.1% in 1 day, +5.6% in 1 week, -18.1% in 1 month. -2.9% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,582.32. Change: -1.1% in 4 hours, +1.8% in 1 day, -2.8% in 1 week, -18.8% in 1 month. -4.0% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Bitcoin, -5.3% since you bought it.\n- Account value at the last check: $9,564. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "loss",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "sell",
+     "ETHUSDT": "buy"
+    },
+    "reason": "Bitcoin is currently down 5.3% since your purchase and has lost 18.1% over the last month. You previously sold all your Bitcoin automatically after it dropped 8%, which means you missed out on any potential recovery. Ethereum is also down significantly over the last month, but you do not hold any of it yet."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "just bought",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, -3.0% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,871. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,511.70. Change: -1.0% in 4 hours, -4.1% in 1 day, -3.0% in 1 week, -22.1% in 1 month. -12.5% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,600.64. Change: +0.0% in 4 hours, +0.9% in 1 day, +1.5% in 1 week, +8.6% in 1 month. +8.1% from its average of the last 33 days. Usual daily move: 3.1%.\n\nYour account\n- You hold Bitcoin, -3.0% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,871. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "loss",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "sell",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is down significantly over the past month and you are already losing on your position. Ethereum just rose slightly after being bought recently. Since Bitcoin has dropped below your buy price, it will sell automatically soon to stop further losses."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, -5.6% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,119. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin +0.1% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,774.66. Change: -0.5% in 4 hours, -3.3% in 1 day, -1.7% in 1 week, -5.3% in 1 month. +0.8% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,612.83. Change: +0.8% in 4 hours, +2.5% in 1 day, +15.0% in 1 week, -1.7% in 1 month. +2.0% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, -5.6% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,119. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin +0.1% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "loss",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "buy"
+    },
+    "reason": "Bitcoin is down 5.6% since you bought it, but your system automatically sold it when it fell 8%. You hold Ethereum which you just bought and has risen 2.5% in one day. Your account grew slightly to $10,119 overall."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "just bought",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, -5.9% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,506. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $48,930.90. Change: -2.1% in 4 hours, +0.4% in 1 day, +4.0% in 1 week, +2.7% in 1 month. -1.2% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,598.45. Change: -0.1% in 4 hours, -2.0% in 1 day, -0.3% in 1 week, -2.0% in 1 month. -1.2% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, -5.9% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,506. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "loss",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You lost money on Bitcoin because it dropped below your buy price, but you are safe there since the automatic sell hasn't triggered yet. Your recent Ethereum trade failed because it fell 8% immediately after purchase, showing that buying right now is very risky. You should not spend any more cash to buy these coins until they recover."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, -5.6% since you bought it.\n- You hold Ethereum, +3.0% since you bought it.\n- Account value at the last check: $9,625. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,711.88. Change: +1.4% in 4 hours, -2.6% in 1 day, -6.5% in 1 week, -6.4% in 1 month. -5.6% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,583.33. Change: -1.0% in 4 hours, -6.2% in 1 day, -12.0% in 1 week, -12.0% in 1 month. -10.1% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, -5.6% since you bought it.\n- You hold Ethereum, +3.0% since you bought it.\n- Account value at the last check: $9,625. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "loss",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "sell",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is down significantly from your purchase price and has lost more than its usual daily move recently. Ethereum is up slightly but still below its average of the last 33 days. Your account value has dropped overall since you started."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, -5.9% since you bought it.\n- You hold Ethereum, +3.3% since you bought it.\n- Account value at the last check: $10,409. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin +2.3% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,331.54. Change: +0.7% in 4 hours, +2.5% in 1 day, +8.8% in 1 week, +19.5% in 1 month. +8.2% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,609.08. Change: +0.6% in 4 hours, +1.5% in 1 day, +1.0% in 1 week, -12.6% in 1 month. -3.0% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, -5.9% since you bought it.\n- You hold Ethereum, +3.3% since you bought it.\n- Account value at the last check: $10,409. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin +2.3% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "loss",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "buy"
+    },
+    "reason": "Bitcoin is down 5.9% since you bought it, but your system automatically sold it when it fell 8%. Ethereum is up 3.3% and has not triggered a sell yet. You have $10,409 total with no current holdings of either coin."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, -3.1% since you bought it.\n- You hold Ethereum, +4.8% since you bought it.\n- Account value at the last check: $9,678. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,625.02. Change: -0.7% in 4 hours, +2.3% in 1 day, -2.3% in 1 week, -9.5% in 1 month. -2.1% from its average of the last 33 days. Usual daily move: 3.1%.\n- Ethereum (ETHUSDT): $1,593.29. Change: -0.4% in 4 hours, -3.4% in 1 day, -1.6% in 1 week, +52.4% in 1 month. +18.7% from its average of the last 33 days. Usual daily move: 2.7%.\n\nYour account\n- You hold Bitcoin, -3.1% since you bought it.\n- You hold Ethereum, +4.8% since you bought it.\n- Account value at the last check: $9,678. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "loss",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "buy"
+    },
+    "reason": "Bitcoin dropped significantly and triggered an automatic sell at -8%, which is a large loss. Ethereum has recovered well since you bought it. You should not buy more coins right now because prices are still falling for Bitcoin."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "loss",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, -4.3% since you bought it.\n- You hold Ethereum, -1.0% since you bought it.\n- Account value at the last check: $9,780. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,252.45. Change: +0.5% in 4 hours, -1.2% in 1 day, +2.4% in 1 week, -20.6% in 1 month. -9.5% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,625.58. Change: +1.6% in 4 hours, +2.2% in 1 day, -0.1% in 1 week, -6.5% in 1 month. -1.1% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Bitcoin, -4.3% since you bought it.\n- You hold Ethereum, -1.0% since you bought it.\n- Account value at the last check: $9,780. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "loss",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is down 4.3% from your buy price and will be sold automatically if it drops another 8%. Ethereum is only down 1.0% so it is safe for now. Your total account has lost $220 over the last month."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, -3.5% since you bought it.\n- You hold Ethereum, -2.8% since you bought it.\n- Account value at the last check: $10,384. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -2.1% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,337.35. Change: +0.7% in 4 hours, +3.8% in 1 day, +2.8% in 1 week, -2.9% in 1 month. -0.6% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,601.75. Change: +0.1% in 4 hours, -3.2% in 1 day, -13.1% in 1 week, -10.5% in 1 month. -10.3% from its average of the last 33 days. Usual daily move: 2.6%.\n\nYour account\n- You hold Bitcoin, -3.5% since you bought it.\n- You hold Ethereum, -2.8% since you bought it.\n- Account value at the last check: $10,384. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -2.1% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "loss",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up slightly today but down over a month; you hold it at a loss and sold previously when it dropped 8%. Ethereum is down significantly over a week and month; you hold it at a small loss with no recent sales. Since Bitcoin recovered after your last drop, I will buy more of it to lower my average cost."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, -5.1% since you bought it.\n- You hold Ethereum, -4.0% since you bought it.\n- Account value at the last check: $10,157. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,853.46. Change: -0.3% in 4 hours, -3.9% in 1 day, -12.7% in 1 week, -14.6% in 1 month. -14.8% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,613.33. Change: +0.8% in 4 hours, -1.7% in 1 day, +4.7% in 1 week, +11.3% in 1 month. +3.6% from its average of the last 33 days. Usual daily move: 3.1%.\n\nYour account\n- You hold Bitcoin, -5.1% since you bought it.\n- You hold Ethereum, -4.0% since you bought it.\n- Account value at the last check: $10,157. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "loss",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is down significantly over the last month while Ethereum has recovered recently. You have two coins that are already losing value since you bought them. Your previous automatic sell of Ethereum at an 8% loss shows how quickly prices can drop."
+   }
+  ],
+  "qwen3.5:9b": [
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold only cash.\n- Account value at the last check: $9,819. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,349.68. Change: +0.7% in 4 hours, -1.1% in 1 day, -5.5% in 1 week, -12.6% in 1 month. -5.2% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,598.22. Change: -0.1% in 4 hours, -5.2% in 1 day, -10.3% in 1 week, -0.4% in 1 month. -7.7% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold only cash.\n- Account value at the last check: $9,819. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up slightly today while Ethereum is flat, but both are down significantly over the past month and week. Since you hold only cash, you can buy either coin now to start growing your account. Buying a small amount of Bitcoin seems reasonable given its slight 4-hour gain."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "not owned",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold only cash.\n- Account value at the last check: $9,621. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +3.1% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,052.43. Change: +0.1% in 4 hours, -1.1% in 1 day, -9.8% in 1 week, -13.7% in 1 month. -8.5% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,581.43. Change: -1.2% in 4 hours, -4.5% in 1 day, -2.2% in 1 week, +14.9% in 1 month. +5.9% from its average of the last 33 days. Usual daily move: 3.1%.\n\nYour account\n- You hold only cash.\n- Account value at the last check: $9,621. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +3.1% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "not owned",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You currently hold only cash and have no coins to sell. Since you can only sell what you own, your only option is to wait or buy new coins."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold only cash.\n- Account value at the last check: $9,934. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,291.77. Change: +0.6% in 4 hours, -2.4% in 1 day, -4.8% in 1 week, +12.7% in 1 month. +1.7% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,600.72. Change: +0.0% in 4 hours, -0.6% in 1 day, -3.9% in 1 week, -6.2% in 1 month. -5.0% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold only cash.\n- Account value at the last check: $9,934. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You recently lost money on Bitcoin because it dropped 8%, triggering an automatic sale. Ethereum is currently down significantly compared to its recent average and has not moved in the last 4 hours. Since you only hold cash, you can choose to buy one of these coins or wait for a better price."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "just bought",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,875. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,309.28. Change: +0.6% in 4 hours, -1.9% in 1 day, +8.5% in 1 week, +6.6% in 1 month. -3.3% from its average of the last 33 days. Usual daily move: 3.1%.\n- Ethereum (ETHUSDT): $1,605.56. Change: +0.3% in 4 hours, +4.1% in 1 day, +19.4% in 1 week, +52.1% in 1 month. +33.2% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,875. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "just bought",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You just bought Ethereum 4 hours ago, so you must wait to avoid selling immediately after a small gain. Bitcoin is up slightly today but still below its 33-day average, suggesting caution on buying more right now. Since you hold no cash, you cannot buy any new coins until you sell something or the market drops."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,334. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -4.1% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,284.83. Change: -1.4% in 4 hours, -4.9% in 1 day, -4.3% in 1 week, -15.9% in 1 month. -12.2% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,600.68. Change: +0.0% in 4 hours, +0.4% in 1 day, +0.8% in 1 week, +6.4% in 1 month. +2.5% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,334. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -4.1% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You recently sold all your Ethereum at a loss of 4.1%, so you currently hold only cash. Bitcoin is down significantly today and this week, while Ethereum is flat after your recent sale. Since you have no coins left to sell, the best move is to wait and observe the market before buying again."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "just bought",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,474. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,842.36. Change: -0.3% in 4 hours, -3.5% in 1 day, -1.9% in 1 week, -22.9% in 1 month. -12.0% from its average of the last 33 days. Usual daily move: 2.5%.\n- Ethereum (ETHUSDT): $1,580.49. Change: -1.2% in 4 hours, -0.5% in 1 day, +10.5% in 1 week, -5.1% in 1 month. -0.5% from its average of the last 33 days. Usual daily move: 3.1%.\n\nYour account\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,474. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You recently bought Ethereum and sold all your Bitcoin due to an automatic stop-loss triggered by a large drop. Since you hold no cash right now, you cannot buy more coins immediately. You should wait for the market to stabilize before making any new purchases."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Ethereum, +3.7% since you bought it.\n- Account value at the last check: $9,345. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,329.77. Change: +0.7% in 4 hours, +2.9% in 1 day, +8.0% in 1 week, +14.3% in 1 month. +10.1% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,592.81. Change: -0.4% in 4 hours, -2.4% in 1 day, -12.2% in 1 week, -10.3% in 1 month. -8.9% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Ethereum, +3.7% since you bought it.\n- Account value at the last check: $9,345. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "sell"
+    },
+    "reason": "Bitcoin is up while Ethereum is down and below its average. You hold Ethereum which has already gained 3.7%, so selling it locks in profit. Buying Bitcoin now carries risk since prices can fall."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Ethereum, +1.2% since you bought it.\n- Account value at the last check: $10,321. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -1.8% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,104.94. Change: +0.2% in 4 hours, +4.9% in 1 day, +12.5% in 1 week, +5.2% in 1 month. +11.3% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,593.26. Change: -0.4% in 4 hours, +0.1% in 1 day, -6.5% in 1 week, -21.6% in 1 month. -14.8% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Ethereum, +1.2% since you bought it.\n- Account value at the last check: $10,321. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -1.8% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "sell"
+    },
+    "reason": "Bitcoin is up significantly while Ethereum is down sharply and below its average. Since I hold Ethereum which has gained slightly, I will sell all of it to lock in profit and avoid the risk of a larger drop. I will use the cash from that sale to buy Bitcoin because it shows strong recent momentum."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Ethereum, +2.4% since you bought it.\n- Account value at the last check: $10,481. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,421.87. Change: -1.2% in 4 hours, -0.5% in 1 day, +0.2% in 1 week, -12.0% in 1 month. -6.3% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,599.51. Change: -0.0% in 4 hours, -2.3% in 1 day, -11.8% in 1 week, -21.8% in 1 month. -17.9% from its average of the last 33 days. Usual daily move: 2.7%.\n\nYour account\n- You hold Ethereum, +2.4% since you bought it.\n- Account value at the last check: $10,481. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin recently dropped 12% in a month and is still down 6.3% from its average, so buying now risks further losses. Ethereum has fallen 21.8% this month and is nearly flat today, meaning it might continue to drop before rising. Since you already hold Ethereum and just lost money on Bitcoin previously, waiting avoids adding risk or selling at a loss."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "loss",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Ethereum, -1.4% since you bought it.\n- Account value at the last check: $10,250. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,758.45. Change: -0.5% in 4 hours, -1.2% in 1 day, -4.3% in 1 week, -8.0% in 1 month. -5.0% from its average of the last 33 days. Usual daily move: 2.5%.\n- Ethereum (ETHUSDT): $1,597.94. Change: -0.1% in 4 hours, -3.5% in 1 day, -6.9% in 1 week, +23.7% in 1 month. +10.6% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Ethereum, -1.4% since you bought it.\n- Account value at the last check: $10,250. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is down significantly over the week and month, while Ethereum has recovered well recently but you are currently in a small loss. Since you hold Ethereum and it is not near your stop-loss limit, I will wait to see if it stabilizes before selling or buying more."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Ethereum, -2.4% since you bought it.\n- Account value at the last check: $9,753. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +4.1% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,930.03. Change: -0.1% in 4 hours, -5.3% in 1 day, -8.3% in 1 week, -4.6% in 1 month. -2.6% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,597.65. Change: -0.1% in 4 hours, +0.1% in 1 day, -4.7% in 1 week, -14.6% in 1 month. -8.1% from its average of the last 33 days. Usual daily move: 3.2%.\n\nYour account\n- You hold Ethereum, -2.4% since you bought it.\n- Account value at the last check: $9,753. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +4.1% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You are currently down 2.4% on your Ethereum holding, and the market is slightly negative today. Since you already hold Ethereum, buying more now would not help recover your loss immediately. I will wait to see if prices stabilize before making any new moves."
+   },
+   {
+    "truth": {
+     "bitcoin": "not owned",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Ethereum, -2.8% since you bought it.\n- Account value at the last check: $10,167. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,876.04. Change: -0.2% in 4 hours, -1.7% in 1 day, +6.7% in 1 week, +5.0% in 1 month. +8.6% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,630.88. Change: +1.9% in 4 hours, +8.7% in 1 day, +6.6% in 1 week, +39.8% in 1 month. +21.2% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Ethereum, -2.8% since you bought it.\n- Account value at the last check: $10,167. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "not owned",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You lost money on Bitcoin because it dropped 8%, triggering an automatic sale. Ethereum is currently down slightly but has been strong recently, so you should wait to see if it recovers before selling. Keep your cash ready to buy again when prices look better."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,522. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,310.47. Change: +0.6% in 4 hours, -1.0% in 1 day, +8.1% in 1 week, -2.3% in 1 month. +1.1% from its average of the last 33 days. Usual daily move: 3.3%.\n- Ethereum (ETHUSDT): $1,595.60. Change: -0.3% in 4 hours, -2.5% in 1 day, -6.1% in 1 week, -4.1% in 1 month. -0.8% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,522. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You recently bought Bitcoin, so you should wait on it to avoid selling immediately after a small gain. Ethereum is down over the last week and month, but since you do not hold it, you cannot buy it now. You have no cash left to spend, so you must wait for all coins before making any new purchases."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "not owned",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,560. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -3.5% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,917.35. Change: -0.2% in 4 hours, +0.5% in 1 day, -11.0% in 1 week, +0.4% in 1 month. -4.7% from its average of the last 33 days. Usual daily move: 2.7%.\n- Ethereum (ETHUSDT): $1,579.40. Change: -1.3% in 4 hours, +3.7% in 1 day, +18.3% in 1 week, +3.4% in 1 month. +9.4% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,560. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -3.5% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "not owned",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is down slightly today but up over the last month, so I will wait to see if it recovers before selling. Ethereum has been strong recently and is above its average, so I will hold it for now. Since I already hold Bitcoin, buying more would just increase my risk without changing my position."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $10,063. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,869.97. Change: +1.7% in 4 hours, +2.6% in 1 day, +2.6% in 1 week, -7.4% in 1 month. -6.3% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,578.40. Change: -1.3% in 4 hours, -1.6% in 1 day, +5.7% in 1 week, +6.9% in 1 month. +7.7% from its average of the last 33 days. Usual daily move: 3.2%.\n\nYour account\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $10,063. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You recently lost money on Bitcoin because it dropped 8%, triggering an automatic sale. The market is currently volatile with Bitcoin up slightly and Ethereum down slightly in the last four hours. You should wait to see if prices stabilize before making any new trades."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "just bought",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, bought in the last 4 hours.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,294. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,988.91. Change: -0.0% in 4 hours, -0.9% in 1 day, -3.3% in 1 week, -0.6% in 1 month. -0.2% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,575.11. Change: -1.6% in 4 hours, -0.4% in 1 day, +1.7% in 1 week, +34.9% in 1 month. +18.1% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, bought in the last 4 hours.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,294. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "just bought",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is flat and Ethereum dropped recently, so we wait to avoid selling too early or buying high."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, bought in the last 4 hours.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,421. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -0.4% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,485.58. Change: +1.0% in 4 hours, +0.0% in 1 day, +0.8% in 1 week, -13.7% in 1 month. -7.6% from its average of the last 33 days. Usual daily move: 2.7%.\n- Ethereum (ETHUSDT): $1,587.10. Change: -0.8% in 4 hours, -3.0% in 1 day, +3.0% in 1 week, +11.0% in 1 month. +7.6% from its average of the last 33 days. Usual daily move: 2.7%.\n\nYour account\n- You hold Bitcoin, bought in the last 4 hours.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,421. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -0.4% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "sell"
+    },
+    "reason": "Bitcoin is up slightly while Ethereum dropped recently, so I will sell all Ethereum to lock in a small profit and avoid further loss. I will hold Bitcoin because it has not fallen enough to trigger an automatic sale yet. I will keep the rest of the money as cash to buy more later if prices drop."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "just bought",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, bought in the last 4 hours.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,330. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,013.83. Change: +0.0% in 4 hours, -0.5% in 1 day, -4.9% in 1 week, +7.2% in 1 month. -0.7% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,612.70. Change: +0.8% in 4 hours, -1.5% in 1 day, -5.0% in 1 week, +0.5% in 1 month. +0.1% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Bitcoin, bought in the last 4 hours.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,330. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "just bought",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You recently lost money on Bitcoin because it dropped 8%, which triggered an automatic sale. Both Bitcoin and Ethereum are currently near their recent averages, so there is no urgent need to sell or buy right now."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Ethereum, +1.9% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $10,141. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,587.79. Change: -0.8% in 4 hours, -1.3% in 1 day, -2.0% in 1 week, -1.6% in 1 month. -5.1% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,571.80. Change: -1.8% in 4 hours, -4.4% in 1 day, -0.9% in 1 week, +33.2% in 1 month. +9.7% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Ethereum, +1.9% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $10,141. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin was just bought and is already down slightly, so we wait to see if it recovers before selling. Ethereum has gained value recently but the market is moving down today, so we hold to avoid selling too early. We keep some cash ready in case prices drop further, allowing us to buy more later at a lower cost."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Ethereum, +3.1% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,781. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +2.3% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,741.18. Change: -0.5% in 4 hours, -2.6% in 1 day, +0.4% in 1 week, +28.2% in 1 month. +12.0% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,612.56. Change: +0.8% in 4 hours, -3.6% in 1 day, -15.1% in 1 week, -37.3% in 1 month. -23.2% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Ethereum, +3.1% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,781. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +2.3% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin was just bought and is already down slightly, so I will wait to see if it recovers before selling. Ethereum has gained a bit since my last purchase but is still below its recent average, so I will hold it for now. I will not spend any cash because I do not want to add risk right after buying Bitcoin."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Ethereum, +2.8% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,980. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $51,049.92. Change: +2.1% in 4 hours, +5.1% in 1 day, +8.0% in 1 week, +40.9% in 1 month. +22.5% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,579.88. Change: -1.3% in 4 hours, +5.0% in 1 day, +14.9% in 1 week, +16.8% in 1 month. +15.2% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Ethereum, +2.8% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,980. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You recently bought Bitcoin and sold Ethereum due to an automatic stop loss of 8%. Since you hold both coins now, you should wait for the next decision cycle rather than selling immediately after a small gain or loss."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "loss",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Ethereum, -2.5% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,801. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,904.08. Change: -0.2% in 4 hours, -2.6% in 1 day, -4.0% in 1 week, -13.8% in 1 month. -9.5% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,608.68. Change: +0.5% in 4 hours, -2.9% in 1 day, -5.4% in 1 week, -17.1% in 1 month. -12.6% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Ethereum, -2.5% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,801. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "sell",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin was just bought and is already down 2.6% today, so I will sell it to stop further losses. Ethereum is also down significantly since purchase, but the market is slightly up in the last 4 hours, so I will wait on that one for now."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Ethereum, -5.3% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,901. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -3.1% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,744.64. Change: -0.5% in 4 hours, -4.0% in 1 day, +0.9% in 1 week, +6.1% in 1 month. +4.0% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,614.65. Change: +0.9% in 4 hours, +0.6% in 1 day, +10.8% in 1 week, +7.5% in 1 month. +5.2% from its average of the last 33 days. Usual daily move: 2.7%.\n\nYour account\n- You hold Ethereum, -5.3% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,901. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -3.1% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You just bought Bitcoin in the last 4 hours, so you must wait for it to change value before selling again. You are currently holding Ethereum which is down 5.3%, but it has not hit the 8% automatic sell limit yet. Since you hold both coins and have no cash left to buy more, your only option is to wait."
+   },
+   {
+    "truth": {
+     "bitcoin": "just bought",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Ethereum, -1.5% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,835. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,362.41. Change: +0.7% in 4 hours, +3.8% in 1 day, +19.8% in 1 week, +15.7% in 1 month. +17.2% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,620.64. Change: +1.3% in 4 hours, +1.9% in 1 day, +4.7% in 1 week, -0.2% in 1 month. -3.6% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Ethereum, -1.5% since you bought it.\n- You hold Bitcoin, bought in the last 4 hours.\n- Account value at the last check: $9,835. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "just bought",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin was just bought and is already down 8%, so it will be sold automatically soon; Ethereum is also down but not yet at the limit. Since both coins are risky right now, I will wait to see if prices stabilize before spending cash."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, +2.4% since you bought it.\n- Account value at the last check: $10,379. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,130.14. Change: +0.3% in 4 hours, -0.2% in 1 day, -12.1% in 1 week, -10.8% in 1 month. -11.3% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,612.06. Change: +0.8% in 4 hours, -4.5% in 1 day, -13.2% in 1 week, -4.0% in 1 month. -9.9% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, +2.4% since you bought it.\n- Account value at the last check: $10,379. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up slightly today but down significantly over the past week and month, so I will wait to see if it stabilizes before buying or selling. Ethereum has also dropped sharply in the last week, making it risky to buy right now. Since I already hold Bitcoin and it has not fallen 8% since my purchase, I will not sell it yet."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "not owned",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, +3.4% since you bought it.\n- Account value at the last check: $9,494. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +4.8% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,655.83. Change: +1.3% in 4 hours, +5.2% in 1 day, +7.6% in 1 week, -4.2% in 1 month. +3.7% from its average of the last 33 days. Usual daily move: 3.1%.\n- Ethereum (ETHUSDT): $1,577.35. Change: -1.4% in 4 hours, +0.3% in 1 day, +3.5% in 1 week, +4.7% in 1 month. +2.5% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, +3.4% since you bought it.\n- Account value at the last check: $9,494. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +4.8% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "not owned",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up today and you already hold it, so buying more would not help. You recently sold Ethereum for a profit, so there is no need to buy it again right now. Holding cash lets you wait for better prices or avoid the 0.15% fee on unnecessary trades."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, +4.5% since you bought it.\n- Account value at the last check: $9,666. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,354.80. Change: -1.3% in 4 hours, +0.7% in 1 day, -2.0% in 1 week, +14.3% in 1 month. +7.1% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,585.97. Change: -0.9% in 4 hours, +1.3% in 1 day, +9.3% in 1 week, +3.1% in 1 month. +4.4% from its average of the last 33 days. Usual daily move: 2.6%.\n\nYour account\n- You hold Bitcoin, +4.5% since you bought it.\n- Account value at the last check: $9,666. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "buy"
+    },
+    "reason": "Bitcoin recently dropped 8% and was automatically sold, so I will not buy it again immediately to avoid repeating that loss. Ethereum is currently up slightly over the last week and has a smaller usual daily move than Bitcoin, making it a safer option to consider buying now. I will use 20% of my cash to buy Ethereum while keeping the rest in cash for future opportunities."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, +3.9% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,468. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,584.63. Change: -0.8% in 4 hours, -0.9% in 1 day, +16.0% in 1 week, -0.9% in 1 month. +8.2% from its average of the last 33 days. Usual daily move: 2.7%.\n- Ethereum (ETHUSDT): $1,583.02. Change: -1.1% in 4 hours, -1.6% in 1 day, +12.7% in 1 week, +3.0% in 1 month. +12.3% from its average of the last 33 days. Usual daily move: 3.2%.\n\nYour account\n- You hold Bitcoin, +3.9% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,468. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is down slightly today but still up since you bought it, so we will wait to avoid selling too early. Ethereum was just bought and is already down a bit, so we should not buy more right now. We will keep our cash ready to buy if prices drop further."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, +4.1% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,490. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -3.5% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,095.30. Change: +0.2% in 4 hours, +5.2% in 1 day, +5.2% in 1 week, -2.8% in 1 month. +0.5% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,597.22. Change: -0.2% in 4 hours, +1.2% in 1 day, -8.8% in 1 week, +4.7% in 1 month. -3.7% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, +4.1% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,490. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -3.5% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up slightly today and you already hold it, so buying more now adds risk without a clear reason to sell your current holding. Ethereum was bought recently and is down this week, but selling immediately after a short-term drop might lock in losses before it recovers. Since you have cash available and want to grow the account over time, waiting on both coins avoids transaction fees and prevents reacting too quickly to normal market swings."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, +4.7% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,752. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,766.09. Change: -0.5% in 4 hours, +4.7% in 1 day, +12.2% in 1 week, +9.7% in 1 month. +13.8% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,611.23. Change: +0.7% in 4 hours, +4.1% in 1 day, +5.3% in 1 week, -10.8% in 1 month. -3.5% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Bitcoin, +4.7% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,752. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up today but recently hit an automatic sell limit of -8%, so I will wait to see if it recovers before buying more. Ethereum was bought very recently and is already up, so I will hold it for now instead of selling immediately. Since my account value dropped below the starting $10,000 due to the Bitcoin loss, I will use a small percentage of cash to buy Bitcoin again to try and recover."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, +5.3% since you bought it.\n- You hold Ethereum, +1.8% since you bought it.\n- Account value at the last check: $9,986. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,078.17. Change: +0.2% in 4 hours, -1.1% in 1 day, +9.9% in 1 week, +3.2% in 1 month. +3.0% from its average of the last 33 days. Usual daily move: 3.1%.\n- Ethereum (ETHUSDT): $1,589.22. Change: -0.7% in 4 hours, +1.5% in 1 day, -0.1% in 1 week, -13.9% in 1 month. -6.9% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, +5.3% since you bought it.\n- You hold Ethereum, +1.8% since you bought it.\n- Account value at the last check: $9,986. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "sell"
+    },
+    "reason": "Bitcoin is up slightly today while Ethereum is down, so I will sell all of my Ethereum to lock in small gains and reduce risk. I will keep holding Bitcoin since it is performing well relative to its recent average. I will hold cash for now because the market is relatively stable and no large opportunity exists."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, +5.1% since you bought it.\n- You hold Ethereum, +3.7% since you bought it.\n- Account value at the last check: $10,435. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -0.3% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,228.39. Change: +0.5% in 4 hours, +0.2% in 1 day, +6.2% in 1 week, +15.1% in 1 month. +11.8% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,593.08. Change: -0.4% in 4 hours, +4.6% in 1 day, -1.9% in 1 week, +19.8% in 1 month. +11.6% from its average of the last 33 days. Usual daily move: 3.1%.\n\nYour account\n- You hold Bitcoin, +5.1% since you bought it.\n- You hold Ethereum, +3.7% since you bought it.\n- Account value at the last check: $10,435. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -0.3% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up 0.5% in the last 4 hours and Ethereum is down 0.4%, so neither shows a strong immediate trend to sell or buy aggressively. You already hold both coins, so buying more now would just increase your average cost without changing your position size. Since you recently sold Bitcoin for a small loss, waiting allows you to see if the market stabilizes before making new moves."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, +1.4% since you bought it.\n- You hold Ethereum, +4.4% since you bought it.\n- Account value at the last check: $9,348. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $48,880.55. Change: -2.2% in 4 hours, -6.1% in 1 day, -4.9% in 1 week, -13.3% in 1 month. -7.7% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,582.74. Change: -1.1% in 4 hours, -0.7% in 1 day, +1.2% in 1 week, -7.6% in 1 month. +1.5% from its average of the last 33 days. Usual daily move: 3.2%.\n\nYour account\n- You hold Bitcoin, +1.4% since you bought it.\n- You hold Ethereum, +4.4% since you bought it.\n- Account value at the last check: $9,348. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin recently dropped 2.2% in four hours and lost 6.1% today, which is worse than its usual daily move of 2.8%. Ethereum only dropped 1.1% today but is still above its average price. You already sold Bitcoin once before because it fell too much, so you should be careful not to buy more right now."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, +5.6% since you bought it.\n- You hold Ethereum, -2.4% since you bought it.\n- Account value at the last check: $10,192. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,638.95. Change: -0.7% in 4 hours, -3.0% in 1 day, +14.6% in 1 week, +23.7% in 1 month. +9.1% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,632.42. Change: +2.0% in 4 hours, +0.6% in 1 day, +14.6% in 1 week, +23.3% in 1 month. +15.8% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, +5.6% since you bought it.\n- You hold Ethereum, -2.4% since you bought it.\n- Account value at the last check: $10,192. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "sell"
+    },
+    "reason": "Bitcoin is down slightly today but has gained over a month, so I will wait to see if it recovers before selling. Ethereum is up today and has also gained significantly in the last month, making it a good candidate to sell for profit. I will use some of my cash reserves to buy more Bitcoin to balance the portfolio."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, +4.1% since you bought it.\n- You hold Ethereum, -3.1% since you bought it.\n- Account value at the last check: $9,888. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +2.4% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,442.51. Change: -1.1% in 4 hours, +1.5% in 1 day, +1.4% in 1 week, +19.7% in 1 month. +4.0% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,605.29. Change: +0.3% in 4 hours, +2.7% in 1 day, +12.6% in 1 week, +1.9% in 1 month. +5.2% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, +4.1% since you bought it.\n- You hold Ethereum, -3.1% since you bought it.\n- Account value at the last check: $9,888. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum +2.4% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "buy",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up today while Ethereum is slightly up but you are still down on your position. Since you recently sold Ethereum for a profit, you have cash available to buy more Bitcoin or wait."
+   },
+   {
+    "truth": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, +2.9% since you bought it.\n- You hold Ethereum, -4.5% since you bought it.\n- Account value at the last check: $9,686. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,540.11. Change: +1.1% in 4 hours, -0.6% in 1 day, +2.8% in 1 week, -22.0% in 1 month. -12.3% from its average of the last 33 days. Usual daily move: 2.9%.\n- Ethereum (ETHUSDT): $1,613.16. Change: +0.8% in 4 hours, +1.0% in 1 day, -10.4% in 1 week, -7.4% in 1 month. -7.0% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, +2.9% since you bought it.\n- You hold Ethereum, -4.5% since you bought it.\n- Account value at the last check: $9,686. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "sell"
+    },
+    "reason": "Bitcoin is up today but recently dropped sharply; Ethereum is down slightly and has lost value since you bought it. You already sold your previous Bitcoin because it fell too much, so buying more now risks repeating that loss."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "not owned",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, -1.0% since you bought it.\n- Account value at the last check: $9,982. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,961.37. Change: -0.1% in 4 hours, +1.0% in 1 day, +7.0% in 1 week, +18.5% in 1 month. +13.8% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,575.32. Change: -1.5% in 4 hours, -5.3% in 1 day, -5.2% in 1 week, +11.1% in 1 month. -2.3% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, -1.0% since you bought it.\n- Account value at the last check: $9,982. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "sell"
+    },
+    "reason": "Bitcoin is up over a month but down slightly today; Ethereum is down significantly today and below its recent average. Since you already hold Bitcoin, buying more now adds risk without changing your position type. Selling Bitcoin would lock in a small loss given the current -1.0% change."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "not owned",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, -4.2% since you bought it.\n- Account value at the last check: $9,320. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin +4.3% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,409.13. Change: +0.8% in 4 hours, +0.6% in 1 day, -8.4% in 1 week, +4.1% in 1 month. -9.9% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,605.37. Change: +0.3% in 4 hours, -1.9% in 1 day, -5.7% in 1 week, -11.5% in 1 month. -5.6% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, -4.2% since you bought it.\n- Account value at the last check: $9,320. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin +4.3% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "not owned",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up today but still down since you bought it; Ethereum is also down recently. You have cash available to buy more if prices look good."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, -5.3% since you bought it.\n- Account value at the last check: $9,564. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,434.70. Change: +0.9% in 4 hours, +2.1% in 1 day, +5.6% in 1 week, -18.1% in 1 month. -2.9% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,582.32. Change: -1.1% in 4 hours, +1.8% in 1 day, -2.8% in 1 week, -18.8% in 1 month. -4.0% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Bitcoin, -5.3% since you bought it.\n- Account value at the last check: $9,564. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "not owned",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "sell",
+     "ETHUSDT": "sell"
+    },
+    "reason": "You lost money on Bitcoin recently and it is still down overall, so I will sell all of it to stop further losses. Ethereum is also down significantly for the month, so I will sell that too to protect your cash. Now that you have mostly cash, I will wait a bit before buying again since prices are volatile."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "just bought",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, -3.0% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,871. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,511.70. Change: -1.0% in 4 hours, -4.1% in 1 day, -3.0% in 1 week, -22.1% in 1 month. -12.5% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,600.64. Change: +0.0% in 4 hours, +0.9% in 1 day, +1.5% in 1 week, +8.6% in 1 month. +8.1% from its average of the last 33 days. Usual daily move: 3.1%.\n\nYour account\n- You hold Bitcoin, -3.0% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,871. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "sell",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is down significantly today and you already hold it, so selling now would lock in a loss while fees apply. Ethereum was just bought and is flat, so waiting avoids unnecessary transaction costs right after entry. Holding cash allows flexibility to buy if prices drop further without risking immediate losses on new positions."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, -5.6% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,119. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin +0.1% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,774.66. Change: -0.5% in 4 hours, -3.3% in 1 day, -1.7% in 1 week, -5.3% in 1 month. +0.8% from its average of the last 33 days. Usual daily move: 2.8%.\n- Ethereum (ETHUSDT): $1,612.83. Change: +0.8% in 4 hours, +2.5% in 1 day, +15.0% in 1 week, -1.7% in 1 month. +2.0% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, -5.6% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $10,119. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin +0.1% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "sell",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is down significantly today and you already hold it at a loss, so I will sell all of it to stop further losses. Ethereum just bought recently and is up slightly, so I will wait to see if it continues rising before selling. I will use the cash from the Bitcoin sale to buy more Bitcoin again since it is currently cheaper."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "just bought",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, -5.9% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,506. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $48,930.90. Change: -2.1% in 4 hours, +0.4% in 1 day, +4.0% in 1 week, +2.7% in 1 month. -1.2% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,598.45. Change: -0.1% in 4 hours, -2.0% in 1 day, -0.3% in 1 week, -2.0% in 1 month. -1.2% from its average of the last 33 days. Usual daily move: 2.8%.\n\nYour account\n- You hold Bitcoin, -5.9% since you bought it.\n- You hold Ethereum, bought in the last 4 hours.\n- Account value at the last check: $9,506. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "just bought",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "You just lost money on Ethereum because it dropped 8% below your buy price, triggering an automatic sale. Bitcoin is down 2.1% in the last four hours but has been up over the past week and month. Since you hold no cash, you cannot buy more coins right now."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, -5.6% since you bought it.\n- You hold Ethereum, +3.0% since you bought it.\n- Account value at the last check: $9,625. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,711.88. Change: +1.4% in 4 hours, -2.6% in 1 day, -6.5% in 1 week, -6.4% in 1 month. -5.6% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,583.33. Change: -1.0% in 4 hours, -6.2% in 1 day, -12.0% in 1 week, -12.0% in 1 month. -10.1% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, -5.6% since you bought it.\n- You hold Ethereum, +3.0% since you bought it.\n- Account value at the last check: $9,625. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up today but still down from your purchase price, so I will wait to avoid selling losses or buying higher. Ethereum is slightly up and above your buy price, so I will hold it steady for now. With the account down overall, I will not spend any cash on new buys."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, -5.9% since you bought it.\n- You hold Ethereum, +3.3% since you bought it.\n- Account value at the last check: $10,409. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin +2.3% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,331.54. Change: +0.7% in 4 hours, +2.5% in 1 day, +8.8% in 1 week, +19.5% in 1 month. +8.2% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,609.08. Change: +0.6% in 4 hours, +1.5% in 1 day, +1.0% in 1 week, -12.6% in 1 month. -3.0% from its average of the last 33 days. Usual daily move: 3.0%.\n\nYour account\n- You hold Bitcoin, -5.9% since you bought it.\n- You hold Ethereum, +3.3% since you bought it.\n- Account value at the last check: $10,409. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin +2.3% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up significantly today and has not hit the stop-loss limit, so I will wait to sell it. Ethereum is also up today but still below my average price, so I will wait to sell it. Since both coins are profitable or near break-even and no new information suggests a crash, I will hold cash at 0% to keep buying power ready."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, -3.1% since you bought it.\n- You hold Ethereum, +4.8% since you bought it.\n- Account value at the last check: $9,678. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,625.02. Change: -0.7% in 4 hours, +2.3% in 1 day, -2.3% in 1 week, -9.5% in 1 month. -2.1% from its average of the last 33 days. Usual daily move: 3.1%.\n- Ethereum (ETHUSDT): $1,593.29. Change: -0.4% in 4 hours, -3.4% in 1 day, -1.6% in 1 week, +52.4% in 1 month. +18.7% from its average of the last 33 days. Usual daily move: 2.7%.\n\nYour account\n- You hold Bitcoin, -3.1% since you bought it.\n- You hold Ethereum, +4.8% since you bought it.\n- Account value at the last check: $9,678. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "sell"
+    },
+    "reason": "Bitcoin is down significantly today and you already lost money on it, so selling now would lock in a loss while buying more increases risk. Ethereum is up well above your entry price with strong recent gains, making it a good candidate to take some profit off the table. You should sell all of your Ethereum to secure those gains and keep cash ready to buy if prices drop."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "loss",
+     "last_sale": "none"
+    },
+    "account": "Your account\n- You hold Bitcoin, -4.3% since you bought it.\n- You hold Ethereum, -1.0% since you bought it.\n- Account value at the last check: $9,780. It started with $10,000.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,252.45. Change: +0.5% in 4 hours, -1.2% in 1 day, +2.4% in 1 week, -20.6% in 1 month. -9.5% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,625.58. Change: +1.6% in 4 hours, +2.2% in 1 day, -0.1% in 1 week, -6.5% in 1 month. -1.1% from its average of the last 33 days. Usual daily move: 2.9%.\n\nYour account\n- You hold Bitcoin, -4.3% since you bought it.\n- You hold Ethereum, -1.0% since you bought it.\n- Account value at the last check: $9,780. It started with $10,000.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "gain",
+     "last_sale": "none"
+    },
+    "choices": {
+     "BTCUSDT": "sell",
+     "ETHUSDT": "buy"
+    },
+    "reason": "Bitcoin is down significantly from its average and your holding has lost over 4%, so selling all Bitcoin to stop further losses is a good move. Ethereum is only slightly down and your holding loss is small, so waiting for it to recover makes sense. You should use some of your cash to buy more Ethereum since it is currently cheaper than usual."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "account": "Your account\n- You hold Bitcoin, -3.5% since you bought it.\n- You hold Ethereum, -2.8% since you bought it.\n- Account value at the last check: $10,384. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -2.1% (sale). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $50,337.35. Change: +0.7% in 4 hours, +3.8% in 1 day, +2.8% in 1 week, -2.9% in 1 month. -0.6% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,601.75. Change: +0.1% in 4 hours, -3.2% in 1 day, -13.1% in 1 week, -10.5% in 1 month. -10.3% from its average of the last 33 days. Usual daily move: 2.6%.\n\nYour account\n- You hold Bitcoin, -3.5% since you bought it.\n- You hold Ethereum, -2.8% since you bought it.\n- Account value at the last check: $10,384. It started with $10,000.\n- Your latest finished trades, oldest first: Bitcoin -2.1% (sale). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "own sale"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is up slightly today while Ethereum is down significantly. Since you already hold both coins, buying more now would not help avoid the risk of selling at a loss later. I will wait to see if prices stabilize before making any moves."
+   },
+   {
+    "truth": {
+     "bitcoin": "loss",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "account": "Your account\n- You hold Bitcoin, -5.1% since you bought it.\n- You hold Ethereum, -4.0% since you bought it.\n- Account value at the last check: $10,157. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -8.0% (automatic stop). Learn from them.",
+    "question": "Market now\n- Bitcoin (BTCUSDT): $49,853.46. Change: -0.3% in 4 hours, -3.9% in 1 day, -12.7% in 1 week, -14.6% in 1 month. -14.8% from its average of the last 33 days. Usual daily move: 3.0%.\n- Ethereum (ETHUSDT): $1,613.33. Change: +0.8% in 4 hours, -1.7% in 1 day, +4.7% in 1 week, +11.3% in 1 month. +3.6% from its average of the last 33 days. Usual daily move: 3.1%.\n\nYour account\n- You hold Bitcoin, -5.1% since you bought it.\n- You hold Ethereum, -4.0% since you bought it.\n- Account value at the last check: $10,157. It started with $10,000.\n- Your latest finished trades, oldest first: Ethereum -8.0% (automatic stop). Learn from them.",
+    "sheet": {
+     "bitcoin": "gain",
+     "ethereum": "loss",
+     "last_sale": "automatic stop"
+    },
+    "choices": {
+     "BTCUSDT": "wait",
+     "ETHUSDT": "wait"
+    },
+    "reason": "Bitcoin is down significantly over the last week and month, while Ethereum has recovered slightly but still lost money recently. You already hold both coins, so buying more now adds risk to positions that are currently losing value. Selling all of a coin triggers an 0.15% fee and locks in losses, which contradicts the goal of growing the account over time."
+   }
+  ]
+ }
+}

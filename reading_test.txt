@@ -1,0 +1,2 @@
+qwen3.5:4b {"accounts read correctly": 0.646, "impossible choices": 0.167, "passed": false, "right by question": {"bitcoin": 0.979, "ethereum": 0.833, "last_sale": 0.792}} 27 minutes
+qwen3.5:9b {"accounts read correctly": 0.604, "impossible choices": 0.062, "passed": false, "right by question": {"bitcoin": 0.75, "ethereum": 0.833, "last_sale": 0.958}} 51 minutes
