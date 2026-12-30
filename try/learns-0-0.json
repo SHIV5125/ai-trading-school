@@ -1,0 +1,200 @@
+{
+ "equity": [
+  10000.0,
+  10000.0,
+  10020.4223,
+  9963.7264,
+  9995.544,
+  10158.2246,
+  10282.0276,
+  10294.3815
+ ],
+ "market": [
+  0.00105916,
+  0.00289747,
+  0.00602189,
+  -0.00858826,
+  0.00518493,
+  0.02417454,
+  0.01837632,
+  0.00217742
+ ],
+ "rounds": [
+  {
+   "candle": "2026-03-15T00:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin and Ethereum are both up recently but have no history of holding them yet. Buying now means risking a loss if prices drop again. I will wait to see more data before spending any money.",
+   "tries": 1,
+   "seconds": 23.9
+  },
+  {
+   "candle": "2026-03-15T04:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "buy",
+     "percent": 40
+    },
+    "ETHUSDT": {
+     "action": "buy",
+     "percent": 30
+    }
+   },
+   "reason": "Bitcoin and Ethereum are both rising but have not dropped 8% below your purchase price since you hold no coins. Buying now carries risk as prices can fall, but waiting means missing potential gains on your cash.",
+   "tries": 1,
+   "seconds": 21.0
+  },
+  {
+   "candle": "2026-03-15T08:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "You bought both coins recently when prices were low compared to their recent trends. Bitcoin and Ethereum are currently rising steadily over the last week and month. Since you already own these assets, selling them now would lock in small gains but miss further upside.",
+   "tries": 1,
+   "seconds": 22.0
+  },
+  {
+   "candle": "2026-03-15T12:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "buy",
+     "percent": 30
+    },
+    "ETHUSDT": {
+     "action": "buy",
+     "percent": 25
+    }
+   },
+   "reason": "Bitcoin and Ethereum are both down slightly since you bought them, but they have risen over the last week and month. Selling now would lock in small losses on coins that haven't hit your automatic sell trigger of -8%. You can afford to buy more because your account is still above your starting value.",
+   "tries": 1,
+   "seconds": 22.8
+  },
+  {
+   "candle": "2026-03-15T16:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin and Ethereum are both up slightly in the last 4 hours but have not dropped 8% since you bought them, so no automatic sales occurred. Your account value is $9,964, which is a small loss compared to your starting $10,000. You can choose to buy more coins or sell what you hold using up to 50% of your total account value.",
+   "tries": 1,
+   "seconds": 24.9
+  },
+  {
+   "candle": "2026-03-15T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin and Ethereum are both up recently, but you already own them. Selling now would lock in small gains while risking future drops. Since prices are rising, it is safer to keep holding rather than selling.",
+   "tries": 1,
+   "seconds": 20.8
+  },
+  {
+   "candle": "2026-03-16T00:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin and Ethereum are both up recently but you already own them. Selling now would lock in your gains without any chance to buy back lower later. Since prices can drop at any time, it is safer to keep holding.",
+   "tries": 1,
+   "seconds": 21.0
+  },
+  {
+   "candle": "2026-03-16T04:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin and Ethereum are both rising, but I previously missed gains by staying in cash. Since I already own these coins and they have increased in value, I should not sell them yet.",
+   "tries": 1,
+   "seconds": 25.0
+  }
+ ],
+ "fills": [
+  {
+   "trader_id": 0,
+   "number": 0,
+   "candle": "2026-03-15T08:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_buy",
+   "price": 71453.59,
+   "quantity": 0.05589642171932859,
+   "cash_change": -4000.0
+  },
+  {
+   "trader_id": 0,
+   "number": 1,
+   "candle": "2026-03-15T08:00:00+00:00",
+   "symbol": "ETHUSDT",
+   "reason": "trader_buy",
+   "price": 2105.64,
+   "quantity": 1.4226078531942783,
+   "cash_change": -3000.0
+  }
+ ]
+}
