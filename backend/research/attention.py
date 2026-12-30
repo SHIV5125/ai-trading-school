@@ -58,18 +58,18 @@ def t(x: np.ndarray) -> float:
     return float(x.mean() / (x.std(ddof=1) / len(x) ** 0.5))
 
 
-def marks(monday: np.ndarray, more: np.ndarray, gain: np.ndarray) -> dict:
+def marks(monday: np.ndarray, more: np.ndarray, gain: np.ndarray, mark: float = 2) -> dict:
     x = timing(more, gain)
     parts = {"first half": x[monday < HALF].mean(), "second half": x[monday >= HALF].mean(), "Bitcoin": timing(more[:1], gain[:1]).mean(), "Ethereum": timing(more[1:], gain[1:]).mean()}
-    return {"weeks": len(x), "a year": x.mean() * 52, "t": t(x), **{k: v * 52 for k, v in parts.items()}, "passed": bool(t(x) > 2 and min(parts.values()) > 0)}
+    return {"weeks": len(x), "a year": x.mean() * 52, "t": t(x), **{k: v * 52 for k, v in parts.items()}, "passed": bool(t(x) > mark and min(parts.values()) > 0)}
 
 
-def strength(monday: np.ndarray, more: np.ndarray, gain: np.ndarray, rounds: int = 2000) -> None:
+def strength(monday: np.ndarray, more: np.ndarray, gain: np.ndarray, rounds: int = 2000, mark: float = 2) -> None:
     """The real page views stay in order, the weekly gains of both coins are shuffled together (no skill left), then an effect as large as `link` is put in. 0.18 is my rough estimate of the effect in the paper, not a number quoted from it."""
     luck, usual = np.random.default_rng(1), gain.std(axis=1, keepdims=True)
     z = (more - more.mean(axis=1, keepdims=True)) / more.std(axis=1, keepdims=True)
     for link in (0, 0.05, 0.1, 0.18, 0.25):
-        passed = sum(marks(monday, more, gain[:, luck.permutation(gain.shape[1])] + link * usual * z)["passed"] for _ in range(rounds))
+        passed = sum(marks(monday, more, gain[:, luck.permutation(gain.shape[1])] + link * usual * z, mark)["passed"] for _ in range(rounds))
         print(f"link {link}: passes in {passed / rounds:.1%}")
 
 
