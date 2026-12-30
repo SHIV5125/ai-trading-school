@@ -1,0 +1,888 @@
+{
+ "equity": [
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10119.1441,
+  10086.8706,
+  9995.7342,
+  10034.5281,
+  10030.2289,
+  9996.2545,
+  10068.5134,
+  10075.6643,
+  10083.8651,
+  10119.6862,
+  10170.7609,
+  10160.1061,
+  10237.1191,
+  10280.2776,
+  10440.5925,
+  10337.7637,
+  10345.7004,
+  10331.8522,
+  10208.2326,
+  10365.0123,
+  10307.3751,
+  10193.6586,
+  10186.6194,
+  10187.4923,
+  10173.3894,
+  10169.654,
+  10210.5914,
+  10272.9827,
+  10477.818,
+  10448.0529,
+  10556.2678,
+  10547.3166,
+  10535.4907,
+  10484.6611,
+  10536.0095,
+  10507.8922,
+  10512.1928,
+  10522.7142,
+  10535.6119,
+  10642.5302,
+  10856.853,
+  10818.6366,
+  10666.3918,
+  10695.4937,
+  10716.1155,
+  10867.0775,
+  10918.1986,
+  10873.4795,
+  10763.5869,
+  10768.217,
+  10677.7098,
+  10552.1687,
+  10652.1582,
+  10609.9598,
+  10714.4705,
+  10723.2432,
+  10645.0931,
+  10358.3055,
+  10400.448,
+  10434.2781,
+  10360.6899,
+  10435.1496,
+  10424.0304,
+  10659.3101,
+  10774.2452,
+  10647.2253,
+  10653.8668,
+  10576.2601,
+  10556.266,
+  10355.745,
+  10371.794,
+  10361.8024,
+  10357.3697,
+  10228.2565,
+  10146.6664,
+  10176.1209,
+  10189.4612,
+  10174.8613,
+  10170.0759,
+  10208.803,
+  10217.3565,
+  10169.9097,
+  10212.3165,
+  10078.595,
+  10035.9227,
+  10012.968,
+  10033.1051,
+  9957.3313,
+  10027.6347,
+  10051.9172,
+  10018.2192,
+  10054.3603,
+  9953.7185,
+  9938.4009,
+  9909.0036,
+  9918.5076,
+  9893.961,
+  9960.2852,
+  9949.2001,
+  10033.6187,
+  10038.991,
+  10023.9499,
+  10105.1164,
+  10071.5737,
+  9985.5645,
+  10021.3543,
+  10138.4754,
+  10099.7591,
+  10078.903,
+  10056.2248,
+  10062.5151,
+  10012.8131,
+  9864.7762,
+  9845.8661,
+  9878.1383,
+  9679.6055,
+  9718.3748,
+  9835.6307,
+  9908.399,
+  9978.4151,
+  9988.1629,
+  9997.0719,
+  10041.2041,
+  9929.0563,
+  9934.494,
+  9934.6261,
+  9907.3491,
+  9990.1198,
+  9977.1663,
+  10004.0907,
+  9969.739,
+  9922.634
+ ],
+ "market": [
+  0.00043033,
+  -0.00069368,
+  3.741e-05,
+  0.00473689,
+  0.00150152,
+  -0.00018042,
+  -0.00694538,
+  0.0021097,
+  0.00375946,
+  0.00140607,
+  0.0010563,
+  -0.00530636,
+  0.01794456,
+  -0.0039523,
+  -0.0112336,
+  0.00483056,
+  -0.00057069,
+  -0.00425408,
+  0.00894013,
+  0.00098112,
+  0.00099227,
+  0.00443276,
+  0.00624991,
+  -0.00129775,
+  0.00942418,
+  0.00518987,
+  0.019266,
+  -0.0121752,
+  0.0009517,
+  -0.00170154,
+  -0.0148199,
+  0.01896277,
+  -0.0069191,
+  -0.01362676,
+  -0.00088205,
+  8.29e-05,
+  -0.00176421,
+  -0.00052588,
+  0.00496076,
+  0.00751501,
+  0.02443448,
+  -0.00345084,
+  0.01257482,
+  -0.00116243,
+  -0.0013787,
+  -0.00587708,
+  0.00604596,
+  -0.00329582,
+  0.00044926,
+  0.00132606,
+  0.00157296,
+  0.01256158,
+  0.02493968,
+  -0.00450632,
+  -0.01722728,
+  0.00328373,
+  0.00246025,
+  0.01734367,
+  0.00544752,
+  -0.00481769,
+  -0.01240666,
+  0.00055947,
+  -0.01032085,
+  -0.01455715,
+  0.0117048,
+  -0.00475919,
+  0.01207709,
+  0.00128015,
+  -0.00900967,
+  -0.03282429,
+  0.00498252,
+  0.00409861,
+  -0.00855216,
+  0.00886788,
+  -0.00132042,
+  0.02793256,
+  0.01367993,
+  -0.01460346,
+  0.00077051,
+  -0.00895876,
+  -0.00236604,
+  -0.02336801,
+  0.00192483,
+  -0.00115979,
+  -0.00045075,
+  -0.01538483,
+  -0.00976482,
+  0.00358842,
+  0.00168635,
+  -0.00181834,
+  -0.00053056,
+  0.00479587,
+  0.00099854,
+  -0.00581312,
+  0.0051988,
+  -0.01629776,
+  -0.00526129,
+  -0.00286311,
+  0.0025139,
+  -0.00949361,
+  0.0087353,
+  0.00291968,
+  -0.00422531,
+  0.0044426,
+  -0.01248975,
+  -0.00194039,
+  -0.00379831,
+  0.0012061,
+  -0.0031692,
+  0.00840748,
+  -0.00137711,
+  0.01060748,
+  0.00059653,
+  -0.00190904,
+  0.01016277,
+  -0.00420689,
+  -0.01062308,
+  0.00433476,
+  0.01456982,
+  -0.00477753,
+  -0.00248678,
+  -0.00295276,
+  0.00063598,
+  -0.00621739,
+  -0.01820399,
+  -0.00245574,
+  0.00409395,
+  -0.02518022,
+  0.00508927,
+  0.01520104,
+  0.00932753,
+  0.00878436,
+  0.0011381,
+  0.00103731,
+  0.0054501,
+  -0.0139988,
+  0.00074405,
+  -1.422e-05,
+  -0.0034308,
+  0.0104368,
+  -0.00154683,
+  0.00326157,
+  -0.00425609,
+  -0.00585495
+ ],
+ "rounds": [
+  {
+   "candle": "2026-05-02T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 54% chance of a rise: Bitcoin is currently above its 33-day average after a quiet week, which historically happens in about 54% of cases leading to a price rise next week. The recent +0.6% daily gain adds slight momentum, but the lack of major news keeps uncertainty high. Ethereum, 54% chance of a rise: Ethereum is also above its 33-day average after a quiet week, matching Bitcoin's historical pattern where prices rise in about 54% of such weeks. Both coins usually move together, and since Bitcoin shows no strong reason to diverge, Ethereum follows the same baseline probability.",
+   "tries": 1,
+   "seconds": 7.0,
+   "chances": {
+    "BTCUSDT": 54,
+    "ETHUSDT": 54
+   }
+  },
+  {
+   "candle": "2026-05-03T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "buy",
+     "percent": 40
+    },
+    "ETHUSDT": {
+     "action": "buy",
+     "percent": 40
+    }
+   },
+   "reason": "Bitcoin, 56% chance of a rise: Bitcoin is currently down 3.5% this week and sits slightly below its 33-day average. Historically, weeks starting with a clear fall often see a price rise the following week (54% chance in past data), suggesting a potential bounce back toward the average. Ethereum, 65% chance of a rise: Ethereum is also down 3.0% this week but sits slightly above its 33-day average. Past weeks starting with a fall while being above average have seen a price rise 64% of the time, indicating a strong likelihood of recovery.",
+   "tries": 1,
+   "seconds": 6.8,
+   "chances": {
+    "BTCUSDT": 56,
+    "ETHUSDT": 65
+   }
+  },
+  {
+   "candle": "2026-05-04T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 50% chance of a rise: Bitcoin is currently slightly below its 33-day average after a quiet week with small recent fluctuations. Historically, weeks starting this way end higher in about half the cases, offering no strong reason to expect a significant rise or fall. Ethereum, 50% chance of a rise: Ethereum is slightly above its 33-day average after a quiet week with small recent fluctuations. Historically, weeks starting this way end higher in about half the cases, offering no strong reason to expect a significant rise or fall.",
+   "tries": 1,
+   "seconds": 6.1,
+   "chances": {
+    "BTCUSDT": 50,
+    "ETHUSDT": 50
+   }
+  },
+  {
+   "candle": "2026-05-05T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 54% chance of a rise: Bitcoin is currently above its 33-day average after a quiet week, which historically happens in about half of such cases leading to a price rise. The recent +2.7% gain over the last week suggests some upward momentum, but the usual daily move of 2.5% means volatility could easily reverse this. Ethereum, 54% chance of a rise: Ethereum is also above its 33-day average after a quiet week, matching Bitcoin's pattern where prices rise slightly more often than they fall (54%). Its +2.3% weekly gain and +6.5% monthly gain show strength, but since it usually moves with Bitcoin, we expect similar odds unless there is a specific reason to diverge.",
+   "tries": 1,
+   "seconds": 7.9,
+   "chances": {
+    "BTCUSDT": 54,
+    "ETHUSDT": 54
+   }
+  },
+  {
+   "candle": "2026-05-06T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 60% chance of a rise: Bitcoin is already up 7.4% this week and sits above its 33-day average, which historically happens in about 55% of similar weeks. The recent momentum suggests continued strength, though the usual daily volatility of 2.5% means a small pullback is possible. Ethereum, 58% chance of a rise: Ethereum has risen 4.1% this week and is also above its 33-day average, matching Bitcoin's upward trend. Since the two coins usually move together, Ethereum likely follows Bitcoin's lead, though it has slightly less momentum than Bitcoin.",
+   "tries": 1,
+   "seconds": 6.8,
+   "chances": {
+    "BTCUSDT": 60,
+    "ETHUSDT": 58
+   }
+  },
+  {
+   "candle": "2026-05-07T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 55% chance of a rise: Bitcoin is currently above its 33-day average following a week with a clear rise. Historical data shows that in similar situations (223 weeks), the price was higher a week later in 55% of cases, averaging a +2.7% gain. Ethereum, 49% chance of a rise: Ethereum is currently below its 33-day average after a relatively quiet week. Historical data indicates that in similar situations (188 weeks), the price was higher a week later in only 49% of cases, averaging a +0.1% gain.",
+   "tries": 1,
+   "seconds": 6.7,
+   "chances": {
+    "BTCUSDT": 55,
+    "ETHUSDT": 49
+   }
+  },
+  {
+   "candle": "2026-05-08T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 52% chance of a rise: Bitcoin is already up significantly this week (+9.8%), which often leads to short-term profit-taking and a pullback toward its average. However, it remains above its 33-day average, suggesting underlying strength. Ethereum, 54% chance of a rise: Ethereum has had a quiet week so far but is also above its 33-day average. Historically, weeks starting with this specific pattern tend to finish higher about half the time.",
+   "tries": 1,
+   "seconds": 5.6,
+   "chances": {
+    "BTCUSDT": 52,
+    "ETHUSDT": 54
+   }
+  },
+  {
+   "candle": "2026-05-09T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 56% chance of a rise: Bitcoin is already up significantly this week and sits above its recent average, which historically happens about 55% of the time when followed by another rise. However, it has dropped slightly in the last few hours, suggesting some short-term cooling off. Ethereum, 55% chance of a rise: Ethereum is also above its recent average after a quiet week, a pattern that has led to further gains about 54% of the time. It generally moves with Bitcoin, so it benefits from the broader market strength despite minor hourly dips.",
+   "tries": 1,
+   "seconds": 6.3,
+   "chances": {
+    "BTCUSDT": 56,
+    "ETHUSDT": 55
+   }
+  },
+  {
+   "candle": "2026-05-10T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 55% chance of a rise: Bitcoin is already up 15% this week and sits above its 33-day average, which historically happens about 55% of the time after such a start. The usual daily move is only 2.4%, so continuing this strong trend without a major reason to reverse seems unlikely. Ethereum, 55% chance of a rise: Ethereum is also up 6.2% and above its average, matching Bitcoin's positive momentum. Since the two coins usually move together, it is reasonable to expect Ethereum to follow Bitcoin's pattern of being higher a week later in about 55% of cases.",
+   "tries": 1,
+   "seconds": 7.1,
+   "chances": {
+    "BTCUSDT": 55,
+    "ETHUSDT": 55
+   }
+  },
+  {
+   "candle": "2026-05-11T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 55% chance of a rise: Bitcoin is already up significantly this week (+15.8%) and sits above its recent average, which historically happens about 55% of the time after such a start. However, it has dropped slightly in the last 4 hours, suggesting some short-term cooling off. Ethereum, 55% chance of a rise: Ethereum is also up this week (+6.2%) and above its average, matching Bitcoin's general upward trend. Since both coins usually move together, Ethereum follows Bitcoin's pattern of being higher later about 55% of the time.",
+   "tries": 1,
+   "seconds": 6.7,
+   "chances": {
+    "BTCUSDT": 55,
+    "ETHUSDT": 55
+   }
+  },
+  {
+   "candle": "2026-05-12T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 58% chance of a rise: Bitcoin is currently above its 33-day average and has already gained significantly this week (+9.3%). However, it has dropped sharply in the last day (-3.2%), which suggests some profit-taking or short-term weakness that could limit further gains immediately. Ethereum, 54% chance of a rise: Ethereum is also above its 33-day average but had a quieter week (+1.7%) compared to Bitcoin's strong rise. Like Bitcoin, it dropped today (-2.7%), but historically, quiet weeks followed by being above average tend to end higher about half the time.",
+   "tries": 1,
+   "seconds": 6.8,
+   "chances": {
+    "BTCUSDT": 58,
+    "ETHUSDT": 54
+   }
+  },
+  {
+   "candle": "2026-05-13T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 54% chance of a rise: Bitcoin is currently above its 33-day average and has gained 2.3% over the last week, suggesting some upward momentum. However, it dropped 3.3% yesterday, which indicates recent volatility that could reverse the weekly gain. Ethereum, 54% chance of a rise: Ethereum is also above its 33-day average but has only gained 0.2% this week and lost 0.7% yesterday. Its movement is closely tied to Bitcoin's, so it likely follows the same cautious upward trend as Bitcoin.",
+   "tries": 1,
+   "seconds": 6.5,
+   "chances": {
+    "BTCUSDT": 54,
+    "ETHUSDT": 54
+   }
+  },
+  {
+   "candle": "2026-05-14T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 56% chance of a rise: Bitcoin is currently above its 33-day average after a week with a clear rise, which historically happens in about 55% of similar weeks. However, it has dropped slightly in the last 4 hours, suggesting some short-term cooling. Ethereum, 57% chance of a rise: Ethereum is also above its 33-day average following a strong weekly rise, matching Bitcoin's recent pattern. Like Bitcoin, it dipped slightly in the last few hours, but the overall trend remains positive.",
+   "tries": 1,
+   "seconds": 6.1,
+   "chances": {
+    "BTCUSDT": 56,
+    "ETHUSDT": 57
+   }
+  },
+  {
+   "candle": "2026-05-15T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 54% chance of a rise: Bitcoin is currently above its 33-day average, which historically happens more often when the price rises the following week. However, it has dropped over the last day and week, suggesting some short-term weakness that might limit a strong rise. Ethereum, 54% chance of a rise: Ethereum is also above its 33-day average, a pattern that usually leads to a price increase in the next week. Like Bitcoin, it has seen recent losses, but its historical tendency when above average suggests a slight edge upward.",
+   "tries": 1,
+   "seconds": 6.3,
+   "chances": {
+    "BTCUSDT": 54,
+    "ETHUSDT": 54
+   }
+  },
+  {
+   "candle": "2026-05-16T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 52% chance of a rise: Bitcoin is currently down 7.1% over the last week and sits below its 33-day average, which historically happens in about half of weeks that end higher. However, it has also fallen more than usual recently (-0.2% in 4 hours), suggesting some short-term pressure remains. Ethereum, 49% chance of a rise: Ethereum is slightly below its 33-day average after a quiet week with small losses. Historically, weeks starting like this end higher about half the time, and it has not shown strong recent momentum either way.",
+   "tries": 1,
+   "seconds": 6.7,
+   "chances": {
+    "BTCUSDT": 52,
+    "ETHUSDT": 49
+   }
+  },
+  {
+   "candle": "2026-05-17T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 54% chance of a rise: Bitcoin is down significantly this week and sits below its recent average, which historically happens about half the time after such drops. However, the past pattern shows that when Bitcoin starts a week low like this, it recovers in roughly 54% of cases over the next seven days. Ethereum, 54% chance of a rise: Ethereum is also down and below its recent average, mirroring Bitcoin's current weakness. Since these two coins usually move together, Ethereum follows the same historical pattern as Bitcoin: after a week starting this low, it tends to rise in about 54% of cases.",
+   "tries": 1,
+   "seconds": 7.0,
+   "chances": {
+    "BTCUSDT": 54,
+    "ETHUSDT": 54
+   }
+  },
+  {
+   "candle": "2026-05-18T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 54% chance of a rise: Bitcoin is currently down 12.3% over the last week and sits below its 33-day average, which historically happens about half the time after such drops. However, past data shows that in similar situations (below average after a fall), the price rose the following week in 54% of cases. Ethereum, 54% chance of a rise: Ethereum is also down 5.9% over the last week and is below its 33-day average, mirroring Bitcoin's recent weakness. Historical patterns for weeks starting this way show a 54% chance of rising in the next week.",
+   "tries": 1,
+   "seconds": 7.1,
+   "chances": {
+    "BTCUSDT": 54,
+    "ETHUSDT": 54
+   }
+  },
+  {
+   "candle": "2026-05-19T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 54% chance of a rise: Bitcoin is down 10.6% this week and sits below its 33-day average, which historically happens in about half of weeks that end higher. The recent drop is larger than the usual daily move, suggesting some selling pressure, but history shows a slight edge to recovery after such setups. Ethereum, 54% chance of a rise: Ethereum has fallen 5.2% this week and is also below its 33-day average, matching the pattern seen in Bitcoin. Past data for similar situations suggests a roughly equal chance of rising or falling next week, with a slight historical tendency toward recovery.",
+   "tries": 1,
+   "seconds": 7.1,
+   "chances": {
+    "BTCUSDT": 54,
+    "ETHUSDT": 54
+   }
+  },
+  {
+   "candle": "2026-05-20T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 54% chance of a rise: Bitcoin is currently down 5.5% this week and sits below its 33-day average. Historically, weeks starting with a clear fall see a rise the following week about 54% of the time. Ethereum, 54% chance of a rise: Ethereum is down 4.2% this week and is also below its 33-day average. Like Bitcoin, it often recovers after such drops, with historical data showing a rise in the following week about 54% of the time.",
+   "tries": 1,
+   "seconds": 6.3,
+   "chances": {
+    "BTCUSDT": 54,
+    "ETHUSDT": 54
+   }
+  },
+  {
+   "candle": "2026-05-21T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 52% chance of a rise: Bitcoin is currently below its 33-day average after a week with a clear fall, which historically happens in about half of such weeks when the price recovers the following week. However, it has already gained 1.4% today, showing some immediate bounce-back strength. Ethereum, 51% chance of a rise: Ethereum is also below its 33-day average after a significant weekly drop, matching Bitcoin's pattern where recovery often follows within a week. It has recovered slightly today (+0.5%), but remains further below its average than Bitcoin.",
+   "tries": 1,
+   "seconds": 6.6,
+   "chances": {
+    "BTCUSDT": 52,
+    "ETHUSDT": 51
+   }
+  },
+  {
+   "candle": "2026-05-22T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 52% chance of a rise: Bitcoin is down significantly over the last week and sits below its recent average, which historically suggests a bounce back (54% chance). However, your own past forecasts have been very poor when predicting a rise, so I must be cautious. Ethereum, 52% chance of a rise: Ethereum is also down significantly and below its average, matching Bitcoin's historical pattern of bouncing back after such drops. Since the two coins usually move together, I am giving it a similar chance to Bitcoin despite your poor track record with bullish predictions.",
+   "tries": 1,
+   "seconds": 6.4,
+   "chances": {
+    "BTCUSDT": 52,
+    "ETHUSDT": 52
+   }
+  },
+  {
+   "candle": "2026-05-23T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 50% chance of a rise: Bitcoin is currently below its 33-day average after a quiet week where it fell slightly over the last 7 days. Historically, weeks starting this way end higher only about half the time (49%), suggesting no strong reason to expect a rise. Ethereum, 52% chance of a rise: Ethereum is also below its 33-day average following a week with a clear fall. While history shows these weeks recover slightly more often than not (54% higher later), the recent drop of nearly 4% in a week suggests continued weakness rather than an immediate bounce.",
+   "tries": 1,
+   "seconds": 6.8,
+   "chances": {
+    "BTCUSDT": 50,
+    "ETHUSDT": 52
+   }
+  },
+  {
+   "candle": "2026-05-24T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 50% chance of a rise: Bitcoin is currently below its 33-day average after a quiet week with slight losses today. Historically, weeks starting this way end higher only about half the time (49%), suggesting no strong reason to expect a rise. Ethereum, 50% chance of a rise: Ethereum is down significantly over the last month and sits below its 33-day average after a week with clear losses. While history shows these weeks end higher slightly more often than not (54%), the recent strong decline suggests caution.",
+   "tries": 1,
+   "seconds": 6.2,
+   "chances": {
+    "BTCUSDT": 50,
+    "ETHUSDT": 50
+   }
+  },
+  {
+   "candle": "2026-05-25T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin, 52% chance of a rise: Bitcoin is currently down 0.4% this week and sits below its 33-day average, which historically happens in about half of weeks that end lower. The recent quiet market and lack of strong news suggest no immediate reason to expect a reversal. Ethereum, 56% chance of a rise: Ethereum has fallen more sharply (-2.9% this week) and is well below its average, but historical data shows that even after clear falls, the price rises the following week slightly more often than not (54%).",
+   "tries": 1,
+   "seconds": 6.4,
+   "chances": {
+    "BTCUSDT": 52,
+    "ETHUSDT": 56
+   }
+  }
+ ],
+ "fills": [
+  {
+   "trader_id": 0,
+   "number": 0,
+   "candle": "2026-05-04T00:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_buy",
+   "price": 50481.28985681627,
+   "quantity": 0.07911842211893695,
+   "cash_change": -4000.0
+  },
+  {
+   "trader_id": 0,
+   "number": 1,
+   "candle": "2026-05-04T00:00:00+00:00",
+   "symbol": "ETHUSDT",
+   "reason": "trader_buy",
+   "price": 1675.1961375980688,
+   "quantity": 2.3841984292816485,
+   "cash_change": -4000.0
+  }
+ ]
+}
