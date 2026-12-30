@@ -1801,6 +1801,9 @@ was higher a week after a situation like today's, counted from Bitcoin and Ether
 - once a day against every 4 hours: +59% a year, spread 12%, t above 2 in 100%, above 3 in 67% of 15
 - The dice trader that decides every 4 hours pays about 74% of its account in costs a year (104 trades a month), once a day about 13% (17 trades). So how often an AI decides matters more than how well it reasons.
 
+**How the winner is chosen, written before any practice result.** Two equal traders differ by 17% a year only by luck, and there are eleven versions, so simply taking the best one would mostly take the luckiest. Instead: the starting point is "all-skills" (larger
+model, knows what it owns, once a day, does what it says, experience, its own past), because every one of these skills has its own exam or a clear reason (costs). A skill is taken out only when practice shows that it does harm: the version without it is better with t
+above 2 on the same accounts. If "does what it says" fails its own exam, the starting point is "experienced-large". News is decided by the live twins, not here, unless reading it does clear harm. The one version that is left goes to the exam days, once.
 **For comparison, no AI:** "rule" owns 40% of a coin while it is above its average of the last 33 days, looked at once a day. On the 24 practice accounts it made -11.2% while holding made -17.3% (extra -18% a year, t -0.8: no skill). An AI that is not better
 than this rule is not worth its electricity.
 
