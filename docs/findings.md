@@ -2262,3 +2262,18 @@ also with double costs, a day later, without its three best months and without i
 - **The assumed costs were fair:** in today's order books an order of $1,000 at once costs 0.07% at Binance and 0.09% at Bybit in the middle, fee included, and at most 0.12% and 0.17% for nine of ten coins with $5 to 50 million of trading a day. The test uses 0.15%.
 - Before the result was seen, the 500 blind choosers were shared among four processor cores, because the first run did not finish in time. That changes no number.
 - What it teaches: income without prediction exists where people borrow to bet (the fee against the coin itself), not between two exchanges. Professional traders have already closed that gap.
+
+## 2026-12-30, 16:55 UTC: Before locked coins become free (plan, written before any price was looked at)
+**Why:** founders and early investors get their coins on days that are in a public calendar for years. Whoever knows that many coins will be free to sell can sell or insure before. This is information outside the
+price, and the date is known. **Known beforehand:** Keyrock, a trading company, published a study of 16,000 unlocks (December 2024, keyrock.com): prices sink over the 30 days before a large unlock, faster in the last
+week, and calm down within 14 days after it. So a good result on the years up to 2024 is half expected. **Only the sealed days from 11 February 2025, all after that publication, can pass it.**
+**The bet, taken from the study, nothing tried out:** when a coin sets free at least 1% of all its coins on one day, bet against it with futures at the first price of the day 30 days before, end at the first price of
+the unlock day, and buy Ethereum for the same money against it (the study compares with Ethereum too). 0.15% costs for each of the four trades, all futures fees counted on both sides, forced closing with a loss of 90%
+when the price stands 90% higher (day's high plus 2%). Trading of the coin at least $5 million a day in the 30 days before. A coin's next unlock counts only when its last bet is over.
+**Dates:** DefiLlama's open list of unlocks (369 projects, `data/unlocks/emissionsIndex.json`, not republished). Read by hand before any price, the sources of all 45 coins that could take part. Left out: FLOW (the list means another
+project with the same letters); LINK, COMP, YFI, FXS, CVX, HBAR and the treasury of ARB (dates come from actual transfers or later reports, so nobody knew them 30 days before); IOTA (announced only days before); NEAR and GRT (dates assumed
+by the makers of the list). **Weak spot:** the list is today's version. Calendars that were changed later show the new dates, and projects that vanished may be missing; the second one makes a bet against coins look worse, not better.
+**Before the look:** with other coins on the same days instead, a planted advantage of 5% per bet must pass the first mark at least 80% of the time, none at all at most 2%. If it is too weak for 5%, it is not run.
+**Marks for the old years, all of them or it ends here:** 1. more than zero per bet after costs with t above 3, all bets of one month counted as one; 2. above zero until the end of 2023 and from 2024; 3. at most 1% of 500 blind sellers
+as good (same days, other coins that could be traded then); 4. above zero without its three best coins; 5. the average of the coins' own averages above zero, because a few coins with monthly unlocks make up half of the bets.
+**After a pass:** the `skeptic`, then one look at the sealed days with the same marks (t above 2, because there is less time).
