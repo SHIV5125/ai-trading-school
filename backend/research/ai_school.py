@@ -153,16 +153,33 @@ def compare(better: dict[tuple[int, int], dict], than: dict[tuple[int, int], dic
     return {"a year": round(extra * CANDLES_PER_YEAR, 3), "t": round(t, 2), "clearly better": t > CONVINCING}
 
 
+def line(found: dict[tuple[int, int], np.ndarray]) -> list[list[float]]:
+    """What $10,000 became, one point a day: time and dollars. For the picture on the dashboard."""
+    value, points = float(Rules().start_cash), []
+    for part in sorted({p for p, _ in found}):
+        begins = FIRST + part * ROUNDS * STEP
+        returns = np.mean([v for (p, _), v in found.items() if p == part], axis=0)
+        points.append([int(begins.timestamp() * 1000), round(value)])
+        for n, r in enumerate(returns, 1):
+            value *= 1 + float(r)
+            if n % 6 == 0:
+                points.append([int((begins + n * STEP).timestamp() * 1000), round(value)])
+    return points
+
+
 def report(folder: Path) -> dict:
     found: dict[str, dict[tuple[int, int], dict]] = {}
     for file in sorted(folder.glob("*.json")):
         name, *place = file.stem.rsplit("-", 2)
         if name in VARIANTS and len(place) == 2:
             found.setdefault(name, {})[int(place[0]), int(place[1])] = json.loads(file.read_text(encoding="utf-8"))
-    result = {"traders": {n: {"accounts": len(p), **measure(p)} for n, p in found.items()}, "compared": {}}
+    result = {"accounts": len(PRACTICE) * len(PAIRS), "traders": {n: {"accounts": len(p), **measure(p)} for n, p in found.items()}, "compared": {}}
     for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small"), ("daily", "small"), ("daily", "careful-small"), ("experienced", "daily")):
         if both := found.get(better, {}).keys() & found.get(than, {}).keys():
             result["compared"][f"{better} against {than}"] = {"accounts": len(both), **compare(found[better], found[than])}
+    if found:
+        most = max(found.values(), key=len)
+        result["lines"] = {n: line({k: returns_of(x) for k, x in p.items()}) for n, p in found.items()} | {"holding": line({k: np.array(x["market"]) for k, x in most.items()})}
     return result
 
 
@@ -174,7 +191,7 @@ async def main() -> None:
     options.add_argument("--rounds", type=int, default=ROUNDS, help="fewer, for a try")
     chosen = options.parse_args()
     if chosen.what == "report":
-        return print(json.dumps(report(Path(chosen.where[0])), indent=1))
+        return print(json.dumps(report(Path(chosen.where[0]))))
     name, part, pair, folder = chosen.where[0], int(chosen.where[1]), int(chosen.where[2]), Path(chosen.where[3])
     if part not in (EXAM if chosen.exam else PRACTICE):
         raise SystemExit("These days belong to the exam" if part in EXAM else "No such part")

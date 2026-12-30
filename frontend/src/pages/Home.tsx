@@ -1,4 +1,5 @@
 import { useLive, type Equity, type Overview, type Prices } from '../api/client'
+import { AtSchool } from '../components/AtSchool'
 import { BrainPicture } from '../components/BrainPicture'
 import { Contest } from '../components/Contest'
 import { Ideas } from '../components/Ideas'
@@ -25,6 +26,8 @@ export function Home({ overview, prices }: { overview: Overview; prices: Prices 
       <section className="card">
         {lines.length ? <LineChart lines={lines} /> : <p className="dim">Starts at {clock(overview.next_decision)}.</p>}
       </section>
+
+      <AtSchool />
 
       <Ideas />
 

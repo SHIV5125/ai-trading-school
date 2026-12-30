@@ -20,6 +20,7 @@ from app.api.contest import read_contest
 from app.api.evolution import read_report
 from app.api.past_days import read_progress
 from app.api.practice import read_practice
+from app.api.school import read_school
 from app.config import settings
 from app.database.backup import last_backup
 from app.database.connection import Session
@@ -178,6 +179,12 @@ def brains() -> list[dict]:
 def contest() -> dict:
     """Standings of the daily contest between several kinds of AI, from GitHub."""
     return read_contest()
+
+
+@app.get("/api/school")
+def school() -> dict | None:
+    """What each version of the AI traders made of $10,000 on past days, from GitHub."""
+    return read_school()
 
 
 @app.get("/api/past-days")

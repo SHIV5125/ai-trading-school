@@ -117,7 +117,8 @@ def test_the_report_reads_the_files(tmp_path, monkeypatch):
     for name in ("small-0-0", "small-0-1", "careful-small-0-1", "notes"):
         (tmp_path / f"{name}.json").write_text(s.json.dumps(done))
     result = s.report(tmp_path)
-    assert result["traders"]["small"]["accounts"] == 2 and result["traders"]["careful-small"]["accounts"] == 1
+    assert result["accounts"] == 24 and result["lines"]["small"][0] == [int(s.FIRST.timestamp() * 1000), 10_000] and len(result["lines"]["holding"]) == 1 + 50 // 6
+    assert result["lines"]["small"][-1][1] == pytest.approx(done["equity"][47], abs=1) and result["traders"]["small"]["accounts"] == 2 and result["traders"]["careful-small"]["accounts"] == 1
     assert result["compared"] == {"careful-small against small": {"accounts": 1, "a year": 0.0, "t": 0.0, "clearly better": False}}
 
 
