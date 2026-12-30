@@ -1895,3 +1895,8 @@ Whoever is in the market is fully in, so sizes do not matter. **Only purchases c
 **Strength first:** the same marks on the same trades moved to wrong dates, once as they are and once with a built-in skill while owning: 20% a year in all strategies (question 1), 40% a year in one of ten (questions 2 and 3). A question whose built-in skill is found in fewer than 60% of cases is not looked at.
 **Known weak point, in favour of the strategies:** most were written after 2019 by people who had already seen these prices, and the most liked ones are liked because they looked good. So a fail means a lot and a pass means little: it goes to the skeptic, and then to the exam from 11 February 2025, which lies after most of
 them were published.
+
+**First trial (12 strategies, 30 December, no results looked at).** 10 ran, every purchase price existed in its candle. Two did not run. One asked for daily candles as "D", but they
+were only supplied as "1D": corrected before anything was judged (97 of the 449 look at other candles, about 25 of them in this way). The other divides by zero inside the library: the next trial
+(60 strategies) shows where. Candles of 1, 3 and 5 minutes are not supplied, so about ten strategies that need them are left out. One strategy bought once on Ethereum and never sold: it buys at candle
+9, before its stop exists. That is how its author wrote it, so it stays as it is.

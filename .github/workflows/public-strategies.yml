@@ -1,6 +1,6 @@
 # Runs 449 public trading strategies (backend/research/public_strategies.py) and judges them (public_strategies_judge.py). They were written by strangers, so the
 # computer that runs them may not write to this repository, holds no password, and has no internet while they run. Only lists of trades go on to the second computer.
-# Start: push main to public-strategies/try (twelve strategies) or public-strategies/all.
+# Start: push main to public-strategies/try (sixty strategies, shows only what ran) or public-strategies/all.
 name: Public strategies
 
 on:
@@ -37,7 +37,7 @@ jobs:
       - name: Run them without internet
         run: |
           sudo unshare --net -- sudo -u "$USER" env -i PATH="$PATH" LD_LIBRARY_PATH="$LD_LIBRARY_PATH" HOME=/tmp \
-            python research/public_strategies.py run /tmp/strangers/scripts /tmp/candles /tmp/trades ${{ github.ref_name == 'public-strategies/try' && '12' || '0' }}
+            python research/public_strategies.py run /tmp/strangers/scripts /tmp/candles /tmp/trades ${{ github.ref_name == 'public-strategies/try' && '60' || '0' }}
           rm -rf /tmp/trades/*-data
           cp /tmp/candles/*_240.csv /tmp/trades/
       - uses: actions/upload-artifact@v4

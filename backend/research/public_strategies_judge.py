@@ -124,7 +124,7 @@ def load(folder: Path):
         if note["not allowed"] or note["looks ahead"]:
             why[name] = "not allowed" if note["not allowed"] else "looks ahead"
         elif not all(f.exists() for f in files.values()):
-            why[name] = "did not run: " + next((str(v) for k, v in note.items() if " " in k and k[0] in "BE" and not str(v).endswith(" s")), "?")[:90]
+            why[name] = "did not run: " + next((str(v) for k, v in note.items() if " " in k and k[0] in "BE" and not str(v).endswith(" s")), "?")[:300]
         else:
             read = {k: np.load(f, allow_pickle=False) for k, f in files.items()}
             whole = {c: read[c, "all"]["trades"] for c in COINS}
@@ -146,7 +146,7 @@ def main(folder: Path, only_try: bool) -> None:
     inside = [float(np.mean((t[:, 2] >= prices[c][t[:, 0].astype(int), 3] * 0.999) & (t[:, 2] <= prices[c][t[:, 0].astype(int), 2] * 1.001))) for _, w in kept for c, t in w.items() if len(t)]
     print(f"purchases at a price that existed in their candle: {np.mean(inside):.1%} on average, worst strategy {np.min(inside):.1%}" if inside else "no trades")
     if only_try:
-        print(json.dumps({k: v[:6] for k, v in reasons.items()}, indent=1))
+        print(json.dumps({k: v[:40] for k, v in reasons.items()}, indent=1))
         print({name: {c: len(t) for c, t in w.items()} for name, w in kept})
         return
     n = min(len(p) for p in prices.values())

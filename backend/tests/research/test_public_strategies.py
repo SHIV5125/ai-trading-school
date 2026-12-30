@@ -57,3 +57,9 @@ def test_the_judge_finds_skill_and_not_luck():
 def test_wrong_dates_destroy_skill():
     *_, own, moved, market = made_up(0)
     assert not any(r["passed"] for _ in range(5) for r in judge.on_wrong_dates(own, moved, market, 150, [60, 120, 180, 240], False).values())
+
+
+def test_a_day_is_found_under_both_names_and_failures_say_where():
+    assert run.also_called("1D") == ("1D", "D") and run.also_called("1M") == ("1M", "M") and run.also_called("15") == ("15",)
+    error = 'Traceback (most recent call last):\n  File "/tmp/a/runner.py", line 7, in run\n    go()\n  File "/x/orders.py", line 90, in go\nDecimalInvalidError: division by zero\n'
+    assert run.what_failed(error) == "DecimalInvalidError: division by zero [runner.py:7 > orders.py:90]" and run.what_failed("") == "stopped []"

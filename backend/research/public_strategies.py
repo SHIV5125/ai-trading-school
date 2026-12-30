@@ -10,6 +10,7 @@ import ast
 import csv
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -43,6 +44,18 @@ def candles(folder: Path) -> None:
                 with open(folder / f"{coin}_{name}.csv", "w", newline="") as file:
                     csv.writer(file).writerows([["timestamp", "open", "high", "low", "close", "volume"], *([int(r[0]) // 1000, *r[1:]] for r in rows)])
                 print(coin, name, len(rows), flush=True)
+
+
+def also_called(name: str) -> tuple[str, ...]:
+    """A day is "1D" in some scripts and "D" in others, and the library knows only the exact word it was given."""
+    return (name, name[1:]) if name in ("1D", "1W", "1M") else (name,)
+
+
+def what_failed(errors: str) -> str:
+    """The last line of an error, and the last places it came through."""
+    lines = errors.strip().splitlines() or ["stopped"]
+    places = [f"{Path(p[1]).name}:{p[2]}" for line in lines if (p := re.match(r'\s*File "([^"]+)", line (\d+)', line))]
+    return f"{lines[-1][:300]} [{' > '.join(places[-3:])}]"
 
 
 def why_not(source: str) -> str:
@@ -91,7 +104,7 @@ def one(script: Path, folder: Path, coin: str, last: int, out: Path) -> None:
             lines = (folder / f"{coin}_{name}.csv").read_text().splitlines()
             copy.write_text("\n".join([lines[0], *(x for x in lines[1:] if int(x.split(",")[0]) * 1000 < last)]))
             DataConverter().convert_to_ohlcv(copy, provider="BINANCE", symbol=coin)
-            others[name] = copy.with_suffix("")
+            others |= dict.fromkeys(also_called(name), copy.with_suffix(""))
     runner = ScriptRunner(script, bars, market, last_bar_index=len(bars) - 1, last_bar_time=bars[-1].timestamp, security_data=others or None,
                           settings={"initial_capital": 1e9, "margin_long": 0, "margin_short": 0, "commission_value": 0, "slippage": 0, "calc_on_order_fills": False})
     trades = []
@@ -121,7 +134,7 @@ def run(scripts: Path, folder: Path, out: Path, how_many: int) -> None:
         try:
             done = subprocess.run([sys.executable, __file__, "one", str(script), str(folder), coin, str(last), str(target)], capture_output=True, text=True, timeout=PATIENCE,
                                   env={"PATH": os.environ["PATH"], "LD_LIBRARY_PATH": os.environ.get("LD_LIBRARY_PATH", ""), "HOME": "/tmp", "PYTHONPATH": str(scripts), "PYNE_NO_LOGO": "1"})
-            error = "" if done.returncode == 0 else (done.stderr.strip().splitlines() or ["stopped"])[-1][:300]
+            error = "" if done.returncode == 0 else what_failed(done.stderr)
         except subprocess.TimeoutExpired:
             error = "too slow"
         notes[script.stem][f"{coin} {name}"] = error or f"{time.time() - began:.0f} s"
