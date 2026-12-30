@@ -1,6 +1,6 @@
 """Short sales of every US share and day, from FINRA's daily files (trades outside the exchanges, reported to its three desks). Free, no licence to republish.
 
-Run from backend: python -m research.short_sales_data      downloads April 2014 to 9 November 2017 into data/short_sales.npz, continues where it stopped
+Run from backend: python -m research.short_sales_data      downloads the end of February 2014 to 9 November 2017 into data/short_sales.npz, continues where it stopped
 """
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -12,7 +12,7 @@ import numpy as np
 FOLDER = Path(__file__).parents[2] / "data" / "short_sales"
 URL = "https://cdn.finra.org/equity/regsho/daily/{0}shvol{1}.txt"
 DESKS = ("FNSQ", "FNYX", "FNRA")  # Nasdaq, New York, and FINRA's own desk (partly missing)
-FIRST, LAST = "2014-04-01", "2017-11-09"
+FIRST, LAST = "2014-02-24", "2017-11-09"
 
 
 def fetch(client: httpx.Client, day: np.datetime64) -> dict[str, tuple[float, float]] | None:

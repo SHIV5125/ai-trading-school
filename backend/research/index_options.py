@@ -37,6 +37,7 @@ class Options:
         d = np.load(f"{FOLDER}/{name}.npz")
         n = int(np.searchsorted(d["day"], stop))
         self.day, self.expiry, self.strike, self.call, self.close, self.volume, self.settle = (d[k][:n] for k in ("day", "expiry", "strike", "call", "close", "volume", "settle"))
+        self.expiry = np.where(self.expiry == np.datetime64("2023-06-29"), np.datetime64("2023-06-28"), self.expiry)  # the exchange moved it, the files use both dates
         self.days = np.unique(self.day)
         key = self.day.astype(int) * 100_000 + self.expiry.astype(int)
         keys, first = np.unique(key, return_index=True)
@@ -86,8 +87,9 @@ def middle(puts: dict, calls: dict) -> tuple[float, float, float] | None:
     return (k, index, price) if abs(calls[k] - puts[k]) < 0.5 * price else None
 
 
-def trade(legs, puts: dict, calls: dict, end: float, costs: float = 1.0) -> float | None:
-    """Profit of one strategy held to the expiry, as a part of the index at the start. None when an option was not traded."""
+def trade(legs, puts: dict, calls: dict, end: float, costs: float = 1.0, harsh: bool = False) -> float | None:
+    """Profit of one strategy held to the expiry, as a part of the index at the start. None when an option was not traded.
+    `harsh`: when no strike was far enough away, mostly in a crash, a whole straddle price is lost instead of leaving the month out."""
     m = middle(puts, calls)
     if m is None:
         return None
@@ -97,6 +99,8 @@ def trade(legs, puts: dict, calls: dict, end: float, costs: float = 1.0) -> floa
         table = calls if call else puts
         wanted = centre + away * price
         k = centre if away == 0 else min(table, key=lambda x: abs(x - wanted))
+        if harsh and away != 0 and (max(table) < wanted - 0.25 * price if away > 0 else min(table) > wanted + 0.25 * price):
+            return -price / index
         if abs(k - wanted) > 0.25 * price or (call, k) in used or (away != 0 and (k - centre) * away <= 0):
             return None
         used.add((call, k))
@@ -134,17 +138,17 @@ def radar(level: float, short: float, long: float, rich: bool) -> str:
     return "iron condor" if rich else "long straddle"
 
 
-def results(o: Options, costs: float = 1.0) -> tuple[list, dict, np.ndarray]:
-    """Per month: the average of the four starts for every strategy and for the radar, and what the index did."""
+def results(o: Options, costs: float = 1.0, harsh: bool = False) -> tuple[list, dict, dict]:
+    """Per month: the average of the four starts for every strategy and for the radar, and what the index did from the same starts. Before 2010 costs are double."""
     o.near = {}
     for k in o.parts:
         o.near.setdefault(k // 100_000, []).append(k)
     level = levels(o)
     short, long = smooth(level, 20), smooth(level, 50)
-    months, rows, index, dear = o.months(), {s: [] for s in [*STRATEGIES, "radar"]}, [], []
+    months, rows, index, dear = o.months(), {s: [] for s in [*STRATEGIES, "radar"]}, {s: [] for s in [*STRATEGIES, "radar"]}, []
     for e in months:
         end, at = o.end(e), int(np.searchsorted(o.days, o.last_day(e)))
-        got, moved = {s: [] for s in rows}, []
+        got, now = {s: [] for s in rows}, costs * (2 if e < np.datetime64("2010-01-01") else 1)
         for start in STARTS:
             t = o.table(o.days[at - start], e) if at >= start and end else None
             m = middle(*t) if t else None
@@ -153,17 +157,16 @@ def results(o: Options, costs: float = 1.0) -> tuple[list, dict, np.ndarray]:
             fear = m[2] / m[1] / start**0.5  # price of the straddle for one day of moving
             before = [x for s, x in dear if s == start][-12:]
             for s, legs in STRATEGIES.items():
-                got[s].append(trade(legs, *t, end, costs))
+                got[s].append((trade(legs, *t, end, now, harsh), end / m[1] - 1))
             if len(before) == 12 and at - start >= 60:
                 i = at - start
                 got["radar"].append(got[radar(level[i], short[i], long[i], fear > np.median(before))][-1])
             dear.append((start, fear))
-            moved.append(end / m[1] - 1)
         for s, x in got.items():
-            x = [v for v in x if v is not None]
-            rows[s].append(np.mean(x) if len(x) >= 2 else np.nan)
-        index.append(np.mean(moved) if moved else np.nan)
-    return months, {s: np.array(x) for s, x in rows.items()}, np.array(index)
+            x = [v for v in x if v[0] is not None]
+            rows[s].append(np.mean([v for v, _ in x]) if len(x) >= 2 else np.nan)
+            index[s].append(np.mean([v for _, v in x]) if len(x) >= 2 else np.nan)
+    return months, {s: np.array(x) for s, x in rows.items()}, {s: np.array(x) for s, x in index.items()}
 
 
 def alone(x: np.ndarray, index: np.ndarray) -> float:
@@ -198,7 +201,7 @@ def main(option: str) -> None:
             for _ in range(500):
                 z = luck.standard_t(4, 264) / 2**0.5
                 size = 0.05 * np.exp(luck.normal(0, 0.35, 264))
-                fair = 0.75 * size  # the average of |z| here is 0.707 to 0.75
+                fair = 0.7071 * size  # the average of |z|
                 passed += all(judge(months, fair * (1 + extra) * 0.98 - size * np.abs(z) - 0.0001, size * z)[0].values())
             print(f"options {extra:.0%} dearer than the moves: passed {passed / 500:.0%}")
         return
@@ -210,10 +213,13 @@ def main(option: str) -> None:
             print(name, len(o.day), "rows,", len(months), "months", months[0], "to", months[-1], "| without a settlement price", sum(x is None for x in near), f"| read from prices against settlement: usual {np.mean(np.abs(both)):.3%}, largest {np.max(np.abs(both)):.2%}, {len(both)} months", "| months per strategy", {s: int(np.isfinite(x).sum()) for s, x in rows.items()})
             print("   largest daily steps of the index:", sorted(((round(float(v), 3), str(o.days[i + 1])) for i, v in enumerate(np.diff(np.log(levels(o)))) if np.isfinite(v)), key=lambda x: -abs(x[0]))[:12])
             continue
-        double = results(Options(name), 2.0)[1]
+        double, (_, hard, hard_index) = results(o, 2.0)[1], results(o, 1.0, True)
         for s, x in rows.items():
-            marks, text = judge(months, x, index)
-            print(f"{name}, {s}: {text}; with double costs {12 * np.nanmean(double[s]):+.1%}\n    {'PASS' if all(marks.values()) else 'FAIL'} missed: {[k for k, v in marks.items() if not v]}", flush=True)
+            marks, text = judge(months, x, index[s])
+            h = hard[s][np.isfinite(hard[s])]
+            t = float(h.mean() / h.std(ddof=1) * len(h) ** 0.5)
+            marks |= {"double costs": np.nanmean(double[s]) > 0, "refused crash months as losses": t > 3}
+            print(f"{name}, {s}: {text}; with double costs {12 * np.nanmean(double[s]):+.1%}; with refused months as losses {12 * h.mean():+.1%} (t {t:+.1f}, {len(h)} months)\n    {'PASS' if all(marks.values()) else 'FAIL'} missed: {[k for k, v in marks.items() if not v]}", flush=True)
 
 
 if __name__ == "__main__":

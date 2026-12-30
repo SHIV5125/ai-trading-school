@@ -1612,7 +1612,11 @@ falling, else sideways; options dearer than in the middle of the last 12 months 
 **Marks, each strategy in each index, all of them:** 1. average month above zero, t above 3; 2. t above 3 also after its share in the index's own rise and fall is taken out; 3. above zero in three of four years; 4. above zero from July 2020
 to June 2023; 5. worst fall smaller than three average years of profit. 26 tests, so one false pass by luck is about 1 in 20 (many are mirror images). A pass goes to the `skeptic`, then to the sealed years.
 **Strength, with made-up months:** options 0/5/10/15/20/30% dearer than the later moves pass in 0/3/13/27/42/75%. So a small reward can be missed; a fail does not prove that there is none.
-**Before the run:** a helper checks program and data.
+**Repaired after a helper's check, no result seen (30 December, before the run).** The helper built all 19,039 trades again with its own code: no difference, and no look at the future. But: 1. June 2023 ended a day too early (the
+exchange moved it). 2. The iron condor exists in only 174 of 265 months, because in crashes no strike was far enough away: that flatters it. New mark: refused entries of this kind count as the loss of a whole straddle price, and t must stay above
+3. 3. Costs were too low before 2010: doubled there. New mark: above zero with double costs. 4. The index is taken out with the same entries as the strategy's. 5. The strength table was too kind. **Right is: 0/5/10/15/20/30% dearer passes in
+0/0/2/9/20/54%.** 6. **Bank Nifty really begins in March 2009** (before, hardly anything was traded), so it holds no crash of 2008; a pass there alone proves nothing.
+Rules that stood only in the program: at least 2 of the 4 entries per month; a strike may be off by a quarter of the straddle; entries across missing days are left out (November 2020).
 
 **Coins against their income: not run.** The data came (`data/coin_income.npz`), but with the rule "only numbers that were public then" it has 7 to 41 coins and hardly two years. Made-up skill of even 2% a week passes in 0%. A run would only
 use up the data. Again when there are more years. The helper who collected it adds: a third of the old numbers were changed by more than a quarter

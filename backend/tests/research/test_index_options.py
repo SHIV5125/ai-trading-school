@@ -29,6 +29,13 @@ def test_costs_always_hurt_and_missing_strikes_are_refused():
     assert x.trade(x.STRATEGIES["short straddle"], {}, CALLS, 100) is None
 
 
+def test_a_strike_that_is_not_far_enough_is_a_loss_when_judged_harshly():
+    few = {k: v for k, v in PUTS.items() if k > 85}
+    assert x.trade(x.STRATEGIES["iron condor"], few, CALLS, 100) is None
+    assert x.trade(x.STRATEGIES["iron condor"], few, CALLS, 100, harsh=True) == pytest.approx(-0.08)
+    assert x.trade(x.STRATEGIES["iron condor"], PUTS, CALLS, 100, harsh=True) == x.trade(x.STRATEGIES["iron condor"], PUTS, CALLS, 100)
+
+
 def test_the_index_is_taken_out():
     luck = np.random.default_rng(0)
     index = luck.normal(0.01, 0.05, 300)
