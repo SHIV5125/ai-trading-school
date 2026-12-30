@@ -1,10 +1,12 @@
 import { useLive } from '../api/client'
 import { traderColor } from '../format'
 import { LineChart } from './LineChart'
+import { SchoolFilm, type Film } from './SchoolFilm'
 
 type School = {
   traders: { id: string; name: string; done: number; result: number; costs: number; trades: number; line: [number, number][] }[]
   holding: [number, number][]
+  film: Film | null
 } | null
 
 /** Only these get a line, so the lines can be told apart. The bars below show everybody. */
@@ -20,6 +22,7 @@ export function AtSchool() {
     <>
       <h2>AI traders at school</h2>
       <section className="card contest">
+        {data.film && <SchoolFilm key={data.film.begins + data.film.name} film={data.film} />}
         <LineChart lines={lines} />
         {[...data.traders].sort((a, b) => b.result - a.result).map((t) => (
           <div key={t.id} className="contest-row">

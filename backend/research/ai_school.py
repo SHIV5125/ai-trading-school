@@ -208,6 +208,14 @@ def line(found: dict[tuple[int, int], np.ndarray]) -> list[list[float]]:
     return points
 
 
+def to_watch(part: int, account: dict) -> dict:
+    """One account as a small film for the dashboard: its value after every candle, what it bought and sold, and what it thought."""
+    time_of = lambda text: int(datetime.fromisoformat(text).timestamp() * 1000)
+    return {"begins": int((FIRST + part * ROUNDS * STEP).timestamp() * 1000), "equity": [round(e) for e in account["equity"]],
+            "trades": [[time_of(f["candle"]), f["symbol"], "buy" if f["quantity"] > 0 else "sell"] for f in account["fills"]],
+            "thoughts": [[time_of(n["candle"]), n["reason"][:160]] for n in account["rounds"]]}
+
+
 def report(folder: Path) -> dict:
     found: dict[str, dict[tuple[int, int], dict]] = {}
     for file in sorted(folder.glob("*.json")):
@@ -223,6 +231,8 @@ def report(folder: Path) -> dict:
             result["compared"][f"{better} against {than}"] = {"accounts": len(both), **compare(found[better], found[than])}
     if found:
         most = max(found.values(), key=len)
+        # Only the real pair, whose prices the dashboard has, and nobody who read news: those texts are not ours.
+        result["watch"] = {n: to_watch(max(real), p[max(real), 0]) for n, p in found.items() if VARIANTS[n].get("daily") and not VARIANTS[n].get("news") and (real := [part for part, pair in p if not pair])}
         result["lines"] = {n: line({k: returns_of(x) for k, x in p.items()}) for n, p in found.items()} | {"holding": line({k: np.array(x["market"]) for k, x in most.items()})}
     return result
 

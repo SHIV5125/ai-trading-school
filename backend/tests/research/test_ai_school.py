@@ -141,6 +141,19 @@ def test_the_exam_days_are_closed():
     assert timedelta(days=24) == s.ROUNDS * s.STEP and FOUR_HOURS == s.STEP and FORMING
 
 
+def test_the_film_has_real_coins_and_no_news(tmp_path, monkeypatch):
+    async def careful(*_):
+        return await planned([])(*("m", "", "")), 1
+
+    monkeypatch.setattr(s, "ask_carefully", careful)
+    done = asyncio.run(s.live({"model": "m", "careful": True, "daily": True}, prices(), 210))
+    for name in ("daily-0-0", "daily-1-0", "daily-2-1", "all-skills-news-0-0", "small-0-0"):
+        (tmp_path / f"{name}.json").write_text(s.json.dumps(done))
+    watch = s.report(tmp_path)["watch"]
+    assert list(watch) == ["daily"] and watch["daily"]["begins"] == int((s.FIRST + s.ROUNDS * s.STEP).timestamp() * 1000)
+    assert len(watch["daily"]["equity"]) == 50 and watch["daily"]["trades"][0][2] == "buy" and watch["daily"]["thoughts"]
+
+
 def test_headlines_are_those_of_the_day_and_never_later(monkeypatch, tmp_path):
     monkeypatch.setattr(s.past_news, "FOLDER", tmp_path)
     story = lambda title, at: {"link": f"https://x/{title}", "source": "A", "title": title, "summary": "", "published_at": f"2026-03-{at}:00+00:00"}

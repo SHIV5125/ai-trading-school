@@ -184,8 +184,18 @@ def contest() -> dict:
 
 @app.get("/api/school")
 def school() -> dict | None:
-    """What each version of the AI traders made of $10,000 on past days, from GitHub."""
-    return read_school()
+    """What each version of the AI traders made of $10,000 on past days, from GitHub. The prices of the film are our own."""
+    found = read_school()
+    if not found or not found["film"]:
+        return found
+    begins = datetime.fromtimestamp(found["film"]["begins"] / 1000, timezone.utc)
+    prices: dict[str, list[float]] = {s: [] for s in settings.symbols}
+    with Session() as db:
+        for symbol, close in db.execute(select(Candle.symbol, Candle.close).where(Candle.interval == settings.interval, Candle.symbol.in_(settings.symbols), Candle.open_time >= begins,
+                                                                                 Candle.open_time < begins + len(found["film"]["equity"]) * INTERVALS[settings.interval]).order_by(Candle.open_time)):
+            prices[symbol].append(float(close))
+    whole = all(len(p) == len(found["film"]["equity"]) for p in prices.values())
+    return {**found, "film": {**found["film"], "prices": prices} if whole else None}
 
 
 @app.get("/api/past-days")

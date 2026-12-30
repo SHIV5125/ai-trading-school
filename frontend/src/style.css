@@ -225,3 +225,14 @@ summary { cursor: pointer; color: var(--dim); }
   .bubble { font-size: 12.500px; padding: 3px 6px; }
   .figures b { font-size: 21px; white-space: nowrap; }
 }
+
+/* A trader at school, played as a film */
+.film { display: block; width: 100%; margin-bottom: 18px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.film-head { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
+.film-head .number { margin-left: auto; font-size: 20px; font-weight: 600; min-width: 9em; text-align: right; }
+.film-track { display: grid; grid-template-columns: 76px 1fr; gap: 8px; align-items: center; font-size: 13px; }
+.film-track svg { display: block; width: 100%; overflow: visible; }
+.film-track polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.film-track .ahead { stroke: var(--rule); } .film-track .passed { stroke: var(--dim); } .film-track .owned { stroke: var(--up); stroke-width: 4; }
+.film-track .buy { fill: var(--up); } .film-track .sell { fill: var(--down); } .film-track circle { fill: var(--ink); }
+.film-thought { display: block; min-height: 3em; margin-top: 6px; font-size: 14px; color: var(--dim); }

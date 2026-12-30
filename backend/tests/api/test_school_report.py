@@ -29,3 +29,10 @@ def test_nothing_before_the_first_day_and_the_last_good_answer_stays(github):
     for broken in (httpx.Response(500), httpx.Response(200, text="no"), httpx.Response(200, json={"accounts": 1, "traders": {"daily": {}}})):
         github["reply"], school._saved["next"] = broken, 0.0
         assert good and school.read_school() == good
+
+
+def test_the_film_shows_the_most_able_trader(github):
+    one = lambda words: {"begins": 0, "equity": [10_000, 10_100], "trades": [[0, "BTCUSDT", "buy"]], "thoughts": [[0, words * 300]]}
+    github["reply"] = httpx.Response(200, json={**REPORT, "watch": {"daily": one("a"), "daily-large": one("b"), "stranger": one("c")}})
+    film = school.read_school()["film"]
+    assert film["name"] == "Bigger AI, once a day" and film["thoughts"] == [[0, "b" * 160]] and film["trades"] == [[0, "BTCUSDT", "buy"]]

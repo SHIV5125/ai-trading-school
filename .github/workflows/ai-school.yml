@@ -14,6 +14,7 @@ permissions:
 
 concurrency:
   group: ai-school
+  cancel-in-progress: ${{ github.ref_name == 'ai-school/practice' }} # the whole school replaces the small early start, whose finished days are kept
 
 defaults:
   run:
