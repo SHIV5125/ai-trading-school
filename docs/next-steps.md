@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 11:20 UTC.
+Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 11:55 UTC.
 
 **When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
 new files on the branches `decisions`, `contest` and `past-days`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
@@ -57,7 +57,11 @@ timing rules** (`research/published_timing.py`): +3.0% a year before they were p
 **Buying in a panic** (`research/panic.py`): fail, -1.1% each. **Option strategies on Nifty and Bank Nifty** (`research/index_options.py`, `data/options_india`): 0 of 26, selling options lost money. **Not run, too little data: coins against their income** (`research/coin_income.py`), plan written, needs `data/coin_income.npz`.
 **449 public strategies** (from a video, plan in `findings.md`, `backend/research/public_strategies.py`): the first trial (12 strategies, shows no result) worked; it found that daily candles were supplied under the wrong name, corrected.
 Next: push `main` to `public-strategies/try` again (now 60 strategies, shows only what ran and why not), then `public-strategies/all` (about 70 minutes), not in the hour before a live round. The strangers' scripts never run on our PCs.
-**Big US news** (from a video, plan in `findings.md`, `backend/research/news_times.py`): what coins do after the jobs, inflation and interest rate news; commands `get`, `strength`, `result`.
+**Big US news** (from a video, `backend/research/news_times.py`): done, 0 of 6 rules passed.
+**SSRN search** (30 December, the owner asked for it): the best eight papers, two tested at once, both failed: bonds at the end of the month (`research/month_end_bonds.py`) and known share patterns outside the US (program in `data/old_scripts/abroad`, only on this PC). The others are listed in `findings.md` ("Known share patterns outside the US").
+**Very big single orders** ("bubbles", from a video, plan in `findings.md`, `backend/research/big_trades.py`): the collection runs since 11:48 UTC in the owner's private Kaggle notebook 33dfecd9b0 (Version 1, no graphics card, a few hours). When it is done: load the four files `big/part-N.npz` from its Output into `data/big_trades`,
+then `python -m research.big_trades strength data/big_trades`, then `result` once, judge by the marks. (`big-trades.yml` does the same on GitHub if Kaggle fails.)
+**The reels of rickrickycoding** (all 10 watched): advertising for an $18 "AI trading office" that nobody can check; his share rule earned 6% a year in his own chart, holding earned 10%. Two ideas for later: a version where a simple rule gives the signal and the AI may only refuse it; replaying one decision on the Thinking page.
 **A lesson about shared movements** (video): measured on our coins, `findings.md`, "How many different bets are there among the coins?": Bitcoin and Ethereum together are about 1.1 bets. Idea for a later class of traders: tell them.
 **Four more videos, nothing to do:** free tools for Claude (free access to big AI models needs an account at each provider; wait for the result of the past days, which says whether a bigger AI is better at all), order books (tested on 29 December, failed), data that sees the
 future (our programs have tests against it), and OpenBB, camera recognition and the code of a book on machine learning.
@@ -67,7 +71,7 @@ direction (true for our coins too, `findings.md`, "A small AI sees how wild the 
 
 Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner had nothing to test: seven AI agents as a team (that is the contest) and the option tool above.
 
-**In work now (30 December, 11:20 UTC), go on here. Making the traders better comes first, new price ideas second:**
+**In work now (30 December, 11:55 UTC), go on here. Making the traders better comes first, new price ideas second:**
 1. **The school of the AI traders** (`research/ai_school.py`, `.github/workflows/ai-school.yml`, plan, choosing rule and exam marks in `findings.md`): AI traders live through past days round by round, months in one night. The candidate for the one final AI trader is "weekly":
    larger model, knows what it owns, does what it says, has experience, decides once a week. Checked by a helper before the big run, all faults repaired. `ai-school/quick` runs now on two computers (half of the accounts). **Next:** when `past-days` has ended (about 14:30-15:30 UTC),
    push `main` to `ai-school/practice` (243 accounts, 12 computers, about 9 hours; it replaces the quick run, finished days are kept). Every computer saves its days on the branch `school` (folder `practice-1`); fetch it and run `python -m research.ai_school report FOLDER`, or read
@@ -75,6 +79,8 @@ Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner
    `ai-school.yml`, push `main` to `ai-school/exam` (72 accounts, folder `exam-1`), then `python -m research.ai_school judge FOLDER NAME` gives the six marks. After a pass: the `skeptic`, then hire it.
    "mirror" (learns from its own mistakes: the program counts its habits, `describe_habits` in `memory.py`) joins in the big run. A changed version needs a new name or a new `CLASS` number.
    Headlines: `.github/workflows/headlines.yml` loads them on GitHub whenever `past_news.py` changes, into the job cache.
+   **Since 11:35 UTC the school runs on Kaggle's graphics cards** (24 days in 1 to 4 minutes instead of more than an hour; how-to below under "Free graphics cards"): the owner's private notebook dfa2691b45, once in the open session and once as Version 1 in its background (whichever finishes first; about 4 hours for the 142 accounts of
+   weekly, all-skills, words-large, experienced-large, daily-large and mirror). Still to live there afterwards: `thinks experienced daily rule`. Then put the files on the branch `school`, folder `practice-1`, make the report new, and choose by the rule. The big run on GitHub is then no longer needed.
 2. **The careful AI trader** (`app/analyst/careful.py`): entrance exam done, the larger model (9b) passed, the small one failed. **Not hired yet on purpose:** a random trader that decides every 4 hours loses about 70% a year to costs, once a day almost
    nothing (`research/ai_school_check.py`). So the version that wins at school is hired, probably larger model + once a day. Live support is ready:
    `-m app.live.hire --careful qwen3.5:9b [--weekly or --daily] [--experience] [--words]`, give it exactly the skills of the winner. The whole way (hire, publish, decide on GitHub, bring back) is tested in `test_cloud.py`. Then `-m app.analyst.cloud publish`, one test round
