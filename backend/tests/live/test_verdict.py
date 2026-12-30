@@ -50,7 +50,7 @@ def test_verdicts_use_stored_accounts(empty_database):
         save([{"symbol": symbol, "interval": "4h", "open_time": first + timedelta(hours=4 * i), "open": "100", "high": "200", "low": "1",
                "close": f"{100 * (1 + m):.8f}", "volume": "1"} for i, m in enumerate(moves)])
     with empty_database.begin() as db:
-        for id, kind in ((1, {"reads_news": True}), (2, {"reads_news": False}), (3, {"reads_news": False, "learns": True})):
+        for id, kind in ((1, {"reads_news": True}), (2, {"reads_news": False}), (3, {"reads_news": False, "learns": True}), (4, {"reads_news": True, "careful": True})):
             db.add(LiveTrader(id=id, name=str(id), analyst={"model": "m", **kind}, first_candle=first))
         db.flush()
         for id, edge in ((1, 0.002), (2, 0.0), (3, -0.002)):  # the learner must not be mixed up with the plain one

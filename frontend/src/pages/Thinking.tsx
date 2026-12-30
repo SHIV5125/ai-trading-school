@@ -48,6 +48,7 @@ export function Thinking({ overview }: { overview: Overview }) {
       <p className="dim">
         Copies of the same AI trade with pretend money. One gets the news, one gets only prices, and one also studies how its past
         choices turned out. Comparing them shows what helps. They decide every 4 hours.
+        {analysts.some((t) => t.analyst?.careful) && ' The careful one has a bigger model and must first say correctly what it owns, otherwise it may not trade.'}
       </p>
       {error && <p className="warning" role="alert">Could not load everything: {error}.</p>}
       {analysts.length === 0 && <section className="card"><p>The AI traders have not started yet.</p></section>}

@@ -1,0 +1,135 @@
+import asyncio
+import json
+from datetime import timedelta
+
+import pytest
+from pydantic import ValidationError
+from sqlalchemy import select
+from test_analyst import FEED, FORMING, FOUR_HOURS, NOW, WAIT, candles, shown_to_analysts
+
+from app.analyst import careful, cloud, desk
+from app.analyst.news import parse_feed, save_stories
+from app.database.tables import LiveCandle, LiveDecision
+from app.live.hire import hire_analysts, hire_careful
+from app.market_data.ingest import save
+
+TRUTH = {"BTCUSDT": "loss", "ETHUSDT": "not owned"}
+
+
+def answer(bitcoin="loss", ethereum="not owned", action="sell", percent=20):
+    return json.dumps({"BTCUSDT_now": bitcoin, "ETHUSDT_now": ethereum, "reason": "Because.", "BTCUSDT": {"action": action},
+                       "ETHUSDT": {"action": "buy", "percent": percent}})
+
+
+def model(monkeypatch, *answers):
+    talks = []
+
+    async def chat(name, messages, form, context):
+        talks.append([dict(m) for m in messages])
+        return answers[min(len(talks), len(answers)) - 1]
+
+    monkeypatch.setattr(careful, "chat", chat)
+    return talks
+
+
+def run():
+    return asyncio.run(careful.ask_carefully("m", "question", TRUTH))
+
+
+def test_what_it_owns():
+    positions = {"BTCUSDT": {"quantity": 1, "paid_price": 100.0}, "ETHUSDT": {"paid_price": None}}
+    assert careful.states(positions, {"BTCUSDT": 99.0, "ETHUSDT": 5.0}) == {"BTCUSDT": "loss", "ETHUSDT": "just bought"}
+    assert careful.states({"BTCUSDT": positions["BTCUSDT"]}, {"BTCUSDT": 101.0, "ETHUSDT": 5.0}) == {"BTCUSDT": "gain", "ETHUSDT": "not owned"}
+
+
+def test_one_that_knows_its_account_may_trade(monkeypatch):
+    talks = model(monkeypatch, answer())
+    reply, tries = run()
+    assert (reply.BTCUSDT.action, reply.ETHUSDT.action, reply.ETHUSDT.percent, tries, len(talks)) == ("sell", "buy", 20, 1, 1)
+
+
+def test_a_wrong_account_is_corrected_and_asked_again(monkeypatch):
+    talks = model(monkeypatch, answer(bitcoin="gain"), answer())
+    assert run()[1] == 2
+    assert "Bitcoin: you own it and it is below the price you paid." in talks[1][-1]["content"] and "Ethereum" not in talks[1][-1]["content"]
+
+
+def test_one_that_never_reads_its_account_may_not_trade(monkeypatch):
+    for broken in (answer(ethereum="gain"), "no form", answer(percent=90)):
+        talks = model(monkeypatch, broken)
+        reply, tries = run()
+        assert (reply.BTCUSDT.action, reply.ETHUSDT.action, tries, len(talks)) == ("wait", "wait", 0, careful.TRIES)
+
+
+def test_impossible_choices_are_not_offered():
+    sheet = careful.form(TRUTH)
+    sheet.model_validate_json(answer(action="keep"))
+    with pytest.raises(ValidationError):
+        sheet.model_validate_json(answer(action="buy"))  # it owns that one
+    choices = sheet.model_json_schema()["$defs"]
+    assert choices["OwnedBTCUSDT"]["properties"]["action"]["enum"] == ["keep", "sell"] and choices["NewETHUSDT"]["properties"]["action"]["enum"] == ["buy", "stay in cash"]
+    assert list(sheet.model_fields)[:3] == ["BTCUSDT_now", "ETHUSDT_now", "reason"]  # first what it owns, then the reason
+
+
+def hired(database):
+    for symbol in ("BTCUSDT", "ETHUSDT"):
+        save(candles(symbol))
+    save_stories(parse_feed("A", FEED, NOW))
+    hire_analysts("test-model")
+    hire_careful("big-model")
+    with database.begin() as db:
+        db.add(LiveDecision(trader_id=3, candle=FORMING - timedelta(days=2), choices={"BTCUSDT": WAIT, "ETHUSDT": WAIT}, reason="From a headline.", story_ids=[], prompt="p"))
+        db.add(LiveCandle(trader_id=3, candle=FORMING - FOUR_HOURS, equity=9000.0, cash=9000.0, positions={}, orders={"BTCUSDT": 0.4}))
+
+
+def test_it_decides_with_the_others_and_leaves_their_question_alone(empty_database, monkeypatch):
+    hired(empty_database)
+    asked = []
+
+    async def ask(name, question, truth):
+        asked.append((name, question, truth))
+        return careful.Reply(reason="Fine.", BTCUSDT=WAIT, ETHUSDT=WAIT), 2
+
+    monkeypatch.setattr(desk, "ask_carefully", ask)
+    monkeypatch.setattr(desk, "CAREFUL_ENDS", timedelta(0))
+    others = asyncio.run(shown_to_analysts(monkeypatch))
+    (name, question, truth), = asked
+    assert len(others) == 2 and not any("past choices" in o for o in others)
+    assert name == "big-model" and truth == {"BTCUSDT": "just bought", "ETHUSDT": "not owned"}
+    assert "You hold Bitcoin, bought in the last 4 hours." in question and "News" in question
+    assert "Your past choices" in question and "From a headline." not in question  # GitHub cannot read its old reasons
+    with empty_database() as db:
+        assert db.scalar(select(LiveDecision.prompt).filter_by(trader_id=3, candle=FORMING)).endswith("(Read its account correctly at try 2.)")
+
+
+def test_a_slow_one_does_not_make_the_others_late(empty_database, monkeypatch):
+    hired(empty_database)
+
+    async def never(*_):
+        await asyncio.sleep(60)
+
+    async def nothing(*_):
+        return 0
+
+    monkeypatch.setattr(desk, "ask_carefully", never)
+    monkeypatch.setattr(desk, "CAREFUL_ENDS", FOUR_HOURS)  # its time is over at once
+    monkeypatch.setattr(cloud, "ingest", nothing)
+    monkeypatch.setattr(cloud, "update_all", lambda: None)
+    real = asyncio.sleep
+    monkeypatch.setattr(cloud.asyncio, "sleep", lambda seconds: real(0) if seconds == 10 else real(seconds))
+
+    async def round_():
+        undecided = desk.undecided
+        monkeypatch.setattr(desk, "undecided", lambda candle: [])
+        await shown_to_analysts(monkeypatch)  # nobody decides yet: this only sets the prices and the answers of the others
+        monkeypatch.setattr(desk, "undecided", undecided)
+        await asyncio.wait_for(cloud.let_them_decide(FORMING, NOW + 2 * FOUR_HOURS), 30)
+
+    asyncio.run(round_())
+    with empty_database() as db:
+        assert db.scalars(select(LiveDecision.trader_id).filter_by(candle=FORMING).order_by(LiveDecision.trader_id)).all() == [1, 2]
+
+
+def test_its_reasons_stay_locked(empty_database):
+    hired(empty_database)
+    assert "reason" not in cloud.pack(FORMING - timedelta(days=2))["traders"]["3"]

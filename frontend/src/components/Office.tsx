@@ -77,6 +77,7 @@ function Person({ trader, state, coins, points, start }: { trader: Trader; state
           {trader.analyst?.learns && <><path d="M50 26l30-11 30 11-30 11z" fill="#26262c" /><path d="M106 27v13" stroke="#f2a600" strokeWidth="2.5" /></>}
           {trader.style === 'trend' && <><rect x="55" y="20" width="50" height="13" fill={shirt} /><rect x="55" y="32" width="58" height="5" fill={shirt} /></>}
           <g className="eyes" fill="#1b1b1f"><rect x="68" y="48" width="6" height="8" /><rect x="86" y="48" width="6" height="8" /></g>
+          {trader.analyst?.careful && <g fill="none" stroke="#1b1b1f" strokeWidth="2.5"><circle cx="71" cy="52" r="8" /><circle cx="89" cy="52" r="8" /><path d="M79 51h2" /></g>}
           {trader.style === 'reversal' && <g fill="none" stroke="#1b1b1f" strokeWidth="2.5"><rect x="64" y="45" width="14" height="13" /><rect x="82" y="45" width="14" height="13" /><path d="M78 51h4" /></g>}
           {state.pose === 'sad' || state.pose === 'guard'
             ? <path d="M73 68q7-6 14 0" fill="none" stroke="#7c2b2b" strokeWidth="3" />
@@ -91,7 +92,8 @@ function Person({ trader, state, coins, points, start }: { trader: Trader; state
       {Object.entries(coins).map(([symbol, count], c) => Array.from({ length: count }, (_, i) => (
         <ellipse key={`${symbol} ${i}`} cx={18 + c * 19} cy={113 - i * 5} rx="8.500" ry="3.500" fill={symbol === 'BTCUSDT' ? '#f2a600' : '#8a9bf0'} stroke="#0003" />
       )))}
-      {trader.analyst?.reads_news && <g><rect x="60" y="129" width="40" height="22" fill="#f4f1e8" /><path d="M64 134h32M64 139h14M64 143h14M82 139h14v7H82z" stroke="#555" strokeWidth="1.5" fill="none" /></g>}
+      {trader.analyst?.careful && <g><rect x="64" y="127" width="32" height="27" rx="2" fill="#f4f1e8" /><rect x="74" y="124" width="12" height="5" rx="1" fill="#8a8a92" /><path d="M71 141l6 6 12-12" fill="none" stroke="#2f9e44" strokeWidth="4" /></g>}
+      {trader.analyst?.reads_news && !trader.analyst.careful && <g><rect x="60" y="129" width="40" height="22" fill="#f4f1e8" /><path d="M64 134h32M64 139h14M64 143h14M82 139h14v7H82z" stroke="#555" strokeWidth="1.5" fill="none" /></g>}
       <g className="arm left"><rect x="43" y="76" width="13" height="32" fill={shirt} /><rect x="43" y="106" width="13" height="10" fill={skin} /></g>
       <g className="arm right">
         <rect x="104" y="76" width="13" height="32" fill={shirt} /><rect x="104" y="106" width="13" height="10" fill={skin} />

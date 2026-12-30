@@ -58,7 +58,8 @@ def verdicts() -> dict:
     for t in traders:
         times = [c for c in returns[t.id] if c in market]
         result[t.id] = judge(np.array([returns[t.id][c] for c in times]), np.array([market[c] for c in times]))
-    analysts = {(t.analyst["reads_news"], t.analyst.get("learns", False)): t.id for t in traders if t.analyst}
+    analysts = {(t.analyst["reads_news"], t.analyst.get("learns", False)): t.id
+                for t in traders if t.analyst and not t.analyst.get("careful")}  # that one has another model, so it is no fair comparison
     plain = analysts.get((False, False))
 
     def helps(other: int | None) -> dict | None:

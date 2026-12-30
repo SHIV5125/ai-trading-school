@@ -24,9 +24,9 @@ const ABOUT: Record<string, string> = {
 }
 export const traderName = (trader: Trader) => trader.name.replace(' (prototype)', '')
 export const traderAbout = ({ analyst, style }: Trader) =>
-  analyst ? (analyst.learns ? 'Studies how its past choices turned out' : analyst.reads_news ? 'Reads prices and the news' : 'Reads prices only') : ABOUT[style ?? ''] ?? 'Several traders voting together'
+  analyst ? (analyst.careful ? 'Must know what it owns before it may trade' : analyst.learns ? 'Studies how its past choices turned out' : analyst.reads_news ? 'Reads prices and the news' : 'Reads prices only') : ABOUT[style ?? ''] ?? 'Several traders voting together'
 export const traderGlyph = ({ analyst, style }: Trader): GlyphName =>
-  analyst ? (analyst.learns ? 'learn' : analyst.reads_news ? 'news' : 'robot') : style && style in ABOUT ? (style as GlyphName) : 'allround'
+  analyst ? (analyst.careful ? 'safe' : analyst.learns ? 'learn' : analyst.reads_news ? 'news' : 'robot') : style && style in ABOUT ? (style as GlyphName) : 'allround'
 
 /** Each trader keeps its color everywhere, whatever order it is listed in. */
 export const traderColor = (id: number) => `var(--line-${((id - 1) % 8) + 1})`

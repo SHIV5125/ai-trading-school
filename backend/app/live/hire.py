@@ -3,6 +3,7 @@
 Run: python -m app.live.hire --brain 1 --name "Council"
      python -m app.live.hire --analysts qwen3.5:4b (two AI traders: one reads news, one does not)
      python -m app.live.hire --learner qwen3.5:4b  (an AI trader shown how its own past choices turned out)
+    python -m app.live.hire --careful qwen3.5:9b  (an AI trader that must know its own account before it may trade)
 """
 import argparse
 from datetime import datetime, timezone
@@ -44,19 +45,28 @@ def hire_learner(model: str) -> None:
                           first_candle=forming_candle(datetime.now(timezone.utc))))
 
 
+def hire_careful(model: str) -> None:
+    """Sees prices, news and the results of its own past choices, and may only trade after it has said correctly what it owns (app/analyst/careful.py)."""
+    with Session.begin() as db:
+        db.add(LiveTrader(name="Careful AI", analyst={"model": model, "reads_news": True, "careful": True}, first_candle=forming_candle(datetime.now(timezone.utc))))
+
+
 if __name__ == "__main__":
     options = argparse.ArgumentParser()
     options.add_argument("--brain", type=int)
     options.add_argument("--name")
     options.add_argument("--analysts", metavar="MODEL")
     options.add_argument("--learner", metavar="MODEL")
+    options.add_argument("--careful", metavar="MODEL")
     chosen = options.parse_args()
     if chosen.analysts:
         hire_analysts(chosen.analysts)
     elif chosen.learner:
         hire_learner(chosen.learner)
+    elif chosen.careful:
+        hire_careful(chosen.careful)
     elif chosen.brain and chosen.name:
         hire(chosen.brain, chosen.name)
     else:
-        options.error("give --analysts, --learner, or both --brain and --name")
+        options.error("give --analysts, --learner, --careful, or both --brain and --name")
     print("Hired")

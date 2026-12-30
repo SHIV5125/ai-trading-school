@@ -216,6 +216,8 @@ def rebuild(folder: Path) -> None:
 async def let_them_decide(candle: datetime, end: datetime) -> None:
     """Tries again after a problem, such as a price that is not there yet, until time is up."""
     while traders := desk.undecided(candle):
+        if now() >= candle + SIZE - desk.CAREFUL_ENDS and all(t.analyst.get("careful") for t in traders):
+            return log.warning("The careful one took too long and misses this round")
         try:
             async with httpx.AsyncClient(timeout=30) as client:
                 for symbol in settings.symbols:

@@ -1748,3 +1748,13 @@ A share needs at least 5 owners in both quarters: a new listing or a new share n
 **The test and the marks:** the same as for short sales: 25 look-alike groups, every 21 trading days, April 2014 to November 2017; list "entering" (the fifth with the largest rise) and "leaving" (the fifth with the largest fall). Two claims: A, only
 buying "entering"; B, also betting against "leaving". All five marks for each claim, the same costs.
 **Exam**, only after a pass and the `skeptic`: October 2024 to March 2026, not loaded. **Before the run:** counts, made-up skill, and a second pair of eyes on data and program.
+
+## 2026-12-30: The careful AI trader. What it is, and its entrance exam, written before any answer.
+
+**Why:** the small AI traders misread their own account. The owner rightly said that we only test ideas and the traders do not get better. This is a better trader, not another idea about prices.
+**What is different** (`app/analyst/careful.py`): 1. It first fills in what it owns. The program knows the answer: a wrong one is corrected and asked again, after three wrong ones it may not trade in that round. 2. It is only offered possible
+choices: a coin it owns can be kept or sold, another one bought or left. 3. It gets everything at once: prices, news, and how its own past choices turned out (without its old reasons, because those would show the news in public). 4. It may use
+a larger model, on GitHub, and stops 3 minutes before the close, so that it never makes the other three late.
+**Entrance exam** (`research/careful_test.py`): the 48 made-up accounts of the reading test, decided the way it does live. **Marks, all:** 1. right at the first try in at least 80%; 2. not allowed to trade in at most 5%; 3. no decision takes longer
+than 300 seconds. Impossible choices cannot happen by design; if one does, the program is wrong. If both models pass, the larger one is hired.
+**What it does not show:** that it earns money. It joins with 10,000 pretend dollars like the others and is judged after 30 days at the earliest. It differs in several things at once, so it is no part of the experiment on news and learning.

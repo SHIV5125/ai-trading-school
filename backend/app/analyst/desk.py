@@ -3,6 +3,7 @@
 A decision only counts if it is stored before the candle closes, because it is filled at the next open.
 When no computer was free or the model was too slow, the analyst simply did nothing for that candle.
 """
+import asyncio
 import logging
 from datetime import datetime, timedelta, timezone
 
@@ -10,6 +11,7 @@ import httpx
 import numpy as np
 from sqlalchemy import select
 
+from app.analyst.careful import ask_carefully, states
 from app.analyst.memory import describe_memory
 from app.analyst.model import ask
 from app.analyst.news import collect_news, recent_stories
@@ -23,6 +25,7 @@ from app.market_data.history import History, load_history
 
 log = logging.getLogger("analyst")
 DECIDE_BEFORE_CLOSE = timedelta(minutes=15)
+CAREFUL_ENDS = timedelta(minutes=3)  # before the close: its larger model must not make the others late
 NEWS_CHARACTERS = 6000  # roughly 1,500 to 2,000 tokens, out of the 4,096 the model can hold
 NAMES = {"BTCUSDT": "Bitcoin", "ETHUSDT": "Ethereum"}
 RULES = Rules()
@@ -52,15 +55,19 @@ def describe_market(history: History, prices: dict[str, float]) -> str:
     return "Market now\n" + "\n".join(lines)
 
 
-def describe_account(last: LiveCandle | None, fills: list[LiveFill], prices: dict[str, float]) -> str:
-    lines = []
+def owned_now(last: LiveCandle | None) -> dict[str, dict]:
     positions = dict(last.positions) if last else {}
     for symbol, order in (last.orders if last else {}).items():  # these were filled when the current candle opened
         if order < 0:
             positions.pop(symbol, None)
         else:
             positions[symbol] = {"paid_price": None}
-    for symbol, held in positions.items():
+    return positions
+
+
+def describe_account(last: LiveCandle | None, fills: list[LiveFill], prices: dict[str, float]) -> str:
+    lines = []
+    for symbol, held in owned_now(last).items():
         paid = held["paid_price"]
         lines.append(f"- You hold {NAMES.get(symbol, symbol)}, " + (f"{prices[symbol] / paid - 1:+.1%} since you bought it." if paid else "bought in the last 4 hours."))
     lines = lines or ["- You hold only cash."]
@@ -127,12 +134,19 @@ async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
             fills = list(db.scalars(select(LiveFill).filter_by(trader_id=trader.id).order_by(LiveFill.number)))
         stories = headlines if trader.analyst["reads_news"] else []
         parts = [market, describe_account(last, fills, prices)] + ([describe_news(stories, now)] if trader.analyst["reads_news"] else [])
-        if trader.analyst.get("learns"):
+        learns, careful = trader.analyst.get("learns"), trader.analyst.get("careful")
+        if learns or careful:
             with Session() as db:
                 past = list(db.scalars(select(LiveDecision).filter_by(trader_id=trader.id).order_by(LiveDecision.candle)))
                 accounts = db.scalars(select(LiveCandle).filter_by(trader_id=trader.id)).all()
-            parts.append(describe_memory(past, {a.candle: set(a.positions) for a in accounts}, history))
+            # The careful one reads news, so its reasons are locked on GitHub. It is told only what it did and how that turned out.
+            parts.append(describe_memory(past, {a.candle: set(a.positions) for a in accounts}, history, reasons=bool(learns)))
         prompt = "\n\n".join(parts)
-        answer = await ask(trader.analyst["model"], INSTRUCTIONS, prompt)
+        if careful:
+            left = (candle + INTERVALS[settings.interval] - CAREFUL_ENDS - datetime.now(timezone.utc)).total_seconds()
+            answer, tries = await asyncio.wait_for(ask_carefully(trader.analyst["model"], prompt, states(owned_now(last), prices)), max(1, left))
+            prompt += f"\n\n(Read its account correctly at try {tries}.)" if tries else "\n\n(Never read its account correctly.)"
+        else:
+            answer = await ask(trader.analyst["model"], INSTRUCTIONS, prompt)
         counted = save_decision(trader.id, candle, answer, stories, prompt)
         log.info("%s: %s%s", trader.name, answer.reason, "" if counted else " (too late, not counted)")

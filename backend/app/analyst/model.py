@@ -20,18 +20,22 @@ class Choice(BaseModel):
 Reply = create_model("Reply", reason=(str, ...), **{symbol: (Choice, ...) for symbol in settings.symbols})
 
 
-async def ask(model: str, instructions: str, situation: str) -> BaseModel:
-    """The model can only fill in this form. It has no tools and cannot do anything else."""
+async def chat(model: str, messages: list[dict], form: dict, context: int = CONTEXT) -> str:
+    """The model can only fill in a form. It has no tools and cannot do anything else."""
     async with httpx.AsyncClient(timeout=httpx.Timeout(600, connect=5)) as client:
         reply = await client.post(f"{OLLAMA}/api/chat", json={
-            "model": model, "stream": False, "think": False, "format": Reply.model_json_schema(),
-            "messages": [{"role": "system", "content": instructions}, {"role": "user", "content": situation}],
+            "model": model, "stream": False, "think": False, "format": form, "messages": messages,
             # No randomness, so two analysts differ only because of what they were shown.
-            "options": {"temperature": 0, "seed": 1, "num_ctx": CONTEXT, "num_predict": ANSWER},
+            "options": {"temperature": 0, "seed": 1, "num_ctx": context, "num_predict": ANSWER},
             "keep_alive": "2m",  # then give the memory back
         })
     reply.raise_for_status()
     answer = reply.json()
-    if answer.get("prompt_eval_count", 0) + ANSWER > CONTEXT:
+    if answer.get("prompt_eval_count", 0) + ANSWER > context:
         raise ValueError(f"the question is too long for the model: {answer['prompt_eval_count']} tokens")
-    return Reply.model_validate_json(answer["message"]["content"])
+    return answer["message"]["content"]
+
+
+async def ask(model: str, instructions: str, situation: str) -> BaseModel:
+    text = await chat(model, [{"role": "system", "content": instructions}, {"role": "user", "content": situation}], Reply.model_json_schema())
+    return Reply.model_validate_json(text)

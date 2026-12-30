@@ -47,8 +47,8 @@ def meaning(did: str, move: float) -> str:
     return "right, avoided a fall" if move < 0 else "right, nothing worth buying" if was_right(did, move) else "wrong, missed a rise"
 
 
-def describe_memory(decisions: list[LiveDecision], held: dict[datetime, set[str]], history: History) -> str:
-    """`held` says which coins were owned when each choice was made."""
+def describe_memory(decisions: list[LiveDecision], held: dict[datetime, set[str]], history: History, reasons: bool = True) -> str:
+    """`held` says which coins were owned when each choice was made. Without reasons nothing that comes from the news is repeated."""
     known = outcomes(decisions, history)
     if not known:
         return "Your past choices\n- None has a known result yet."
@@ -64,6 +64,6 @@ def describe_memory(decisions: list[LiveDecision], held: dict[datetime, set[str]
     for d, did_what in done[-LATEST:]:
         result = "; ".join(f"{NAMES.get(s, s)}: {did}, price then {move:+.1%} ({meaning(did, move)})" for s, (did, move) in did_what.items())
         reason = " ".join(d.reason.split())
-        lines.append(f"- {result}. Your reason: {reason[:REASON_LENGTH]}{'...' if len(reason) > REASON_LENGTH else ''}")
+        lines.append(f"- {result}." + (f" Your reason: {reason[:REASON_LENGTH]}{'...' if len(reason) > REASON_LENGTH else ''}" if reasons else ""))
     lines.append("If you keep making the same mistake, change what you do. One or two results can be luck.")
     return "Your past choices\n" + "\n".join(lines)

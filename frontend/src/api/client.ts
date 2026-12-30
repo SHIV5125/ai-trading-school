@@ -6,7 +6,7 @@ export interface Trader {
   id: number
   name: string
   brain_id: number | null
-  analyst: { model: string; reads_news: boolean; learns?: boolean } | null
+  analyst: { model: string; reads_news: boolean; learns?: boolean; careful?: boolean } | null
   style: string | null
   first_candle: string
   last_candle: string | null
