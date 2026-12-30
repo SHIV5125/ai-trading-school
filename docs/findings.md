@@ -1734,6 +1734,9 @@ account twice: once to fill in what it owns, once to trade as it does live.
 **Marks, both:** 1. at least 95% of the accounts read without any mistake; 2. at most 2% impossible choices (buying a coin it owns, selling one it does not own). An unreadable answer counts as wrong.
 **Models:** qwen3.5:4b (the three live traders) and qwen3.5:9b first. gpt-oss:20b after the test on past days has ended, so that it takes no computers away from the live rounds.
 **What a pass means:** only that the model may be hired. It says nothing about profit. **What a fail means:** no new trader with this model. The three running ones stay for the news experiment, with this weakness known.
+**Result (30 December 2026): both models FAIL.** Whole accounts read right: qwen3.5:4b 65%, qwen3.5:9b 60% (mark 95%); impossible choices 17% and 6% (mark 2%). By question: Bitcoin 98% and 75%, Ethereum 83% and 83%, last sale 79% and 96%. So a bigger model alone does
+not read better. **What does help is how we ask:** in the careful form, which first has it copy its state and checks that, the larger model was right in 96% at the first try and never chose anything impossible (entrance exam below). No trader gets the old form any more.
+gpt-oss:20b is not tested: it is too slow for GitHub's computers next to the other jobs, and the careful form solves the problem. `data/reading_test_answers.json`.
 
 ## 2026-12-30: What the big funds buy. Plan, written while the files were loading.
 

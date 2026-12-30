@@ -68,7 +68,8 @@ Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner
 3. **New skill "does what it says"** (`words` in `careful.py`): both models often wrote "I will wait" and then bought. Now each coin has its own reason that must end with the decision. Its exam runs on GitHub (`research/words_test.py`, branch
    `research/words_test`, answers on `results/words_test-N` -> `data/words_test_answers.json`; marks in `findings.md`, "Do the AI traders do what they say?"). If the larger model passes, add "words-large" and "all-skills" to `names` in `ai-school.yml`
    (they are already in `ai_school.py` and on the dashboard). "all-skills" is the candidate for the one final AI trader. Idea after that: let it think before it answers (`think` in `model.py`), possible because it decides once a day.
-4. **Reading test for AI models:** the small AI traders misread their own account in 5 of 12 rounds with coins (`findings.md`). The three running ones stay unchanged. Answer on `results/reading_test-N`.
+4. **Thinking before answering** (`think` in `model.py`, `research/think_test.py`): speed test on GitHub, answers on `results/think_test-N` -> `data/think_test_answers.json`. If a decision takes less than 10 minutes, add a version "thinks" to the school.
+   (The plain reading test is done: both models failed, the careful form solves it.)
 5. **The contest's first two real runs died** (30 December, after 83 and 30 minutes: the larger AI was loaded while the small one was still in memory). Now one model at a time, 8 GB more room, and the AI runs behind GitHub's own program.
    A third run began at 09:05 UTC still without the repair, the one after it has it. Check that the branch `contest` gets `days/2026-12-30.json`.
 Done today, all failed: short sales, rewritten yearly reports, option strategies, what the big funds buy.
