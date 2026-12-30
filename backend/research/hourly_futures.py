@@ -1,8 +1,11 @@
 """Hourly futures candles of every coin in data/daily_futures.npz, ended contracts included. Free, needs no database.
 
+Run from backend: python -m research.hourly_futures --fill      loads days that are missing in the monthly files from the daily ones
 Run from backend: python -m research.hourly_futures      downloads to data/hourly/ (open, low, close, dollars: coins x hours), stops before the exam period
 """
 from concurrent.futures import ThreadPoolExecutor
+
+import sys
 
 import numpy as np
 
@@ -23,6 +26,34 @@ def month(key: str) -> np.ndarray:
     """Hour number and the four values. Hours without any trading are in it too, with a frozen price and 0 dollars."""
     found = np.array([[int(r[0]) // 3_600_000 - START * 24, *(r[c] for c in FIELDS.values())] for r in rows(key)], dtype=float).reshape(-1, 5)
     return found[(found[:, 0] >= 0) & (found[:, 0] < HOURS)]  # nothing from the exam period is kept
+
+
+def fill() -> None:
+    """The monthly files lack 26 to 28 February and 1 and 2 April 2022 for a third of the coins. Only whole missing days between known ones are filled."""
+    names, tables = np.load(FOLDER / "names.npy"), {f: np.load(FOLDER / f"{f}.npy", mmap_mode="r+") for f in FIELDS}
+    known = np.isfinite(tables["close"]).reshape(len(names), -1, 24).any(2)
+    seen = np.maximum.accumulate(known, 1) & np.maximum.accumulate(known[:, ::-1], 1)[:, ::-1]
+    holes = [(k, d) for k, d in zip(*np.nonzero(seen & ~known))]
+    days = np.bincount([d for _, d in holes], minlength=known.shape[1])
+    wide = [(k, d) for k, d in holes if days[d] >= 10]  # a hole of one coin alone is a break in trading
+    print(len(holes), "missing days inside,", len(wide), "of them on", {str(np.datetime64(START + int(d), "D")): int(days[d]) for d in np.flatnonzero(days >= 10)}, flush=True)
+
+    def one(hole):
+        k, d = hole
+        for p in PREFIXES:
+            key = f"data/futures/um/daily/klines/{p}{names[k]}/1h/{p}{names[k]}-1h-{np.datetime64(START + int(d), 'D')}.zip"
+            if folders(key):
+                return k, month(key)
+        return k, np.empty((0, 5))
+
+    with ThreadPoolExecutor(24) as pool:
+        done = [(k, x) for k, x in pool.map(one, wide) if len(x)]
+    for k, x in done:
+        for c, f in enumerate(FIELDS, 1):
+            tables[f][k, x[:, 0].astype(int)] = x[:, c]
+    for t in tables.values():
+        t.flush()
+    print(len(done), "days filled")
 
 
 def main() -> None:
@@ -49,4 +80,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    fill() if sys.argv[1:] == ["--fill"] else main()

@@ -118,12 +118,12 @@ def paths(w: World, trades: np.ndarray, twice: float = 1.0, lift: float = 0.0) -
 
 
 def account(w: World, trades: np.ndarray, earned: np.ndarray) -> np.ndarray:
-    """Profit of every day, as a share of the money. Every stake is 5% of the money at the start, profits are not invested again."""
+    """Profit of every hour, as a share of the money. Every stake is 5% of the money at the start, profits are not invested again."""
     hours = np.zeros(w.close.shape[1] + HOLD + 1)
     step = np.diff(np.c_[np.zeros(len(earned)), earned], axis=1) * STAKE
     np.add.at(hours, trades[:, 1][:, None] + 1 + np.arange(HOLD), step)
     since = hours[first_hour() :]
-    return since[: len(since) // 24 * 24].reshape(-1, 24).sum(1)
+    return since[: len(since) // 24 * 24]
 
 
 def days_of(trades: np.ndarray) -> np.ndarray:
@@ -140,11 +140,12 @@ def strength(values: np.ndarray, days: np.ndarray) -> float:
 def judge(w: World, trades: np.ndarray, lift: float = 0.0) -> tuple[dict[str, bool], str]:
     earned = paths(w, trades, lift=lift)
     end, days = earned[:, -1], days_of(trades)
-    daily = account(w, trades, earned)
+    hourly = account(w, trades, earned)
+    daily = hourly.reshape(-1, 24).sum(1)
     names = (np.arange(len(daily)) + START + BEGIN // 24).astype("datetime64[D]")
     year = names.astype("datetime64[Y]").astype(int) + 1970
     yearly = {int(y): float(daily[year == y].sum()) for y in np.unique(year)}
-    money = 1 + np.cumsum(daily)
+    money = np.cumprod(1 + hourly)  # as if the stake were always 5% of the money there is, looked at every hour
     drop = float((1 - money / np.maximum.accumulate(np.r_[1, money])[1:]).max())
     sharpe = float(daily.mean() / daily.std(ddof=1) * 365**0.5)
     per_day = np.bincount(days, end)

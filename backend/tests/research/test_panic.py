@@ -44,7 +44,7 @@ def test_what_a_trade_earns():
     earned = p.paths(w, trades)
     cost = 0.003 + 0.0015 * 1.1 + 0.0007 * 2.01
     assert earned[0, -1] == pytest.approx(0.10 - 0.01 - 0.0024 - cost, abs=1e-6)
-    daily = p.account(w, trades, earned)
+    daily = p.account(w, trades, earned).reshape(-1, 24).sum(1)
     assert daily.sum() == pytest.approx(0.05 * earned[0, -1]) and np.count_nonzero(daily) == 2  # from day 11 to day 12
     assert p.days_of(trades)[0] == (1000 - p.first_hour()) // 24
 

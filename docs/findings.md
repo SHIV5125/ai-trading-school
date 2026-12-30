@@ -1549,7 +1549,7 @@ one look at 11 February 2025 to the newest finished week with the same marks.
 **Why it could work:** nothing is predicted here. When a coin falls very fast, traders with borrowed money are sold out by force, at any price. Whoever buys then takes a risk that others flee from, and could be paid for it. Studies of
 company shares found such a reward after sharp falls, higher in wild times (Nagel, 2012). **Against it:** some panics are right (Terra and FTX went to nearly zero, both are in the data), buying in a panic is expensive, and many
 programs do it already. Not tested here before. Hourly prices of hundreds of coins are new here too.
-**Data:** hourly candles of all futures that have ever existed at Binance (715 names, ended ones included), from its public archive (`research/hourly_futures.py`).
+**Data:** hourly candles of the futures of coins that Binance also traded directly (363 of 715 names, ended ones included), from its public archive (`research/hourly_futures.py`).
 
 **The trader:** at the end of every hour it looks at each coin's change over the last 4 hours, minus that of the middle coin. **Panic** = at least 5% down, at least 6 times the usual swing of its last 30 days (which end before the fall),
 and at least 5 times the usual trading. Only coins with 30 days of history and more than $10 million of trading a day. It buys at the opening price of the next hour, sells bitcoin for the same money, and closes both 24 hours later. Every
@@ -1562,6 +1562,10 @@ chosen by luck. The limits (4 hours, 5%, 6 times, 5 times, 24 hours) are set now
 **Counts, 30 December, 12:38, no result seen:** 699 purchases on 424 days: 52, 108, 238, 258 in 2021 to 2024 and 43 in 2025, the middle fall 9 to 15%. Terra is bought on 9 and 10 May 2022, FTX's coin on 6, 8 and 9 November 2022, so
 their losses count. The hourly prices agree with the daily ones (2 of 279,106 days differ by more than 0.1%). Hours without any trading (4%, mostly after the end of a contract) count as no price. **Check with made-up skill:** purchases
 of other coins at the same hours, made to earn 0%, 0.5%, 1%, 1.5%, 2%, 3% more than their costs, passed 0%, 3%, 38%, 82%, 93%, 100% of 60 times.
+**Repaired after a helper's check, no result seen (30 December, before the run):** 1. five days (26 to 28 February, 1 and 2 April 2022) were missing for a third of the coins in the monthly files, which also barred them for the 30 days after;
+filled from the daily files. 2. The worst drop is now looked at every hour and with growing money, before it was too kind. 3. Now 707 purchases on 430 days (52, 116, 238, 258, 43). The helper worked out 60 signals and the trades of 150
+blind purchases again from the raw files: no difference. **Known limits:** the strength check used calm coins; with twice their swings a real gain of 2% passes in only 15%, so a fail does not rule out 2%. In the wildest 5% of the hours
+the costs are probably higher than 0.30%. The last mark ("not luck") is easy, because coins in a panic are wilder than others: t above 3 is what counts.
 
 ## 2026-12-30: The five setups of Quant OS. Plan, written before any result.
 
@@ -1611,4 +1615,5 @@ to June 2023; 5. worst fall smaller than three average years of profit. 26 tests
 **Before the run:** a helper checks program and data.
 
 **Coins against their income: not run.** The data came (`data/coin_income.npz`), but with the rule "only numbers that were public then" it has 7 to 41 coins and hardly two years. Made-up skill of even 2% a week passes in 0%. A run would only
-use up the data. Again when there are more years.
+use up the data. Again when there are more years. The helper who collected it adds: a third of the old numbers were changed by more than a quarter
+later, and failed projects are missing three to seven times more often than living ones. So even more years of this data would flatter.
