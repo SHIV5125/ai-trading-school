@@ -1,5 +1,5 @@
 """The school of the AI traders on a computer with graphics cards. Same program, same days and same files as on GitHub (.github/workflows/ai-school.yml), only faster.
-Kaggle gives about 30 free hours a week. Start it with research/graphics_card.sh. Days that are already on the branch `school` are not lived again, unfinished ones go on.
+Kaggle gives about 30 free hours a week. Start it with research/graphics_card.sh. Days that are already on the branch `school` are not lived again, unfinished ones go on. The same for days that an earlier start has already put into OUT.
 
     python -m research.graphics_card HOURS OUT NAME...      for example: 8 /kaggle/working/school experienced-large daily-large
     python -m research.graphics_card HOURS OUT exam NAME    only for the one version that `ai_school choose` has named, once: the exam days, with the small trader and the rule to compare
@@ -68,7 +68,7 @@ def main(hours: float, out: Path, names: list[str]) -> None:
         for address in models:
             print(warm_up(address, model), flush=True)
     waiting = Queue()
-    for account in work(names, lambda account: is_saved(account, folder), EXAM if exam else PRACTICE):
+    for account in work(names, lambda account: (out / folder / f"{account}.json").exists() or is_saved(account, folder), EXAM if exam else PRACTICE):
         waiting.put(account)
     print(cards, "cards,", len(models), "traders at the same time,", waiting.qsize(), "accounts to live", flush=True)
 

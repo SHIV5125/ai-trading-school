@@ -1,6 +1,7 @@
 import asyncio
+import json
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -256,3 +257,23 @@ def test_the_one_trader_is_chosen_by_the_written_rule():
     half["traders"]["mirror"]["accounts"] = 23
     with pytest.raises(SystemExit):
         s.choose(half, True)
+
+
+def test_the_forecaster_goes_to_school_and_sees_no_account(monkeypatch):
+    seen = []
+
+    async def chat(model, talk, form, context, **more):
+        seen.append(talk[1]["content"])
+        up = len(seen) < 3
+        return json.dumps({symbol: {"why": "x", "chance": 70 if up else 20} for symbol in ("BTCUSDT", "ETHUSDT")})
+    monkeypatch.setattr(s.forecaster, "chat", chat)
+    n = 260
+    rng = np.random.default_rng(1)
+    close = 100 * np.exp(np.cumsum(rng.normal(0, 0.01, (2, n)), axis=1))
+    opened = np.array([int((datetime(2026, 1, 1, tzinfo=timezone.utc) + timedelta(hours=4 * i)).timestamp() * 1000) for i in range(n)])
+    history = History(opened, np.roll(close, 1, axis=1), close * 1.001, close * 0.999, close, np.ones((2, n)))
+    done = asyncio.run(s.live(s.VARIANTS["forecaster"], history, 210))
+    actions = [r["choices"]["BTCUSDT"]["action"] for r in done["rounds"]]
+    assert actions[:2] == ["buy", "wait"] and actions[2] == "sell" and set(actions[3:]) == {"wait"}
+    assert done["rounds"][0]["chances"] == {"BTCUSDT": 70, "ETHUSDT": 70}
+    assert all("Your account" not in text and "Your earlier forecasts" in text for text in seen)

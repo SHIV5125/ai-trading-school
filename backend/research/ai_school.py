@@ -20,7 +20,7 @@ from types import SimpleNamespace
 import httpx
 import numpy as np
 
-from app.analyst import careful, desk
+from app.analyst import careful, desk, forecaster
 from app.analyst.careful import ask_carefully, states
 from app.analyst.experience import describe_experience
 from app.analyst.memory import describe_habits, describe_memory
@@ -52,6 +52,7 @@ VARIANTS = {
     "thinks": {"model": LARGE, "careful": True, "daily": True, "weekly": True, "words": True, "experience": True, "thinks": True},  # the weekly one, but it thinks before it answers
     "mirror": {"model": LARGE, "careful": True, "daily": True, "words": True, "experience": True, "mirror": True},  # all skills, and it is told its own habits
     "all-skills-news": {"model": LARGE, "careful": True, "daily": True, "words": True, "experience": True, "news": True},
+    "forecaster": {"model": LARGE, "daily": True, "forecasts": True, "experience": True},  # only says how likely a rise is, a fixed rule trades (app/analyst/forecaster.py)
     "rule": {"rule": True, "daily": True},  # no AI, only for comparison: owns a coin while it is above its average of the last 33 days
 }
 FIRST, ROUNDS, PRACTICE, EXAM = datetime(2026, 3, 15, tzinfo=timezone.utc), 144, range(6), range(6, 12)  # parts of 24 days; the exam ends on 27 December 2026
@@ -98,6 +99,8 @@ def headlines(day: datetime) -> str:
 def question(kind: dict, history: History, i: int, last, fills: list, decisions: list, held: dict) -> tuple[str, dict[str, float]]:
     """What the trader would be asked live shortly before candle `i` closes. Prices after that are cut off before anything is written."""
     known, prices = History(*(column[..., :i] for column in history)), {s: float(history.close[k, i]) for k, s in enumerate(settings.symbols)}
+    if kind.get("forecasts"):
+        return "\n\n".join([desk.describe_market(known, prices), describe_experience(known, prices), forecaster.describe_forecasts(decisions, known)]), prices
     parts = [desk.describe_market(known, prices), desk.describe_account(last, fills, prices)]
     if kind.get("news"):
         parts.append(headlines(moment(history.time[i]).replace(hour=0)))
@@ -121,11 +124,13 @@ class Broken(Exception):
     """The language model does not answer at all. That is no missed round, the account has to go on later."""
 
 
-async def decide(kind: dict, text: str, prices: dict[str, float], owned: dict) -> dict:
-    """One round: what it chose, why, and how it went."""
-    began, tries, reply, problems = time.monotonic(), 1, None, []
+async def decide(kind: dict, text: str, prices: dict[str, float], owned: dict, moves: dict[str, float] | None = None) -> dict:
+    """One round: what it chose, why, and how it went. `moves`: only for the forecaster, how far each coin usually moves in a week."""
+    began, tries, reply, problems, chances = time.monotonic(), 1, None, [], None
     try:
-        if kind.get("careful"):
+        if kind.get("forecasts"):
+            reply, tries, chances = await forecaster.ask_chances(kind["model"], text, set(owned), moves, problems, bool(kind.get("thinks")))
+        elif kind.get("careful"):
             reply, tries = await ask_carefully(kind["model"], text, states(owned, prices), careful.rules_for(kind), bool(kind.get("words")), **({"think": True} if kind.get("thinks") else {}), problems=problems)
         else:
             reply = await ask(kind["model"], desk.INSTRUCTIONS, text)
@@ -134,7 +139,7 @@ async def decide(kind: dict, text: str, prices: dict[str, float], owned: dict) -
     except httpx.HTTPError as error:
         raise Broken(type(error).__name__) from error
     return {"owned": sorted(owned), "choices": {s: getattr(reply, s).model_dump() for s in settings.symbols} if reply else None, "reason": reply.reason.strip() if reply else "",
-            "tries": tries if reply else None, "seconds": round(time.monotonic() - began, 1), **({"problems": problems} if problems else {})}
+            "tries": tries if reply else None, "seconds": round(time.monotonic() - began, 1), **({"chances": chances} if chances else {}), **({"problems": problems} if problems else {})}
 
 
 async def patiently(*asked) -> dict:
@@ -172,14 +177,14 @@ async def live(kind: dict, history: History, start: int, earlier: list[dict] = (
                 text, prices = question(kind, history, i, last, fills, decisions, held)
                 owned = desk.owned_now(last)
                 try:
-                    note = {"candle": at.isoformat(), **(follow_rule(History(*(c[..., :i] for c in history)), prices, owned) if kind.get("rule") else await patiently(kind, text, prices, owned))}
+                    note = {"candle": at.isoformat(), **(follow_rule(History(*(c[..., :i] for c in history)), prices, owned) if kind.get("rule") else await patiently(kind, text, prices, owned, *([forecaster.usual_week(History(*(c[..., :i] for c in history)))] if kind.get("forecasts") else [])))}
                 except Broken as error:
                     log.warning("stopped: %s", error)
                     return {"rounds": notes}
             notes.append(note)
             if note["choices"] and (note["tries"] or not kind.get("weekly")):
                 newest = at
-                decisions.append(SimpleNamespace(candle=at, choices=note["choices"], reason=note["reason"]))
+                decisions.append(SimpleNamespace(candle=at, choices=note["choices"], reason=note["reason"], chances=note.get("chances")))
                 orders[:, i] = analyst_orders(decisions[-1:], history)[:, i]
         result = follow(orders, market, start, i + 1, record=True)
         last = SimpleNamespace(**account_row(0, moment(history.time[i]), result))
@@ -263,7 +268,7 @@ def report(folder: Path) -> dict:
                                                      "result per pair": {pair: measure({k: a for k, a in p.items() if k[1] == pair})["result"] for pair in sorted({c for _, c in p})}} for n, p in found.items()}, "compared": {}}
     for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small"), ("daily", "small"), ("daily", "careful-small"), ("experienced", "daily"), ("daily-large", "daily"), ("daily-large", "careful-large"),
                          ("experienced-large", "daily-large"), ("daily-large", "small"), ("experienced-large", "small"), ("daily-large", "rule"), ("experienced-large", "rule"),
-                         ("words-large", "daily-large"), ("all-skills", "words-large"), ("all-skills", "experienced-large"), ("weekly", "all-skills"), ("weekly", "experienced-large"), ("weekly", "small"), ("weekly", "rule"), ("thinks", "weekly"), ("mirror", "all-skills"), ("mirror", "small"), ("words-large", "small"), ("thinks", "small"), ("mirror", "weekly"), ("all-skills", "small"), ("all-skills", "rule"), ("all-skills-news", "all-skills")):
+                         ("words-large", "daily-large"), ("all-skills", "words-large"), ("all-skills", "experienced-large"), ("weekly", "all-skills"), ("weekly", "experienced-large"), ("weekly", "small"), ("weekly", "rule"), ("thinks", "weekly"), ("mirror", "all-skills"), ("mirror", "small"), ("words-large", "small"), ("thinks", "small"), ("mirror", "weekly"), ("forecaster", "weekly"), ("forecaster", "experienced-large"), ("forecaster", "small"), ("forecaster", "rule"), ("all-skills", "small"), ("all-skills", "rule"), ("all-skills-news", "all-skills")):
         if both := found.get(better, {}).keys() & found.get(than, {}).keys():
             result["compared"][f"{better} against {than}"] = {"accounts": len(both), **compare(found[better], found[than])}
     if found:
@@ -282,6 +287,8 @@ def choose(found: dict, does_what_it_says: bool) -> set[str]:
             raise SystemExit(f"{better} or {than} has not lived all its days, so nothing is chosen yet")
         return found["compared"][f"{better} against {than}"]["t"]
 
+    if "forecaster" in found["traders"] and t("forecaster", "weekly") > 2:  # another kind of trader, not a skill of this one
+        return {"daily", "forecasts", "experience"}
     skills = {"careful", "daily", "weekly", "words", "experience"}
     if t("weekly", "all-skills") < -2:
         skills.remove("weekly")
