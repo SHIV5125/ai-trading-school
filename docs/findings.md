@@ -2209,3 +2209,21 @@ The repeated test "Do the AI traders do what they say?" on Kaggle (the run that 
 **FAIL for both.** One choice in six says the opposite of its own reason, and of the few real trades 1 in 4 (small model: every second). The sentence that the form forces at the end ("so I buy") only hid this. By the rule written before the school began, **nobody goes to the exam**, and its days (from 6 August 2026) stay sealed for a later class.
 **The thinking trader is repaired:** in its new form (thinking is a step of its own) all 4 test answers on the graphics card could be read, about 90 seconds of thinking each; as built before 0 of 4, with twice the room 2 of 4. Its speed on GitHub is being measured.
 **What this means:** together with the practice (nobody chose its days better than chance) these small free models do not trade on what they understand. New skills in their instructions do not change that. A new class makes sense only with new information or a clearly better model, not with one more instruction.
+
+## 2026-12-30, 16:03 UTC: The Korean rule at two other exchanges: both FAIL, the idea is closed
+Plan above ("The same rule on two other exchanges"). Strength before each look: a real 5% is seen in 94% (Bithumb) and 85% (Coinbase) of 120 cases, without a gain 2% pass. One look each.
+
+| | Upbit (first test) | Bithumb | Coinbase |
+|---|---|---|---|
+| New events / days | 65 / 48 | 78 / 72 | 52 / 45 |
+| Each after costs | +4.7% | +0.9% | -2.4% |
+| t | 2.3 (needed 3) | 0.6 (needed 2.3) | -0.7 (needed 2.3) |
+| Won | 74% | 64% | 58% |
+| Before / from 2023 | +5.2% / +4.9% | +1.1% / +0.5% | -6.4% / +1.7% |
+| Without the best five | +2.7% | -0.5% | -6.8% |
+| Better than blind sellers | 100% | 93% | 30% |
+| Worst bet | -66% | -89% | -136% |
+
+**Closed.** What looked good at Upbit does not happen at the second exchange of the same country, nor in the US. Either it was luck, or it belongs to Upbit alone; 65 events cannot tell. The notices of Upbit from 11 February 2025 on stay sealed, as written before.
+**Weak point:** at the two others the event is the first hour of trading, not the notice, which comes a few hours to weeks earlier. A fall that ends before trading begins would be missed.
+**Kept from it:** selling a coin that is in the news can lose more than everything that was put in (-136%), so no bet of this kind without a limit.

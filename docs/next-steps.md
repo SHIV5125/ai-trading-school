@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 15:40 UTC. Keep it short: finished things leave this page.
+Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 16:05 UTC. Keep it short: finished things leave this page.
 
 **When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
 new files on the branches `decisions`, `contest` and `past-days`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
@@ -44,7 +44,7 @@ Pass marks are already written in `findings.md`. Read each result once and recor
    If the chain stopped: push `main` to `past-days-run/big` (delete the old branch first). The mark is t above 4. Never calculate scores before all days are answered.
 2. **The school of the AI traders is over for this class (30 December, 15:55 UTC): nobody goes to the exam.** Nobody showed skill in practice, and the words test failed (17% of the choices against their own reasons, `findings.md`). The exam days from 6 August 2026 stay sealed. Do not start the exam (`kaggle/exam` would also answer "nobody").
 3. **449 public strategies: done, no verdict** (the test is too weak, `findings.md`). Nothing to do.
-4. **Notices of the Korean exchange** (`research/korea_notices.py`, `findings.md` under that name): selling a coin right after its listing notice earned 4.7% each and failed one mark of five. The same rule is being tried on Bithumb and Coinbase; the notices from 11 February 2025 on stay sealed unless one of them passes and the `skeptic` agrees.
+4. **Notices of the Korean exchange: closed** (`findings.md`, "The Korean rule at two other exchanges"). Good at Upbit (+4.7% each, one mark missed), nothing at Bithumb and Coinbase. Upbit's notices from 11 February 2025 on stay sealed.
 5. **The thinking trader is repaired** (4 of 4 answers readable on the graphics card). Its speed on GitHub is measured on the branch `research/think_test` (result on `results/think_test-...`); under 10 minutes for a decision it may join a next class.
 6. **The daily contest** and **the evolving brain**: see "Runs without Claude". The next date is 1-2 January 2027, the brain's monthly run. It only grades then: the last training was on 26 December and the rule asks for 20 days between two, so the next training is in February.
 
