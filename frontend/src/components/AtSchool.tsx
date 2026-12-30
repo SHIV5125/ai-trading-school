@@ -39,8 +39,9 @@ export function AtSchool() {
         {data.film && <SchoolFilm key={data.film.begins + data.film.name} film={data.film} />}
         <LineChart lines={lines} />
         <div className="lived">
-          {boxes.map((group) => (
-            <div key={sameDays(group[0]!)}>
+          {data.traders.some((t) => t.luck !== null) && <SkillOrLuck traders={data.traders} />}
+          {boxes.map((group, place) => (
+            <div key={sameDays(group[0]!)} style={{ order: place && 2 }}>
               <div className="lived-head"><span className="bar"><span style={{ width: `${group[0]!.done * 100}%` }} /></span><b>{share(group[0]!.done)}</b><span className="dim">of school</span></div>
               <ul className="results">
                 {[...group.map((t) => ({ id: t.id, name: t.name, value: t.result, dot: drawn.includes(t) ? COLORS[t.id] : 'transparent' })), { id: 'holding', name: 'Just holding', value: group[0]!.holding, dot: 'var(--dim)' }]
@@ -48,7 +49,6 @@ export function AtSchool() {
               </ul>
             </div>
           ))}
-          {data.traders.some((t) => t.luck !== null) && <SkillOrLuck traders={data.traders} />}
         </div>
       </section>
     </>
@@ -59,7 +59,7 @@ export function AtSchool() {
 function SkillOrLuck({ traders }: { traders: { id: string; name: string; luck: number | null }[] }) {
   const judged = traders.flatMap((t) => (t.luck === null ? [] : [{ ...t, luck: t.luck }])).sort((a, b) => a.luck - b.luck)
   return (
-    <div title="What it bought and sold, placed on other days with the same amounts and costs. 5% or less: its days were well chosen.">
+    <div style={{ order: 1 }} title="What it bought and sold, placed on other days with the same amounts and costs. 5% or less: its days were well chosen.">
       <div className="lived-head"><b className="up">Skill</b><span className="dim days">as good on other days</span><b>Luck 🎲</b></div>
       <ul className="results">
         {judged.map((t) => (
