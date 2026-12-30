@@ -2080,3 +2080,27 @@ A pass goes to the `skeptic`, then once to the exam days from 11 February 2025.
 
 **Result (30 December 2026, one look): FAIL.** 3,438 days collected, 20 missing, every file came out about 7 hours after its day. Strength before the look: a link of 0.25 passes in 92% of cases, 0.18 in 54%, none in 0.1%. 384 weeks: -25.4% a year against always owning the same share, t -2.1, below zero in both halves (-35%, -12%) and in both coins (-24%, -26%).
 So after friendlier news the coins did worse, not better. Doing the opposite is NOT a result: it was chosen after the look, and 2.1 is far from the 3 that was needed. Ethereum has only 2 to 11 articles a day in this source, Bitcoin 40 to 226.
+
+## What a trade really costs (30 December 2026)
+Measured from our own recordings of the order book: 20 coins at Binance, 100 moments each, 27 to 29 December 2026. All tests and the live traders pay 0.10% fee and 0.05% for a worse price than seen, so 0.30% for buying and selling.
+
+| Coins | Half the gap between buyers and sellers | $4,000 fits within 0.1% of the price |
+|---|---|---|
+| Bitcoin, Ethereum | 0.0003% or less | always |
+| XRP, LINK, ZEC, DOGE, HBAR, BNB, LTC | about 0.01% | always |
+| TRX, BCH, DASH | 0.02 to 0.03% | always, DASH 74% |
+| ADA, XLM, ALGO, ATOM, KAVA, STX, FET | 0.04 to 0.06% | 71% down to 0% |
+| ETC | 0.10% | never |
+
+**Meaning:** for Bitcoin and Ethereum our 0.05% is too strict, 0.20% for both ways would be nearer. For small coins it is about right or too low. **Not included:** the price moving between the decision and the trade, and wild days; these were two quiet days.
+**What it does not change:** no failed test is judged again with lower costs, because that would be a second look. The nearest one, the big sales that do not move the price, earned 0.17% before costs and would lose even then. The live engine stays as it is, a change would break the running records. New plans for Bitcoin and Ethereum may use 0.20%, if they say so before the look.
+
+## Videos the owner sent: what came out
+So that nobody watches them twice. Tested ideas are in `tested.md`; here is what had nothing to test.
+- **rickrickycoding**, all 10 reels: advertising for an $18 "AI trading office" that nobody can check. His share rule earned 6% a year in his own chart, holding 10%.
+- **Prop firms:** the numbers are checked under "Robots that pass the test of a prop firm". Three models (calm or wild market, trees, connected coins) and the New York opening from the same series: failed or too weak to test, programs in `data/old_scripts/states` and `opening`.
+- **A small AI that sees swings but not direction:** true for our coins too, see "A small AI sees how wild the market gets".
+- **Seven AI agents as a team:** that is one of the ways in the daily contest. **Order books:** tested on 29 December, failed. **Data that sees the future:** our programs have tests against it.
+- **OpenBB, camera recognition, the code of a book on machine learning, free tools for Claude, Obsidian:** nothing to test. Our notes are plain Markdown.
+- **"Infinite memory" for Claude with NotebookLM** (30 December): our notes and the memory folder do the same, without sending them to another service through an unofficial tool.
+- **An AI's memory shrunk from 32 GB to 27 MB** (30 December): keeps it on the disk. By the video's own words it still needed a 48 GB graphics card and was replaced two days later. Nothing for our computers.
