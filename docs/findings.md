@@ -1418,3 +1418,19 @@ After costs and fees -6% (Sharpe 0.03, worst drop 42%): 2021 -26%, 2022 -4%, 202
 - Only reported, not judged: days 14 to 90 +66% (Sharpe 0.95, worst drop 12%), days 91 to 365 -10%, without buying old coins -67%.
 - **The good part is no pass.** It is the best of three parts, seen afterwards. Even if it is real, a Sharpe ratio of 0.95 needs four years or more to be told from luck, and the sealed 22 months cannot do that. So
   it does not get a second try there.
+
+## 2026-12-30: Five famous timing rules, judged only after they were published. Plan, written before any result.
+
+**Why:** most published rules were found by trying many on old prices. The honest test is what they did after everybody could read them. Nothing is chosen or tuned here: rules and first exam day follow from the
+papers. A rule that still works on whole markets would be cheap (index funds), simple, and open to anyone.
+**Data:** daily returns of all shares and of short US government bonds, Kenneth French's library: USA, Europe, Japan, Asia-Pacific without Japan (since July 1990), dividends included, in dollars.
+**Rules** (in shares, otherwise in bonds; decided with prices until the day before; no borrowing):
+1. **Turn of the month** (McConnell and Xu, 2008): in shares only on the last trading day of a month and the first three of the next. Judged from January 2009.
+2. **Winter half** (Bouman and Jacobsen, 2002): in shares from November to April. From January 2003.
+3. **Ten-month average** (Faber, 2007): in shares in the next month if the market stands above its average of the last 10 month ends. From January 2008.
+4. **Twelve-month trend** (Moskowitz, Ooi and Pedersen, 2012): in shares in the next month if they beat bonds over the last 12 months. From January 2013.
+5. **Less in wild months** (Moreira and Muir, 2017): next month's part in shares = usual variance / last month's variance, at most everything. Usual = the middle of all months known by then. From January 2018.
+**Costs** 0.05% for every purchase or sale. **Judged:** the average of the four markets, month by month, against simply owning as much in shares as the rule did on average (the alpha of a regression on the market).
+**PASS for a rule, all of it:** alpha above zero with t above 2.6 (five rules get five chances; months in waves counted as before); a higher Sharpe ratio than holding shares in at least 3 of 4 markets; alpha above zero also without its best
+three months and with double costs. A pass goes to the `skeptic`. **Known beforehand:** rule 3 avoided much of 2008, which lies right at the start of its judged years, and it was slow after 2009. Years before publication are only
+printed to see that the program finds what the papers found. No second version of any rule.
