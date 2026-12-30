@@ -1624,3 +1624,17 @@ later, and failed projects are missing three to seven times more often than livi
 - Coins that crash alone go on falling: before costs about -0.5% in 24 hours against bitcoin. The reward found with company shares is not there.
 - The reverse, betting against such coins, would earn about 0.5% before and nothing after costs. Not tested further, that would be picking after seeing.
 - February 2025 onwards stays sealed.
+
+## 2026-12-30: Short sales of US shares. Plan, written before any result.
+
+**Why:** who sells a share short borrows it and bets on a fall, with unlimited risk. Such people often know something, and what they do is not in the price list. Research on the years 2000 to 2007 found that the shares with the most
+short sales did about 1.2% a month worse than those with the fewest (Boehmer, Jones and Zhang, 2008). **Against it:** it has been public since 2009, so it may have stopped paying like everything else; many short sales are only market makers'
+stock keeping; and borrowing costs money.
+**Data, new:** FINRA's daily files, for every share the number sold short and traded in all outside the exchanges (`research/short_sales_data.py`; our note that 2014 to 2018 is closed was wrong, only the combined file is missing). Prices, usable
+companies (above 5 dollars, more than 2 million dollars a day, dead ones included, funds left out) as in the test of the bosses' purchases.
+**The test:** every 21 trading days, April 2014 to November 2017. Part of the trading sold short in the 21 days before (not the day itself, its file comes out in the evening). In each of 25 look-alike groups (fifth by traded money, fifth by
+the last year's result) the fifth with the smallest part goes into the list "few", the fifth with the largest into "many". Equal money, bought at the close.
+**Two claims:** A, only buying "few", against the average company. B, buying "few" and betting against "many". Costs 0.2% for every purchase and sale, 2% a year for lent shares.
+**Marks, each claim, all:** 1. t by period above 3; 2. at least 3% a year after costs; 3. above zero in both halves; 4. above zero with double costs; 5. at most 1% of 1,000 blind lists as good (look-alikes chosen by luck, kept as long as ours).
+**Exam**, only after a pass and the `skeptic`: October 2024 to March 2026. Until then no file and no result of these years is read.
+**Before the run:** counts, made-up skill, and a second pair of eyes on data and program.

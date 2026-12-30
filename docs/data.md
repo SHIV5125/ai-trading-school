@@ -30,8 +30,8 @@ Nothing here has to be used. The list exists so that no good source is forgotten
 | US bond yields; gold month ends; gold and bond funds | 1962; 1968 | - | FRED DGS10; Kaggle lbronchal and lsind18; defeatbeta | `research/calm.py` |
 | Number of coins (market value / price), 484 of the 715 futures, over 90% of those traded on any day; 864 coins in all | 2018 | yes, 130 | community-api.coinmetrics.io, `CapMrktEstUSD` and `PriceUSD`, no key, CC BY-NC 4.0 | `research/dilution.py` |
 | Income (fees) of the projects behind coins, 3,559 projects; locked money | 2018 | partly, and the past is often filled in later | api.llama.fi, no key | collected on 30 December 2026 |
-| US short sales per share and day | only recent years open | yes | cdn.finra.org (2024 opens, 2014 to 2018 refused) | not used |
+| US short sales per share and day | 2009 | yes | cdn.finra.org, three files a day (FNSQ, FNYX, FNRA; the combined one is closed for old years) | `data/short_sales` |
 | Headlines of 6 coin news pages | live | - | their RSS pages | `app/` (news) |
 
-**Not tried yet:** holdings of big funds (SEC, 13F data sets), short sales (FINRA), bets of big traders in futures
+**Not tried yet:** holdings of big funds (SEC, 13F data sets), bets of big traders in futures
 (CFTC), texts of company reports (Hugging Face, eloukas/edgar-corpus), attention (Wikipedia page views).
