@@ -1347,3 +1347,8 @@ Poshakwale, 2012): small investors earned nothing on average after the lottery. 
 half the chance of gains and twice the chance of losses. After tax about 2,265 rupees a year, with at most 87,400 rupees blocked.
 - **The catch is real and measured:** the average listing began 13.9% above its price, but what lottery winners got was 5.0%. Everybody who quotes average listing gains leaves this out.
 - As written before the run, a FAIL is weak evidence here: a small advantage may exist. But even then it is pocket money, one lot per person, and it cannot grow.
+
+## 2026-12-30: The first round of the AI traders on GitHub was missed
+
+GitHub's timer did not fire at 22:43 and 23:13 UTC on 29 December, so the round that closed on 30 December at 00:00 UTC has no choice by any of the three AI traders. They kept what they
+had. It counts as a missed round for all three alike, so the comparison between them stays fair, but the number of rounds is one lower. Nothing was added afterwards.

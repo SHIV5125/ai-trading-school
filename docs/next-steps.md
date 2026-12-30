@@ -14,6 +14,9 @@ prices by more than the trading costs.
 ## Runs without Claude
 - Worker and dashboard (http://localhost:8000): 7 live traders with pretend money, from 26 December 2026. The laptop is not
   always on. The four number-based traders catch up when it is on again.
+- **GitHub's timer:** until 30 December 2026, 00:15 UTC it had never fired in this project, so the first round there was missed by all three AI traders. Since then the worker
+  starts a missing job itself whenever this PC is on (`backend/app/live/start_jobs.py`, branches `start/...`). **Check first in a new chat** whether any run was started by "schedule"
+  (api.github.com/repos/SHIV5125/ai-trading-school/actions/runs?event=schedule). If still none after 31 December, the timer needs another starter for hours when this PC is off.
 - The AI traders decide on GitHub (`.github/workflows/ai-traders.yml`), laptop on or off, from the round that closes on 30 December 2026 at 00:00 UTC.
   First thing to check: is there a file `rounds/2026-12-29T2000Z.json` on that branch, and one for every round after it? Their choices are on the branch `decisions`.
   Do not change their model, prompts, engine or signals: that ends the experiment.
