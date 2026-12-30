@@ -1838,6 +1838,8 @@ back within two days and at what price. That is learning from its own mistakes. 
 **How weak this rule is** (helper, 53 equal dice traders): the best of 11 equal versions leads their average by 18% a year only by luck. A skill that costs 20% a year is found out in 21% of cases, 30% in 45%, 50% in 88%. So "it stayed in" does not mean "it helps".
 **Exam marks 4 and 5, added:** nearly every trader that decides rarely beats the small one that decides every 4 hours (94% of dice traders), so mark 1 proves little. The chosen version must also end above the simple rule and above doing nothing (more than $10,000 on average). **Mark 6:** at most 5% blocked rounds.
 All six are written in the program (`judge` in `ai_school.py`), which refuses to judge before every account is finished.
+**How much a pass is worth (30 December, before the exam):** little. Traders that decide by dice, as rarely as the versions with "does what it says", pass the three money marks in 10 of 51 cases on the practice days, about 1 in 5 (`research/ai_school_check.py exam`): all of them beat the
+small one and the rule, and only "makes money" stops most of them. So a pass opens the door to live prices with pretend money and is no sign of skill. Skill needs t above 3 live (`verdict.py`). The marks stay as they were.
 **For comparison, no AI:** "rule" owns 40% of a coin while it is above its average of the last 33 days, looked at once a day. On the 24 practice accounts it made -11.2% while holding made -17.3% (extra -18% a year, t -0.8: no skill). An AI that is not better
 than this rule is not worth its electricity.
 

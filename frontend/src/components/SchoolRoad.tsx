@@ -3,6 +3,7 @@ import { ResultBar } from './ResultBar'
 
 export type Exam = { name: string; marks: Record<string, boolean>; result: number; small: number; rule: number; holding: number } | null
 
+const DICE = 5 // one of so many traders that decide by dice passes too (docs/findings.md, "How much a pass is worth")
 const MARKS = ["Beats today's live one", 'Beats a simple rule', 'Makes money', 'Knows what it owns', 'Does what it says', 'Always answers']
 
 /** The way of an AI trader: practice, one exam with six marks, and only after a pass live prices with pretend money. */
@@ -23,6 +24,7 @@ export function SchoolRoad({ practice, exam, live }: { practice: number; exam: E
             return <li key={mark} className={ok === undefined ? 'dim' : ''}><i className={ok ? 'up' : ok === false ? 'down' : ''} aria-label={ok ? 'yes' : ok === false ? 'no' : 'not known yet'}>{ok ? '✓' : ok === false ? '✗' : '○'}</i>{mark}</li>
           })}
         </ul>
+        <p className="dim dice" title={`1 of ${DICE} traders that only roll dice would pass too. Skill shows only live.`}>🎲<i>{'🎲'.repeat(DICE - 1)}</i> 1 of {DICE} dice traders passes too</p>
         {exam && (
           <ul className="results">
             {[{ name: exam.name, value: exam.result }, { name: 'Like the live one', value: exam.small }, { name: 'Simple rule, no AI', value: exam.rule }, { name: 'Just holding', value: exam.holding, dim: true }]
