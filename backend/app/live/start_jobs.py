@@ -17,9 +17,9 @@ from app.live.hire import forming_candle
 log = logging.getLogger("jobs")
 FOLDER = cloud.DATA / "start-jobs"  # an own copy, so nothing here can disturb the one the trading loop uses
 CHECK_SECONDS = 60
-ROUND = (timedelta(minutes=8), timedelta(minutes=45))  # before the close. The spare timer is 47 minutes before, a run needs about 5
-CONTEST_HOURS = (10, 21)  # UTC. The spare timer is at 9:37, a day ends at midnight
-MONTH_FROM_DAY = 3  # the spare timer is on the 2nd
+ROUND = (timedelta(minutes=8), timedelta(minutes=45))  # before the close. The last timer is 17 minutes before, a run needs about 5
+CONTEST_HOURS = (10, 21)  # UTC. The timers are at 5:37 and 9:37 and later, a day ends at midnight
+MONTH_FROM_DAY = 3  # the timers are on the 1st to the 4th
 
 
 @dataclass(frozen=True)

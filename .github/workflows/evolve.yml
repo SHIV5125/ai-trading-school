@@ -5,8 +5,7 @@ name: Evolving brain
 
 on:
   schedule:
-    - cron: "17 21 1 * *"
-    - cron: "17 21 2 * *" # a spare: it stops at once when this month is done
+    - cron: "17 21 1-4 * *" # the later ones are spares: they stop at once when this month is done
   workflow_dispatch:
   push:
     branches:

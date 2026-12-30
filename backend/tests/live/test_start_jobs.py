@@ -12,7 +12,7 @@ def at(day, hour, minute=0):
 
 
 def test_when_each_result_should_be_there():
-    assert start_jobs.round_due(at(30, 3, 0)) is None  # GitHub's own spare timer comes at 3:13
+    assert start_jobs.round_due(at(30, 3, 0)) is None  # GitHub's own timer comes first
     assert start_jobs.round_due(at(30, 3, 20)) == "rounds/2026-12-30T0000Z.json"
     assert start_jobs.round_due(at(30, 3, 55)) is None  # too late to finish before the close
     assert start_jobs.contest_due(at(30, 9, 50)) is None and start_jobs.contest_due(at(30, 10, 5)) == "days/2026-12-30.json"

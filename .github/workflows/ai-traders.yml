@@ -5,9 +5,9 @@ name: AI traders
 
 on:
   schedule:
-    # Early, because GitHub often starts late. The second one is a spare: it stops at once when the round is already decided.
-    - cron: "43 2-22/4 * * *"
-    - cron: "13 3-23/4 * * *"
+    # Twice an hour, because GitHub's timer is often hours late or leaves runs out. Whichever run arrives in the last two hours of a round
+    # decides. All others stop at once.
+    - cron: "13,43 * * * *"
   push:
     branches:
       - "ai-traders/**" # a test: decides at once and saves on the branch "decisions-test"
