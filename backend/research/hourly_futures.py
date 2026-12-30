@@ -20,7 +20,7 @@ def load() -> dict[str, np.ndarray]:
 
 
 def month(key: str) -> np.ndarray:
-    """Hour number and the four values, without empty hours."""
+    """Hour number and the four values. Hours without any trading are in it too, with a frozen price and 0 dollars."""
     found = np.array([[int(r[0]) // 3_600_000 - START * 24, *(r[c] for c in FIELDS.values())] for r in rows(key)], dtype=float).reshape(-1, 5)
     return found[(found[:, 0] >= 0) & (found[:, 0] < HOURS)]  # nothing from the exam period is kept
 

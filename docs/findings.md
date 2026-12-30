@@ -1559,3 +1559,6 @@ purchase is 5% of the starting money, at most 20 at a time, the deepest falls fi
 2024; 3. Sharpe ratio at least 1, from daily values; 4. worst drop at most 25%; 5. above zero with double costs, and without its best five days; 6. at most 1% of 500 blind traders as good: they buy at the same hours, but another coin
 chosen by luck. The limits (4 hours, 5%, 6 times, 5 times, 24 hours) are set now and are changed only if there are too few cases, from counts, before any result.
 **Stage 2, only after stage 1 and the `skeptic`:** one look at 11 February 2025 to the newest finished week with the same marks, a profit in 2025 and in 2026, t above 2.
+**Counts, 30 December, 12:38, no result seen:** 707 purchases on 422 days: 53, 110, 237, 255 in 2021 to 2024 and 52 in 2025, the middle fall 8 to 15%. Terra is bought on 9 and 10 May 2022, FTX's coin on 6, 8 and 9 November 2022, so
+their losses count. The hourly prices agree with the daily ones (2 of 279,106 days differ by more than 0.1%). Hours without any trading (4%, mostly after the end of a contract) count as no price. **Check with made-up skill:** purchases
+of other coins at the same hours, made to earn 0%, 0.5%, 1%, 1.5%, 2%, 3% more than their costs, passed 0%, 3%, 38%, 82%, 93%, 100% of 60 times.

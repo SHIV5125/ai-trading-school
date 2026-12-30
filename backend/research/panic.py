@@ -73,6 +73,7 @@ def load() -> World:
     h = hourly_futures.load()
     skip = BEGIN - USUAL - 2 * FALL  # what is needed before the first hour
     open_, close, dollars = (np.array(h[f][:, skip:]) for f in ("open", "close", "dollars"))
+    open_[~(dollars > 0)] = close[~(dollars > 0)] = np.nan  # a frozen price, mostly after the end of a contract. Nobody can trade there
     ever = np.isfinite(close).any(1)
     open_, close, dollars = open_[ever], close[ever], dollars[ever]
     fall, depth, rush, can = signs(close, dollars)
