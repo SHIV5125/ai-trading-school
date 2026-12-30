@@ -103,6 +103,20 @@ def test_missed_rounds_and_measures(monkeypatch):
     assert m["result"] == pytest.approx((busy["equity"][-1] / 10_000) ** 2 - 1, abs=1e-4)
 
 
+def test_a_stopped_account_continues_as_if_nothing_had_happened(monkeypatch):
+    kind = {"model": "m", "learns": True}
+    asked = []
+    monkeypatch.setattr(s, "ask", planned(asked))
+    whole = asyncio.run(s.live(kind, prices(), 210))
+    first = asked[:]
+    asked.clear()
+    half = {"rounds": whole["rounds"][:20]}
+    asked += first[:20]  # so that the plan goes on where it stopped
+    again = asyncio.run(s.live(kind, prices(), 210, half["rounds"]))
+    assert asked == first and again["equity"] == whole["equity"] and again["fills"] == whole["fills"]
+    assert asyncio.run(s.live(kind, prices(), 210, half["rounds"], until=0)) == half  # out of time: the rounds so far
+
+
 def test_a_better_trader_is_seen_although_the_market_is_wild():
     luck = np.random.default_rng(3)
     market = luck.normal(0, 0.012, 860)

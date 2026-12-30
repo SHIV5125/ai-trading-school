@@ -65,7 +65,10 @@ jobs:
         env:
           FILE: ${{ matrix.name }}-${{ matrix.part }}-${{ matrix.pair }}.json
         run: |
-          if [ "$CLASS" != try ] && curl -fsS -o /dev/null "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/school/$CLASS/$FILE"; then echo "saved=yes" >> "$GITHUB_OUTPUT"; fi
+          FILES="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/school"
+          [ "$CLASS" = try ] && exit 0
+          if curl -fsS -o /dev/null "$FILES/$CLASS/$FILE"; then echo "saved=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          mkdir -p /tmp/school-unfinished && curl -fsS -o "/tmp/school-unfinished/$FILE" "$FILES/$CLASS-unfinished/$FILE" || rm -f "/tmp/school-unfinished/$FILE"
       - uses: actions/setup-python@v5
         if: steps.done.outputs.saved != 'yes'
         with:
@@ -85,22 +88,25 @@ jobs:
           ollama list
       - name: Live through the days
         if: steps.done.outputs.saved != 'yes'
-        run: python -u -m research.ai_school live "${{ matrix.name }}" "${{ matrix.part }}" "${{ matrix.pair }}" /tmp/school --rounds "$ROUNDS"
+        run: python -u -m research.ai_school live "${{ matrix.name }}" "${{ matrix.part }}" "${{ matrix.pair }}" /tmp/school --rounds "$ROUNDS" --minutes 320
       - name: Save them
         if: steps.done.outputs.saved != 'yes'
         env:
           TOKEN: ${{ github.token }}
         run: |
           URL="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          FILE="${{ matrix.name }}-${{ matrix.part }}-${{ matrix.pair }}.json"
           for try in $(seq 20); do # another computer may save at the same moment
             rm -rf /tmp/branch
             git clone -q --depth 1 --branch school "$URL" /tmp/branch 2> /dev/null || git init -q -b school /tmp/branch
-            mkdir -p "/tmp/branch/$CLASS" && cp /tmp/school/*.json "/tmp/branch/$CLASS/"
+            mkdir -p "/tmp/branch/$CLASS" "/tmp/branch/$CLASS-unfinished"
+            if [ -f "/tmp/school/$FILE" ]; then cp "/tmp/school/$FILE" "/tmp/branch/$CLASS/" && rm -f "/tmp/branch/$CLASS-unfinished/$FILE"
+            else cp "/tmp/school-unfinished/$FILE" "/tmp/branch/$CLASS-unfinished/"; fi # out of time: the next start goes on from here
             python -m research.ai_school report "/tmp/branch/$CLASS" > "/tmp/branch/report-$CLASS.json" # what the dashboard shows
             cd /tmp/branch
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add . && git commit -q -m "$CLASS: $(basename /tmp/school/*.json .json)"
+            git add . && git commit -q -m "$CLASS: ${FILE%.json}"
             git push -q "$URL" school:refs/heads/school && exit 0
             cd "$GITHUB_WORKSPACE/backend" && sleep $((RANDOM % 20 + 5))
           done

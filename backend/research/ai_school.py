@@ -84,26 +84,39 @@ def question(kind: dict, history: History, i: int, last, fills: list, decisions:
     return "\n\n".join(parts), prices
 
 
-async def live(kind: dict, history: History, start: int) -> dict:
-    """One trader through one part: decide, let the engine fill it at the next open, look at the account, decide again."""
+async def decide(kind: dict, text: str, prices: dict[str, float], owned: dict) -> dict:
+    """One round: what it chose, why, and how it went."""
+    began, tries, reply = time.monotonic(), 1, None
+    try:
+        if kind.get("careful"):
+            reply, tries = await ask_carefully(kind["model"], text, states(owned, prices), careful.ONCE_A_DAY if kind.get("daily") else careful.INSTRUCTIONS)
+        else:
+            reply = await ask(kind["model"], desk.INSTRUCTIONS, text)
+    except (ValueError, httpx.HTTPError) as error:  # live, this round would be missed too
+        log.warning("missed: %s", type(error).__name__)
+    return {"owned": sorted(owned), "choices": {s: getattr(reply, s).model_dump() for s in settings.symbols} if reply else None, "reason": reply.reason.strip() if reply else "",
+            "tries": tries if reply else None, "seconds": round(time.monotonic() - began, 1)}
+
+
+async def live(kind: dict, history: History, start: int, earlier: list[dict] = (), until: float = float("inf")) -> dict:
+    """One trader through one part: decide, let the engine fill it at the next open, look at the account, decide again.
+    `earlier` are the rounds of a computer that had to stop, they are not asked again. After `until` only the rounds so far come back."""
+    before = {n["candle"]: n for n in earlier}
     market, orders = market_of(history), np.zeros((len(settings.symbols), len(history.time)))
     decisions, held, notes, last, fills = [], {}, [], None, []
     for i in range(start, len(history.time)):
-        if not kind.get("daily") or moment(history.time[i]).hour == MIDNIGHT:
-            text, prices = question(kind, history, i, last, fills, decisions, held)
-            began, tries, reply = time.monotonic(), 1, None
-            try:
-                if kind.get("careful"):
-                    reply, tries = await ask_carefully(kind["model"], text, states(desk.owned_now(last), prices), careful.ONCE_A_DAY if kind.get("daily") else careful.INSTRUCTIONS)
-                else:
-                    reply = await ask(kind["model"], desk.INSTRUCTIONS, text)
-            except (ValueError, httpx.HTTPError) as error:  # live, this round would be missed too
-                log.warning("round %s: %s", i - start, type(error).__name__)
-            if reply:
-                decisions.append(SimpleNamespace(candle=moment(history.time[i]), choices={s: getattr(reply, s).model_dump() for s in settings.symbols}, reason=reply.reason.strip()))
+        at = moment(history.time[i])
+        if not kind.get("daily") or at.hour == MIDNIGHT:
+            note = before.get(at.isoformat())
+            if not note:
+                if time.monotonic() > until:
+                    return {"rounds": notes}
+                text, prices = question(kind, history, i, last, fills, decisions, held)
+                note = {"candle": at.isoformat(), **await decide(kind, text, prices, desk.owned_now(last))}
+            notes.append(note)
+            if note["choices"]:
+                decisions.append(SimpleNamespace(candle=at, choices=note["choices"], reason=note["reason"]))
                 orders[:, i] = analyst_orders(decisions[-1:], history)[:, i]
-            notes.append({"candle": moment(history.time[i]).isoformat(), "owned": sorted(desk.owned_now(last)), "choices": decisions[-1].choices if reply else None, "reason": reply.reason if reply else "",
-                          "tries": tries if reply else None, "seconds": round(time.monotonic() - began, 1)})
         result = follow(orders, market, start, i + 1, record=True)
         last = SimpleNamespace(**account_row(0, moment(history.time[i]), result))
         fills = [SimpleNamespace(**row) for row in fill_rows(0, history, result)]
@@ -189,6 +202,7 @@ async def main() -> None:
     options.add_argument("where", nargs="+")
     options.add_argument("--exam", action="store_true", help="only for the one version chosen in practice, once")
     options.add_argument("--rounds", type=int, default=ROUNDS, help="fewer, for a try")
+    options.add_argument("--minutes", type=float, default=float("inf"), help="stop then, and continue next time from FOLDER-unfinished")
     chosen = options.parse_args()
     if chosen.what == "report":
         return print(json.dumps(report(Path(chosen.where[0]))))
@@ -197,9 +211,15 @@ async def main() -> None:
         raise SystemExit("These days belong to the exam" if part in EXAM else "No such part")
     history, start = await load(part, pair)
     history = History(*(column[..., : start + chosen.rounds] for column in history))
-    done = await live(VARIANTS[name], history, start)
-    folder.mkdir(parents=True, exist_ok=True)
-    (folder / f"{name}-{part}-{pair}.json").write_text(json.dumps(done, indent=1), encoding="utf-8")
+    file, unfinished = folder / f"{name}-{part}-{pair}.json", folder.with_name(f"{folder.name}-unfinished") / f"{name}-{part}-{pair}.json"
+    earlier = json.loads(unfinished.read_text(encoding="utf-8"))["rounds"] if unfinished.exists() else []
+    done = await live(VARIANTS[name], history, start, earlier, time.monotonic() + chosen.minutes * 60)
+    if "equity" not in done:
+        file = unfinished
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(json.dumps(done, indent=1), encoding="utf-8")
+    if file is unfinished:
+        return print(name, part, pair, "stopped after", len(done["rounds"]), "rounds")
     print(name, part, pair, json.dumps(measure({(part, pair): done})))
 
 
