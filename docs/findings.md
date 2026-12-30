@@ -2357,3 +2357,12 @@ The judge is `judge` in `research/one_trader.py`. Made-up teams of six: with a q
 - **Earning interest differences (carry):** 0.84 before 2013, -0.13 since, before costs. Dropped. Also dropped: currencies only, carry as a filter for trends, the strongest countries.
 - **Free data, samples opened:** real futures prices of 252 markets, many from before 1990, to March 2024 (github.com/pst-group/pysystemtrade, `data/futures`); monthly returns of 21 countries with dividends from 1975 (Kenneth French). FRED has daily exchange rates from 1971. Stooq forbids programs.
 - A private person needs no 15 futures accounts for this: one share of a trend fund does the same (about 0.9% a year in fees).
+
+### Team "company shares": nothing worth a place
+- **Known rules stop paying once they are known.** 58 published signals together, US, after costs: +1.8% a month 1985 to 2005, between -0.4 and +0.2% a month 2006 to 2020 ([Chen and Velikov 2023](https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/zeroing-in-on-the-expected-returns-of-anomalies/945133D5A3ECEEAF466AEE91551FD225)).
+  238 US funds built on such rules: those that mix several led by 4.1% a year before they were listed and trailed by 0.8% after ([Smart Beta Mirage, 2024](https://doi.org/10.1017/S0022109023000674)). Friendlier: 153 patterns in four regions 1995 to 2016, about +2.8% a year after costs, long minus short, Europe only +0.8%
+  ([Tobek and Hronec, draft](http://wp.lancs.ac.uk/fofi2020/files/2020/04/FoFI-2020-056-Martin-Hronec.pdf)).
+- **The only sharp test left:** own the good third of every published signal outside the US from the year after its publication, 32 years. It would see +0.6% a year; believable after costs are 0.2 to 0.6%. It means owning thousands of shares. Chance of a pass about 7%: not run.
+  Free data for it: `data.jkpfactors.com/public/portfolios/`, 153 signals, 1982 to 2025, thirds of each signal, vanished companies handled, CC BY-NC.
+- **Too weak or gone:** momentum with calm shares, momentum with crash protection, calm shares alone, drift after quarterly results (gone in larger US shares since 2006), the same calendar month every year, earnings and dividend months, everything that sells shares short (borrowing fees eat it).
+- **New free source:** momentum in India, October 1993 to September 2026, vanished companies handled (`faculty.iima.ac.in/iffm/Indian-Fama-French-Momentum/`); too short for a proof (needs +8.3% a year).
