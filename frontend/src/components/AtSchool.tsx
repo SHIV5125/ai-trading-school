@@ -11,8 +11,8 @@ type School = {
 
 /** The most interesting first. Only the first five that have finished something get a line, so the lines can be told apart. The bars below show everybody. */
 const COLORS: Record<string, string> = {
-  thinks: 'var(--warn)', weekly: traderColor(3), 'all-skills': traderColor(4), rule: 'var(--ink)', small: traderColor(1), 'words-large': traderColor(7),
-  'experienced-large': traderColor(5), 'daily-large': traderColor(2), experienced: traderColor(6), daily: traderColor(8),
+  thinks: 'var(--warn)', weekly: traderColor(3), mirror: traderColor(2), 'all-skills': traderColor(4), rule: 'var(--ink)', small: traderColor(1), 'words-large': traderColor(7),
+  'experienced-large': traderColor(5), 'daily-large': 'var(--edge)', experienced: traderColor(6), daily: traderColor(8),
 }
 const MOST_LINES = 5
 const percent = (part: number) => `${part < 0 ? '−' : '+'}${(Math.abs(part) * 100).toFixed(1)}%`

@@ -45,7 +45,7 @@ jobs:
           import json, os
           whole, few = os.environ["ROUNDS"] == "144", os.environ["GITHUB_REF_NAME"] == "ai-school/quick"
           # In this order. The large model comes first: the small one does not know what it owns. "small" is as the live traders are today.
-          names = {"weekly": "qwen3.5:9b", "all-skills": "qwen3.5:9b", "words-large": "qwen3.5:9b", "experienced-large": "qwen3.5:9b", "daily-large": "qwen3.5:9b", "rule": "none",
+          names = {"weekly": "qwen3.5:9b", "all-skills": "qwen3.5:9b", "mirror": "qwen3.5:9b", "words-large": "qwen3.5:9b", "experienced-large": "qwen3.5:9b", "daily-large": "qwen3.5:9b", "rule": "none",
                    "all-skills-news": "qwen3.5:9b", "daily": "qwen3.5:4b", "experienced": "qwen3.5:4b", "small": "qwen3.5:4b"}
           with_news = lambda n, p, c: not n.endswith("-news") or (whole and not few and p < 3 and c == 0)
           # The quick versions come first. Pair after pair, so that an evening that is too short still leaves complete pairs for every version.

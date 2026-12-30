@@ -157,7 +157,7 @@ def test_once_a_week_means_seven_days_after_the_last_decision(empty_database):
 
 
 def test_the_skills_from_school_arrive_in_the_live_question(empty_database, monkeypatch):
-    hired(empty_database, daily=True, experience=True, words=True, thinks=True)
+    hired(empty_database, daily=True, experience=True, words=True, thinks=True, mirror=True)
     asked = []
 
     async def ask(name, question, truth, rules, words, think):
@@ -169,7 +169,7 @@ def test_the_skills_from_school_arrive_in_the_live_question(empty_database, monk
     monkeypatch.setattr(desk, "CAREFUL_ENDS", timedelta(0))
     others = asyncio.run(shown_to_analysts(monkeypatch))
     (question, rules, words), = asked
-    assert words and "once a day" in rules and "situations like this" in question and "News" not in question
+    assert words and "once a day" in rules and "situations like this" in question and "News" not in question and "Your habits" in question
     assert not any("situations like this" in o for o in others)
 
 

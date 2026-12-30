@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from test_analyst import FORMING, FOUR_HOURS, candles, shown_to_analysts
 
-from app.analyst.memory import AHEAD, LATEST, WEEK, describe_memory, meaning, outcomes, was_right, what_it_did
+from app.analyst.memory import AHEAD, LATEST, WEEK, describe_habits, describe_memory, meaning, outcomes, was_right, what_it_did
 from app.database.tables import LiveDecision
 from app.live.hire import hire_analysts, hire_learner
 from app.market_data.history import History
@@ -81,3 +81,16 @@ def test_a_week_is_judged_at_its_end():
     known = history(42)
     assert move["BTCUSDT"] == known.close[0, 41] / known.open[0, 1] - 1 and "end of its week" in describe_memory(past, {}, known, weekly=True)
     assert "24 hours later" in describe_memory(past, {}, known)
+
+
+def test_the_mirror_counts_its_own_habits():
+    def fill(day, quantity, price, symbol="BTCUSDT"):
+        value = quantity * price
+        return SimpleNamespace(symbol=symbol, candle=START + timedelta(days=day), quantity=quantity, price=price, cash_change=-value * 1.0015 if quantity > 0 else -value * 0.9985)
+
+    now = START + timedelta(days=20)
+    assert "not traded yet" in describe_habits([], now)
+    text = describe_habits([fill(0, 10, 100), fill(1, 5, 50, "ETHUSDT"), fill(2, -10, 98), fill(3, 10, 99), fill(9, -10, 120), fill(15, 10, 110)], now)
+    assert "- 6 purchases and sales in 20 days. They cost you $" + f"{(1000 + 250 + 980 + 990 + 1200 + 1100) * 0.0015:.0f}." in text
+    assert "1 of 2 finished trades lost money, after 2 days" in text and "1 of 2 finished trades earned money, after 6 days" in text
+    assert "- 1 time you bought a coin back within 2 days after selling it, at a price 1.0% higher" in text  # not the one six days later

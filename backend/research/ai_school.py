@@ -23,7 +23,7 @@ import numpy as np
 from app.analyst import careful, desk
 from app.analyst.careful import ask_carefully, states
 from app.analyst.experience import describe_experience
-from app.analyst.memory import describe_memory
+from app.analyst.memory import describe_habits, describe_memory
 from app.analyst.model import ask
 from app.config import settings
 from app.engine.rules import Rules
@@ -50,6 +50,7 @@ VARIANTS = {
     "all-skills": {"model": LARGE, "careful": True, "daily": True, "words": True, "experience": True},
     "weekly": {"model": LARGE, "careful": True, "daily": True, "weekly": True, "words": True, "experience": True},  # all skills, but it decides once a week. "patient" was the same, judged by the next day
     "thinks": {"model": LARGE, "careful": True, "daily": True, "weekly": True, "words": True, "experience": True, "thinks": True},  # the weekly one, but it thinks before it answers
+    "mirror": {"model": LARGE, "careful": True, "daily": True, "words": True, "experience": True, "mirror": True},  # all skills, and it is told its own habits
     "all-skills-news": {"model": LARGE, "careful": True, "daily": True, "words": True, "experience": True, "news": True},
     "rule": {"rule": True, "daily": True},  # no AI, only for comparison: owns a coin while it is above its average of the last 33 days
 }
@@ -102,6 +103,8 @@ def question(kind: dict, history: History, i: int, last, fills: list, decisions:
         parts.append(headlines(moment(history.time[i]).replace(hour=0)))
     if kind.get("learns") or kind.get("careful"):
         parts.append(describe_memory(decisions, held, known, reasons=bool(kind.get("learns")), weekly=bool(kind.get("weekly"))))
+    if kind.get("mirror"):
+        parts.append(describe_habits(fills, moment(history.time[i])))
     if kind.get("experience"):
         parts.insert(1, describe_experience(known, prices))
     return "\n\n".join(parts), prices
@@ -250,7 +253,7 @@ def report(folder: Path) -> dict:
                                                      "result per pair": {pair: measure({k: a for k, a in p.items() if k[1] == pair})["result"] for pair in sorted({c for _, c in p})}} for n, p in found.items()}, "compared": {}}
     for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small"), ("daily", "small"), ("daily", "careful-small"), ("experienced", "daily"), ("daily-large", "daily"), ("daily-large", "careful-large"),
                          ("experienced-large", "daily-large"), ("daily-large", "small"), ("experienced-large", "small"), ("daily-large", "rule"), ("experienced-large", "rule"),
-                         ("words-large", "daily-large"), ("all-skills", "words-large"), ("all-skills", "experienced-large"), ("weekly", "all-skills"), ("weekly", "experienced-large"), ("weekly", "small"), ("weekly", "rule"), ("thinks", "weekly"), ("all-skills", "small"), ("all-skills", "rule"), ("all-skills-news", "all-skills")):
+                         ("words-large", "daily-large"), ("all-skills", "words-large"), ("all-skills", "experienced-large"), ("weekly", "all-skills"), ("weekly", "experienced-large"), ("weekly", "small"), ("weekly", "rule"), ("thinks", "weekly"), ("mirror", "all-skills"), ("mirror", "weekly"), ("all-skills", "small"), ("all-skills", "rule"), ("all-skills-news", "all-skills")):
         if both := found.get(better, {}).keys() & found.get(than, {}).keys():
             result["compared"][f"{better} against {than}"] = {"accounts": len(both), **compare(found[better], found[than])}
     if found:

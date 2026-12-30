@@ -13,7 +13,7 @@ from sqlalchemy import func, select
 
 from app.analyst.careful import ask_carefully, rules_for, states
 from app.analyst.experience import describe_experience
-from app.analyst.memory import describe_memory
+from app.analyst.memory import describe_habits, describe_memory
 from app.analyst.model import ask
 from app.analyst.news import collect_news, recent_stories
 from app.config import settings
@@ -155,6 +155,8 @@ async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
                 accounts = db.scalars(select(LiveCandle).filter_by(trader_id=trader.id)).all()
             # The reasons of the careful one are locked on GitHub, where it decides. It is told only what it did and how that turned out.
             parts.append(describe_memory(past, {a.candle: set(a.positions) for a in accounts}, history, reasons=bool(learns), weekly=bool(trader.analyst.get("weekly"))))
+        if trader.analyst.get("mirror"):
+            parts.append(describe_habits(fills, candle))
         prompt = "\n\n".join(parts)
         if careful:
             left = (candle + INTERVALS[settings.interval] - CAREFUL_ENDS - datetime.now(timezone.utc)).total_seconds()
