@@ -1932,3 +1932,27 @@ A video about eigenvectors (30 December; a lesson with made-up shares, no rule) 
 
 With the days shuffled the first movement explains 2 to 9%, so this is real. (Bets = 1 / sum of the squared shares of all movements.) What it means: a trader that owns both coins has not spread its money, it has made one bet twice as big.
 More coins do not add much either; for that we need markets that move differently (shares, bonds, gold). Our AI traders are not told this. Idea for a later class, not started: one line about it in their question.
+
+## The New York opening rule
+
+From the prop firm videos (30 December): take the high and low of the first 15 minutes after 9:30 in New York, trade the first break out of them, stop at the other side, target 1 times the risk, out at the close.
+The video claims 73% wins on the Nasdaq. A helper wrote plan and marks first and ran it once on BTC and ETH, August 2017 to January 2025 (exam sealed): 1,874 trading days, 3,703 trades.
+
+| Mark | After costs (0.30%) | Before costs |
+|---|---|---|
+| Gain before / after March 2023, average day | -0.309% / -0.302%, fail | -0.013% / -0.005% |
+| t above 3 | -12.4, fail | -0.4 |
+| At most 5% of 89 other start times as good | 40%, fail | 40% |
+| Both coins gain | no, fail | no |
+
+**FAIL.** Before costs exactly half of the trades win. A useful effect (+0.10% a trade after costs) would have been found in 74% of made-up histories; +0.05% only in 8%, so a tiny gain could be missed. Other targets, reported only: twice the risk +0.02 to +0.03% before
+costs, half the risk about zero (and 65% wins without any gain: a high share of wins says nothing). The Nasdaq itself was not tested: no free source with minutes and a clear licence that goes back far enough. Published repeats on it, read only as summaries, lose their gain after costs or on unseen years.
+
+## Calm or wild market, and coins that move together
+
+From a video about three models (30 December). A helper wrote plan and marks first; a claim runs on real prices only if the test can find a useful effect in at least 60% of made-up worlds.
+- **Leave the market when it turns wild** (hidden Markov model with two states, US shares 1930-1999 and coins): **too weak to test**, a useful gain (Sharpe +0.20) is found in 48% of worlds on shares and 30% on coins. Not run on real prices. (Holding less in wild months had already failed here.)
+- **Does yesterday's move of the 10 most alike coins reach a coin?** Too weak on the money mark (about 53%), not run.
+- **Does their last week reach its next week?** Strong enough (about 66%), run once: **FAIL, all three marks.** Skill +0.012 (t 0.94) and +0.017 (t 2.22) in the two halves, mark t > 2 in both; 13% and 1% of wrong dates as good, mark 5%; after costs 8% a year ahead of all coins, then 2% behind.
+
+So there is no reason to build a network of connected coins. Seen on the way, not judged: a coin's own last week says three times as much as its neighbours, in the opposite direction (what rose falls back a little); the big learner already uses that and earns too little.

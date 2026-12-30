@@ -61,8 +61,8 @@ Next: push `main` to `public-strategies/try` again (now 60 strategies, shows onl
 **A lesson about shared movements** (video): measured on our coins, `findings.md`, "How many different bets are there among the coins?": Bitcoin and Ethereum together are about 1.1 bets. Idea for a later class of traders: tell them.
 **Four more videos, nothing to do:** free tools for Claude (free access to big AI models needs an account at each provider; wait for the result of the past days, which says whether a bigger AI is better at all), order books (tested on 29 December, failed), data that sees the
 future (our programs have tests against it), and OpenBB, camera recognition and the code of a book on machine learning.
-**Eight videos of 30 December:** tools for programmers (nothing to test); three models (calm or wild market, trees, connected coins) and the New York opening rule from a series about prop firms. Two helpers test the new ones: "calm or wild", "who does a move reach" and the
-opening rule; results go to `findings.md` and `tested.md`. The prop firm numbers are checked in `findings.md` ("Robots that pass the test of a prop firm"). Two more: a small AI that sees swings but not
+**Eight videos of 30 December:** tools for programmers (nothing to test); three models (calm or wild market, trees, connected coins) and the New York opening rule from a series about prop firms. All tested or found too weak to test, nothing passed
+(`tested.md`; programs in `data/old_scripts/states` and `opening`, only on this PC). The prop firm numbers are checked in `findings.md` ("Robots that pass the test of a prop firm"). Two more: a small AI that sees swings but not
 direction (true for our coins too, `findings.md`, "A small AI sees how wild the market gets") and note taking with Obsidian (nothing to test; our notes are plain Markdown and open in it as they are).
 
 Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner had nothing to test: seven AI agents as a team (that is the contest) and the option tool above.
