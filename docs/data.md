@@ -26,6 +26,9 @@ Nothing here has to be used. The list exists so that no good source is forgotten
 | Bets on events: 154 million trades, 17 million markets with results | June 2021 to Jan 2026 | yes | Hugging Face TrevorJS/kalshi-trades, 5.7 GB, CC BY 4.0. Not open to people in every country | not used |
 | 153 published share signals, 93 countries, long minus short | up to 1988 | yes | jkpfactors.com, CC BY-NC 4.0 | not used |
 | US bond yields; gold month ends; gold and bond funds | 1962; 1968 | - | FRED DGS10; Kaggle lbronchal and lsind18; defeatbeta | `research/calm.py` |
+| Number of coins (market value / price), 484 of the 715 futures, over 90% of those traded on any day; 864 coins in all | 2018 | yes, 130 | community-api.coinmetrics.io, `CapMrktEstUSD` and `PriceUSD`, no key, CC BY-NC 4.0 | `research/dilution.py` |
+| Income (fees) of the projects behind coins, 3,559 projects; locked money | 2018 | partly, and the past is often filled in later | api.llama.fi, no key | collected on 30 December 2026 |
+| US short sales per share and day | only recent years open | yes | cdn.finra.org (2024 opens, 2014 to 2018 refused) | not used |
 | Headlines of 6 coin news pages | live | - | their RSS pages | `app/` (news) |
 
 **Not tried yet:** holdings of big funds (SEC, 13F data sets), short sales (FINRA), bets of big traders in futures
