@@ -1683,8 +1683,8 @@ kind, t above 3 decides. **Doubt about the meaning:** these are trades outside t
 
 All 24 decisions of the three AI traders (qwen3.5:4b) from 26 to 30 December were read next to the question they got. The question was right every time. In 12 of the 24 the AI owned coins, and in **5 of those 12** its reason says something false
 about its own account:
-- 28 December 21:30, "with news": sells Bitcoin "to lock in profits", it was told -3.1%. "That learns": sells Ethereum for "a small gain", it was told -3.4%. "Without news": says an earlier sale came from the 8% rule, it was its own sale at -0.5%.
-- 30 December 09:30, "with news" and "without news": both say they have sold everything, they were told "You hold Bitcoin, bought in the last 4 hours". No harm: buying a coin you own does nothing, and waiting keeps it.
+- 28 December 16:00 UTC, "with news": sells Bitcoin "to lock in profits", it was told -3.1%. "That learns": sells Ethereum for "a small gain", it was told -3.4%. "Without news": says an earlier sale came from the 8% rule, it was its own sale at -0.5%.
+- 30 December 04:00 UTC, "with news" and "without news": both say they have sold everything, they were told "You hold Bitcoin, bought in the last 4 hours". No harm: buying a coin you own does nothing, and waiting keeps it.
 In the 12 with only cash there was no such mistake. **Meaning:** a model of this size is a weak trader for a simple reason, it does not read reliably. Counted by one reader and few cases, so a hint and no proof.
 **What does not change:** the three go on as they are, model and question stay the same, otherwise the news experiment ends. **What follows:** a model must first show that it reads an account correctly before it is hired. That can be tested in
 hours, without waiting for prices, because the right answers are known.

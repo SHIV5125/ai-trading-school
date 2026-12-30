@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 16:05 UTC. Keep it short: finished things leave this page.
+Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 16:35 UTC. Keep it short: finished things leave this page.
 
 **When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
 new files on the branches `decisions`, `contest` and `past-days`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
@@ -15,7 +15,7 @@ prices by more than the trading costs.
 - Worker and dashboard (http://localhost:8000): 7 live traders with pretend money, from 26 December 2026. The laptop is not
   always on. The four number-based traders catch up when it is on again.
 - **What starts the jobs on GitHub:** its own timer does not fire reliably (never until 30 December, 07:14 UTC, then for the first time). So there are two more: the worker starts a missing job whenever this
-  PC is on (`backend/app/live/start_jobs.py`, branches `start/...`), and the second timer `.github/workflows/clock.yml` works with this PC off. It is **on** since 30 December, 6:39 UTC, and started the round closing at 13:30 by itself: every run waits 30 minutes
+  PC is on (`backend/app/live/start_jobs.py`, branches `start/...`), and the second timer `.github/workflows/clock.yml` works with this PC off. It is **on** since 30 December, 6:39 UTC, and started the round closing at 08:00 UTC by itself: every run waits 30 minutes
   in the environment `clock`, starts what is due, then starts itself again. If it ever stops, GitHub's hourly timer and the worker start it again. By hand: push `main` to the branch `start/clock` (delete the old branch first). Switch it off: Actions > Clock > Disable workflow (cancelling the waiting run is not enough any more).
 - The AI traders decide on GitHub (`.github/workflows/ai-traders.yml`), laptop on or off, from the round that closes on 30 December 2026 at 00:00 UTC.
   First thing to check: is there a file `rounds/2026-12-29T2000Z.json` on that branch, and one for every round after it? Their choices are on the branch `decisions`.
@@ -47,6 +47,7 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 4. **Notices of the Korean exchange: closed** (`findings.md`, "The Korean rule at two other exchanges"). Good at Upbit (+4.7% each, one mark missed), nothing at Bithumb and Coinbase. Upbit's notices from 11 February 2025 on stay sealed.
 5. **The thinking trader is repaired** (4 of 4 answers readable on the graphics card). Its speed on GitHub is measured on the branch `research/think_test` (result on `results/think_test-...`); under 10 minutes for a decision it may join a next class.
    **A clearly better model** (`findings.md` under that name): gpt-oss:20b takes the same words test in Version 4 of the private Kaggle notebook (started 30 December, 16:18 UTC, `research/big_check.sh`; the result is the last line of `words-20b.txt`, "passed" true or false). Failed: no larger model goes to school on free cards. Passed: plan a second class, but only when the test on past days (number 1) does not say that it cannot forecast.
+   **The same coin on two exchanges** (`findings.md` under that name, `research/two_exchanges.py`): plan written 30 December, 16:35 UTC. `--download`, `--data`, `--check`, then once without an option. Pass: `skeptic`, then the sealed days. Fail: record it, do not rework it.
 6. **The daily contest** and **the evolving brain**: see "Runs without Claude". The next date is 1-2 January 2027, the brain's monthly run. It only grades then: the last training was on 26 December and the rule asks for 20 days between two, so the next training is in February.
 
 **All of this goes on without this PC.** Nothing is lost when it is off, for however long. When it is on again, in this order:
