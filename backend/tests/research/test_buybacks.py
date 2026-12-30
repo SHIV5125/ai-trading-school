@@ -50,11 +50,16 @@ def test_the_days_are_counted_from_the_record_and_the_settlement_day():
     offer = b.Offer("X", "XX", True, s.days[10], s.days[25], 120.0, 0.5, np.nan)
     found, lost = b.cases(s, [offer, offer._replace(symbol="NOT"), offer._replace(record=s.days[50]), offer._replace(settled=np.datetime64("NaT"))], "2022-01-01")
     assert [(c.bought, c.sold) for c in found] == [(7, 27), (7, 40)]
-    assert lost == {"no price table": 1, "not finished before the end": 1, "price unknown": 0}
+    assert lost == {"no price table": 1, "not finished before the end": 1, "price unknown": 0, "no trading on the day to buy": 0}
+    still = s._replace(rupees=s.rupees.copy())
+    still.rupees[0, 27:30] = 0  # nobody buys for three days
+    assert [(c.bought, c.sold) for c in b.cases(still, [offer], "2022-01-01")[0]] == [(7, 30)]
+    still.rupees[0, 7] = 0
+    assert b.cases(still, [offer], "2022-01-01")[1]["no trading on the day to buy"] == 1
 
 
 def test_official_papers_come_first_and_pages_fill_the_holes():
-    row = {"company": "X Limited", "nse_symbol": "", "record_date": "2022-02-24", "settled": "", "price": "1500", "sure": "", "acceptance_small": "0.4"}
+    row = {"company": "X Limited", "nse_symbol": "", "record_date": "2022-02-24", "settled": "", "closed": "", "price": "1500", "sure": "", "acceptance_small": "0.4"}
     page = b.read(PAGE)
     both = b.join([page, page._replace(company="Other", symbol="OO")], b.official([row, row | {"company": "Early Ltd", "record_date": "2018-01-05"}]))
     assert [(o.company, o.symbol, o.published) for o in both] == [("X Limited", "XX", 0.4), ("Early Ltd", "", 0.4), ("Other", "OO", pytest.approx(0.24))]

@@ -18,6 +18,8 @@ PAGES = Path(__file__).parents[2] / "data" / "buybacks" / "pages"
 OFFICIAL = PAGES.with_name("official.csv")
 MONEY, LIMIT, COST, FIXED = 180_000, 200_000, 0.0025, 50
 BUY_BEFORE, SELL_AFTER, UNKNOWN_END, STAGE1 = 3, 2, 30, "2017-01-01"
+CLOSED_TO_SETTLED = np.timedelta64(9, "D")  # , the middle of 149 offers with both dates
+RENAMED = {"SQSBFSI": "EXPLEOSOL", "IBVENTURES": "DHANI", "MAJESCO": "AURUM"}  # load() keeps the whole history under the new name
 DATE = r"(?:[A-Z][a-z]{2}, )?([A-Z][a-z]{2})[a-z]* (\d{1,2}), (\d{4})"
 MONTHS = "JanFebMarAprMayJunJulAugSepOctNovDec"
 
@@ -31,6 +33,7 @@ class Offer(NamedTuple):
     price: float
     sure: float  # part of every small holder's shares that is bought in any case
     published: float  # part that was bought in the end, NaN when unknown
+    closed: np.datetime64 = np.datetime64("NaT", "D")  # last day to offer shares
 
 
 def day(found) -> np.datetime64:
@@ -60,7 +63,7 @@ def official(rows: list[dict]) -> list[Offer]:
     """The table made from the closing announcements at SEBI."""
     number = lambda t: float(t) if t.strip() else np.nan
     date = lambda t: np.datetime64(t.strip()[:10], "D") if t.strip() else np.datetime64("NaT", "D")
-    return [Offer(r["company"], r["nse_symbol"].strip(), True, date(r["record_date"]), date(r["settled"]), number(r["price"]), number(r["sure"]), number(r["acceptance_small"])) for r in rows if r["record_date"].strip()]
+    return [Offer(r["company"], r["nse_symbol"].strip(), True, date(r["record_date"]), date(r["settled"]), number(r["price"]), number(r["sure"]), number(r["acceptance_small"]), date(r["closed"])) for r in rows if r["record_date"].strip()]
 
 
 def join(pages: list[Offer], papers: list[Offer]) -> list[Offer]:
@@ -83,6 +86,7 @@ def offers() -> list[Offer]:
     if OFFICIAL.exists():
         with OFFICIAL.open(encoding="utf-8-sig", newline="") as f:
             found = join(found, official(list(csv.DictReader(f))))
+    found = [o._replace(settled=o.closed + CLOSED_TO_SETTLED) if np.isnat(o.settled) else o for o in found]  # stays unknown when both are
     return sorted(found, key=lambda o: o.record)
 
 
@@ -95,22 +99,25 @@ class Case(NamedTuple):
 
 def cases(s: Shares, all_offers: list[Offer], start: str = STAGE1) -> tuple[list[Case], dict[str, int]]:
     """Offers that can be traded from the first to the last step inside the price table."""
-    row, out, lost = {n: k for k, n in enumerate(s.names.tolist())}, [], {"no price table": 0, "not finished before the end": 0, "price unknown": 0}
+    row, out, lost = {n: k for k, n in enumerate(s.names.tolist())}, [], {"no price table": 0, "not finished before the end": 0, "price unknown": 0, "no trading on the day to buy": 0}
     for o in all_offers:
         if o.record < np.datetime64(start):
             continue
-        k, at = row.get(o.symbol), int(np.searchsorted(s.days, o.record))
+        k, at = row.get(RENAMED.get(o.symbol, o.symbol)), int(np.searchsorted(s.days, o.record))
         if k is None:
             lost["no price table"] += o.record < s.days[-1]
             continue
         waiting = 0 if np.isnat(o.settled) else (o.settled - o.record).astype(int)  # a typo on the page counts as unknown
-        last = at + UNKNOWN_END if not 5 <= waiting <= 120 else int(np.searchsorted(s.days, o.settled, side="right")) - 1 + SELL_AFTER
+        last = at + UNKNOWN_END if not 5 <= waiting <= 200 else int(np.searchsorted(s.days, o.settled, side="right")) - 1 + SELL_AFTER
         if at - BUY_BEFORE < 0 or last >= len(s.days):
             lost["not finished before the end"] += 1
         elif not (np.isfinite(s.close[k, at - BUY_BEFORE]) and np.isfinite(o.price)):
             lost["price unknown"] += 1
+        elif not s.rupees[k, at - BUY_BEFORE] > 0:  # nobody sold a share that day, so nobody could buy one
+            lost["no trading on the day to buy"] += 1
         else:
-            out.append(Case(o, at - BUY_BEFORE, last, k))
+            traded = np.flatnonzero(s.rupees[k, last:] > 0)  # sold on the first day with trading, else at the last known price
+            out.append(Case(o, at - BUY_BEFORE, last + int(traded[0]) if len(traded) else last, k))
     return out, lost
 
 
@@ -181,20 +188,21 @@ def main(option: str) -> None:
         print("stage 1:", len(found), "usable offers, left out:", lost)
         return
     index = market(s)
-    if option == "--check":  # the same offers, but the shares get the price path of another moment, and the offer the same distance to the price
+    if option == "--check":  # everything real except the moment: all offers move together by the same number of days, the offer price is made up
         luck, passed = np.random.default_rng(5), {}
-        for gift in (0.0, 0.01, 0.02, 0.03):
-            good = []
-            for _ in range(200):
-                moved = []
+        for above in (0.0, 0.05, 0.08, 0.10, 0.15):
+            good, net = [], []
+            for _ in range(150):
+                shift, moved = int(luck.integers(60, len(s.days) - 60)), []
                 for c in found:
                     length = c.sold - c.bought
-                    path = np.flatnonzero(np.isfinite(s.close[c.row, : -length - 1]) & np.isfinite(s.close[c.row, length + 1 :]))
-                    a = int(luck.choice(path))
-                    moved.append(c._replace(bought=a, sold=a + length, offer=c.offer._replace(price=s.price[c.row, a] * (1 + gift), sure=1.0, published=np.nan)))
+                    a = (c.bought + shift) % (len(s.days) - length)
+                    if np.isfinite(s.close[c.row, a]) and np.isfinite(s.close[c.row, a + length]):
+                        moved.append(c._replace(bought=a, sold=a + length, offer=c.offer._replace(price=s.price[c.row, a] * (1 + above), record=s.days[min(a + BUY_BEFORE, len(s.days) - 1)])))
                 good.append(all(judge(s, moved, index)[0].values()))
-            passed[f"{gift:.0%}"] = f"{np.mean(good):.0%}"
-        print("offers at days chosen by luck, everything accepted at the bought price plus a gift. Passed:", passed)
+                net.append(np.mean([earned(s, c, index)[0] for c in moved]) / MONEY)
+            passed[f"{above:.0%} above the price (earns {np.mean(net):+.1%})"] = f"{np.mean(good):.0%}"
+        print("the real offers at another time with a made-up price. Passed:", passed)
         return
     marks, text = judge(s, found, index)
     print("STAGE 1:", text, "\n ", "PASS" if all(marks.values()) else "FAIL", {k: bool(v) for k, v in marks.items()})
