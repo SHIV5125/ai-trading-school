@@ -33,11 +33,14 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | Betting against young coins, buying old ones | futures, 2021-2025 | fail: -6%, worst loss 42%, 2021 alone -26% |
 | Five famous timing rules, only after they were published | 4 share markets, 2003-2026 | fail: +3.0% a year before publication, +0.3% after it |
 | Company buybacks, the part reserved for small shareholders | India, 2017-June 2023 | fail: +1,944 rupees per offer, the average company +4,346; the shares that come back have fallen |
+| Betting against coins whose number grows fast (dilution) | futures, 2021-2025 | fail: +9% in four years, worst loss 27%, one in five blind traders as good |
 | Three AIs on 289 past days they cannot know | 160 coins | running: result expected on 30 December 2026 |
 | Daily contest of five ways to use an AI | 160 coins | running: judged after 30 and 90 days |
 | Evolving brain, a new grade every month | 2 and 20 coins | running: can pass in June 2027 at the earliest |
 
 **Still sealed exams:** all coins and futures from 11 February 2025; Indian shares from July 2023; the 212 published signals from 2008; bosses' purchases from October 2024; the calm trader from 2000; new listings from 2020; company buybacks from July 2023.
+
+**The mean of overlapping parts looks calmer than it is:** the Sharpe ratio in `both_sides.py` is 1.2 times too good, use the one in `dilution.py`.
 
 **Lessons**
 - Prices and volume alone do not pay for the trading, in three markets and with about 42,000 traders. New ideas need other information.

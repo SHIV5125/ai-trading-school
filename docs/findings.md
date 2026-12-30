@@ -1523,6 +1523,14 @@ drop is seen once a week, days in between can be about 2 points deeper. 2. POL t
 must also hold against 500 blind traders who choose equally many young coins (38% of the bets against are at most a year old, 16% of all). **Look-ahead:** 60 archived web pages of 17 coins from those days show the same numbers, so they
 were not filled in later. **Weak points:** about 6% of the bets against come from corrections or late updates, not new coins; some numbers were not updated for months. Both make a pass harder. Strength now: 0%, 22%, 64%, 80%, 90%.
 
+### Result of coins that are diluted, 30 December 2026: stage 1 FAIL. The exam stays sealed.
+
+After costs and fees +9% in four years (Sharpe 0.19, worst drop 27%): 2021 +6%, 2022 -0%, 2023 -8%, 2024 +11%, 40 days of 2025 +2%. Double costs -3%, without its best three coins (AXS, FTM, DOGE) -19%. 22% of the blind traders did as
+well, 20% of those with equally many young coins. No mark was passed.
+- Blind traders lost 14% on a middle try, mostly costs. So the choice was worth about 5% a year before that, far too little and not certain.
+- Only reported: coins older than a year +11% (Sharpe 0.26), only the bets against -71%, only the purchases +68% (both are mostly the ups and downs of all coins).
+- **What it teaches:** releases are announced long before, so the price has mostly moved already when the coins arrive. True information that everybody can see is not enough here either.
+
 ## 2026-12-30: Coins against their income. Plan, written before the data arrived.
 
 **Why it could work:** some projects behind coins really earn money (fees paid by users), others only have a story. For companies, cheap against income did better than dear for decades (published in 1977 and 1992, much weaker since
