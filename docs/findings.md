@@ -1474,4 +1474,8 @@ offers are too few, and "above the market, t above 2" refuses even a sure gain o
 - Mark 2 becomes: what is left of the profits after taking away the market's share in them (regression on what the same money earned in the average company, as for the timing rules) is above zero with t above 2, by month.
 - Offers from 2016 on count, as far as the closing announcements and prices (from 2017) reach. All other marks stay: t above 3, three of four years, without the best five, careful version.
 - Accepted part: as stated in the closing announcement; else shares reserved / shares offered by small holders; else only the guaranteed part.
+**State on 30 December, 9:05, still no profit calculated.** The official papers gave 316 offers since 2016, 155 of those to 2023 with the real acceptance. Together with the prices stage 1 now has 166 offers: for 98 the acceptance
+is known (middle 45%), for 51 only the guaranteed part, for 17 neither, so nothing counts as accepted there. Two of the 17 were stopped by the authority after the record date (Thomas Cook 2020; Larsen & Toubro 2018 as far as
+known); they stay in, bought and not accepted, because nobody could know that before. 45 offers have no prices (nearly all trade only at the other exchange, BSE) and 24 known ones are missing from the papers, 14 of them of 2023
+and covered by the website. **Check with made-up offers:** a gift of 0, 1, 2, 3% passes in 0%, 40%, 94%, 100% of 200 tries. So a real gain of 2% per offer would be found.
 **Honest limits:** one person can put in at most 200,000 rupees per offer, so this can never grow big. It needs an Indian share account. Missing offers in the list would matter: the list is compared with the official one.
