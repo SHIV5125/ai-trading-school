@@ -1,45 +1,74 @@
-# A second timer. GitHub's own timer ("schedule") had not fired once in this project by 30 December 2026.
-# The job below belongs to the environment "clock", whose wait timer (Settings > Environments > clock > Wait timer: 30 minutes) holds it back.
+# A second timer. GitHub's own timer ("schedule") is unreliable: in this project it had not fired once before 30 December 2026.
+# The job "tick" belongs to the environment "clock", whose wait timer (Settings > Environments > clock > Wait timer: 30 minutes) holds it back.
 # Waiting uses no computer. After every wait it starts the jobs that are due (.github/clock.sh) and then itself again.
-# To switch it on: set the wait timer, then push a branch start/clock. To switch it off: cancel the waiting run.
+# The job "look" starts it again if that chain ever breaks: GitHub's timer runs it, and the worker on our PC does the same (start_jobs.py).
+# To switch it on: set the wait timer, then push a branch start/clock.
+# To switch it off: Actions > Clock > "..." > Disable workflow. Only cancelling the waiting run is not enough, it would be started again.
 name: Clock
 
 on:
   push:
     branches: ["start/clock"]
   workflow_dispatch: # how it starts itself again
+  schedule:
+    - cron: "23 * * * *" # only looks whether the clock still runs
 
 permissions:
   contents: write # only to remove the branch that started it
   actions: write
 
 concurrency:
-  group: clock # never two clocks
+  group: ${{ github.event_name == 'schedule' && 'clock-look' || 'clock' }} # never two clocks
 
 env:
   GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }} # so gh also works where the files are not checked out
 
 jobs:
-  tick:
-    if: github.repository == 'SHIV5125/ai-trading-school' # copies of the project must not run this
-    environment: clock
+  look:
+    if: github.event_name == 'schedule' && github.repository == 'SHIV5125/ai-trading-school' # copies of the project must not run this
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    steps:
+      - name: Start the clock again if it stopped
+        run: |
+          CLOCKS=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/clock.yml/runs?per_page=50" --jq '[.workflow_runs[] | select(.status != "completed" and .event != "schedule")] | length')
+          echo "$CLOCKS running"
+          if [ "$CLOCKS" = 0 ]; then echo "::warning::The clock had stopped"; gh workflow run clock.yml --ref main; fi
+
+  tick:
+    if: github.event_name != 'schedule' && github.repository == 'SHIV5125/ai-trading-school' # copies of the project must not run this
+    environment: clock
+    runs-on: ubuntu-latest
+    timeout-minutes: 350 # normally one. GitHub may not answer for hours, and then the clock must not end
     steps:
       - name: Stop if nothing held it back
         id: held
         # Without the wait timer it would start itself again and again without a pause.
         run: |
-          BEGAN=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
-          WAITED=$(( ($(date +%s) - $(date -d "$BEGAN" +%s)) / 60 ))
-          echo "waited $WAITED minutes"
-          if [ $WAITED -lt 20 ]; then echo "::error::The wait timer of the environment clock is not set, so the clock stops."; exit 1; fi
+          BEGAN=
+          for TRY in $(seq 25); do # when nobody answers for 25 minutes, that was the pause
+            BEGAN=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at) && [ -n "$BEGAN" ] && break
+            BEGAN=
+            sleep 60
+          done
+          if [ -n "$BEGAN" ]; then
+            WAITED=$(( ($(date +%s) - $(date -d "$BEGAN" +%s)) / 60 ))
+            echo "waited $WAITED minutes"
+            if [ $WAITED -lt 20 ]; then echo "::error::The wait timer of the environment clock is not set, so the clock stops."; exit 1; fi
+          fi
       - uses: actions/checkout@v4
       - name: Remove the branch that started this
         if: github.event_name == 'push'
         run: git push -q "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" --delete start/clock || true
       - name: Start what is due
-        run: for JOB in $(bash .github/clock.sh); do echo "$JOB"; gh workflow run "$JOB" --ref main || echo "::warning::$JOB did not start"; done
+        run: |
+          for JOB in $(bash .github/clock.sh); do
+            echo "$JOB"
+            for WAIT in 10 30 0; do gh workflow run "$JOB" --ref main && break; echo "::warning::$JOB did not start"; sleep $WAIT; done
+          done
       - name: Next tick
         if: always() && steps.held.outcome == 'success' # never after the stop above
-        run: gh workflow run clock.yml --ref main
+        run: |
+          for TRY in $(seq 300); do gh workflow run clock.yml --ref main && exit 0; sleep 60; done
+          exit 1
