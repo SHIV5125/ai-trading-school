@@ -129,10 +129,11 @@ def judge(s: Shares, found: list[Case], index: np.ndarray, least_t: float = 3.0,
     nothing = np.array([earned(s, c, index, "nothing", moved)[0] for c in found])
     year = days.astype("datetime64[Y]").astype(int) + 1970
     yearly = {int(y): mine[year == y].sum() for y in np.unique(year)}
-    t, over = by_month(days, mine), by_month(days, mine - same)
-    marks = {"t": t > least_t, "above the market": over > 2, "years": np.mean([v > 0 for v in yearly.values()]) >= 0.75, "without the best five": np.sort(mine)[:-5].sum() > 0, "careful": careful.sum() > 0}
+    left = mine - np.cov(mine, same)[0, 1] / same.var(ddof=1) * same  # without the market's share in it
+    t, over = by_month(days, mine), by_month(days, left)
+    marks = {"t": t > least_t, "without the market": over > 2, "years": np.mean([v > 0 for v in yearly.values()]) >= 0.75, "without the best five": np.sort(mine)[:-5].sum() > 0, "careful": careful.sum() > 0}
     text = (f"{len(mine)} offers, {mine.mean():+,.0f} rupees each (t {t:+.2f}), {mine.mean() / MONEY:+.2%} of the money, {np.mean(mine > 0):.0%} with a profit, worst {mine.min():+,.0f}, best {mine.max():+,.0f}\n"
-            f"  above the average company {np.mean(mine - same):+,.0f} each (t {over:+.2f}), without the best five {np.sort(mine)[:-5].mean():+,.0f}, careful {careful.mean():+,.0f}, if nothing were accepted {nothing.mean():+,.0f}\n"
+            f"  left without the market's share {left.mean():+,.0f} each (t {over:+.2f}), the same money in the average company {same.mean():+,.0f}, without the best five {np.sort(mine)[:-5].mean():+,.0f}, careful {careful.mean():+,.0f}, if nothing were accepted {nothing.mean():+,.0f}\n"
             "  years: " + ", ".join(f"{y} {v:+,.0f} ({np.sum(year == y)})" for y, v in yearly.items()))
     return marks, text
 
