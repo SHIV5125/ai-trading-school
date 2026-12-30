@@ -83,7 +83,7 @@ The same with one click and a picture: `notebooks/school.ipynb` (links in `CONTR
 
 ## Rules for new ideas
 - **The way to the final trader since 30 December, 17:12 UTC: judge a team of 4 to 8 different skills as ONE trader** (`research/one_trader.py`, `findings.md`, "How many modest skills make one good trader?"). Five modest separate skills need 11 years of data for a proof, one alone 53. Members are chosen by
-  outside evidence before anything is calculated, and all of them stay in. Five research teams (helpers) are looking for candidates: shares, all markets, coins, AI, events and protection.
+  outside evidence before anything is calculated, and all of them stay in. Five research teams (helpers) look for candidates. Done: all markets, shares (`findings.md`, "What five research teams found"). Paused on 30 December, 17:25 UTC, to be finished: coins, what an AI is good at, events and protection.
   Home shows the skills from `docs/skills.md`: change a row there and it changes on the dashboard. The marks for the team are written in `findings.md` ("The marks for a team of skills"), the judge is `judge` in `research/one_trader.py`.
 - **Before writing any program:** is the test strong enough? Smallest profit that can be seen = 3.84 x scatter of one bet / root of the number of independent bets (`findings.md`, "count first, build afterwards"). Two ideas were built on 30 December and then could not be run.
 The user wants a working product: add nothing that does not lead to a trader that passes. Do not repeat a failed idea with small changes (`tested.md`).
