@@ -1752,6 +1752,9 @@ buying "entering"; B, also betting against "leaving". All five marks for each cl
 1. some funds already write a new share number while others still write the old one, so a takeover or renaming looked like a wave of buying. Now there is no signal when a company's main number changed or is younger than 30 days before the earlier quarter
 ended; 2. short names that had belonged to another company (AGN and others): a number whose listed price is usually more than 5% away from ours is left out; 3. share numbers with 8 signs that had lost their check digit, not a zero, were cut wrongly.
 **Known weakness, written down before the run:** the signal goes partly with the price move of the quarter (correlation +0.4). After a pass the `skeptic` must repeat the test with that move held equal.
+**Result (30 December 2026, one run; a first start was cut off by a time limit before it printed anything): both claims FAIL, all five marks missed.** 43 periods, April 2014 to November 2017. A, buying what funds entered: -2.0% a year after costs
+against look-alike companies (t -1.5), blind lists -1.7%, so 62% of the blind lists were as good. B, also betting against what funds left: -5.9% (t -2.3), blind lists -5.6%. The signal says nothing about the next month, what is left are the costs. The
+exam years stay sealed. `data/fund_holdings_stage1.txt`.
 
 ## 2026-12-30: The careful AI trader. What it is, and its entrance exam, written before any answer.
 

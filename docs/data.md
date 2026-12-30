@@ -33,6 +33,6 @@ Nothing here has to be used. The list exists so that no good source is forgotten
 | US short sales per share and day | 2009 | yes | cdn.finra.org, three files a day (FNSQ, FNYX, FNRA; the combined one is closed for old years) | `data/short_sales` |
 | Headlines of 6 coin news pages | live | - | their RSS pages | `app/` (news) |
 
-**Being loaded:** holdings of big funds (SEC form 13F, `research/fund_holdings_data.py`); the SEC's lists of undelivered shares also translate share numbers (CUSIP) into short names. Copies on Hugging Face exist but are not needed.
+**Loaded:** holdings of big US funds, third quarter of 2013 to 2017 (SEC form 13F, free and official, `research/fund_holdings_data.py`, `data/fund_holdings`); the SEC's lists of undelivered shares also translate share numbers (CUSIP) into short names.
 **Not tried yet:** bets of big traders in futures
 (CFTC: files are open, but free futures prices are missing; the collection paperswithbacktest is locked), attention (Wikipedia page views).
