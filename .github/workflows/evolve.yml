@@ -9,7 +9,9 @@ on:
     - cron: "17 21 2 * *" # a spare: it stops at once when this month is done
   workflow_dispatch:
   push:
-    branches: ["evolve/**"]
+    branches:
+      - "evolve/**"
+      - "start/evolve" # our PC pushes this when the timer did not fire (backend/app/live/start_jobs.py)
 
 permissions:
   contents: write
@@ -35,13 +37,18 @@ jobs:
     outputs:
       open: ${{ steps.month.outputs.open }}
     steps:
+      - uses: actions/checkout@v4
+      - name: Remove the branch that started this
+        if: startsWith(github.ref_name, 'start/')
+        run: git push -q "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" --delete "$GITHUB_REF_NAME" || true
       - name: Is this month still open?
         id: month
         working-directory: /tmp
         run: |
           git clone -q --depth 1 --branch evolution "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" evolution || true
           LAST=$(TZ=UTC git -C evolution log -1 --date=format-local:%Y-%m --format=%cd || true)
-          if [ "$GITHUB_EVENT_NAME" != schedule ] || [ "$LAST" != "$(date -u +%Y-%m)" ]; then echo "open=yes" >> "$GITHUB_OUTPUT"; fi
+          case "$GITHUB_EVENT_NAME $GITHUB_REF_NAME" in schedule*|*" start/evolve") ASKED= ;; *) ASKED=yes ;; esac
+          if [ -n "$ASKED" ] || [ "$LAST" != "$(date -u +%Y-%m)" ]; then echo "open=yes" >> "$GITHUB_OUTPUT"; fi
 
   evolve:
     needs: look

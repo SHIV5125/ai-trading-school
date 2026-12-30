@@ -20,6 +20,7 @@ from app.analyst import cloud
 from app.config import settings
 from app.database import backup
 from app.database.connection import engine
+from app.live import start_jobs
 from app.live.hire import forming_candle
 from app.live.paper_trader import RecordChanged, update_all
 from app.live.power import stay_awake
@@ -79,7 +80,7 @@ async def work(once: bool) -> None:
 
 
 async def run(once: bool) -> None:
-    beside = [] if once else [asyncio.create_task(job()) for job in (cloud.work, backup.work)]
+    beside = [] if once else [asyncio.create_task(job()) for job in (cloud.work, start_jobs.work, backup.work)]
     if not once:
         stay_awake()
     try:

@@ -1,0 +1,93 @@
+"""Starts a job on GitHub when GitHub's own timer did not. On 30 December 2026 no timer of this project had ever fired.
+
+Whenever this PC is on, it looks shortly after a timer should have fired. If the result is missing, it pushes `main` to a branch start/JOB,
+and that starts the job there (.github/workflows). The job removes the branch and stops at once when the result has arrived meanwhile.
+"""
+import asyncio
+import logging
+import subprocess
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import datetime, timedelta
+from pathlib import Path
+
+from app.analyst import cloud
+from app.live.hire import forming_candle
+
+log = logging.getLogger("jobs")
+FOLDER = cloud.DATA / "start-jobs"  # an own copy, so nothing here can disturb the one the trading loop uses
+CHECK_SECONDS = 60
+ROUND = (timedelta(minutes=8), timedelta(minutes=45))  # before the close. The spare timer is 47 minutes before, a run needs about 5
+CONTEST_HOURS = (10, 21)  # UTC. The spare timer is at 9:37, a day ends at midnight
+MONTH_FROM_DAY = 3  # the spare timer is on the 2nd
+
+
+@dataclass(frozen=True)
+class Job:
+    name: str
+    branch: str  # where the results are
+    due: Callable[[datetime], str | None]  # the file that should be there by now, or "YYYY-MM" for a commit of that month. None: too early or too late
+
+
+def round_due(now: datetime) -> str | None:
+    candle = forming_candle(now)
+    left = candle + cloud.SIZE - now
+    return f"rounds/{cloud.round_file(Path(), candle).name}" if ROUND[0] <= left <= ROUND[1] else None
+
+
+def contest_due(now: datetime) -> str | None:
+    return f"days/{now:%Y-%m-%d}.json" if CONTEST_HOURS[0] <= now.hour < CONTEST_HOURS[1] else None
+
+
+def month_due(now: datetime) -> str | None:
+    return f"{now:%Y-%m}" if now.day >= MONTH_FROM_DAY else None
+
+
+JOBS = [Job("ai-traders", cloud.BRANCH, round_due), Job("contest", "contest", contest_due), Job("evolve", "evolution", month_due)]
+
+
+def fetch(branch: str) -> str:
+    if not (FOLDER / ".git").exists():
+        FOLDER.mkdir(parents=True, exist_ok=True)
+        cloud.git(FOLDER, "init", "-q")
+    here = f"refs/seen/{branch}"
+    cloud.git(FOLDER, "fetch", "-q", "--depth", "1", cloud.REPOSITORY, f"+refs/heads/{branch}:{here}")
+    return here
+
+
+def is_there(result: str, branch: str) -> bool:
+    here = fetch(branch)
+    if "/" in result:
+        return bool(cloud.git(FOLDER, "ls-tree", "--name-only", here, result).strip())
+    return cloud.git(FOLDER, "log", "-1", "--format=%cd", "--date=format-local:%Y-%m", here).strip() >= result
+
+
+def start(job: Job) -> None:
+    cloud.git(FOLDER, "push", "-q", "--force", cloud.REPOSITORY, f"{fetch('main')}:refs/heads/start/{job.name}")
+
+
+def look(now: datetime, settled: set) -> list[str]:
+    """Starts what is missing, each only once, so a job that fails is not started again and again."""
+    started = []
+    for job in JOBS:
+        if (result := job.due(now)) is None or (job.name, result) in settled:
+            continue
+        try:
+            if not is_there(result, job.branch):
+                start(job)
+                started.append(job.name)
+            settled.add((job.name, result))
+        except (RuntimeError, OSError, subprocess.TimeoutExpired) as error:  # no internet: the next look tries again
+            log.warning("%s: %s: %s", job.name, type(error).__name__, error)
+    return started
+
+
+async def work() -> None:
+    settled = set()
+    while True:
+        await asyncio.sleep(CHECK_SECONDS)
+        try:
+            if started := await asyncio.to_thread(look, cloud.now(), settled):
+                log.info("GitHub's timer did not fire, started: %s", ", ".join(started))
+        except Exception as error:
+            log.warning("%s: %s", type(error).__name__, error)

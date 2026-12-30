@@ -13,6 +13,7 @@ import argparse
 import asyncio
 import json
 import logging
+import os
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -56,10 +57,20 @@ def round_file(folder: Path, candle: datetime) -> Path:
 def git(folder: Path, *command: str) -> str:
     """Runs without a window, and fails instead of asking for a password."""
     done = subprocess.run(["git", "-C", str(folder), "-c", "core.autocrlf=false", *command], capture_output=True, text=True, timeout=90,
+                          env={**os.environ, "GIT_CEILING_DIRECTORIES": str(folder.resolve().parent)},  # a broken copy must never lead to the project around it
                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     if done.returncode:
         raise RuntimeError(f"git {command[0]} failed: {done.stderr.strip()[-300:]}")
     return done.stdout
+
+
+def catch_up(folder: Path) -> None:
+    """Puts this round on top of whatever arrived on the branch meanwhile, otherwise every new try to push is refused."""
+    try:
+        git(folder, "fetch", "-q", "origin", BRANCH)
+        git(folder, "rebase", "-q", "FETCH_HEAD")
+    except (RuntimeError, subprocess.TimeoutExpired) as error:
+        log.warning("%s", error)
 
 
 def lock(value) -> str:
@@ -126,8 +137,9 @@ def refresh_copy() -> None:
     if not (COPY / ".git").exists():
         COPY.mkdir(parents=True, exist_ok=True)
         git(COPY, "clone", "-q", "--single-branch", "--branch", BRANCH, REPOSITORY, ".")
-    git(COPY, "fetch", "-q", "origin", BRANCH)
-    git(COPY, "reset", "-q", "--hard", "FETCH_HEAD")
+    # An own name, not FETCH_HEAD: the trading loop and `work` may do this at the same moment.
+    git(COPY, "fetch", "-q", "origin", f"+refs/heads/{BRANCH}:refs/remotes/origin/{BRANCH}")
+    git(COPY, "reset", "-q", "--hard", f"refs/remotes/origin/{BRANCH}")
 
 
 async def bring() -> int:
@@ -245,6 +257,7 @@ async def decide(folder: Path, test: bool) -> None:
         except RuntimeError as error:
             log.warning("%s", error)
             await asyncio.sleep(3)
+            catch_up(folder)
     raise SystemExit("Too late, nothing was saved")
 
 

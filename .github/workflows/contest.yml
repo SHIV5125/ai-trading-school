@@ -7,14 +7,16 @@ on:
     - cron: "37 5 * * *"
     - cron: "37 9 * * *" # a spare: it stops at once when today is done
   push:
-    branches: ["contest-try/**"] # a test, saved on the branch "contest-test"
+    branches:
+      - "contest-try/**" # a test, saved on the branch "contest-test"
+      - "start/contest" # the real thing: our PC pushes this when the timer did not fire (backend/app/live/start_jobs.py)
 
 permissions:
   contents: write
   actions: write
 
 concurrency:
-  group: contest-${{ github.event_name }}
+  group: contest-${{ github.event_name == 'push' && !startsWith(github.ref_name, 'start/') && 'test' || 'real' }}
 
 defaults:
   run:
@@ -26,7 +28,7 @@ env:
   TOKEN: ${{ github.token }}
   OLLAMA_VERSION: 0.40.26
   OLLAMA_MODELS: /home/runner/models
-  TEST: ${{ github.event_name == 'push' && '--test' || '' }}
+  TEST: ${{ github.event_name == 'push' && !startsWith(github.ref_name, 'start/') && '--test' || '' }}
 
 jobs:
   contest:
@@ -35,6 +37,9 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+      - name: Remove the branch that started this
+        if: startsWith(github.ref_name, 'start/')
+        run: git push -q "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" --delete "$GITHUB_REF_NAME" || true
       - name: Is today still open?
         id: today
         run: |

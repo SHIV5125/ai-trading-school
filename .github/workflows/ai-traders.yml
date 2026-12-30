@@ -9,14 +9,16 @@ on:
     - cron: "43 2-22/4 * * *"
     - cron: "13 3-23/4 * * *"
   push:
-    branches: ["ai-traders/**"] # a test: decides at once and saves on the branch "decisions-test"
+    branches:
+      - "ai-traders/**" # a test: decides at once and saves on the branch "decisions-test"
+      - "start/ai-traders" # the real thing: our PC pushes this when the timer did not fire (backend/app/live/start_jobs.py)
 
 permissions:
   contents: write
   actions: write
 
 concurrency:
-  group: ai-traders-${{ github.event_name }}
+  group: ai-traders-${{ github.event_name == 'push' && !startsWith(github.ref_name, 'start/') && 'test' || 'real' }}
 
 defaults:
   run:
@@ -31,7 +33,7 @@ env:
   OLLAMA_MODELS: /home/runner/models
   MODEL: qwen3.5:4b
   MODEL_ID: d8b0f5e9760c # another version of the model would be another trader
-  TEST: ${{ github.event_name == 'push' && '--test' || '' }}
+  TEST: ${{ github.event_name == 'push' && !startsWith(github.ref_name, 'start/') && '--test' || '' }}
 
 jobs:
   decide:
@@ -48,6 +50,9 @@ jobs:
         options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
+      - name: Remove the branch that started this
+        if: startsWith(github.ref_name, 'start/')
+        run: git push -q "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" --delete "$GITHUB_REF_NAME" || true
       - name: Is this round still open?
         id: round
         run: |
