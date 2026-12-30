@@ -2104,3 +2104,8 @@ So that nobody watches them twice. Tested ideas are in `tested.md`; here is what
 - **OpenBB, camera recognition, the code of a book on machine learning, free tools for Claude, Obsidian:** nothing to test. Our notes are plain Markdown.
 - **"Infinite memory" for Claude with NotebookLM** (30 December): our notes and the memory folder do the same, without sending them to another service through an unofficial tool.
 - **An AI's memory shrunk from 32 GB to 27 MB** (30 December): keeps it on the disk. By the video's own words it still needed a 48 GB graphics card and was replaced two days later. Nothing for our computers.
+
+## The thinking trader does not work as built (30 December 2026)
+Speed test on GitHub, 8 made-up accounts and both models: a decision took 22 to 23 minutes with the larger model and 12 to 13 with the small one, and **all 16 failed**, three tries each. The mark, under 10 minutes for a decision, is missed. It had started at school before this was known, against the plan; those runs were stopped.
+Every single answer failing is a sign of a fault in the program, not of a bad trader: probably the thoughts fill all the 3,000 tokens and the form is never written. The test kept only the end result, not what was wrong, so `research/think_check.py` looks at it on a graphics card, and tries it in two steps (think, then fill in the form).
+At school no account of "thinks" was finished, so nothing wrong was saved.
