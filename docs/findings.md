@@ -1879,3 +1879,19 @@ settings, it fits all six numbers). It takes for granted that the robot wins 70%
 - The claim is right for our coins as well, and it fades: after a week little is left of "calm or wild".
 - **The small edge in direction pays nothing:** in the fifth of all moments where it was surest of a rise, Bitcoin rose 0.11% in the next 4 hours and Ethereum 0.07%; buying and selling costs 0.30%. For the next day the moments it called worst rose even more for Bitcoin (+0.60%) than those it called best (+0.34%).
 - Swings alone earn nothing for somebody who only buys coins. Whether "hold while calm, cash while wild" beats holding is being tested now; buying less in wild times could not be proven with our data ("How much to buy?").
+
+## 2026-12-30: 449 public trading strategies at once. Plan, written before any of them ran.
+
+**Where it comes from:** a video the owner sent. The project https://github.com/theonetrade/pynecore-strategies (MIT) holds the open-source strategies among the 1,000 most liked scripts on TradingView, translated to Python and compared with the originals. We take one fixed state of it
+(`13f6388`) and copy nothing into this repository; the authors' own licences differ. The people who made these rules know trading; the question is whether anything is left after costs.
+**Safety:** the scripts come from strangers. They never run on our PCs. A GitHub computer without write access first checks that each script only uses the calculation library, then runs it without internet. Only lists of trades leave that computer; a second one judges them.
+**What runs:** every strategy with its authors' settings on Bitcoin and Ethereum, 4 hour candles, from August 2017 to 10 February 2025. The exam stays sealed: later candles are not even downloaded. Costs inside the scripts are set to 0 and ours are counted: 0.15% per purchase or sale.
+Whoever is in the market is fully in, so sizes do not matter. **Only purchases count** (a bet on a fall is cash), because our traders own coins or nothing; both directions are only reported.
+**Left out before anything is judged:** scripts that ask for prices of the future (`lookahead_on`), scripts whose trades change when later candles are cut off (each one runs twice), and those with fewer than 30 trades on both coins together.
+**Measured** is what is earned beyond holding the coin with the same average share ("extra"), t from weekly sums. **Three questions, nothing else can pass:**
+1. **The vote:** own each coin with the share of all strategies that own it now. Pass: extra t above 3, positive before and after March 2023, both coins positive.
+2. **The best so far:** every half year from January 2019 take the 20 strategies with the highest t up to then, hold their average for the next half year. Pass: the same marks, and at most 5% of 1,000 draws of 20 random strategies do as well.
+3. **A single one:** t above 4 (449 tries), positive in both parts and on both coins, and at most 1 of 100 rounds on wrong dates brings any strategy that far.
+**Strength first:** the same marks on the same trades moved to wrong dates, once as they are and once with a built-in skill while owning: 20% a year in all strategies (question 1), 40% a year in one of ten (questions 2 and 3). A question whose built-in skill is found in fewer than 60% of cases is not looked at.
+**Known weak point, in favour of the strategies:** most were written after 2019 by people who had already seen these prices, and the most liked ones are liked because they looked good. So a fail means a lot and a pass means little: it goes to the skeptic, and then to the exam from 11 February 2025, which lies after most of
+them were published.

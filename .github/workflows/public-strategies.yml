@@ -1,0 +1,79 @@
+# Runs 449 public trading strategies (backend/research/public_strategies.py) and judges them (public_strategies_judge.py). They were written by strangers, so the
+# computer that runs them may not write to this repository, holds no password, and has no internet while they run. Only lists of trades go on to the second computer.
+# Start: push main to public-strategies/try (twelve strategies) or public-strategies/all.
+name: Public strategies
+
+on:
+  push:
+    branches: ["public-strategies/**"]
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+    working-directory: backend
+
+jobs:
+  run:
+    if: github.repository == 'SHIV5125/ai-trading-school'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q numpy httpx "pynesys-pynecore[cli]==6.18.2"
+      - run: |
+          curl -fsSL https://codeload.github.com/theonetrade/pynecore-strategies/tar.gz/13f6388d7d95144bb828f8881bede77cf2008ea7 | tar xz -C /tmp
+          mv /tmp/pynecore-strategies-* /tmp/strangers
+          python research/public_strategies.py check /tmp/strangers/scripts
+          python research/public_strategies.py candles /tmp/candles
+      - name: Run them without internet
+        run: |
+          sudo unshare --net -- sudo -u "$USER" env -i PATH="$PATH" LD_LIBRARY_PATH="$LD_LIBRARY_PATH" HOME=/tmp \
+            python research/public_strategies.py run /tmp/strangers/scripts /tmp/candles /tmp/trades ${{ github.ref_name == 'public-strategies/try' && '12' || '0' }}
+          rm -rf /tmp/trades/*-data
+          cp /tmp/candles/*_240.csv /tmp/trades/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trades
+          path: /tmp/trades
+          retention-days: 90
+
+  judge:
+    needs: run
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: trades
+          path: /tmp/trades
+      - run: |
+          mkdir /tmp/results
+          cp /tmp/trades/notes.json /tmp/results/
+          python -u -m research.public_strategies_judge /tmp/trades ${{ github.ref_name == 'public-strategies/try' && '--try' || '' }} | tee /tmp/results/public_strategies.txt
+      - name: Save on a new results branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/results
+          git init -q -b results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -q -m "Public strategies, results for ${GITHUB_SHA::7}"
+          git push "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" "results:refs/heads/results/public_strategies-$GITHUB_RUN_NUMBER"
