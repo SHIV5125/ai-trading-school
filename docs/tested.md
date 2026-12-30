@@ -44,7 +44,7 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 - Hiring traders by their past results added nothing in three factories (coins, Indian shares, published signals).
 - Leaving what falls (below its 10-month average) really cut losses, but cost profit. It protects, it does not earn.
 - Let a second pair of eyes check prices too: splits missing after November 2017 would have made false crashes of up to 67%.
-- Famous patterns stopped working for big companies around 2010. Look at the years after 2010 separately.
+- What everybody can read stops paying: five famous timing rules +3.0% a year before publication, +0.3% after; patterns of big companies ended around 2010. Judge only the years after an idea was published.
 - Check first with made-up signals: without a link it must fail, with one it must be found. Let blind guessers have favourites.
 - A second pair of eyes on the data BEFORE the run found six mistakes in one evening. Always do it.
 
