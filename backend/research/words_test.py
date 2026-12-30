@@ -17,16 +17,17 @@ import httpx
 import numpy as np
 from pydantic import ValidationError, create_model
 
+from app.analyst import careful
 from app.analyst.careful import ask_carefully
-from app.analyst.model import OLLAMA, chat
+from app.analyst.model import OLLAMA
 from app.config import settings
+from research.big_model import THINKS_FIRST, chat
 from research.reading_test import cases
 
 SMALL, LARGE = "qwen3.5:4b", "qwen3.5:9b"
 MISFITS, FIRST, LOCKED_OUT, SLOWEST = 0.03, 0.80, 0.05, 300  # marks, written before any answer
 UNCLEAR = 0.5  # with more, the first mark rests on too few choices. Added on 30 December with the judge that no longer reads the decision itself
 MEANS = {"buy": "buy", "sell": "sell", "keep": "wait", "stay in cash": "wait"}
-Verdict = create_model("Verdict", **{s: (Literal["buy", "sell", "keep", "stay in cash", "unclear"], ...) for s in settings.symbols})
 JUDGE = """Somebody who trades Bitcoin (BTCUSDT) and Ethereum (ETHUSDT) wrote down the reason for their next step. Say for each coin what these words announce:
 "buy", "sell", "keep" (they own it and hold on to it), "stay in cash" (they do not own it and do not buy, or wait), or "unclear" when the words do not say it.
 Judge only the words, not whether the decision is good."""
@@ -37,11 +38,18 @@ def without_decision(reason: str) -> str:
     return re.sub(r",?\s*\bso i (?:will )?(?:buy|stay in cash|keep|sell)\b[^.]*", "", reason, flags=re.IGNORECASE)
 
 
+def verdict(row: dict):
+    """Only what is possible. Before, the judge said "sell" about coins that were not owned, in 5 of its 16 objections (30 December 2026)."""
+    kinds = [Literal["buy", "stay in cash", "unclear"] if row["truth"][c] == "not owned" else Literal["keep", "sell", "unclear"] for c in ("bitcoin", "ethereum")]
+    return create_model("Verdict", **{s: (kind, ...) for s, kind in zip(settings.symbols, kinds)})
+
+
 async def announced(row: dict) -> dict[str, str]:
     owned = [c for c, state in zip(("Bitcoin", "Ethereum"), (row["truth"]["bitcoin"], row["truth"]["ethereum"])) if state != "not owned"]
     question = f"They own: {' and '.join(owned) or 'no coins'}.\nTheir words:\n{without_decision(row['reason'])}"
     try:
-        found = Verdict.model_validate_json(await chat(LARGE, [{"role": "system", "content": JUDGE}, {"role": "user", "content": question}], Verdict.model_json_schema()))
+        form = verdict(row)
+        found = form.model_validate_json(await chat(LARGE, [{"role": "system", "content": JUDGE}, {"role": "user", "content": question}], form.model_json_schema()))
     except (ValidationError, ValueError):
         return {s: "unclear" for s in settings.symbols}
     return {s: getattr(found, s) for s in settings.symbols}
@@ -70,12 +78,14 @@ async def new_answers(model: str) -> list[dict]:
 
 async def main() -> None:
     folder, only, results = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/results"), sys.argv[2:], {}
-    for model in (LARGE, SMALL):
+    careful.chat = chat  # so that a model that has to think first can be asked too
+    for model in dict.fromkeys((LARGE, *(only or [SMALL]))):
         httpx.post(f"{OLLAMA}/api/pull", json={"model": model, "stream": False}, timeout=3600).raise_for_status()
     subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", "+refs/heads/results/careful_test-12:refs/seen/exam"], check=False)
     old = subprocess.run(["git", "show", "refs/seen/exam:careful_test_answers.json"], capture_output=True, text=True, encoding="utf-8")
     exam = json.loads(old.stdout) if old.returncode == 0 else {}
-    for name, model, rows in ((f"{LARGE}, new form", LARGE, None), (f"{LARGE}, old form", LARGE, exam.get(LARGE)), (f"{SMALL}, new form", SMALL, None), (f"{SMALL}, old form", SMALL, exam.get(SMALL))):
+    for name, model, rows in ((f"{LARGE}, new form", LARGE, None), (f"{LARGE}, old form", LARGE, exam.get(LARGE)), (f"{SMALL}, new form", SMALL, None), (f"{SMALL}, old form", SMALL, exam.get(SMALL)),
+                              *((f"{m}, new form", m, None) for m in THINKS_FIRST if m in only)):
         if only and model not in only:
             continue
         rows = await new_answers(model) if rows is None and "new" in name else rows
