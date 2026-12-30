@@ -9,6 +9,8 @@ Nothing here has to be used. The list exists so that no good source is forgotten
 | Futures prices and fees, 363 coins | 2019 | yes | data.binance.vision | `research.all_futures` |
 | Order books, trades, open bets of futures | 2020 to 2023 | partly | data.binance.vision | `research/` |
 | Option trades (Bitcoin, Ethereum) | 2019 | yes | history.deribit.com | `research/` (gamma) |
+| Every daily option price of Nifty and Bank Nifty | 2001 | yes | huggingface.co/datasets/rissin/nse-options-intraday (exchange data, do not republish) | `data/options_india` |
+| Hourly futures candles, ended ones included | Sep 2019 | yes | data.binance.vision, five days only in the daily files | `data/hourly` |
 | Results of 4,048 traders' vaults | 2023 | yes | stats-data.hyperliquid.xyz | `research/follow_traders.py` |
 | Blockchain activity; stablecoins | 2010; 2017 | - | community-api.coinmetrics.io; stablecoins.llama.fi | `research/` |
 | US economy (interest rates, dollar, stress) | 1960s | - | fred.stlouisfed.org | `research/` |

@@ -56,7 +56,7 @@ drop 1.2%, but outside 2021 it only paid what government bonds pay. It is the st
 timing rules** (`research/published_timing.py`): +3.0% a year before they were published, +0.3% after. What everybody can read stops paying.
 **Company buybacks** (`research/buybacks.py`, 167 offers with the official papers) failed clearly: the gain on the accepted shares is eaten by the fall of those that come back.
 **Coins that are diluted** (`research/dilution.py`) failed clearly too: releases of new coins are known long before. **The five setups of Quant OS** (a video the owner sent, `research/five_setups.py`): 0 of 10 passed.
-**Being tested: buying in a panic** (`research/panic.py`, `data/hourly`), plan written. **Next: coins against their income** (`research/coin_income.py`), plan written, needs `data/coin_income.npz`.
+**Buying in a panic** (`research/panic.py`): fail, -1.1% each. **Being checked, then one run: option strategies on Nifty and Bank Nifty** (`research/index_options.py`, `data/options_india`), plan written. **Not run, too little data: coins against their income** (`research/coin_income.py`), plan written, needs `data/coin_income.npz`.
 **Nothing is running on this PC now.** Ideas left are in `docs/data.md` ("Not tried yet").
 **Taxes can decide more than the strategy:** they differ by country and by market. Example with numbers: "Tax and costs in India" in `findings.md`. Say this before any real money.
 

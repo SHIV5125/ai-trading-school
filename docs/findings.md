@@ -1617,3 +1617,10 @@ to June 2023; 5. worst fall smaller than three average years of profit. 26 tests
 **Coins against their income: not run.** The data came (`data/coin_income.npz`), but with the rule "only numbers that were public then" it has 7 to 41 coins and hardly two years. Made-up skill of even 2% a week passes in 0%. A run would only
 use up the data. Again when there are more years. The helper who collected it adds: a third of the old numbers were changed by more than a quarter
 later, and failed projects are missing three to seven times more often than living ones. So even more years of this data would flatter.
+
+### Result of buying in a panic, 30 December 2026: FAIL, on every mark. It loses.
+
+707 purchases on 430 days, 2021 to February 2025: **-1.10% each** after costs and fees (t -1.6), 37% with a profit, worst -87%, best +106%. Money -39%, worst drop 43%. Years: +5, -12, -16, -17, +2%. Other coins at the same hours: -0.44%.
+- Coins that crash alone go on falling: before costs about -0.5% in 24 hours against bitcoin. The reward found with company shares is not there.
+- The reverse, betting against such coins, would earn about 0.5% before and nothing after costs. Not tested further, that would be picking after seeing.
+- February 2025 onwards stays sealed.
