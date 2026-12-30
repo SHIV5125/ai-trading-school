@@ -89,6 +89,12 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install -q -r requirements.txt
+      - name: More room for memory
+        # The biggest AI nearly fills the 16 GB. On 29 December two of four computers were lost after 2 to 3 hours.
+        if: matrix.model == 'gpt-oss:20b'
+        run: |
+          sudo fallocate -l 10G /more-swap && sudo chmod 600 /more-swap && sudo mkswap /more-swap > /dev/null && sudo swapon /more-swap || sudo rm -f /more-swap
+          free -m; df -h / /mnt
       - name: Get the language model ready
         run: |
           sudo mkdir -p "$OLLAMA_MODELS" && sudo chown "$USER" "$OLLAMA_MODELS"
