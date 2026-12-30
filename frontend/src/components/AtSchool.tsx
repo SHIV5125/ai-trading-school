@@ -9,15 +9,20 @@ type School = {
   film: Film | null
 } | null
 
-/** Only these get a line, so the lines can be told apart. The bars below show everybody. */
-const LINES: Record<string, string> = { small: traderColor(1), 'daily-large': traderColor(4), 'experienced-large': traderColor(5), 'words-large': traderColor(7), 'all-skills': traderColor(3), rule: 'var(--ink)' }
+/** The most interesting first. Only the first five that have finished something get a line, so the lines can be told apart. The bars below show everybody. */
+const COLORS: Record<string, string> = {
+  patient: traderColor(3), 'all-skills': traderColor(4), rule: 'var(--ink)', small: traderColor(1), 'words-large': traderColor(7),
+  'experienced-large': traderColor(5), 'daily-large': traderColor(2), experienced: traderColor(6), daily: traderColor(8),
+}
+const MOST_LINES = 5
 const percent = (part: number) => `${part < 0 ? '−' : '+'}${(Math.abs(part) * 100).toFixed(1)}%`
 
 /** AI traders living through past months in one night: what $10,000 became for each version, next to simply holding the coins. */
 export function AtSchool() {
   const { data } = useLive<School>('school', 300)
   if (!data?.traders.length) return null
-  const lines = [...data.traders.filter((t) => t.id in LINES).map((t) => ({ name: t.name, color: LINES[t.id] ?? '', points: t.line })), { name: 'Just holding', color: 'var(--dim)', points: data.holding }]
+  const drawn = Object.keys(COLORS).flatMap((id) => data.traders.filter((t) => t.id === id)).slice(0, MOST_LINES)
+  const lines = [...drawn.map((t) => ({ name: t.name, color: COLORS[t.id] ?? '', points: t.line })), { name: 'Just holding', color: 'var(--dim)', points: data.holding }]
   return (
     <>
       <h2>AI traders at school</h2>
@@ -27,7 +32,7 @@ export function AtSchool() {
         {[...data.traders].sort((a, b) => b.result - a.result).map((t) => (
           <div key={t.id} className="contest-row">
             <span>{t.name}</span>
-            <span className="bar" title={`${Math.round(t.done * 100)}% of school finished`}><span style={{ width: `${t.done * 100}%`, background: LINES[t.id] ?? 'var(--dim)' }} /></span>
+            <span className="bar" title={`${Math.round(t.done * 100)}% of school finished`}><span style={{ width: `${t.done * 100}%`, background: drawn.includes(t) ? COLORS[t.id] : 'var(--dim)' }} /></span>
             <span className={`number ${t.result < 0 ? 'down' : 'up'}`}>{percent(t.result)}</span>
           </div>
         ))}
