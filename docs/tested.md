@@ -2,7 +2,7 @@
 
 Read this instead of `findings.md` (over 1,100 lines). For details search the heading there: `grep -n "^## " docs/findings.md`. Add a line here after every test.
 
-**Passed: nothing.** Closest: collecting funding fees (steady 4.7% a year, mark 5%), US industries (5 of 6 marks), the coin learner (ranks well, earns too little).
+**Passed: nothing.** Closest: collecting funding fees (steady 4.7% a year, mark 5%), US industries (5 of 6 marks), the coin learner (ranks well, earns too little), betting against coins that Korea's largest exchange has just announced (+4.7% each, t 2.3 instead of 3).
 
 | Idea | Market | Result |
 |---|---|---|
@@ -53,6 +53,7 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | Very big single orders ("bubbles", video): buying when the price follows, or when a big sale does not move it | BTC, ETH, 2019 to Feb 2025 | fail, 0 of 4: at best +0.17% before costs in 4 hours, costs are 0.30% |
 | 449 public strategies, the most liked ones on TradingView | BTC, ETH, 4h, 2017 to 2025 | no verdict: the test is too weak (built-in skill found in 0 to 43% of cases). After costs 52% beat holding, after March 2023 only 26% |
 | AI traders with skills: six versions (once a week, all skills, does what it says, once a day, experience, knows its habits) | school, 144 days, 4 pairs, 24 accounts each | -3.4 to -9.0%, doing nothing -17.3%. None chose its days better than chance (28 to 100% as good on other days). Being told its own habits made it worse (t -2.0). Chosen for the exam by the written rule: once a week |
+| Betting against a coin 1 to 2 hours after Korea's largest exchange says that it adds it, for 3 days, Bitcoin bought against it | 65 notices, futures, 2021 to Feb 2025 | fail, narrowly, 4 of 5 marks: +4.7% each after costs, 74% won, better than all 500 blind sellers, but t 2.3 (needed 3), worst bet -66% |
 | Three AIs on 289 past days they cannot know | 160 coins | running: result expected on 30 December 2026 |
 | Daily contest of five ways to use an AI | 160 coins | running: judged after 30 and 90 days |
 | Evolving brain, a new grade every month | 2 and 20 coins | running: can pass in June 2027 at the earliest |

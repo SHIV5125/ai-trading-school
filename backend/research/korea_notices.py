@@ -86,22 +86,73 @@ def trades(w: panic.World, name: str) -> np.ndarray:
     return np.array(sorted(set(out), key=lambda x: x[1]), dtype=int).reshape(-1, 2)
 
 
+def paid(w: panic.World, coin: np.ndarray, hour: np.ndarray) -> np.ndarray:
+    """Fees that buyers of the coin have paid until the beginning of this hour."""
+    day, part = np.divmod(hour + BEFORE - panic.FIRST * 24, 24)
+    until = np.concatenate([np.zeros((len(w.fees), 1)), np.cumsum(w.fees, axis=1)], axis=1)
+    return until[coin, day] + w.fees[coin, np.minimum(day, w.fees.shape[1] - 1)] * part / 24
+
+
 def earned(w: panic.World, made: np.ndarray, held: int, lift: float = 0.0) -> np.ndarray:
     """What betting against each coin has earned at the end, bitcoin bought against it, after costs and the fees between buyers and sellers."""
-    k, t, b = made[:, 0], made[:, 1], int(np.flatnonzero(w.names == "BTCUSDT")[0])
-    fees = np.cumsum(np.repeat(w.fees, 24, axis=1) / 24, axis=1)  # by hour, from the first day of the daily table
-    first = (START - panic.FIRST) * 24 + panic.BEGIN - panic.first_hour()
-    paid = lambda coin: fees[coin, first + t + held] - fees[coin, first + t]
-    change = lambda coin: w.close[coin, t + held] / w.open[coin, t + 1] - 1
-    return change(b) - change(k) + paid(k) - paid(b) - COST + lift
+    k, t = made.T
+    b = np.full(len(k), int(np.flatnonzero(w.names == "BTCUSDT")[0]))
+    change, fees = (lambda coin: w.close[coin, t + held] / w.open[coin, t + 1] - 1), (lambda coin: paid(w, coin, t + held + 1) - paid(w, coin, t + 1))
+    return change(b) - change(k) + fees(k) - fees(b) - COST + lift
+
+
+def by_day(values: np.ndarray, made: np.ndarray) -> np.ndarray:
+    """The events of one day count as one."""
+    _, day = np.unique((made[:, 1] + BEFORE) // 24, return_inverse=True)
+    return np.bincount(day, values) / np.bincount(day)
+
+
+def t_of(values: np.ndarray) -> float:
+    return float(values.mean() / values.std(ddof=1) * len(values) ** 0.5)
+
+
+def others(w: panic.World, made: np.ndarray, luck: np.random.Generator, new_hours: tuple[int, int] | None = None) -> np.ndarray:
+    """The same hours (or others chosen by luck), but coins chosen by luck among those that can be traded then."""
+    out, bitcoin = made.copy(), w.names == "BTCUSDT"
+    for n in range(len(out)):
+        if new_hours:
+            out[n, 1] = luck.integers(*new_hours)
+        out[n, 0] = luck.choice(np.flatnonzero(w.can[:, out[n, 1]] & np.isfinite(w.open[:, out[n, 1] + 1]) & ~bitcoin))
+    return out
+
+
+def judge(w: panic.World, made: np.ndarray, held: int, luck: np.random.Generator, lift: float = 0.0, blind: np.ndarray | None = None) -> tuple[dict[str, bool], dict]:
+    values = earned(w, made, held, lift)
+    days, late = by_day(values, made), (made[:, 1] + BEFORE) // 24 >= int(np.datetime64("2023-01-01", "D").astype(int))
+    blind = np.array([by_day(earned(w, m := others(w, made, luck), held), m).mean() for _ in range(500)]) if blind is None else blind
+    marks = {"t above 3": t_of(days) > 3, "better than 95% of blind sellers": days.mean() > np.quantile(blind, 0.95), "before 2023": values[~late].mean() > 0, "from 2023": values[late].mean() > 0,
+             "without the best five": np.sort(values)[:-5].mean() > 0}
+    return marks, {"events": len(made), "days": len(days), "each": days.mean(), "t": t_of(days), "before": values[~late].mean(), "from": values[late].mean(), "without": np.sort(values)[:-5].mean(),
+                   "worst": values.min(), "won": (values > 0).mean(), "blind": blind.mean(), "blind 95%": np.quantile(blind, 0.95), "beaten": (blind < days.mean()).mean()}
+
+
+def strength(w: panic.World, name: str, made: np.ndarray, times: int = 200) -> None:
+    held, luck, end = HOURS[name][2], np.random.default_rng(5), w.close.shape[1] - HOURS[name][2] - 2
+    first = [others(w, made, luck, (panic.first_hour(), end)) for _ in range(times)]
+    values = [earned(w, m, held) for m in first]
+    usual = np.array([by_day(v, m).mean() for v, m in zip(values, first)])  # blind sellers at any time
+    for lift in (0.0, 0.05, 0.10, 0.15):
+        seen = [all(judge(w, m, held, luck, lift - usual.mean(), blind=usual - usual.mean())[0].values()) for m in first]
+        print(f"{name}: made-up gain {lift:.0%} is seen in {np.mean(seen):.0%} of {times}", flush=True)
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "load":
         load()
-    elif sys.argv[1] == "events":
-        w = panic.load()
-        for name in HOURS:
-            made = trades(w, name)
-            year = ((made[:, 1] + BEFORE) // 24).astype("datetime64[D]").astype("datetime64[Y]").astype(int) + 1970
-            print(name, len(made), "events on", len(np.unique((made[:, 1] + BEFORE) // 24)), "days", {int(y): int((year == y).sum()) for y in np.unique(year)})
+        raise SystemExit
+    world = panic.load()
+    for what in sys.argv[2:] or HOURS:  # the names of single bets, when others are too weak to be looked at
+        bets = trades(world, what)
+        if sys.argv[1] == "events":
+            years = ((bets[:, 1] + BEFORE) // 24).astype("datetime64[D]").astype("datetime64[Y]").astype(int) + 1970
+            print(what, len(bets), "events on", len(np.unique((bets[:, 1] + BEFORE) // 24)), "days", {int(y): int((years == y).sum()) for y in np.unique(years)})
+        elif sys.argv[1] == "strength":
+            strength(world, what, bets)
+        elif sys.argv[1] == "run":
+            passed, numbers = judge(world, bets, HOURS[what][2], np.random.default_rng(7))
+            print(what, "PASS" if all(passed.values()) else "FAIL", {k: round(float(v), 4) for k, v in numbers.items()}, [k for k, ok in passed.items() if not ok])
