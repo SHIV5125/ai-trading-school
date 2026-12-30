@@ -157,10 +157,11 @@ def test_once_a_week_means_seven_days_after_the_last_decision(empty_database):
 
 
 def test_the_skills_from_school_arrive_in_the_live_question(empty_database, monkeypatch):
-    hired(empty_database, daily=True, experience=True, words=True)
+    hired(empty_database, daily=True, experience=True, words=True, thinks=True)
     asked = []
 
-    async def ask(name, question, truth, rules, words):
+    async def ask(name, question, truth, rules, words, think):
+        assert think
         asked.append((question, rules, words))
         return careful.Reply(reason="Fine.", BTCUSDT=WAIT, ETHUSDT=WAIT), 1
 

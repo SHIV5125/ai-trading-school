@@ -181,15 +181,17 @@ def test_a_silent_model_stops_the_account_and_is_no_missed_round(monkeypatch):
     assert asyncio.run(s.live({"model": "m"}, prices(), 210)) == {"rounds": []} and len(calls) == 3
 
 
-def test_the_patient_one_decides_on_the_first_midnight_and_every_seventh_after_it(monkeypatch):
+@pytest.mark.parametrize("name", ["patient", "thinks"])
+def test_the_patient_one_decides_on_the_first_midnight_and_every_seventh_after_it(monkeypatch, name):
     rules = []
 
-    async def carefully(model, text, truth, instructions, words):
+    async def carefully(model, text, truth, instructions, words, think=False):
+        assert words and think == (name == "thinks")
         rules.append(instructions)
         return await planned([])("m", "", ""), 1
 
     monkeypatch.setattr(s, "ask_carefully", carefully)
-    done = asyncio.run(s.live(s.VARIANTS["patient"], prices(), 210))
+    done = asyncio.run(s.live(s.VARIANTS[name], prices(), 210))
     at = [s.datetime.fromisoformat(n["candle"]) for n in done["rounds"]]
     assert len(at) == 2 and at[1] - at[0] == timedelta(days=7) and at[0].hour == s.MIDNIGHT and "only once a week" in rules[0]
 

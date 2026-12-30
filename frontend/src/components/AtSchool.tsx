@@ -11,7 +11,7 @@ type School = {
 
 /** The most interesting first. Only the first five that have finished something get a line, so the lines can be told apart. The bars below show everybody. */
 const COLORS: Record<string, string> = {
-  patient: traderColor(3), 'all-skills': traderColor(4), rule: 'var(--ink)', small: traderColor(1), 'words-large': traderColor(7),
+  thinks: 'var(--warn)', patient: traderColor(3), 'all-skills': traderColor(4), rule: 'var(--ink)', small: traderColor(1), 'words-large': traderColor(7),
   'experienced-large': traderColor(5), 'daily-large': traderColor(2), experienced: traderColor(6), daily: traderColor(8),
 }
 const MOST_LINES = 5
