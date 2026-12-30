@@ -1904,3 +1904,16 @@ them were published.
 were only supplied as "1D": corrected before anything was judged (97 of the 449 look at other candles, about 25 of them in this way). The other divides by zero inside the library: the next trial
 (60 strategies) shows where. Candles of 1, 3 and 5 minutes are not supplied, so about ten strategies that need them are left out. One strategy bought once on Ethereum and never sold: it buys at candle
 9, before its stop exists. That is how its author wrote it, so it stays as it is.
+
+## Big US news
+
+**Where it comes from.** A video (30 December): at the US jobs, inflation and interest rate news the big trading firms take their orders away seconds before, the order book is nearly empty, and one small
+order makes the price jump. No rule is given. Two questions: is it true for our coins, and can it be traded?
+
+**Plan, written before any result.** Every release from August 2017 to 8 February 2025 (exam stays sealed): jobs and inflation at 8:30, the Fed at 14:00 New York time. Dates from ALFRED (St. Louis Fed)
+and the Fed's own calendar, only planned meetings. Prices per minute from Binance, BTC and ETH averaged per day. "Ordinary" days are the same minute one week before and after, when there is no news within a day.
+Six rules, purchases only, 0.30% costs there and back: after 15 minutes buy what rose (or what fell) and hold 4 hours or a day; buy a day before the news and sell at the news (all, or only the Fed: known
+from shares as the drift before the Fed).
+**Pass mark for each rule:** t > 3 after costs, better than the same rule on ordinary days with t > 2, and a gain both before and after March 2023. First the strength on ordinary days with a made-up gain. A pass goes
+to the `skeptic` and then once to the exam days. Script: `research/news_times.py`.
+
