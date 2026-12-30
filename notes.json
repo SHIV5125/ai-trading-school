@@ -1,0 +1,522 @@
+{
+ "strategy_20_200_sma_strategy_ZqnuKIAw": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "8 s",
+  "ETHUSDT half": "8 s",
+  "BTCUSDT all": "8 s",
+  "ETHUSDT all": "8 s"
+ },
+ "strategy_3commas_bot_MvlwAzSg": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "ETHUSDT half": "5 s",
+  "BTCUSDT all": "6 s",
+  "ETHUSDT all": "6 s"
+ },
+ "strategy_abcd_strategy_20aoz32a": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "5 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT half": "4 s",
+  "ETHUSDT all": "5 s"
+ },
+ "strategy_adx_dmi_trend_strategy_4aQD9gqq": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "BTCUSDT all": "5 s",
+  "ETHUSDT half": "4 s",
+  "ETHUSDT all": "5 s"
+ },
+ "strategy_atr_parabolic_sar_strategy_quantnomad_LKfHdoNv": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "4 s",
+  "ETHUSDT half": "4 s",
+  "BTCUSDT all": "4 s",
+  "ETHUSDT all": "4 s"
+ },
+ "strategy_auto_intelligence_selective_moving_average_ai_ma_FgwP9BhA": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "BTCUSDT all": "5 s",
+  "ETHUSDT half": "5 s",
+  "ETHUSDT all": "5 s"
+ },
+ "strategy_band_zigzag_trendfollower_strategy_trendoscope_9FsHYtrq": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "ETHUSDT half": "5 s",
+  "ETHUSDT all": "6 s",
+  "BTCUSDT all": "6 s"
+ },
+ "strategy_bitcoin_superflip_supertrend_ema_trend_following_strategy_NgSIfKQx": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "BTCUSDT all": "6 s",
+  "ETHUSDT half": "5 s",
+  "ETHUSDT all": "6 s"
+ },
+ "strategy_bollinger_bands_ema_9_Ff0DNTh1": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "BTCUSDT all": "5 s",
+  "ETHUSDT half": "5 s",
+  "ETHUSDT all": "5 s"
+ },
+ "strategy_breakout_trend_follower_strategy_9uvZIPnH": {
+  "not allowed": "",
+  "looks ahead": true,
+  "BTCUSDT half": "36 s",
+  "ETHUSDT half": "36 s",
+  "BTCUSDT all": "45 s",
+  "ETHUSDT all": "45 s"
+ },
+ "strategy_buy_and_sell_backtest_single_ema_cross_by_che_trader_j9rq1wQq": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "4 s",
+  "BTCUSDT all": "5 s",
+  "ETHUSDT half": "2 s",
+  "ETHUSDT all": "2 s"
+ },
+ "strategy_captain_backtest_model_tfo_tOQ8gnxj": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "ETHUSDT half": "2 s",
+  "BTCUSDT all": "6 s",
+  "ETHUSDT all": "5 s"
+ },
+ "strategy_combined_strategy_trading_bot_rsi_adx_20sma_7wrshs1q": {
+  "not allowed": "",
+  "looks ahead": false,
+  "ETHUSDT half": "3 s",
+  "BTCUSDT half": "5 s",
+  "BTCUSDT all": "6 s",
+  "ETHUSDT all": "6 s"
+ },
+ "strategy_crsi_waves_strategy_with_vwma_overlay_mcr9VUaB": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "17 s",
+  "ETHUSDT half": "17 s",
+  "BTCUSDT all": "23 s",
+  "ETHUSDT all": "23 s"
+ },
+ "strategy_customizable_non_repainting_htf_macd_mfi_scalper_bot_strategy_v2_GOvvlTUT": {
+  "not allowed": "",
+  "looks ahead": true,
+  "BTCUSDT half": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:BTCUSDT on the 5 timeframe, and none was given. [script_runner.py:3477 > strategy_customizable_non_repainting_htf_macd_mfi_scalper_bot_strategy_v2_GOvvlTUT.py:112 > security.py:2894]",
+  "ETHUSDT half": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:ETHUSDT on the 5 timeframe, and none was given. [script_runner.py:3477 > strategy_customizable_non_repainting_htf_macd_mfi_scalper_bot_strategy_v2_GOvvlTUT.py:112 > security.py:2894]",
+  "BTCUSDT all": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:BTCUSDT on the 5 timeframe, and none was given. [script_runner.py:3477 > strategy_customizable_non_repainting_htf_macd_mfi_scalper_bot_strategy_v2_GOvvlTUT.py:112 > security.py:2894]",
+  "ETHUSDT all": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:ETHUSDT on the 5 timeframe, and none was given. [script_runner.py:3477 > strategy_customizable_non_repainting_htf_macd_mfi_scalper_bot_strategy_v2_GOvvlTUT.py:112 > security.py:2894]"
+ },
+ "strategy_dema_atr_strategy_primeautomation_rqRd3f62": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:BTCUSDT on the 5 timeframe, and none was given. [script_runner.py:2752 > script_runner.py:3581 > script_runner.py:6680]",
+  "BTCUSDT all": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:BTCUSDT on the 5 timeframe, and none was given. [script_runner.py:2752 > script_runner.py:3581 > script_runner.py:6680]",
+  "ETHUSDT half": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:ETHUSDT on the 5 timeframe, and none was given. [script_runner.py:2752 > script_runner.py:3581 > script_runner.py:6680]",
+  "ETHUSDT all": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:ETHUSDT on the 5 timeframe, and none was given. [script_runner.py:2752 > script_runner.py:3581 > script_runner.py:6680]"
+ },
+ "strategy_double_bottom_and_top_hunter_tkyuZRbN": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "4 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT all": "2 s",
+  "ETHUSDT half": "2 s"
+ },
+ "strategy_easy_system_420_zBaDqbla": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "32 s",
+  "ETHUSDT half": "33 s",
+  "BTCUSDT all": "40 s",
+  "ETHUSDT all": "41 s"
+ },
+ "strategy_ema_crossover_strategy_sxJejjdy": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "4 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT all": "2 s",
+  "ETHUSDT half": "1 s"
+ },
+ "strategy_evwma_vwap_cross_strategy_quantnomad_QPIGo8hs": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "4 s",
+  "ETHUSDT half": "2 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT all": "4 s"
+ },
+ "strategy_fibonacci_trend_reversal_strategy_cZa2pcyV": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "7 s",
+  "ETHUSDT half": "7 s",
+  "BTCUSDT all": "8 s",
+  "ETHUSDT all": "8 s"
+ },
+ "strategy_fractal_breakout_strategy_Mwu4JMaQ": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "5 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT half": "4 s",
+  "ETHUSDT all": "5 s"
+ },
+ "strategy_gaussian_channel_strategy_erJi1tWf": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "BTCUSDT all": "6 s",
+  "ETHUSDT half": "5 s",
+  "ETHUSDT all": "6 s"
+ },
+ "strategy_gradient_trend_filter_strategy_chartprime_pineindicators_Va06tXWV": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "21 s",
+  "ETHUSDT half": "20 s",
+  "BTCUSDT all": "34 s",
+  "ETHUSDT all": "34 s"
+ },
+ "strategy_heikin_ashi_supertrend_9z16eauD": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "fix: fix 'lib.jordanfray.threengine_global_automation_library.v89' first [import_hook.py:1453 > import_hook.py:920 > strategy_heikin_ashi_supertrend_9z16eauD.py:16]",
+  "BTCUSDT all": "fix: fix 'lib.jordanfray.threengine_global_automation_library.v89' first [import_hook.py:1453 > import_hook.py:920 > strategy_heikin_ashi_supertrend_9z16eauD.py:16]",
+  "ETHUSDT half": "fix: fix 'lib.jordanfray.threengine_global_automation_library.v89' first [import_hook.py:1453 > import_hook.py:920 > strategy_heikin_ashi_supertrend_9z16eauD.py:16]",
+  "ETHUSDT all": "fix: fix 'lib.jordanfray.threengine_global_automation_library.v89' first [import_hook.py:1453 > import_hook.py:920 > strategy_heikin_ashi_supertrend_9z16eauD.py:16]"
+ },
+ "strategy_how_to_use_leverage_and_margin_in_pinescript_9Iwinz7I": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "5 s",
+  "BTCUSDT half": "2 s",
+  "ETHUSDT half": "2 s",
+  "ETHUSDT all": "3 s"
+ },
+ "strategy_hull_suite_strategy_Q9OQye4C": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "BTCUSDT all": "6 s",
+  "ETHUSDT all": "4 s",
+  "ETHUSDT half": "3 s"
+ },
+ "strategy_ict_10am_first_fvg_daily_strategy_Za5HKgrL": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "4 s",
+  "ETHUSDT half": "2 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT all": "4 s"
+ },
+ "strategy_investments_swing_trading_strategy_for_different_assets_OePmdMFg": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "7 s",
+  "BTCUSDT all": "9 s",
+  "ETHUSDT half": "7 s",
+  "ETHUSDT all": "9 s"
+ },
+ "strategy_kaufman_adaptive_moving_average_kama_strategy_tradedots_rm6K3yV6": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "5 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT half": "4 s",
+  "ETHUSDT all": "5 s"
+ },
+ "strategy_linear_regression_channel_breakout_strategy_7USLDe0j": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "BTCUSDT all": "6 s",
+  "ETHUSDT half": "5 s",
+  "ETHUSDT all": "6 s"
+ },
+ "strategy_luxalgo_smc_pro_ultimate_mEHJ2lCm": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "4 s",
+  "BTCUSDT all": "5 s",
+  "ETHUSDT half": "4 s",
+  "ETHUSDT all": "5 s"
+ },
+ "strategy_macd_liquidity_tracker_strategy_quant_trading_7ix2EvNm": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "4 s",
+  "BTCUSDT all": "5 s",
+  "ETHUSDT half": "4 s",
+  "ETHUSDT all": "5 s"
+ },
+ "strategy_master_supertrend_strategy_trendoscope_YexkkFy8": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "BTCUSDT all": "6 s",
+  "ETHUSDT half": "5 s",
+  "ETHUSDT all": "6 s"
+ },
+ "strategy_moon_phases_strategy_luxalgo_yvDyq0pv": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "4 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT half": "4 s",
+  "ETHUSDT all": "4 s"
+ },
+ "strategy_mtf_screener_ma_cross_system_SUKIoh1K": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "257 s",
+  "ETHUSDT half": "258 s",
+  "BTCUSDT all": "334 s",
+  "ETHUSDT all": "334 s"
+ },
+ "strategy_multi_timeframe_rsi_buy_sell_strategy_tradedots_kfj6EdjQ": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:BTCUSDT on the 5 timeframe, and none was given. [script_runner.py:3477 > strategy_multi_timeframe_rsi_buy_sell_strategy_tradedots_kfj6EdjQ.py:39 > security.py:2894]",
+  "BTCUSDT all": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:BTCUSDT on the 5 timeframe, and none was given. [script_runner.py:3477 > strategy_multi_timeframe_rsi_buy_sell_strategy_tradedots_kfj6EdjQ.py:39 > security.py:2894]",
+  "ETHUSDT half": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:ETHUSDT on the 5 timeframe, and none was given. [script_runner.py:3477 > strategy_multi_timeframe_rsi_buy_sell_strategy_tradedots_kfj6EdjQ.py:39 > security.py:2894]",
+  "ETHUSDT all": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:ETHUSDT on the 5 timeframe, and none was given. [script_runner.py:3477 > strategy_multi_timeframe_rsi_buy_sell_strategy_tradedots_kfj6EdjQ.py:39 > security.py:2894]"
+ },
+ "strategy_on_balance_volume_oscillator_strategy_quantnomad_VQjItUaK": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "5 s",
+  "BTCUSDT half": "2 s",
+  "ETHUSDT all": "2 s",
+  "ETHUSDT half": "2 s"
+ },
+ "strategy_order_block_volumatic_fvg_strategy_PjH7wg3n": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:BTCUSDT on the 3 timeframe, and none was given. [script_runner.py:3477 > strategy_order_block_volumatic_fvg_strategy_PjH7wg3n.py:84 > security.py:2894]",
+  "ETHUSDT half": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:ETHUSDT on the 3 timeframe, and none was given. [script_runner.py:3477 > strategy_order_block_volumatic_fvg_strategy_PjH7wg3n.py:84 > security.py:2894]",
+  "BTCUSDT all": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:BTCUSDT on the 3 timeframe, and none was given. [script_runner.py:3477 > strategy_order_block_volumatic_fvg_strategy_PjH7wg3n.py:84 > security.py:2894]",
+  "ETHUSDT all": "pynecore.errorcodes.SecurityDataMissingError: `request.security` needs the data of BINANCE:ETHUSDT on the 3 timeframe, and none was given. [script_runner.py:3477 > strategy_order_block_volumatic_fvg_strategy_PjH7wg3n.py:84 > security.py:2894]"
+ },
+ "strategy_pivot_point_supertrend_strategy_trendfilter_WpJ5ym7u": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "6 s",
+  "BTCUSDT half": "5 s",
+  "ETHUSDT half": "3 s",
+  "ETHUSDT all": "4 s"
+ },
+ "strategy_previous_day_high_and_low_breakout_strategy_dn6ogsKO": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "30 s",
+  "ETHUSDT half": "30 s",
+  "BTCUSDT all": "37 s",
+  "ETHUSDT all": "37 s"
+ },
+ "strategy_pure_morning_2_0_candlestick_pattern_doji_strategy_TsR0HZC3": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "5 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT all": "3 s",
+  "ETHUSDT half": "2 s"
+ },
+ "strategy_rci_strategy_pineindicators_BsqKKqyq": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "6 s",
+  "BTCUSDT half": "5 s",
+  "ETHUSDT half": "5 s",
+  "ETHUSDT all": "6 s"
+ },
+ "strategy_rsi_and_smoothed_rsi_bull_div_strategy_bigbitsio_NC603cui": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "5 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT half": "4 s",
+  "ETHUSDT all": "5 s"
+ },
+ "strategy_rsi_overbought_oversold_divergence_strategy_w_buy_sell_signals_d92hvFQx": {
+  "not allowed": "",
+  "looks ahead": true,
+  "BTCUSDT half": "fix: make both branches the same type [import_hook.py:1453 > import_hook.py:920 > strategy_rsi_overbought_oversold_divergence_strategy_w_buy_sell_signals_d92hvFQx.py:156]",
+  "ETHUSDT half": "fix: make both branches the same type [import_hook.py:1453 > import_hook.py:920 > strategy_rsi_overbought_oversold_divergence_strategy_w_buy_sell_signals_d92hvFQx.py:156]",
+  "BTCUSDT all": "fix: make both branches the same type [import_hook.py:1453 > import_hook.py:920 > strategy_rsi_overbought_oversold_divergence_strategy_w_buy_sell_signals_d92hvFQx.py:156]",
+  "ETHUSDT all": "fix: make both branches the same type [import_hook.py:1453 > import_hook.py:920 > strategy_rsi_overbought_oversold_divergence_strategy_w_buy_sell_signals_d92hvFQx.py:156]"
+ },
+ "strategy_scalping_the_bull_two_ema_strategy_M7e4uwLN": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "4 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT all": "2 s",
+  "ETHUSDT half": "2 s"
+ },
+ "strategy_simple_moving_average_crossover_WEALnfiN": {
+  "not allowed": "",
+  "looks ahead": false,
+  "ETHUSDT half": "2 s",
+  "BTCUSDT all": "4 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT all": "4 s"
+ },
+ "strategy_so_trade_top_media_de_8_augusto_backes_cGX0aCYh": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "29 s",
+  "ETHUSDT half": "29 s",
+  "BTCUSDT all": "35 s",
+  "ETHUSDT all": "35 s"
+ },
+ "strategy_stochastic_optimized_trend_tracker_strategy_cJhpIJ2w": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "6 s",
+  "BTCUSDT half": "5 s",
+  "ETHUSDT half": "3 s",
+  "ETHUSDT all": "3 s"
+ },
+ "strategy_strategy_macd_vs_bb_muzLmNwb": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "5 s",
+  "ETHUSDT all": "2 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT half": "2 s"
+ },
+ "strategy_strategy_rs_open_session_breakout_trader_mIvVYU42": {
+  "not allowed": "",
+  "looks ahead": false,
+  "ETHUSDT half": "31 s",
+  "BTCUSDT half": "31 s",
+  "BTCUSDT all": "38 s",
+  "ETHUSDT all": "38 s"
+ },
+ "strategy_super_scalper_5_min_15_min_4ORGCiTh": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "4 s",
+  "BTCUSDT all": "5 s",
+  "ETHUSDT half": "2 s",
+  "ETHUSDT all": "2 s"
+ },
+ "strategy_supertrend_strategy_P5Gu6F8k": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "BTCUSDT all": "5 s",
+  "ETHUSDT half": "4 s",
+  "ETHUSDT all": "5 s"
+ },
+ "strategy_take_profit_multi_timeframe_9lzBKqhc": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "32 s",
+  "ETHUSDT half": "32 s",
+  "BTCUSDT all": "40 s",
+  "ETHUSDT all": "39 s"
+ },
+ "strategy_tick_strategy_for_spy_options_5NpphIlt": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "41 s",
+  "ETHUSDT half": "41 s",
+  "BTCUSDT all": "53 s",
+  "ETHUSDT all": "55 s"
+ },
+ "strategy_tradingview_alerts_to_mt4_mt5_dynamic_variables_non_repainting_9MJO3AgE": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "8 s",
+  "BTCUSDT half": "3 s",
+  "ETHUSDT all": "4 s",
+  "ETHUSDT half": "3 s"
+ },
+ "strategy_trend_following_breakout_vOfNuQ8n": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "5 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT all": "5 s",
+  "ETHUSDT half": "2 s"
+ },
+ "strategy_trendmaster_pro_2_3_with_alerts_mVkDf8qh": {
+  "not allowed": "",
+  "looks ahead": true,
+  "BTCUSDT half": "fix: declare it bool, or assign array<string> [import_hook.py:1453 > import_hook.py:920 > strategy_trendmaster_pro_2_3_with_alerts_mVkDf8qh.py:570]",
+  "ETHUSDT half": "fix: declare it bool, or assign array<string> [import_hook.py:1453 > import_hook.py:920 > strategy_trendmaster_pro_2_3_with_alerts_mVkDf8qh.py:570]",
+  "BTCUSDT all": "fix: declare it bool, or assign array<string> [import_hook.py:1453 > import_hook.py:920 > strategy_trendmaster_pro_2_3_with_alerts_mVkDf8qh.py:570]",
+  "ETHUSDT all": "fix: declare it bool, or assign array<string> [import_hook.py:1453 > import_hook.py:920 > strategy_trendmaster_pro_2_3_with_alerts_mVkDf8qh.py:570]"
+ },
+ "strategy_tsi_cci_hull_MuAKk43D": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "6 s",
+  "BTCUSDT half": "5 s",
+  "ETHUSDT half": "3 s",
+  "ETHUSDT all": "4 s"
+ },
+ "strategy_twin_optimized_trend_tracker_strategy_tott_eENf7NpJ": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "5 s",
+  "ETHUSDT half": "3 s",
+  "BTCUSDT all": "6 s",
+  "ETHUSDT all": "3 s"
+ },
+ "strategy_universal_breakout_strategy_kedarc_quant_tSoUhlM9": {
+  "not allowed": "",
+  "looks ahead": true,
+  "BTCUSDT half": "31 s",
+  "ETHUSDT half": "31 s",
+  "BTCUSDT all": "38 s",
+  "ETHUSDT all": "38 s"
+ },
+ "strategy_vegas_supertrend_enhanced_strategy_presenttrading_ec57c7xL": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "5 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT half": "2 s",
+  "ETHUSDT all": "2 s"
+ },
+ "strategy_vwap_breakout_strategy_emas_clean_cycle_tp_sl_plots_39HGmmqK": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT half": "7 s",
+  "ETHUSDT half": "7 s",
+  "BTCUSDT all": "8 s",
+  "ETHUSDT all": "8 s"
+ },
+ "strategy_x48_strategy_ma_type_cross_tpsl_future_spot_v_2_DAD06s8m": {
+  "not allowed": "",
+  "looks ahead": true,
+  "BTCUSDT half": "62 s",
+  "ETHUSDT half": "62 s",
+  "BTCUSDT all": "75 s",
+  "ETHUSDT all": "75 s"
+ },
+ "strategy_zero_lag_ma_trend_following_7kbjZ4he": {
+  "not allowed": "",
+  "looks ahead": false,
+  "BTCUSDT all": "4 s",
+  "BTCUSDT half": "4 s",
+  "ETHUSDT all": "2 s",
+  "ETHUSDT half": "2 s"
+ }
+}
