@@ -165,6 +165,42 @@ async def forecast(trader: LiveTrader, last: LiveCandle | None, history: History
     return answer, prompt, chances
 
 
+async def decide_one(trader: LiveTrader, candle: datetime, now: datetime, history: History, prices: dict[str, float], market: str, headlines: list[NewsStory]) -> None:
+    with Session() as db:
+        last = db.scalar(select(LiveCandle).filter_by(trader_id=trader.id).order_by(LiveCandle.candle.desc()).limit(1))
+        fills = list(db.scalars(select(LiveFill).filter_by(trader_id=trader.id).order_by(LiveFill.number)))
+    time_left = max(1, (candle + INTERVALS[settings.interval] - CAREFUL_ENDS - datetime.now(timezone.utc)).total_seconds())  # for the larger model
+    if trader.analyst.get("forecasts"):
+        answer, prompt, chances = await forecast(trader, last, history, prices, time_left)
+        counted = save_decision(trader.id, candle, answer, [], prompt, chances)
+        log.info("%s: %s%s", trader.name, answer.reason, "" if counted else " (too late, not counted)")
+        return
+    stories = headlines if trader.analyst["reads_news"] else []
+    experience = [describe_experience(history, prices)] if trader.analyst.get("experience") else []
+    parts = [market, *experience, describe_account(last, fills, prices)] + ([describe_news(stories, now)] if trader.analyst["reads_news"] else [])
+    learns, careful = trader.analyst.get("learns"), trader.analyst.get("careful")
+    if learns or careful:
+        with Session() as db:
+            past = list(db.scalars(select(LiveDecision).filter_by(trader_id=trader.id).order_by(LiveDecision.candle)))
+            accounts = db.scalars(select(LiveCandle).filter_by(trader_id=trader.id)).all()
+        # The reasons of the careful one are locked on GitHub, where it decides. It is told only what it did and how that turned out.
+        parts.append(describe_memory(past, {a.candle: set(a.positions) for a in accounts}, history, reasons=bool(learns), weekly=bool(trader.analyst.get("weekly"))))
+    if trader.analyst.get("mirror"):
+        parts.append(describe_habits(fills, candle))
+    prompt = "\n\n".join(parts)
+    if careful:
+        answer, tries = await asyncio.wait_for(ask_carefully(trader.analyst["model"], prompt, states(owned_now(last), prices), rules_for(trader.analyst), bool(trader.analyst.get("words")),
+                                                                **({"think": True} if trader.analyst.get("thinks") else {})), time_left)
+        if not tries and trader.analyst.get("weekly"):
+            log.warning("%s: blocked. It is asked again, because otherwise it would have to sit still for a week", trader.name)
+            return
+        prompt += f"\n\n(Read its account correctly at try {tries}.)" if tries else f"\n\n{BLOCKED}"
+    else:
+        answer = await ask(trader.analyst["model"], INSTRUCTIONS, prompt)
+    counted = save_decision(trader.id, candle, answer, stories, prompt)
+    log.info("%s: %s%s", trader.name, answer.reason, "" if counted else " (too late, not counted)")
+
+
 async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
     """Every analyst gets the same prices. Some also get the headlines, or the results of their own past choices."""
     await collect_news()
@@ -175,37 +211,12 @@ async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
         reply = await get_with_retry(client, f"{BASE_URL}/api/v3/ticker/price", {})
     prices = {row["symbol"]: float(row["price"]) for row in reply.json() if row["symbol"] in settings.symbols}
     market, headlines = describe_market(history, prices), that_fit(recent_stories(now))
+    failed = []
     for trader in traders:
-        with Session() as db:
-            last = db.scalar(select(LiveCandle).filter_by(trader_id=trader.id).order_by(LiveCandle.candle.desc()).limit(1))
-            fills = list(db.scalars(select(LiveFill).filter_by(trader_id=trader.id).order_by(LiveFill.number)))
-        time_left = max(1, (candle + INTERVALS[settings.interval] - CAREFUL_ENDS - datetime.now(timezone.utc)).total_seconds())  # for the larger model
-        if trader.analyst.get("forecasts"):
-            answer, prompt, chances = await forecast(trader, last, history, prices, time_left)
-            counted = save_decision(trader.id, candle, answer, [], prompt, chances)
-            log.info("%s: %s%s", trader.name, answer.reason, "" if counted else " (too late, not counted)")
-            continue
-        stories = headlines if trader.analyst["reads_news"] else []
-        experience = [describe_experience(history, prices)] if trader.analyst.get("experience") else []
-        parts = [market, *experience, describe_account(last, fills, prices)] + ([describe_news(stories, now)] if trader.analyst["reads_news"] else [])
-        learns, careful = trader.analyst.get("learns"), trader.analyst.get("careful")
-        if learns or careful:
-            with Session() as db:
-                past = list(db.scalars(select(LiveDecision).filter_by(trader_id=trader.id).order_by(LiveDecision.candle)))
-                accounts = db.scalars(select(LiveCandle).filter_by(trader_id=trader.id)).all()
-            # The reasons of the careful one are locked on GitHub, where it decides. It is told only what it did and how that turned out.
-            parts.append(describe_memory(past, {a.candle: set(a.positions) for a in accounts}, history, reasons=bool(learns), weekly=bool(trader.analyst.get("weekly"))))
-        if trader.analyst.get("mirror"):
-            parts.append(describe_habits(fills, candle))
-        prompt = "\n\n".join(parts)
-        if careful:
-            answer, tries = await asyncio.wait_for(ask_carefully(trader.analyst["model"], prompt, states(owned_now(last), prices), rules_for(trader.analyst), bool(trader.analyst.get("words")),
-                                                                    **({"think": True} if trader.analyst.get("thinks") else {})), time_left)
-            if not tries and trader.analyst.get("weekly"):
-                log.warning("%s: blocked. It is asked again, because otherwise it would have to sit still for a week", trader.name)
-                continue
-            prompt += f"\n\n(Read its account correctly at try {tries}.)" if tries else f"\n\n{BLOCKED}"
-        else:
-            answer = await ask(trader.analyst["model"], INSTRUCTIONS, prompt)
-        counted = save_decision(trader.id, candle, answer, stories, prompt)
-        log.info("%s: %s%s", trader.name, answer.reason, "" if counted else " (too late, not counted)")
+        try:
+            await decide_one(trader, candle, now, history, prices, market, headlines)
+        except Exception as error:  # its answer could not be read, for example. The others still have to decide
+            log.warning("%s: %s: %s", trader.name, type(error).__name__, str(error).split("\n")[0][:100])  # GitHub's logs are public, and the other lines may quote the answer
+            failed.append(trader.name)
+    if failed:
+        raise RuntimeError(f"no decision from {', '.join(failed)}")

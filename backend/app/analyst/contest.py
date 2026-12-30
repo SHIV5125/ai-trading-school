@@ -180,7 +180,7 @@ async def predict_day(date: str) -> dict:
                 scores |= await predict(name, describe(group, facts), news, group)
             picks[name] = scores
         except Exception as error:
-            log.warning("%s takes no part today: %s: %s", name, type(error).__name__, error)
+            log.warning("%s takes no part today: %s: %s", name, type(error).__name__, str(error).split("\n")[0][:100])  # the log is public, the other lines may quote headlines
         seconds[name] = round(time.monotonic() - began)
         log.info("%s: %s seconds", name, seconds[name])
     made = now()
@@ -211,8 +211,8 @@ def score_day(day: dict, changes: dict[str, float]) -> dict[str, dict[str, float
             if len(known) < GROUP / 2 or guess.std() == 0:
                 continue
             skill.append(float(np.corrcoef(guess, np.argsort(np.argsort(real)))[0, 1]))
-            top = np.sort(guess)[-PICKS]
-            profit.append(float(real[guess >= top].mean() - real.mean()))
+            best = guess >= max(np.sort(guess)[-PICKS], np.min(guess[guess > 0], initial=np.inf))  # with fewer picks than asked for, the coins it said nothing about are no picks
+            profit.append(float(real[best].mean() - real.mean()) if best.any() else 0.0)
         if skill:
             result[name] = {"skill": round(float(np.mean(skill)), 4), "profit": round(float(np.mean(profit)), 6)}
     return result

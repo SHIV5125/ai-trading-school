@@ -246,7 +246,7 @@ def test_what_becomes_public(monkeypatch, tmp_path):
 def test_the_one_trader_is_chosen_by_the_written_rule():
     def found(**t):
         names = ("weekly", "all-skills", "words-large", "experienced-large", "mirror", "thinks")
-        pairs = {"weekly against all-skills": 0, "all-skills against words-large": 0, "all-skills against experienced-large": 0, "mirror against all-skills": 0, "thinks against weekly": 0}
+        pairs = {"weekly against all-skills": 0, "all-skills against words-large": 0, "mirror against all-skills": 0, "thinks against weekly": 0}
         return {"accounts": 24, "traders": {n: {"accounts": 24} for n in names}, "compared": {k: {"t": t.get(k.split(" ")[0].replace("-", "_") + "_" + k.split(" ")[2].replace("-", "_"), v)} for k, v in pairs.items()}}
 
     weekly = {"careful", "daily", "weekly", "words", "experience"}
@@ -254,24 +254,26 @@ def test_the_one_trader_is_chosen_by_the_written_rule():
     assert s.choose(found(weekly_all_skills=-1.9, mirror_all_skills=1.9), True) == weekly  # not clear enough
     assert s.choose(found(weekly_all_skills=-2.1), True) == weekly - {"weekly"}
     assert s.choose(found(all_skills_words_large=-2.1), True) == weekly - {"experience"}
-    assert s.choose(found(), False) == weekly - {"words"}
     assert s.choose(found(mirror_all_skills=2.1, thinks_weekly=2.1), True) == weekly | {"mirror", "thinks"}
     half = found()
     half["traders"]["mirror"]["accounts"] = 23
-    with pytest.raises(SystemExit):
-        s.choose(half, True)
+    faulty = found()
+    faulty["traders"]["mirror"] |= {"rounds": 100, "blocked": 6}
+    for wrong, says, why in ((half, True, "not lived all"), (faulty, True, "blocked"), (found(), False, "nobody goes")):
+        with pytest.raises(SystemExit, match=why):
+            s.choose(wrong, says)
 
 
 def test_whatever_the_rule_chooses_can_go_to_the_exam_and_be_judged(tmp_path):
-    """On 30 December only 7 of the 32 mixes of skills had a version, so the exam could have stopped on its first evening."""
-    names = ("weekly", "all-skills", "words-large", "experienced-large", "mirror", "thinks", "forecaster")
-    pairs = ("weekly against all-skills", "all-skills against words-large", "all-skills against experienced-large", "mirror against all-skills", "thinks against weekly", "forecaster against weekly")
+    """On 30 December most mixes of skills had no version, so the exam could have stopped on its first evening."""
+    names = ("weekly", "all-skills", "words-large", "mirror", "thinks", "forecaster")
+    pairs = ("weekly against all-skills", "all-skills against words-large", "mirror against all-skills", "thinks against weekly", "forecaster against weekly")
     chosen = set()
-    for *t, says in product(*[(-3, 0, 3)] * len(pairs), (True, False)):
-        skills = s.choose({"accounts": 24, "traders": {n: {"accounts": 24} for n in names}, "compared": {p: {"t": v} for p, v in zip(pairs, t)}}, says)
+    for t in product((-3, 0, 3), repeat=len(pairs)):
+        skills = s.choose({"accounts": 24, "traders": {n: {"accounts": 24} for n in names}, "compared": {p: {"t": v} for p, v in zip(pairs, t)}}, True)
         chosen.add(s.version(skills))
         assert {k for k in s.VARIANTS[s.version(skills)] if k != "model"} == skills and s.VARIANTS[s.version(skills)]["model"] == s.LARGE
-    assert len(chosen) == 33 and {"weekly", "all-skills", "mirror", "thinks", "forecaster", "daily-large", "chosen-weekly-experience"} <= chosen
+    assert len(chosen) == 17 and {"weekly", "all-skills", "mirror", "thinks", "forecaster", "words-large", "chosen-weekly"} <= chosen
 
     account = asyncio.run(s.live(s.VARIANTS["rule"], prices(), 210))
     for place in (f"{part}-{pair}" for part in s.EXAM for pair in range(len(s.PAIRS))):

@@ -72,6 +72,26 @@ async def shown_to_analysts(monkeypatch):
     return prompts
 
 
+def test_one_unreadable_answer_does_not_stop_the_others(empty_database, monkeypatch):
+    import asyncio
+
+    for symbol in ("BTCUSDT", "ETHUSDT"):
+        save(candles(symbol))
+    hire_analysts("test-model")
+    first, second = desk.undecided(FORMING)
+    real = desk.decide_one
+
+    async def broken(trader, *facts):
+        if trader.id == first.id:
+            raise ValueError("unreadable")
+        await real(trader, *facts)
+
+    monkeypatch.setattr(desk, "decide_one", broken)
+    with pytest.raises(RuntimeError, match=first.name):  # so that it is asked again
+        asyncio.run(shown_to_analysts(monkeypatch))
+    assert [t.id for t in desk.undecided(FORMING)] == [first.id]
+
+
 def test_analysts_see_the_same_except_for_news(empty_database, monkeypatch):
     import asyncio
 

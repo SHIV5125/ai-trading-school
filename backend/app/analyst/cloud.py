@@ -274,6 +274,7 @@ def main() -> None:
     chosen = options.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", stream=sys.stdout)
     logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("analyst").setLevel(logging.WARNING)  # it logs every reason, and GitHub's logs are public. Reasons may repeat headlines and are published only in locked form
     if chosen.job == "publish":
         publish()
     elif chosen.folder:

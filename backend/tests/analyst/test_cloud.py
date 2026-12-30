@@ -1,5 +1,6 @@
 import asyncio
 import json
+import logging
 import subprocess
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
@@ -246,3 +247,17 @@ def test_the_forecaster_makes_the_whole_way_with_its_chances(empty_database, mon
     forget(empty_database, LiveDecision)
     with pytest.raises(ValueError):
         cloud.unpack(forged)
+
+
+def test_no_reason_reaches_the_public_log(monkeypatch, caplog):
+    """Until 30 December every reason stood in GitHub's log, although the branch has them only locked."""
+    monkeypatch.setattr("sys.argv", ["cloud", "publish"])
+    monkeypatch.setattr(cloud, "publish", lambda: None)
+    desk_log = logging.getLogger("analyst")
+    try:
+        cloud.main()
+        assert not desk_log.isEnabledFor(logging.INFO) and desk_log.isEnabledFor(logging.WARNING)
+        desk_log.info("AI with news: a headline")
+        assert "headline" not in caplog.text
+    finally:
+        desk_log.setLevel(logging.NOTSET)

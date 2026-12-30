@@ -1829,6 +1829,9 @@ against owning) followed by the decision. **Chosen is** the form with the fewest
 that it helps, so it is the other way round here: it replaces "patient" only when it is better with t above 2.
 **Every mix can be chosen (30 December, before the choice):** a rehearsal with made-up accounts showed that the rule can end in 32 mixes of skills, and only 7 of them had a version, so the exam could have stopped before it began. Now each mix is a version of its own
 ("chosen-..."), which only the exam uses. The rule itself did not change. Also new: an account in which more than half of the answers could not be used is not saved, because that is a fault and not a quiet trader; none of the finished accounts has a single one.
+**"Does what it says" can no longer be taken out (30 December, 14:50 UTC, with 3 of 24 accounts of each version known):** the versions without it do not decide. When they did not own a coin, they bought it 120 of 120 times (see "Faults that looked like trading"). In months in
+which prices rise that looks like skill: on the 3 known accounts the rule was close to choosing that form (t -2.04, limit -2). The comparison with "experienced-large" therefore no longer counts, and when "does what it says" fails its own exam, nobody goes to the
+exam. Both changes make it harder to get there. A version that is blocked in more than 5% of its rounds is not compared either, but looked at for a fault. The exam days are untouched.
 **The rule is a program now** (`python -m research.ai_school choose FOLDER yes|no`, written on 30 December when 8 of 142 accounts of the larger model were known; it refuses until every account is finished).
 **"mirror", written before its first account:** all skills, once a day, and the program also counts its habits from its own purchases and sales and tells it: how many, what they cost, how many finished trades lost money and after how many days, how often it bought a coin
 back within two days and at what price. That is learning from its own mistakes. The two accounts of the small trader gave the idea. It is judged against "all-skills" and gets into the final trader only when it is better with t above 2; then the weekly trader gets it too.
@@ -1862,8 +1865,9 @@ words, or a purchase of 0 percent, and asks again; after three wrong tries it ma
 **The test** (`research/words_test.py`): the 48 made-up accounts of the reading test, for both models, with the new form; and the old answers of the entrance exam. A judge (the larger model) reads only the words and says what they announce, without seeing the
 choices. **Marks for the new form:** at most 3% of the choices against its own words, at least 80% right at the first try (account and words), at most 5% blocked, slowest decision at most 300 seconds.
 **What follows:** a model that passes goes to school with this form ("daily" and "experienced" versions). The old forms stay in school for comparison.
-**If GitHub stops the test (written at 14:45 UTC on 30 December, no answer seen):** it had run for more than 5 of the 5.7 hours it may take, and that program saved nothing when it was stopped (repaired since). If it is stopped, the same test with the same marks
-runs on Kaggle's graphics cards, and that result counts. If GitHub finishes, GitHub's result counts and Kaggle does not run it. A graphics card says nothing about the speed on GitHub, so that mark is then read from the school accounts with this form that lived on GitHub.
+**The test is repeated with a better judge (written at 14:50 UTC on 30 December, no answer seen):** a review found that it could not fail its main mark. The form makes every reason end with the decision ("so I buy"), and the judge read that ending. Now the judge gets the
+reason without it, and a new mark says that at most half of the choices may be unclear. The other marks stay. It runs on Kaggle's graphics cards (`research/checks_on_card.sh`), and only that run counts. The run on GitHub still has the old judge, so its result is not used,
+whatever it says. A graphics card says nothing about the speed on GitHub: that mark is read from the school accounts with this form that lived on GitHub.
 
 ## 2026-12-30: How much to buy? Stopped before any real price was looked at.
 
@@ -2116,3 +2120,20 @@ Every single answer failing is a sign of a fault in the program, not of a bad tr
 At school no account of "thinks" was finished, so nothing wrong was saved, and the repaired one can keep its name.
 **Repair (30 December, before any result of it):** it thinks once, at most 2,000 tokens (about 4 minutes on GitHub), in a step of its own (`think_over` in `app/analyst/model.py`). Then it fills in the form with the usual room; a second try does not think again. No thoughts at all is a missed round, not a decision.
 **Before it goes to school:** `think_check.py` must show readable forms on a graphics card, and one decision on GitHub must stay under 10 minutes. The live traders do not think, so nothing changes for them.
+
+## 2026-12-30: Faults that looked like trading. A review of all programs that ask an AI
+
+**Why:** all 16 test decisions of the thinking trader failed, and the program wrote down "wait" each time. So a second reader looked for other faults that look like a decision, a skill or a lack of skill, with the 52 finished school accounts (1,048 decisions by AIs).
+**Found and proven:**
+1. **The form without "does what it says" always buys.** School, coin not owned: "daily", "daily-large", "experienced" and "experienced-large" bought 120 of 120 times, although their words often said wait. The versions with it bought in about 5% of cases. So the
+   results of those four versions say nothing about an AI, and neither does the remark that daily traders change their mind every day. The entrance exam of the careful form never looked at this. The choosing rule was changed (above). The three live traders use another form.
+2. **The words test could not fail its main mark.** Repaired and repeated (above).
+3. **The forecaster mostly repeats a number from its question:** 78% of its chances are within 2 points of the table "situations like this". The arithmetic was right and the result stays a fail, but it says "asked this way, the AI does not see the direction". A version
+   without that table would be a new trader with a new plan.
+4. **The forecaster had vanished from the school's report** and from Home, because an older program on GitHub rewrote the report without it. The accounts are safe; the next report has them again, and an unknown version is now named.
+5. **Live, one unreadable answer would have stopped every trader after it.** It has not happened. Now each trader decides on its own.
+6. **The contest's profit column** counted coins the AI had said nothing about when it named fewer than 5. Repaired before the first scoring. Skill and verdicts were never touched.
+7. **"Buy" with 0 percent** counts as a purchase in the forms without "does what it says" (3 of 35 in "daily-large"). Those forms are out.
+8. **Every reason of the live traders stood in GitHub's public log,** although the branch `decisions` has them only in locked form, because they may repeat headlines. Closed on 30 December; error messages now show only their first line there too.
+**Checked and right:** no finished account has a missed or blocked round. All 52 accounts give the same money when they are worked out again, 5,760 prices match a second source, nothing from the future was found in a question, and no question was cut off.
+**Left for later:** save with every answer whether it was cut off; the contest should save how many headlines arrived; a careful trader is told that its blocked rounds were "right", so leave them out of its memory before hiring one.

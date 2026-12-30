@@ -34,6 +34,13 @@ def test_perfect_opposite_and_partly_missing_picks():
     assert score_day(day(perfect), some)["x"]["skill"] > 0.9
 
 
+def test_coins_it_said_nothing_about_are_no_picks():
+    best = {g[0]: 1.0 for g in GROUPS}  # one pick in each group instead of five
+    picked = float(np.mean([CHANGES[g[0]] - np.mean([CHANGES[c] for c in g]) for g in GROUPS]))
+    assert score_day(day({c: best.get(c, 0.0) for c in COINS}), CHANGES)["x"]["profit"] == pytest.approx(picked, abs=1e-5)
+    assert score_day(day({c: -best.get(c, 0.0) for c in COINS}), CHANGES)["x"]["profit"] == 0  # it named only bad ones
+
+
 def test_guessing_scores_zero_on_average():
     skill = []
     for _ in range(400):

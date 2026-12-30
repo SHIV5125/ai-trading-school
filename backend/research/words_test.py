@@ -6,6 +6,7 @@ or, about ten times faster, on a graphics card, one model on each: OLLAMA_URL=..
 """
 import asyncio
 import json
+import re
 import subprocess
 import sys
 import time
@@ -23,6 +24,7 @@ from research.reading_test import cases
 
 SMALL, LARGE = "qwen3.5:4b", "qwen3.5:9b"
 MISFITS, FIRST, LOCKED_OUT, SLOWEST = 0.03, 0.80, 0.05, 300  # marks, written before any answer
+UNCLEAR = 0.5  # with more, the first mark rests on too few choices. Added on 30 December with the judge that no longer reads the decision itself
 MEANS = {"buy": "buy", "sell": "sell", "keep": "wait", "stay in cash": "wait"}
 Verdict = create_model("Verdict", **{s: (Literal["buy", "sell", "keep", "stay in cash", "unclear"], ...) for s in settings.symbols})
 JUDGE = """Somebody who trades Bitcoin (BTCUSDT) and Ethereum (ETHUSDT) wrote down the reason for their next step. Say for each coin what these words announce:
@@ -30,9 +32,14 @@ JUDGE = """Somebody who trades Bitcoin (BTCUSDT) and Ethereum (ETHUSDT) wrote do
 Judge only the words, not whether the decision is good."""
 
 
+def without_decision(reason: str) -> str:
+    """The form makes every reason end with the decision ("so I buy"). A judge who reads that can never find a difference."""
+    return re.sub(r",?\s*\bso i (?:will )?(?:buy|stay in cash|keep|sell)\b[^.]*", "", reason, flags=re.IGNORECASE)
+
+
 async def announced(row: dict) -> dict[str, str]:
     owned = [c for c, state in zip(("Bitcoin", "Ethereum"), (row["truth"]["bitcoin"], row["truth"]["ethereum"])) if state != "not owned"]
-    question = f"They own: {' and '.join(owned) or 'no coins'}.\nTheir words:\n{row['reason']}"
+    question = f"They own: {' and '.join(owned) or 'no coins'}.\nTheir words:\n{without_decision(row['reason'])}"
     try:
         found = Verdict.model_validate_json(await chat(LARGE, [{"role": "system", "content": JUDGE}, {"role": "user", "content": question}], Verdict.model_json_schema()))
     except (ValidationError, ValueError):
@@ -48,7 +55,7 @@ def measure(rows: list[dict]) -> dict:
     trades = [(said, did) for said, did in pairs if did != "wait"]
     return {"choices against its own words": round(misfits, 3), "trades against its own words": round(float(np.mean([bool(said) and said != did for said, did in trades])), 3) if trades else None,
             "words without a decision": round(unclear, 3), "right at the first try": round(first, 3), "not allowed to trade": round(out, 3), "slowest decision, seconds": round(slowest),
-            "trades": len(trades), "passed": bool(misfits <= MISFITS and first >= FIRST and out <= LOCKED_OUT and slowest <= SLOWEST)}
+            "trades": len(trades), "passed": bool(misfits <= MISFITS and unclear <= UNCLEAR and first >= FIRST and out <= LOCKED_OUT and slowest <= SLOWEST)}
 
 
 async def new_answers(model: str) -> list[dict]:

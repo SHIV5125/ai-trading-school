@@ -56,7 +56,7 @@ VARIANTS = {
     "forecaster": {"model": LARGE, "daily": True, "forecasts": True, "experience": True},  # only says how likely a rise is, a fixed rule trades (app/analyst/forecaster.py)
     "rule": {"rule": True, "daily": True},  # no AI, only for comparison: owns a coin while it is above its average of the last 33 days
 }
-SKILLS = ("weekly", "words", "experience", "mirror", "thinks")  # what the choosing rule may add to or take from "daily-large"
+SKILLS = ("weekly", "experience", "mirror", "thinks")  # what the choosing rule may add to or take from "words-large"
 
 
 def version(skills: set[str]) -> str:
@@ -67,7 +67,7 @@ def version(skills: set[str]) -> str:
 
 # Practice compares skills one by one, so the rule can choose a mix that has not lived itself. Each mix is a version too, or the exam could not begin.
 for _mix in (set(m) for size in range(len(SKILLS) + 1) for m in combinations(SKILLS, size)):
-    VARIANTS.setdefault(version({"careful", "daily"} | _mix), {"model": LARGE, "careful": True, "daily": True, **{k: True for k in SKILLS if k in _mix}})
+    VARIANTS.setdefault(version({"careful", "daily", "words"} | _mix), {"model": LARGE, "careful": True, "daily": True, "words": True, **{k: True for k in SKILLS if k in _mix}})
 FIRST, ROUNDS, PRACTICE, EXAM = datetime(2026, 3, 15, tzinfo=timezone.utc), 144, range(6), range(6, 12)  # parts of 24 days; the exam ends on 27 December 2026
 WITH_NEWS = range(3)  # parts whose headlines were kept, 15 March to 25 May 2026
 PAIRS = (("BTCUSDT", "ETHUSDT"), ("SOLUSDT", "XRPUSDT"), ("BNBUSDT", "DOGEUSDT"), ("ADAUSDT", "LINKUSDT"))
@@ -298,6 +298,8 @@ def report(folder: Path) -> dict:
         name, *place = file.stem.rsplit("-", 2)
         if name in VARIANTS and len(place) == 2:
             found.setdefault(name, {})[int(place[0]), int(place[1])] = json.loads(file.read_text(encoding="utf-8"))
+        else:
+            print(f"{file.stem}: this program does not know this version, so the report leaves it out", file=sys.stderr)  # the report itself goes to stdout
     whole = len(PRACTICE) * len(PAIRS)
     result = {"accounts": whole, "traders": {n: {"accounts": len(p), "of": len(WITH_NEWS) if VARIANTS[n].get("news") else whole, **measure(p), **({"forecasts": skill} if (skill := forecast_skill(p)) else {}),
                                                      "result per pair": {pair: measure({k: a for k, a in p.items() if k[1] == pair})["result"] for pair in sorted({c for _, c in p})}} for n, p in found.items()}, "compared": {}}
@@ -316,10 +318,16 @@ def report(folder: Path) -> dict:
 
 def choose(found: dict, does_what_it_says: bool) -> set[str]:
     """The skills of the one trader that goes to the exam, by the rule in docs/findings.md ("The choosing rule, made complete"), so that nobody can bend it afterwards. `does_what_it_says`: did that skill pass its own exam?
-    Start with the weekly one. A skill leaves only when the version without it is better with t above 2; "mirror" and "thinks" come in only when they are better with t above 2."""
+    Start with the weekly one. A skill leaves only when the version without it is better with t above 2; "mirror" and "thinks" come in only when they are better with t above 2.
+    "words" always stays: the form without it bought a coin it did not own 120 of 120 times, so it does not decide at all. When "words" fails its own exam, nobody goes."""
+    if not does_what_it_says:
+        raise SystemExit("It does not do what it says, so nobody goes to the exam")
+
     def t(better: str, than: str) -> float:
         if min(found["traders"].get(n, {}).get("accounts", 0) for n in (better, than)) < found["accounts"]:
             raise SystemExit(f"{better} or {than} has not lived all its days, so nothing is chosen yet")
+        if any(found["traders"][n].get("blocked", 0) > 0.05 * found["traders"][n].get("rounds", 1) for n in (better, than)):
+            raise SystemExit(f"{better} or {than} was blocked in more than 5% of its rounds. Look for a fault first")
         return found["compared"][f"{better} against {than}"]["t"]
 
     if "forecaster" in found["traders"] and t("forecaster", "weekly") > 2:  # another kind of trader, not a skill of this one
@@ -329,8 +337,6 @@ def choose(found: dict, does_what_it_says: bool) -> set[str]:
         skills.remove("weekly")
     if t("all-skills", "words-large") < -2:
         skills.remove("experience")
-    if t("all-skills", "experienced-large") < -2 or not does_what_it_says:
-        skills.remove("words")
     if t("mirror", "all-skills") > 2:
         skills.add("mirror")
     if "thinks" in found["traders"] and t("thinks", "weekly") > 2:  # it only lives there if a decision is fast enough

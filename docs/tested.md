@@ -49,7 +49,7 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | Cheap, profitable, slowly growing big companies outside the US (SSRN) | Europe, Japan, Asia-Pacific, 1990-2026 | fail: +0.7% a year over the market, t 1.7 (needed 3) |
 | Owning a coin after a week in which more people read its Wikipedia page (SSRN) | BTC, ETH, Sept 2018 to Feb 2025 | fail: +8.0% a year over always owning the same share, t 0.65 (needed 2), Bitcoin only +1.0% |
 | Owning a coin after a week with friendlier news than usual (GDELT, all newspapers) | BTC, ETH, Sept 2017 to Feb 2025 | fail: -25% a year against always owning the same share, t -2.1 (needed +3) |
-| AI that only says how likely a rise is, a rule trades (forecaster) | school, 144 days, 4 pairs | 39% of 408 forecasts right, no skill; -15.0%, doing nothing -17.3% |
+| AI that only says how likely a rise is, a rule trades (forecaster) | school, 144 days, 4 pairs | 39% of 408 forecasts right, no skill; -15.0%, doing nothing -17.3%. It mostly repeated a number from its question |
 | Very big single orders ("bubbles", video): buying when the price follows, or when a big sale does not move it | BTC, ETH, 2019 to Feb 2025 | fail, 0 of 4: at best +0.17% before costs in 4 hours, costs are 0.30% |
 | Three AIs on 289 past days they cannot know | 160 coins | running: result expected on 30 December 2026 |
 | Daily contest of five ways to use an AI | 160 coins | running: judged after 30 and 90 days |
