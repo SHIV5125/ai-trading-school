@@ -1,0 +1,12 @@
+347 strategies can be judged. Left out: 48 too few purchases, 23 looks ahead, 28 did not run, 1 its past changes, 2 not allowed
+purchases at a price that existed in their candle: 100.0% on average, worst strategy 100.0%
+16380 candles per coin, 13 half years for the best so far
+STRENGTH (100 rounds on wrong dates): {"vote": {"luck passes": 0.0, "skill found": 0.01}, "best so far": {"luck passes": 0.0, "skill found": 0.0}, "single": {"luck passes": 0.0, "skill found": 0.43}}
+vote: TOO WEAK A TEST, not looked at
+best so far: TOO WEAK A TEST, not looked at
+single: TOO WEAK A TEST, not looked at
+
+For information, cannot pass:
+beat holding the same share: 52% after costs, 66% before costs; middle strategy +0.9% a year after costs, +7.9% before
+after March 2023: 26% after costs; with bets on a fall: 70% earn anything, middle +14.9% a year
+middle strategy trades 20 times a year and owns 38% of the time
