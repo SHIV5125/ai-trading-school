@@ -57,10 +57,12 @@ timing rules** (`research/published_timing.py`): +3.0% a year before they were p
 **Buying in a panic** (`research/panic.py`): fail, -1.1% each. **Option strategies on Nifty and Bank Nifty** (`research/index_options.py`, `data/options_india`): 0 of 26, selling options lost money. **Not run, too little data: coins against their income** (`research/coin_income.py`), plan written, needs `data/coin_income.npz`.
 Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner had nothing to test: seven AI agents as a team (that is the contest) and the option tool above.
 
-**In work now (30 December, 13:15 IST), go on here:**
-1. Done: option strategies on Nifty and Bank Nifty, 0 of 26 passed.
-2. **Short sales of US shares** (`research/short_sales.py`, data complete in `data/short_sales`): plan is written. Next: `--data`, `--check`, a second pair of eyes, ONE run, record it.
-3. **Rewritten yearly reports** (`research/report_changes.py`, texts are loading with `research/report_changes_data.py`): plan is written. Then the same steps as 2.
+**In work now (30 December, 13:40 IST), go on here:**
+1. Done today: option strategies, 0 of 26 passed. **Short sales of US shares: both claims fail** (+0.8% and -0.8% a year, the lead is as small as the costs).
+2. **Rewritten yearly reports** (`research/report_changes.py`): the texts are compared (`data/report_changes.npz`, 33,477 pairs). A second pair of eyes is checking. Next: repair what it finds, write that down before the run, ONE run, record it.
+3. **Reading test for AI models:** the small AI traders misread their own account in 5 of 12 rounds with coins (`findings.md`). Before a new AI trader is hired, its model must show on made-up accounts that it reads them correctly.
+   The three running ones stay unchanged.
+4. Loading the US prices takes 80 seconds, nearly all of it for the bosses' reports that most tests do not need (`insiders.world`). Split it when no test is running.
 
 **Only on this PC, not on GitHub:** all of `data/` (prices can be loaded again, `docs/data.md` says where), the programs of the helpers in `data/old_scripts`, the backups, and the key `data/decisions-private-key.asc`. Without the key nobody can
 open the locked reasons of the AI traders again.

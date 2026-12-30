@@ -1667,6 +1667,28 @@ another company before a date in 2015 or 2016: left out until then. Right from t
 **What the test can notice** (all marks, true lead before costs): A 0.4/0.6/0.8% a period in 13/80/100%, B 0.8/1.0/1.2/1.5% in 4/23/62/98%. So a fail of B does not prove that the effect of 2008 (1.2%) is gone. For B the blind lists are too
 kind, t above 3 decides. **Doubt about the meaning:** these are trades outside the exchanges, where market makers sell short to serve buyers. If the result is the reverse, it is not turned into a new claim on the same years.
 
+### Result of the short sales of US shares, 30 December 2026: both claims fail. The sealed years stay sealed.
+
+43 periods, April 2014 to October 2017, after costs (`data/short_sales_stage1.txt`):
+
+| | a year | t | halves | double costs | blind lists, middle | as good |
+|---|---|---|---|---|---|---|
+| A: only buying "few", against the average company | +0.8% | +0.7 | +1.6%, -0.1% | -1.9% | -2.3% | 0.0% |
+| B: buying "few", betting against "many" | -0.8% | -0.4 | -0.6%, -1.0% | -6.1% | -6.6% | 0.0% |
+
+- **There is something in it, but it is smaller than the costs.** Both beat all 1,000 blind lists, by about 3% (A) and 6% (B) a year, and trading costs about as much (2.7% and 7.3%). The same as with funding rates and order flow in coins.
+- As written before the run: a fail of B does not prove that the effect of 2008 is gone, and for B the blind lists are too kind. No second try with rarer trading or other lists on these years.
+
+## 2026-12-30: The small AI traders misread their own account. Seen by reading, not a planned test.
+
+All 24 decisions of the three AI traders (qwen3.5:4b) from 26 to 30 December were read next to the question they got. The question was right every time. In 12 of the 24 the AI owned coins, and in **5 of those 12** its reason says something false
+about its own account:
+- 28 December 21:30, "with news": sells Bitcoin "to lock in profits", it was told -3.1%. "That learns": sells Ethereum for "a small gain", it was told -3.4%. "Without news": says an earlier sale came from the 8% rule, it was its own sale at -0.5%.
+- 30 December 09:30, "with news" and "without news": both say they have sold everything, they were told "You hold Bitcoin, bought in the last 4 hours". No harm: buying a coin you own does nothing, and waiting keeps it.
+In the 12 with only cash there was no such mistake. **Meaning:** a model of this size is a weak trader for a simple reason, it does not read reliably. Counted by one reader and few cases, so a hint and no proof.
+**What does not change:** the three go on as they are, model and question stay the same, otherwise the news experiment ends. **What follows:** a model must first show that it reads an account correctly before it is hired. That can be tested in
+hours, without waiting for prices, because the right answers are known.
+
 ## 2026-12-30: Rewritten yearly reports. Plan, written before the texts were loaded.
 
 **Why:** US companies copy most of their yearly report (10-K) from the year before. When they rewrite it, something has usually got worse, and hardly anybody compares the texts. The study "Lazy Prices" (Cohen, Malloy, Nguyen; Journal of
