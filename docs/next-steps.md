@@ -49,7 +49,8 @@ the slow part any more. What is missing is information that is not in the prices
 **Company accounts failed their exam** (30 December, 63 years of ready-made US groups): ahead until 2010, nothing since. So the SEC files are dropped too.
 **The factory with 212 published signals failed stage 1 too** (30 December): hiring by past results adds nothing. Its exam from 2008 is sealed.
 **Company bosses buying their own shares failed stage 1** (30 December). **The calm trader** (shares, bonds, gold) failed too: tiny losses,
-but half the profit of shares. **The lottery of new listings (IPOs)** failed too: small and not certain.
+but half the profit of shares. **The lottery of new listings (IPOs)** failed too: small and not certain. **Collecting the futures fee on every coin** (`research/all_fees.py`) failed closely: +7.7% a year, no losing year, worst
+drop 1.2%, but outside 2021 it only paid what government bonds pay. It is the steadiest income found so far.
 **Nothing is running on this PC now.** Ideas left are in `docs/data.md` ("Not tried yet").
 **Taxes can decide more than the strategy:** they differ by country and by market. Example with numbers: "Tax and costs in India" in `findings.md`. Say this before any real money.
 

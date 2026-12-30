@@ -1378,3 +1378,17 @@ now counts that good months follow good months (Newey and West, 6 months; strict
 day later; 6. at most 1% of 500 blind choosers do as well (each sees the fees of another coin, but gets the real ones).
 **Stage 2, only after stage 1 and the `skeptic`:** one look at 11 February 2025 to the newest finished month: more than bills, no losing year, worst drop at most 10%, at most 1% of blind choosers as good.
 **What no test can show:** the exchange can fail and take everything (FTX, 2022), rules differ by country, and where losses of one side cannot be subtracted from gains of the other, taxes can eat it all.
+
+### Result of collecting the futures fee on every coin, 30 December 2026: stage 1 FAIL. The exam (from 11 February 2025) stays sealed.
+
+| | 2021 | 2022 | 2023 | 2024 | 40 days of 2025 | A year | Worst drop |
+|---|---|---|---|---|---|---|---|
+| The trader, on all the money | +20.6% | +1.2% | +4.5% | +5.9% | +0.4% | **+7.7%** | **1.2%** |
+| US government bonds (bills) | about 0% | 1.4% | 5.0% | 5.3% | 0.5% | about 3% | 0% |
+
+- **Failed marks:** t +1.4 (needed 3) and more than bills in only two of four years (needed three). Met: 4.7 points a year above bills, no losing year, worst drop, double costs (+6.6%), a day later
+  (+7.6%), without its best three coins (+8.0%), without its best three months (still 1.7 points above bills), and luck (none of 500 blind choosers did as well; the middle one made 3.6%).
+- 130 positions in 100 coins, 17 held on average, 5 forced closings.
+- **What it means:** the income is real and very steady, and choosing by past fees works. But outside a boom (2021) it pays about what a government bond pays, and a bond has no exchange that can fail.
+  It is a job for boom times, not a trader that makes someone rich.
+- Do not rescue it on these years with other limits, more coins or interest on waiting money. What it teaches a future brain: when the fees of many coins are high, somebody pays well for the other side.
