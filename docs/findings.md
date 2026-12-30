@@ -2152,3 +2152,6 @@ coins, amounts, holding times and costs. If its trades do as well on other days,
 3. Practice versions are shown with it too, but the best of many is luck: with 12 versions, one below 5% is expected in about half of all cases without any skill.
 4. A version needs at least 5 whole parts (all 4 pairs of coins).
 **First real trader (30 December, 15:08 UTC):** the forecaster, the only version with all 24 accounts: -2.4% on its own days, -2.4% on any days, as good on other days in 51% of the orders. Pure luck, the same answer as its skill score gave.
+
+## 2026-12-30, 15:16 UTC: Which run of the repeated words test counts (written before any answer)
+The repeated test "Do the AI traders do what they say?" waits in the queue on Kaggle. To save time it is also started on Google Colab, with the same program and the same model (qwen3.5:9b). **The run that finishes first counts, the other one is only noted, whatever it says.** The marks stay the same.
