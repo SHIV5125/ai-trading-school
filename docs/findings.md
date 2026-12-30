@@ -1452,3 +1452,20 @@ Percent a year beyond simply owning the same average part in shares, average of 
   about nothing, however good its old numbers look.
 - The years before publication show that the program is right: all five rules look good there, as their papers say.
 - The winter half is the only one that kept most of its size, but it is not certain (t 1.45), and one of five was likely to look like that by luck. No further look.
+
+## 2026-12-30: Company buybacks, the part reserved for small shareholders (India). Plan, written before any profit was calculated.
+
+**Why this is different:** a company offers to buy back its own shares above the market price. By law 15% of the offer is reserved for people who own shares worth at most 200,000 rupees (SEBI buyback rules). Big
+funds cannot use that part, so nobody big removes the advantage. The company also states before the offer which part of every small holder's shares it buys for sure ("1 of every 4"). Nothing has to be
+predicted. The risk is the price of the shares that come back.
+**Data:** about 275 offers from public pages of chittorgarh.com (private research only, not republished), prices of all companies at the National Stock Exchange (`data/shares_nse`, 2017 to 2026, ended companies included).
+**The trader:** one person, every tender offer with a record date, no choice. Buys at the close three trading days before the record date (shares must arrive in time; price and date are public by then) for at most
+180,000 rupees, whole shares. If they are worth more than 200,000 on the record date, the person is no small holder and nothing is accepted. All shares are offered. **Accepted part:** the published acceptance of small holders; where it is not
+known, only the guaranteed part; where that is not known either, nothing. The rest is sold at the close of the second trading day after the last settlement day (30 trading days after the record date if unknown).
+**Costs:** 0.25% for each purchase, sale and accepted share, and 50 rupees per offer. Tax is reported apart (its rules changed in October 2024 and April 2026).
+**Stage 1, record dates from 2017 to June 2023, all of it or the idea ends here:** 1. average profit per offer above zero with t above 3 (offers counted by month); 2. also above what the same money earned in the
+average company over the same days, t above 2; 3. a profit in at least three of four years; 4. still above zero without the best five offers, and with only the guaranteed part or, where unknown, half of the
+published part.
+**Stage 2, July 2023 to today, only after stage 1 and the `skeptic`:** the same marks with t above 2. **Known beforehand:** the helper who found the idea saw a website's own table for 2024 to 2026 (45 of 65 offers with a
+profit, middle acceptance 37%). So stage 2 is not completely unseen, and stage 1 has to carry the proof.
+**Honest limits:** one person can put in at most 200,000 rupees per offer, so this can never grow big. It needs an Indian share account. Missing offers in the list would matter: the list is compared with the official one.
