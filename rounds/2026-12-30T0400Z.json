@@ -1,0 +1,50 @@
+{
+ "candle": "2026-12-30T04:00:00+00:00",
+ "traders": {
+  "5": {
+   "name": "AI with news",
+   "decided_at": "2026-12-30T07:45:49.962903+00:00",
+   "choices": {
+    "BTCUSDT": {
+     "action": "buy",
+     "percent": 40
+    },
+    "ETHUSDT": {
+     "action": "buy",
+     "percent": 40
+    }
+   }
+  },
+  "6": {
+   "name": "AI without news",
+   "decided_at": "2026-12-30T07:46:10.806780+00:00",
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   }
+  },
+  "7": {
+   "name": "AI that learns",
+   "decided_at": "2026-12-30T07:46:41.603246+00:00",
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin and Ethereum are currently rising in the last 4 hours but have dropped significantly over the last month. Your history shows that buying recently often leads to losses, while staying in cash has protected your money from recent falls. You should avoid buying now since prices could drop further."
+  }
+ },
+ "locked": "-----BEGIN PGP MESSAGE-----\n\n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\nYsI8kzq6\n=mVZx\n-----END PGP MESSAGE-----\n",
+ "started_at": "2026-12-30T07:12:14.595144+00:00"
+}
