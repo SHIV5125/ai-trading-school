@@ -277,3 +277,20 @@ def test_the_forecaster_goes_to_school_and_sees_no_account(monkeypatch):
     assert actions[:2] == ["buy", "wait"] and actions[2] == "sell" and set(actions[3:]) == {"wait"}
     assert done["rounds"][0]["chances"] == {"BTCUSDT": 70, "ETHUSDT": 70}
     assert all("Your account" not in text and "Your earlier forecasts" in text for text in seen)
+
+
+def test_forecast_skill_sees_who_can_see():
+    begins, rng = s.FIRST, np.random.default_rng(2)
+    market = rng.normal(0, 0.01, s.ROUNDS)
+    growth = np.concatenate([[0.0], np.cumsum(np.log1p(market))])
+
+    def account(chance):
+        rounds = [{"candle": (begins + n * s.STEP).isoformat(), "chances": {"BTCUSDT": chance(n), "ETHUSDT": chance(n)}} for n in range(5, s.ROUNDS, 6)]
+        return {(0, 0): {"market": market.tolist(), "rounds": rounds}}
+    week = lambda n: growth[min(n + 1 + 42, s.ROUNDS)] - growth[n + 1]
+    sees = s.forecast_skill(account(lambda n: 80 if week(n) > 0 else 20))
+    wrong = s.forecast_skill(account(lambda n: 20 if week(n) > 0 else 80))
+    assert sees["right"] == 1 and sees["skill"] > 0.6 and wrong["right"] == 0 and wrong["skill"] < -0.6
+    assert sees["forecasts"] == 17 and sees["weeks"] == 3  # the last week of the part has no end
+    assert s.forecast_skill(account(lambda n: 50))["right"] is None
+    assert s.forecast_skill({(0, 0): {"market": market.tolist(), "rounds": [{"candle": begins.isoformat()}]}}) is None

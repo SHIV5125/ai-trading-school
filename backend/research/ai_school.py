@@ -227,6 +227,28 @@ def measure(found: dict[tuple[int, int], dict]) -> dict:
             "seconds": round(float(np.median([n["seconds"] for n in notes])), 1)}
 
 
+def forecast_skill(found: dict[tuple[int, int], dict]) -> dict | None:
+    """Were the chances right? The average chance of both coins against what they did together in the 7 days after it. Only weeks that end within the part.
+    `skill` is the correlation: 0 is guessing. Neighbouring days share most of their week and the pairs move together, so `weeks` says how many separate cases there really are at most."""
+    said, came, weeks = [], [], set()
+    for (part, _), account in found.items():
+        begins = FIRST + part * ROUNDS * STEP
+        growth = np.concatenate([[0.0], np.cumsum(np.log1p(np.array(account["market"])))])
+        for note in account["rounds"]:
+            after = round((datetime.fromisoformat(note["candle"]) - begins) / STEP) + 1  # its candle is over when the week begins
+            if note.get("chances") and after + forecaster.WEEK < len(growth):
+                said.append(np.mean(list(note["chances"].values())))
+                came.append(np.expm1(growth[after + forecaster.WEEK] - growth[after]))
+                weeks.add((part, after // forecaster.WEEK))
+    if len(said) < 2:
+        return None
+    said, came = np.array(said), np.array(came)
+    clear = said != 50
+    return {"forecasts": len(said), "weeks": len(weeks), "average chance": round(float(said.mean()), 1), "really rose": round(float(np.mean(came > 0)), 3),
+            "right": round(float(np.mean((said > 50)[clear] == (came > 0)[clear])), 3) if clear.any() else None,
+            "skill": round(float(np.corrcoef(said, came)[0, 1]), 3) if said.std() and came.std() else 0.0}
+
+
 def compare(better: dict[tuple[int, int], dict], than: dict[tuple[int, int], dict]) -> dict:
     """Only days and coins that both went through, so the market falls out and small differences can be seen."""
     both = better.keys() & than.keys()
@@ -264,7 +286,7 @@ def report(folder: Path) -> dict:
         if name in VARIANTS and len(place) == 2:
             found.setdefault(name, {})[int(place[0]), int(place[1])] = json.loads(file.read_text(encoding="utf-8"))
     whole = len(PRACTICE) * len(PAIRS)
-    result = {"accounts": whole, "traders": {n: {"accounts": len(p), "of": len(WITH_NEWS) if VARIANTS[n].get("news") else whole, **measure(p),
+    result = {"accounts": whole, "traders": {n: {"accounts": len(p), "of": len(WITH_NEWS) if VARIANTS[n].get("news") else whole, **measure(p), **({"forecasts": skill} if (skill := forecast_skill(p)) else {}),
                                                      "result per pair": {pair: measure({k: a for k, a in p.items() if k[1] == pair})["result"] for pair in sorted({c for _, c in p})}} for n, p in found.items()}, "compared": {}}
     for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small"), ("daily", "small"), ("daily", "careful-small"), ("experienced", "daily"), ("daily-large", "daily"), ("daily-large", "careful-large"),
                          ("experienced-large", "daily-large"), ("daily-large", "small"), ("experienced-large", "small"), ("daily-large", "rule"), ("experienced-large", "rule"),
