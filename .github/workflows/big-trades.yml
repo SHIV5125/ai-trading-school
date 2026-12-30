@@ -1,0 +1,48 @@
+# Collects the biggest single orders of Bitcoin and Ethereum from Binance's free files (every trade since 2019, about 90 GB, nothing of it is kept).
+# Push main to the branch big-trades/try (3 days a part) or big-trades/all. The small files arrive on the branch results/big_trades-N. Program and plan: backend/research/big_trades.py
+name: Biggest orders
+
+on:
+  push:
+    branches: ["big-trades/**"]
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DB_PASSWORD: unused
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: python -u -m research.big_trades collect ${{ matrix.part }} 10 out ${{ github.ref_name == 'big-trades/try' && '30' || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: big-${{ matrix.part }}
+          path: backend/out
+          retention-days: 7
+
+  save:
+    needs: collect
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+      - run: |
+          cd out && git init -q && git checkout -q -b results && git add . && git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -q -m "Biggest orders per day and price per minute"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" results:refs/heads/results/big_trades-${{ github.run_number }}

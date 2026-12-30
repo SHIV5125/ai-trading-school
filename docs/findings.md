@@ -2012,3 +2012,27 @@ the US from 1971 (before that the file has no 10-year yields) to 1989 is shown f
 | US 1971-1989, information | 219 | -0.08% | -1.5 | | 0.3 |
 
 Before costs the three days bring about 0.04% a month, not 0.25%. In the UK they really are better than other days, but the gain only pays for the trade. The closed US days stay closed.
+
+## Known share patterns outside the US (30 December 2026)
+**Idea** (from the SSRN search; Jacobs and Müller, Journal of Financial Economics 2020): published patterns lost most of their gain in the US, but not abroad. Our own test of company accounts failed in the US.
+**Rule:** in Europe, Japan and Asia-Pacific without Japan, a third each in the big companies that are cheap, that are profitable and that grow slowly (Kenneth French's groups, formed every July), compared with the region's whole market. Costs 0.3% per purchase or sale; the turnover (60, 60 and 40% a year) is a guess. July 1990 to October 2026, 436 months.
+**Marks, set before:** lead over the market with t above 3 (the smaller of two ways to count it), above zero before and after December 2012, after it t above 1.5 and at least two of three regions above zero, largest loss not more than 5 points worse. **Strength:** a real lead of 1% a year passes in 24% of cases, 2% in 88%, none in 0.1%.
+**Result: FAIL.**
+
+| After costs | Lead a year (t) | To 2012 | From 2013 (t) | Largest loss (market) |
+|---|---|---|---|---|
+| Europe | +0.4% (0.9) | +0.7% | +0.1% (0.1) | 58% (59%) |
+| Japan | +0.8% (1.4) | +0.9% | +0.8% (0.9) | 55% (58%) |
+| Asia-Pacific | +0.9% (1.4) | +1.1% | +0.7% (1.0) | 57% (60%) |
+| **Together** | **+0.7% (1.7)** | +0.9% | +0.5% (0.9) | 51% (54%) |
+
+A small lead everywhere, in both periods, but too small to tell from luck. A lead of 2% a year or more is unlikely, one of about 1% stays possible. It does not refute the paper, which also sells short and uses 241 patterns.
+**From the same search, not tested, best first:** bonds or cash by four signals in six countries (Baltussen, Martens and Penninga 2021; old foreign interest rates must be collected first), the calmest fifth of shares (Blitz and van Vliet 2007; smaller losses, not more money), choosing countries once a year (Zaremba and Andreu 2018).
+None of the eight best papers is proven after costs in the years after its publication.
+
+## Very big single orders (30 December 2026)
+**Idea** (video of 30 December): charts that draw every order as a bubble. If a very big purchase lifts the price, it goes on; if the price does not follow, somebody bigger is selling there and the buyers are trapped. The chart in the video is made up, no numbers are given.
+**Data:** every single trade of Bitcoin and Ethereum at Binance, 2019 to 10 February 2025 (free, about 90 GB, read on GitHub, only the 50 biggest orders a day and the price of every minute are kept). One order that eats several offers in the same millisecond counts as one.
+**Rules (only purchases):** an order is very big if it is at least as big as the usual biggest order of a day (median of the 30 days before). 15 minutes later: (1) a big buy and the price stands higher than before it: buy; (2) a big sale and the price does **not** stand lower: buy, because the sellers are trapped. Bought one minute later, held 4 hours or a day,
+never two at once in one coin. **Costs** 0.30% for buying and selling.
+**Marks for each of the 4 (all of them):** t above 3 after costs (one number a day); better than any other moment of the same month with t above 2; above zero before and from 2023 and in both coins. Strength check first, then one look. A pass goes to the `skeptic` and then once to the exam days. Program: `research/big_trades.py`, `big-trades.yml`.
