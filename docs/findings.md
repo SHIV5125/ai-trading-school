@@ -1708,8 +1708,11 @@ halves, double costs, at most 1% of 1,000 blind lists as good. Exam only after a
 2. **Measure changed from the cosine to the part of all different words that both reports use** (`shared`, also one of the measures of the study). About 85% of the cosine came from ten words such as "the" and "of", and a change from "the
    Company" to "we" looked like a rewritten report. Only this one measure is judged.
 3. **Pairs whose length changed more than 1.5 times are left out** (2% of all): mostly reports whose main part sat in another file one year, not rewritten ones.
-**Known and left as it is:** banks and insurers are a quarter of "same" and few of "changed", so B is partly a bet on them; if B passes, the `skeptic` repeats it inside industries. The texts end about 2020, the exam would need another source.
-**What the test can notice** (all marks, true lead before costs, a period of 21 days, calculated with the cosine): A 0.2/0.3/0.4/0.5% in 4/23/62/89%, B 0.6/0.8/1.0% in 15/61/95%.
+4. **The helper checked the repair too:** its own program gives the same signal and lists. Closed after that: both texts must be out, not only the newer one (6 company-periods), and companies whose year ended on 1 January and again on
+   31 December are left out when we do not see the second report (0.2%).
+**Known and left as it is:** banks and insurers are 16% of "same" and 9% of "changed", makers of drugs 3% and 9%, so B is partly a bet on industries; if B passes, the `skeptic` repeats it inside industries. The texts end about 2020, the exam
+would need another source.
+**What the test can notice** (all marks, true lead a year AFTER costs, final program, `data/report_changes_check.txt`): A 2/5/7% in 20/95/100%, B 2/5/7/12% in 7/35/82/100%. No lead: 0%.
 
 ## 2026-12-30: Reading test for AI models. Plan, written before any answer.
 

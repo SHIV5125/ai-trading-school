@@ -43,5 +43,6 @@ def test_a_quarter_counts_from_the_day_after_the_last_day(monkeypatch, tmp_path)
         np.savez(tmp_path / f"{quarter}.npz", fund=np.array([*funds, 2], np.int32), number=np.array([b"03783310"] * len(funds) + [b"ZZZZZZZZ"]))
     days = np.arange(np.datetime64("2013-10-01"), np.datetime64("2013-12-31"))
     value = f.signal({"names": ["AAPL", "NONE"], "days": days})
+    assert np.array_equal(value, f.signal({"names": ["AAPL", "NONE"], "days": days}), equal_nan=True)  # the second time from the kept list
     on = lambda d: value[0, np.searchsorted(days, np.datetime64(d))]
     assert np.isnan(on("2013-11-14")) and on("2013-11-15") == pytest.approx(0.5) and np.isnan(value[1]).all()

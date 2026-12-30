@@ -8,7 +8,7 @@ import io
 import re
 import sys
 import zipfile
-from collections import Counter
+from collections import Counter, defaultdict
 from datetime import datetime
 
 import numpy as np
@@ -41,16 +41,20 @@ def year_end(period: str, instance: str) -> np.datetime64:
 
 def filed() -> dict[tuple[int, int], np.datetime64]:
     """Company number and the calendar year in which its business year ended (that is how the texts are sorted): the day the report reached the SEC.
-    With a corrected version, or two business years ending in one year, nobody knows which text we have. Then the last day counts, so it is never too early."""
-    out = {}
+    With a corrected version, or two business years ending in one year, nobody knows which text we have. Then the last day counts, so it is never too early.
+    A year that ended on 1 January and whose successor ends on 31 December is left out when we do not see the second report: the text may be that one."""
+    out, ends = {}, defaultdict(set)
     for quarter in quarters("2013q1", "2017q4"):
         with zipfile.ZipFile(ACCOUNTS / f"{quarter}.zip") as z:
             for r in table(z, "sub.txt"):
                 if r["form"] in ("10-K", "10-K/A", "10-KT", "10-KT/A") and len(r["filed"]) == len(r["period"]) == 8:
                     day = np.datetime64(f"{r['filed'][:4]}-{r['filed'][4:6]}-{r['filed'][6:]}")
-                    key = int(r["cik"]), int(str(year_end(r["period"], r["instance"]))[:4])
+                    end = year_end(r["period"], r["instance"])
+                    key = int(r["cik"]), int(str(end)[:4])
                     out[key] = max(out.get(key, day), day)
-    return out
+                    ends[key].add(end)
+    another = lambda key: len(ends[key]) == 1 and int(str(min(ends[key]) + 364)[:4]) == key[1]
+    return {key: day for key, day in out.items() if not another(key)}
 
 
 def numbers() -> dict[str, int]:
@@ -74,7 +78,8 @@ def signal(m: dict, which: str = "shared") -> np.ndarray:
         c = number.get(symbol(n))
         for year in range(2013, 2018):  # in this order: a newer report replaces the older one
             if (c, year) in like and (c, year) in day_of:
-                t = int(np.searchsorted(m["days"], day_of[c, year], side="right"))
+                known = max(day_of[c, year], day_of.get((c, year - 1), day_of[c, year]))  # both texts must be out
+                t = int(np.searchsorted(m["days"], known, side="right"))
                 out[k, t : t + VALID] = like[c, year]
     return out
 

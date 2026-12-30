@@ -39,4 +39,15 @@ def test_a_report_belongs_to_the_year_its_business_year_ended_in(monkeypatch, tm
     with zipfile.ZipFile(tmp_path / "q.zip", "w") as z:
         z.writestr("sub.txt", "\n".join("\t".join(x) for x in [("cik", "form", "period", "filed", "instance"), *rows]))
     day = np.datetime64
-    assert r.filed() == {(1, 2014): day("2015-02-20"), (2, 2016): day("2016-02-22"), (2, 2017): day("2017-02-27"), (3, 2014): day("2015-06-01")}
+    assert r.filed() == {(1, 2014): day("2015-02-20"), (2, 2016): day("2016-02-22"), (3, 2014): day("2015-06-01")}
+    # Company 2 ended a year on 1 January 2017 and the next on 31 December 2017: the text of "2017" may be the later one.
+
+
+def test_both_texts_must_be_out(monkeypatch, tmp_path):
+    np.savez(tmp_path / "report_changes.npz", company=[7], year=[2014], shared=[0.5], words=[1000], words_before=[1000])
+    monkeypatch.setattr(r, "FOLDER", tmp_path / "reports")
+    monkeypatch.setattr(r, "filed", lambda: {(7, 2013): np.datetime64("2015-04-01"), (7, 2014): np.datetime64("2015-02-02")})  # the older one was corrected later
+    monkeypatch.setattr(r, "numbers", lambda: {"ABC": 7})
+    days = np.arange(np.datetime64("2015-01-01"), np.datetime64("2015-06-01"))
+    value = r.signal({"names": ["ABC"], "days": days})[0]
+    assert np.isnan(value[days <= np.datetime64("2015-04-01")]).all() and (value[days > np.datetime64("2015-04-01")] == 0.5).all()

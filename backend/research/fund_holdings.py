@@ -5,6 +5,7 @@ Run from backend: python -W ignore -m research.fund_holdings --pack | --data | -
 """
 import csv
 import io
+import json
 import sys
 import zipfile
 from collections import defaultdict
@@ -54,8 +55,10 @@ def read(file) -> dict[np.datetime64, set[tuple[int, str]]]:
 
 
 def names() -> dict[str, dict[str, list[np.datetime64]]]:
-    """Short name -> share number -> first and last day on which the SEC's list used both together."""
-    seen = defaultdict(dict)
+    """Short name -> share number -> first and last day on which the SEC's list used both together. Kept from the first time, it takes a minute."""
+    kept, seen = FOLDER / "names.json", defaultdict(dict)
+    if kept.exists():
+        return {name: {n: [np.datetime64(d) for d in days] for n, days in own.items()} for name, own in json.loads(kept.read_text(encoding="utf-8")).items()}
     for file in sorted((FOLDER / "names").glob("*.zip")):
         with zipfile.ZipFile(file) as z:
             for line in z.read(z.namelist()[0]).decode("latin-1").splitlines()[1:]:
@@ -65,6 +68,7 @@ def names() -> dict[str, dict[str, list[np.datetime64]]]:
                 day, number = np.datetime64(f"{part[0][:4]}-{part[0][4:6]}-{part[0][6:]}"), part[1].strip().upper().zfill(9)[:8]
                 old = seen[name].get(number)
                 seen[name][number] = [min(old[0], day), max(old[1], day)] if old else [day, day]
+    kept.write_text(json.dumps({name: {n: [str(d) for d in days] for n, days in own.items()} for name, own in seen.items()}), encoding="utf-8")
     return seen
 
 
