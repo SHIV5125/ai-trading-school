@@ -1,9 +1,11 @@
 """How much every US company changed the words of its yearly report (10-K) against the year before. Texts: huggingface.co/datasets/eloukas/edgar-corpus (Apache 2.0).
 
+Push main to a branch research/report_changes_data: GitHub's computers load the texts in minutes, a laptop needs hours. The file report_changes.npz arrives on a results/... branch and belongs in data/.
 Run from backend: python -m research.report_changes_data      reads the reports of 2012 to 2017 (11 GB, each file is deleted after counting its words), writes data/reports/YEAR.npz and data/report_changes.npz
 """
 import json
 import re
+import shutil
 import time
 import zlib
 from collections import Counter
@@ -83,7 +85,7 @@ def load(year: int) -> dict[int, tuple]:
 
 
 def main() -> None:
-    FOLDER.mkdir(exist_ok=True)
+    FOLDER.mkdir(parents=True, exist_ok=True)
     for year in YEARS:
         if not (FOLDER / f"{year}.npz").exists():
             count(year)
@@ -95,6 +97,8 @@ def main() -> None:
     company, when, cosine, shared, before, after = zip(*rows)
     np.savez(FOLDER.with_name("report_changes.npz"), company=company, year=when, cosine=cosine, shared=shared, words_before=before, words=after)
     print(len(rows), "comparisons")
+    if (saved := Path("/tmp/results")).is_dir():  # on GitHub
+        shutil.copy(FOLDER.with_name("report_changes.npz"), saved)
 
 
 if __name__ == "__main__":
