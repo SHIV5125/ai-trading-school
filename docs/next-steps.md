@@ -60,11 +60,11 @@ Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner
 **In work now (30 December, 13:40 IST), go on here:**
 1. Done today: option strategies, 0 of 26 passed. **Short sales of US shares: both claims fail** (+0.8% and -0.8% a year, the lead is as small as the costs).
 2. Done: rewritten yearly reports, both claims fail (+0.1% and -1.8% a year).
-0. **First: the careful AI trader** (`app/analyst/careful.py`), built and tested here. Its entrance exam runs on GitHub (branch `research/careful_test`, answer on `results/careful_test-N`). If it passes: load its model in
-   `ai-traders.yml`, `-m app.live.hire --careful MODEL`, `-m app.analyst.cloud publish`, one test round (branch `ai-traders/careful`), restart worker and dashboard.
+0. **First: the careful AI trader** (`app/analyst/careful.py`), built and tested here. Its entrance exam runs on GitHub (branch `research/careful_test`, answer on `results/careful_test-N`). `ai-traders.yml` already loads the larger model when a trader uses it
+   (trial round on 30 December was fine). If it passes: `-m app.live.hire --careful MODEL`, `-m app.analyst.cloud publish`, one test round (branch `ai-traders/careful`), restart worker and dashboard.
 3. **Reading test for AI models:** the small AI traders misread their own account in 5 of 12 rounds with coins (`findings.md`). Before a new AI trader is hired, its model must show on made-up accounts that it reads them correctly.
    The three running ones stay unchanged.
-4. **What the big funds buy:** plan in `findings.md`, files load with `research/fund_holdings_data.py`. Next: the program, then the same steps as 2.
+4. **What the big funds buy** (`research/fund_holdings.py`): data packed, strength checked (`data/fund_holdings_check.txt`), a helper is checking program and data. Next: repair, declare, ONE run, record it.
 5. Done: loading the US prices takes 5 seconds instead of 80 (`insiders.world(0, bosses=False)`).
 
 **Only on this PC, not on GitHub:** all of `data/` (prices can be loaded again, `docs/data.md` says where), the programs of the helpers in `data/old_scripts`, the backups, and the key `data/decisions-private-key.asc`. Without the key nobody can
