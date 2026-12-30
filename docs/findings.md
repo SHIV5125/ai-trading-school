@@ -1529,7 +1529,7 @@ After costs and fees +9% in four years (Sharpe 0.19, worst drop 27%): 2021 +6%, 
 well, 20% of those with equally many young coins. No mark was passed.
 - Blind traders lost 14% on a middle try, mostly costs. So the choice was worth about 5% a year before that, far too little and not certain.
 - Only reported: coins older than a year +11% (Sharpe 0.26), only the bets against -71%, only the purchases +68% (both are mostly the ups and downs of all coins).
-- **What it teaches:** releases are announced long before, so the price has mostly moved already when the coins arrive. True information that everybody can see is not enough here either.
+- **What it teaches:** true information that everybody can see is not enough here either. A likely reason, not measured: releases are announced long before, so the price has moved already when the coins arrive.
 
 ## 2026-12-30: Coins against their income. Plan, written before the data arrived.
 
@@ -1543,3 +1543,19 @@ third, **bet against** the dearest third, equal parts, at most 5% of the money p
 in "Coins that are diluted". Income means all fees that users pay; the project's own part is used only if fees turn out to be unusable, decided from counts, before any result.
 **Stage 1, 1 January 2021 to 10 February 2025:** the same marks as in "Coins that are diluted", all of them or the idea ends here. A year without trades counts as a year without profit. **Stage 2, only after stage 1 and the `skeptic`:**
 one look at 11 February 2025 to the newest finished week with the same marks.
+
+## 2026-12-30: Buying in a panic. Plan, written before any result.
+
+**Why it could work:** nothing is predicted here. When a coin falls very fast, traders with borrowed money are sold out by force, at any price. Whoever buys then takes a risk that others flee from, and could be paid for it. Studies of
+company shares found such a reward after sharp falls, higher in wild times (Nagel, 2012). **Against it:** some panics are right (Terra and FTX went to nearly zero, both are in the data), buying in a panic is expensive, and many
+programs do it already. Not tested here before. Hourly prices of hundreds of coins are new here too.
+**Data:** hourly candles of all futures that have ever existed at Binance (715 names, ended ones included), from its public archive (`research/hourly_futures.py`).
+
+**The trader:** at the end of every hour it looks at each coin's change over the last 4 hours, minus that of the middle coin. **Panic** = at least 5% down, at least 6 times the usual swing of its last 30 days (which end before the fall),
+and at least 5 times the usual trading. Only coins with 30 days of history and more than $10 million of trading a day. It buys at the opening price of the next hour, sells bitcoin for the same money, and closes both 24 hours later. Every
+purchase is 5% of the starting money, at most 20 at a time, the deepest falls first, never the same coin twice at once. A contract that ends is closed at its last price.
+**Costs:** 0.30% to buy (double, because it is a panic), 0.15% to sell, 0.07% each way for bitcoin, and the real fees between buyers and sellers, spread evenly over the day.
+**Stage 1, 1 January 2021 to 10 February 2025, all of it or the idea ends here:** after costs 1. average profit per purchase above zero with t above 3, purchases of one day count together; 2. a profit in each of 2021, 2022, 2023 and
+2024; 3. Sharpe ratio at least 1, from daily values; 4. worst drop at most 25%; 5. above zero with double costs, and without its best five days; 6. at most 1% of 500 blind traders as good: they buy at the same hours, but another coin
+chosen by luck. The limits (4 hours, 5%, 6 times, 5 times, 24 hours) are set now and are changed only if there are too few cases, from counts, before any result.
+**Stage 2, only after stage 1 and the `skeptic`:** one look at 11 February 2025 to the newest finished week with the same marks, a profit in 2025 and in 2026, t above 2.
