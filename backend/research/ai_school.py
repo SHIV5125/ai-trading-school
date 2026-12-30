@@ -19,8 +19,9 @@ from types import SimpleNamespace
 import httpx
 import numpy as np
 
-from app.analyst import desk
+from app.analyst import careful, desk
 from app.analyst.careful import ask_carefully, states
+from app.analyst.experience import describe_experience
 from app.analyst.memory import describe_memory
 from app.analyst.model import ask
 from app.config import settings
@@ -39,12 +40,15 @@ VARIANTS = {
     "learns": {"model": SMALL, "learns": True},  # as "AI that learns" live
     "careful-small": {"model": SMALL, "careful": True},
     "careful-large": {"model": LARGE, "careful": True},
+    "daily": {"model": SMALL, "careful": True, "daily": True},  # one decision a day, because costs ate the live traders
+    "experienced": {"model": SMALL, "careful": True, "daily": True, "experience": True},
 }
 FIRST, ROUNDS, PRACTICE, EXAM = datetime(2026, 3, 15, tzinfo=timezone.utc), 144, range(6), range(6, 12)  # parts of 24 days; the exam ends on 27 December 2026
 PAIRS = (("BTCUSDT", "ETHUSDT"), ("SOLUSDT", "XRPUSDT"), ("BNBUSDT", "DOGEUSDT"), ("ADAUSDT", "LINKUSDT"))
 LEVEL = (50_000.0, 1_600.0)  # a disguised coin starts here, so that the name on it is believable
 BEFORE = 210  # candles a trader must be able to look back on
 CONVINCING = 3.0
+MIDNIGHT = 20  # the candle that opens at this hour closes at midnight UTC
 STEP = timedelta(hours=4)
 
 
@@ -75,6 +79,8 @@ def question(kind: dict, history: History, i: int, last, fills: list, decisions:
     parts = [desk.describe_market(known, prices), desk.describe_account(last, fills, prices)]
     if kind.get("learns") or kind.get("careful"):
         parts.append(describe_memory(decisions, held, known, reasons=bool(kind.get("learns"))))
+    if kind.get("experience"):
+        parts.insert(1, describe_experience(known, prices))
     return "\n\n".join(parts), prices
 
 
@@ -83,21 +89,21 @@ async def live(kind: dict, history: History, start: int) -> dict:
     market, orders = market_of(history), np.zeros((len(settings.symbols), len(history.time)))
     decisions, held, notes, last, fills = [], {}, [], None, []
     for i in range(start, len(history.time)):
-        text, prices = question(kind, history, i, last, fills, decisions, held)
-        began, tries, reply = time.monotonic(), 1, None
-        try:
-            if kind.get("careful"):
-                reply, tries = await ask_carefully(kind["model"], text, states(desk.owned_now(last), prices))
-            else:
-                reply = await ask(kind["model"], desk.INSTRUCTIONS, text)
-        except (ValueError, httpx.HTTPError) as error:  # live, this round would be missed too
-            log.warning("round %s: %s", i - start, type(error).__name__)
-        if reply:
-            decisions.append(SimpleNamespace(candle=moment(history.time[i]), choices={s: getattr(reply, s).model_dump() for s in settings.symbols}, reason=reply.reason.strip()))
-            orders[:, i] = analyst_orders(decisions[-1:], history)[:, i]
-        owned = desk.owned_now(last)
-        notes.append({"candle": moment(history.time[i]).isoformat(), "owned": sorted(owned), "choices": decisions[-1].choices if reply else None, "reason": reply.reason if reply else "",
-                      "tries": tries if reply else None, "seconds": round(time.monotonic() - began, 1)})
+        if not kind.get("daily") or moment(history.time[i]).hour == MIDNIGHT:
+            text, prices = question(kind, history, i, last, fills, decisions, held)
+            began, tries, reply = time.monotonic(), 1, None
+            try:
+                if kind.get("careful"):
+                    reply, tries = await ask_carefully(kind["model"], text, states(desk.owned_now(last), prices), careful.ONCE_A_DAY if kind.get("daily") else careful.INSTRUCTIONS)
+                else:
+                    reply = await ask(kind["model"], desk.INSTRUCTIONS, text)
+            except (ValueError, httpx.HTTPError) as error:  # live, this round would be missed too
+                log.warning("round %s: %s", i - start, type(error).__name__)
+            if reply:
+                decisions.append(SimpleNamespace(candle=moment(history.time[i]), choices={s: getattr(reply, s).model_dump() for s in settings.symbols}, reason=reply.reason.strip()))
+                orders[:, i] = analyst_orders(decisions[-1:], history)[:, i]
+            notes.append({"candle": moment(history.time[i]).isoformat(), "owned": sorted(desk.owned_now(last)), "choices": decisions[-1].choices if reply else None, "reason": reply.reason if reply else "",
+                          "tries": tries if reply else None, "seconds": round(time.monotonic() - began, 1)})
         result = follow(orders, market, start, i + 1, record=True)
         last = SimpleNamespace(**account_row(0, moment(history.time[i]), result))
         fills = [SimpleNamespace(**row) for row in fill_rows(0, history, result)]
@@ -154,7 +160,7 @@ def report(folder: Path) -> dict:
         if name in VARIANTS and len(place) == 2:
             found.setdefault(name, {})[int(place[0]), int(place[1])] = json.loads(file.read_text(encoding="utf-8"))
     result = {"traders": {n: {"accounts": len(p), **measure(p)} for n, p in found.items()}, "compared": {}}
-    for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small")):
+    for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small"), ("daily", "small"), ("daily", "careful-small"), ("experienced", "daily")):
         if both := found.get(better, {}).keys() & found.get(than, {}).keys():
             result["compared"][f"{better} against {than}"] = {"accounts": len(both), **compare(found[better], found[than])}
     return result

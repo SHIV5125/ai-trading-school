@@ -1,0 +1,37 @@
+{
+ "below its average of the last 33 days after a quiet week": {
+  "weeks": 188,
+  "higher": 0.491,
+  "average": 0.0013
+ },
+ "all": {
+  "weeks": 797,
+  "higher": 0.53,
+  "average": 0.014
+ },
+ "below its average of the last 33 days after a week with a clear rise": {
+  "weeks": 29,
+  "higher": 0.44,
+  "average": -0.0069
+ },
+ "above its average of the last 33 days after a quiet week": {
+  "weeks": 159,
+  "higher": 0.537,
+  "average": 0.0211
+ },
+ "above its average of the last 33 days after a week with a clear rise": {
+  "weeks": 223,
+  "higher": 0.551,
+  "average": 0.0271
+ },
+ "above its average of the last 33 days after a week with a clear fall": {
+  "weeks": 31,
+  "higher": 0.644,
+  "average": 0.0323
+ },
+ "below its average of the last 33 days after a week with a clear fall": {
+  "weeks": 167,
+  "higher": 0.535,
+  "average": 0.0041
+ }
+}

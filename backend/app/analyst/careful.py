@@ -30,6 +30,7 @@ Fill in the form in this order:
 1. What you own now, copied from "Your account": "not owned", "just bought" (in the last 4 hours), "gain" (above the price you paid) or "loss" (below it).
 2. The reason: at most three short sentences in plain words for a beginner. Use only facts given to you, and it must fit what you own.
 3. Your choice for each coin."""
+ONCE_A_DAY = INSTRUCTIONS.replace("You decide once every 4 hours.", "You decide once a day, so choose what you want to own for the next days.")
 
 
 def states(positions: dict[str, dict], prices: dict[str, float]) -> dict[str, str]:
@@ -61,9 +62,9 @@ def correction(wrong: list[str], truth: dict[str, str]) -> str:
     return "That is wrong. " + " ".join(f"{NAMES.get(s, s)}: {say[truth[s]]}." for s in wrong) + " Read \"Your account\" again and fill in the whole form again."
 
 
-async def ask_carefully(model: str, question: str, truth: dict[str, str]) -> tuple[Reply, int]:
+async def ask_carefully(model: str, question: str, truth: dict[str, str], instructions: str = INSTRUCTIONS) -> tuple[Reply, int]:
     """The decision and how many tries it took. 0 tries means it never read its account correctly and is not allowed to trade."""
-    talk, sheet = [{"role": "system", "content": INSTRUCTIONS}, {"role": "user", "content": question}], form(truth)
+    talk, sheet = [{"role": "system", "content": instructions}, {"role": "user", "content": question}], form(truth)
     for number in range(1, TRIES + 1):
         text = await chat(model, talk, sheet.model_json_schema(), CONTEXT)
         try:

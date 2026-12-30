@@ -1748,6 +1748,10 @@ A share needs at least 5 owners in both quarters: a new listing or a new share n
 **The test and the marks:** the same as for short sales: 25 look-alike groups, every 21 trading days, April 2014 to November 2017; list "entering" (the fifth with the largest rise) and "leaving" (the fifth with the largest fall). Two claims: A, only
 buying "entering"; B, also betting against "leaving". All five marks for each claim, the same costs.
 **Exam**, only after a pass and the `skeptic`: October 2024 to March 2026, not loaded. **Before the run:** counts, made-up skill, and a second pair of eyes on data and program.
+**Second pair of eyes, no result seen:** a helper rebuilt the signal and both lists with an own program from the original files (identical in all 43 periods) and found no look into the future. It found three naming faults, now repaired:
+1. some funds already write a new share number while others still write the old one, so a takeover or renaming looked like a wave of buying. Now there is no signal when a company's main number changed or is younger than 30 days before the earlier quarter
+ended; 2. short names that had belonged to another company (AGN and others): a number whose listed price is usually more than 5% away from ours is left out; 3. share numbers with 8 signs that had lost their check digit, not a zero, were cut wrongly.
+**Known weakness, written down before the run:** the signal goes partly with the price move of the quarter (correlation +0.4). After a pass the `skeptic` must repeat the test with that move held equal.
 
 ## 2026-12-30: The careful AI trader. What it is, and its entrance exam, written before any answer.
 
@@ -1770,3 +1774,5 @@ published by 2 March 2026, the first day is 15 March 2026, so they cannot know w
 impossible choices; 3. fewer than 2% missed rounds. A pass means only that this version replaces the small one for new traders. **It makes nobody ready for real money:** that needs an own gain beyond the market with t above 3, live.
 **First practice:** the small trader, the one that learns, and the careful one with the small and with the larger model. Questions: does knowing its own account help, does a larger model help, does its own past help, and how much do they lose by trading
 too often?
+**Two more versions, added before any answer** because the three live AI traders paid $30 to $40 each in costs in their first 8 rounds: "daily" (careful, small model, decides once a day at midnight UTC) and "experienced" (the same, and it is told how often the price
+was higher a week after a situation like today's, counted from Bitcoin and Ethereum 2018 to February 2026, `app/analyst/experience.py`). Questions: does deciding less often help, and does experience help?

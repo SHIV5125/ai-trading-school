@@ -64,7 +64,7 @@ def test_the_question_is_word_for_word_the_live_one(empty_database, monkeypatch)
         assert ("Your past choices" in live_question) == bool(kind.get("learns")) and "Your latest finished trades" in live_question
 
 
-@pytest.mark.parametrize("kind", [{"model": "m"}, {"model": "m", "learns": True}, {"model": "m", "careful": True}])
+@pytest.mark.parametrize("kind", [{"model": "m"}, {"model": "m", "learns": True}, {"model": "m", "careful": True}, {"model": "m", "careful": True, "daily": True, "experience": True}])
 def test_later_prices_change_no_question_and_no_trade(monkeypatch, kind):
     first, second = prices(), prices()
     for column in second[1:]:
@@ -74,15 +74,18 @@ def test_later_prices_change_no_question_and_no_trade(monkeypatch, kind):
         asked = []
         ask = planned(asked)
 
-        async def careful(model, question, truth):
+        async def careful(model, question, truth, instructions):
+            assert ("once a day" in instructions) == bool(kind.get("daily"))
             return await ask(model, "", question), 1
 
         monkeypatch.setattr(s, "ask", ask)
         monkeypatch.setattr(s, "ask_carefully", careful)
         seen.append((asked, asyncio.run(s.live(kind, history, 210))))
     (a, one), (b, two) = seen
-    assert a[:30] == b[:30] and a[30] != b[30]  # rounds 210 to 239
-    assert one["equity"][:30] == two["equity"][:30] and one["rounds"][:30] != [] and len(one["equity"]) == 50
+    same = 30 if len(a) == 50 else sum(s.datetime.fromisoformat(n["candle"]) < moment(prices().time[240]) for n in one["rounds"])
+    assert a[:same] == b[:same] and a[same] != b[same]  # rounds 210 to 239
+    assert len(a) == 50 or (len(a) in (8, 9) and all("situations like this" in q for q in a))  # once a day
+    assert one["equity"][:30] == two["equity"][:30] and one["rounds"] != [] and len(one["equity"]) == 50
 
 
 def test_missed_rounds_and_measures(monkeypatch):

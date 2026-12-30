@@ -32,17 +32,39 @@ def test_new_funds_are_no_new_owners_and_new_shares_have_no_signal(monkeypatch):
     assert got[:2].tolist() == pytest.approx([-1 / 4, 1 / 4]) and np.isnan(got[2:]).all()
 
 
+def test_a_new_share_number_is_no_purchase(monkeypatch):
+    monkeypatch.setattr(f, "OWNERS", 1)
+    q = lambda *numbers: {"fund": np.arange(4, dtype=np.int32), "number": np.array(numbers, "S8")}
+    before, after = q("A", "A", "A2", "C"), q("A2", "A2", "A2", "C")  # a few funds used the new number A2 early
+    assert np.isnan(f.change(before, after, [["A", "A2"]])).all() and np.isnan(f.change(before, after, [["A2"]], {"A2"})).all()
+    assert f.change(before, after, [["C"]], {"A2"}).tolist() == [0]
+
+
+def test_short_share_numbers_are_read_right():
+    assert f.share_number("037833100") == f.share_number("37833100") == f.share_number("03783310") == "03783310"  # Apple: whole, without its zero, without its check digit
+    assert f.share_number("59491810") == f.share_number(" 594918104 ") == "59491810" and f.share_number("2824100") == "00282410"
+    assert f.share_number("g0177j108") == f.share_number("G0177J10") == "G0177J10"
+
+
+def test_a_reused_short_name_is_seen_by_its_price():
+    days = np.arange(np.datetime64("2014-01-01"), np.datetime64("2014-12-31"))
+    close = np.linspace(100, 150, len(days))
+    listed = lambda factor: [[str(days[t]), close[t - 1] * factor] for t in (40, 80, 120)]
+    assert not f.another(listed(1), days, close) and f.another(listed(0.8), days, close) and not f.another([], days, close)
+
+
 def test_a_quarter_counts_from_the_day_after_the_last_day(monkeypatch, tmp_path):
     monkeypatch.setattr(f, "FOLDER", tmp_path)
     monkeypatch.setattr(f, "QUARTERS", [Q2, Q3])
     monkeypatch.setattr(f, "OWNERS", 1)
     (tmp_path / "names").mkdir()
     with zipfile.ZipFile(tmp_path / "names" / "cnsfails201309a.zip", "w") as z:
-        z.writestr("x.txt", "SETTLEMENT DATE|CUSIP|SYMBOL|QUANTITY (FAILS)|DESCRIPTION|PRICE\n20130903|037833100|AAPL|5|APPLE|1\n20130903|111111111|AAPp|5|OTHER|1\nTrailer\n")
+        z.writestr("x.txt", "SETTLEMENT DATE|CUSIP|SYMBOL|QUANTITY (FAILS)|DESCRIPTION|PRICE\n20130430|037833100|AAPL|5|APPLE|1\n20130903|037833100|AAPL|5|APPLE|1\n20130903|111111111|AAPp|5|OTHER|1\nTrailer\n")
     for quarter, funds in ((Q2, [1]), (Q3, [1, 2])):
         np.savez(tmp_path / f"{quarter}.npz", fund=np.array([*funds, 2], np.int32), number=np.array([b"03783310"] * len(funds) + [b"ZZZZZZZZ"]))
     days = np.arange(np.datetime64("2013-10-01"), np.datetime64("2013-12-31"))
-    value = f.signal({"names": ["AAPL", "NONE"], "days": days})
-    assert np.array_equal(value, f.signal({"names": ["AAPL", "NONE"], "days": days}), equal_nan=True)  # the second time from the kept list
+    m = {"names": ["AAPL", "NONE"], "days": days, "close": np.ones((2, len(days)))}
+    value = f.signal(m)
+    assert np.array_equal(value, f.signal(m), equal_nan=True)  # the second time from the kept list
     on = lambda d: value[0, np.searchsorted(days, np.datetime64(d))]
     assert np.isnan(on("2013-11-14")) and on("2013-11-15") == pytest.approx(0.5) and np.isnan(value[1]).all()

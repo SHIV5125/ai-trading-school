@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 13:15 IST.
+Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 14:40 IST.
 
 **When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
 new files on the branches `decisions`, `contest` and `past-days`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
@@ -57,15 +57,17 @@ timing rules** (`research/published_timing.py`): +3.0% a year before they were p
 **Buying in a panic** (`research/panic.py`): fail, -1.1% each. **Option strategies on Nifty and Bank Nifty** (`research/index_options.py`, `data/options_india`): 0 of 26, selling options lost money. **Not run, too little data: coins against their income** (`research/coin_income.py`), plan written, needs `data/coin_income.npz`.
 Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner had nothing to test: seven AI agents as a team (that is the contest) and the option tool above.
 
-**In work now (30 December, 13:40 IST), go on here:**
-1. Done today: option strategies, 0 of 26 passed. **Short sales of US shares: both claims fail** (+0.8% and -0.8% a year, the lead is as small as the costs).
-2. Done: rewritten yearly reports, both claims fail (+0.1% and -1.8% a year).
-0. **First: the careful AI trader** (`app/analyst/careful.py`), built and tested here. Its entrance exam runs on GitHub (branch `research/careful_test`, answer on `results/careful_test-N`). `ai-traders.yml` already loads the larger model when a trader uses it
-   (trial round on 30 December was fine). If it passes: `-m app.live.hire --careful MODEL`, `-m app.analyst.cloud publish`, one test round (branch `ai-traders/careful`), restart worker and dashboard.
-3. **Reading test for AI models:** the small AI traders misread their own account in 5 of 12 rounds with coins (`findings.md`). Before a new AI trader is hired, its model must show on made-up accounts that it reads them correctly.
-   The three running ones stay unchanged.
-4. **What the big funds buy** (`research/fund_holdings.py`): data packed, strength checked (`data/fund_holdings_check.txt`), a helper is checking program and data. Next: repair, declare, ONE run, record it.
-5. Done: loading the US prices takes 5 seconds instead of 80 (`insiders.world(0, bosses=False)`).
+**In work now (30 December, 14:40 IST), go on here. Making the traders better comes first, new price ideas second:**
+1. **The school of the AI traders** (`research/ai_school.py`, `.github/workflows/ai-school.yml`, plan in `findings.md`): AI traders live through past days round by round, months in one night. Six versions, among them one that decides once a day
+   and one with "experience" (`app/analyst/experience.py`). A try runs on the branch `ai-school/try`. **Next:** when the try is fine and `past-days` has ended (it uses 14 of the 20 free computers, and the live rounds must never wait), push `main` to
+   `ai-school/practice`. Report on `results/ai-school-N`. Practice may be repeated with better versions. The exam days (from 6 August 2026) are used once, for one version.
+2. **The careful AI trader** (`app/analyst/careful.py`): its entrance exam runs on GitHub (branch `research/careful_test`, answer on `results/careful_test-N`). If it passes: `-m app.live.hire --careful MODEL`, `-m app.analyst.cloud publish`,
+   one test round (branch `ai-traders/careful`), restart worker and dashboard.
+3. **Reading test for AI models:** the small AI traders misread their own account in 5 of 12 rounds with coins (`findings.md`). The three running ones stay unchanged. Answer on `results/reading_test-N`.
+4. **What the big funds buy** (`research/fund_holdings.py`): checked by a helper, three naming faults repaired. Next: ONE run (`data/fund_holdings_stage1.txt`), record it.
+5. **The contest's first real run died** (30 December, 07:10 to 08:35 UTC, "lost communication with the server": the computer was too busy). All AI jobs now keep one model in memory and run behind GitHub's own program. A second run began at 08:35 UTC.
+   Check that the branch `contest` gets `days/2026-12-30.json`.
+Done today: short sales, rewritten yearly reports, option strategies: all failed.
 
 **Only on this PC, not on GitHub:** all of `data/` (prices can be loaded again, `docs/data.md` says where), the programs of the helpers in `data/old_scripts`, the backups, and the key `data/decisions-private-key.asc`. Without the key nobody can
 open the locked reasons of the AI traders again.
