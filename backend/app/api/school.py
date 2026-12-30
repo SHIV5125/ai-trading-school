@@ -7,8 +7,8 @@ import httpx
 log = logging.getLogger("school")
 REPORT = "https://raw.githubusercontent.com/SHIV5125/ai-trading-school/school/report-practice-1.json"
 NAMES = {"small": "Like the live one", "learns": "Learns from its past", "careful-small": "Checks what it owns", "careful-large": "Bigger AI, checks what it owns",
-         "daily": "Decides once a day", "experienced": "Once a day, with experience", "daily-large": "Bigger AI, once a day", "experienced-large": "Bigger AI, once a day, experience", "words-large": "Does what it says", "all-skills": "All skills in one AI", "weekly": "All skills, once a week", "thinks": "Thinks before it answers", "mirror": "Learns from its own mistakes", "all-skills-news": "All skills and news", "rule": "Simple rule, no AI"}
-WATCHED = ("thinks", "weekly", "mirror", "all-skills", "words-large", "experienced-large", "daily-large", "experienced", "daily")  # the first one that exists is shown as a film
+         "daily": "Decides once a day", "experienced": "Once a day, with experience", "daily-large": "Bigger AI, once a day", "experienced-large": "Bigger AI, once a day, experience", "words-large": "Does what it says", "all-skills": "All skills in one AI", "weekly": "All skills, once a week", "forecaster": "Only says how likely a rise is", "thinks": "Thinks before it answers", "mirror": "Learns from its own mistakes", "all-skills-news": "All skills and news", "rule": "Simple rule, no AI"}
+WATCHED = ("forecaster", "thinks", "weekly", "mirror", "all-skills", "words-large", "experienced-large", "daily-large", "experienced", "daily")  # the first one that exists is shown as a film
 FRESH, RETRY = 600, 300  # seconds
 _saved: dict = {"next": 0.0, "value": None}
 
