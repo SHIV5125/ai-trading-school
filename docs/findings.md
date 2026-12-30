@@ -1370,6 +1370,9 @@ is closed at its last price. Money that waits earns nothing. Profit is compared 
 closings exactly 0.0%); small coins jump so often that half a position as security was used up 191 times. So the security is now as large as the position: every position needs 2 times its size in
 money, and the forced closing comes 90% above the last adjustment. Everything else stays. This lowers the income by a quarter, for the good years too.
 **Data:** `data/daily_all.npz` and `data/daily_futures.npz`, 715 coins, ended ones included, to 10 February 2025.
+**Second pair of eyes before the run (30 December), no result seen.** Fees, prices, names, timing and bookkeeping agree with the exchange and with a separate calculation. Changed: fees come in waves, so the t
+now counts that good months follow good months (Newey and West, 6 months; stricter); blind choosers can no longer start a coin on the first day of its futures; 240 coin-days in February and April
+2022 and the first fees of three coins were missing and are filled in. The costs are fair for a few hundred dollars per position, not for thousands.
 **Stage 1, 1 January 2021 to 10 February 2025, all of it or the idea ends here:** 1. at least 3 points a year more than bills; 2. no losing year, and more than bills in at least three of the four years 2021 to
 2024; 3. months against bills: t above 3; 4. worst drop at most 10%; 5. more than bills also a) with double costs, b) without its best three months, c) without its three best coins, d) when everything is done a
 day later; 6. at most 1% of 500 blind choosers do as well (each sees the fees of another coin, but gets the real ones).

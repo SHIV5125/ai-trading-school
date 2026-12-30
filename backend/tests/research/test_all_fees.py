@@ -62,3 +62,11 @@ def test_signals_only_know_the_past():
     assert np.allclose(usual[:, :46], later[:, :46], equal_nan=True) and (may[:, :46] == may_later[:, :46]).all()
     assert usual[1, 40] == pytest.approx(p.fee[1, 10:40].mean() * 365)
     assert np.allclose(f.signal(p, 1)[0][:, 32:], usual[:, 31:-1])
+
+
+def test_months_that_come_in_waves_count_for_less():
+    luck = np.random.default_rng(2)
+    alone = luck.normal(0.3, 1, 200)
+    waves = np.repeat(luck.normal(0.3, 1, 40), 5)
+    plain = lambda x: x.mean() / x.std(ddof=1) * len(x) ** 0.5
+    assert f.strength(alone) == pytest.approx(plain(alone), rel=0.35) and f.strength(waves) < 0.7 * plain(waves)

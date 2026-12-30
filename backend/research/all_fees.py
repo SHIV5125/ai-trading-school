@@ -55,7 +55,7 @@ def before(values: np.ndarray, days: int) -> np.ndarray:
 def signal(p: Prices, late: int = 0) -> tuple[np.ndarray, np.ndarray]:
     """Fee a year as it looked over the last 30 days, and which coins may be started."""
     usual, trading = before(p.fee, DAYS) * 365, before(p.dollars, DAYS)
-    may = (trading >= LEAST_TRADING) & np.isfinite(p.spot) & np.isfinite(p.future)
+    may = (trading >= LEAST_TRADING) & np.isfinite(p.spot) & np.isfinite(p.future) & np.isfinite(usual)
     if late:
         usual = np.concatenate([np.full((len(usual), late), np.nan), usual[:, :-late]], 1)
         may[:, late:] &= may[:, :-late].copy()
@@ -150,6 +150,13 @@ def blind(p: Prices, usual: np.ndarray, may: np.ndarray, a: int, b: int, number:
     return trade(p, np.where(np.isfinite(p.future), other, np.nan), may, a, b)["path"][-1]
 
 
+def strength(over: np.ndarray, months: int = 6) -> float:
+    """t of the average. Fees come in waves, so good months follow good months and count for less (Newey and West)."""
+    z, n = over - over.mean(), len(over)
+    spread = z @ z + 2 * sum((1 - h / (months + 1)) * (z[h:] @ z[:-h]) for h in range(1, months + 1))
+    return float(over.mean() / (spread / n / n) ** 0.5)
+
+
 def judge(p: Prices, a: int, b: int) -> tuple[dict, str]:
     usual, may = signal(p)
     r = trade(p, usual, may, a, b)
@@ -164,7 +171,7 @@ def judge(p: Prices, a: int, b: int) -> tuple[dict, str]:
     interest = bills()
     whole = [i for i, y in enumerate(year) if f"{y}-12" in names and f"{y}-01" in names]
     beat = [grown[i] > np.prod([1 + interest[f"{year[i]}-{m:02}"] for m in range(1, 13)]) - 1 for i in whole]
-    t = over.mean() / over.std(ddof=1) * len(over) ** 0.5
+    t = strength(over)
     drop = float(1 - (path / np.maximum.accumulate(path)).min())
     double, later, without = trade(p, usual, may, a, b, 2 * COST)["path"], trade(p, *signal(p, 1), a, b)["path"], trade(p, usual, fewer, a, b)["path"]
     luck = np.array([blind(p, usual, may, a, b, n) for n in range(GUESSERS)])
@@ -198,7 +205,7 @@ def main(option: str) -> None:
         free = Prices(**{**p.__dict__, "fee": np.zeros(p.fee.shape)})
         rng = np.random.default_rng(3)
         ends = [trade(free, np.where(np.isfinite(p.future), usual[rng.permutation(len(usual))], np.nan), may, a, b)["path"][-1] ** (365.25 / (b - a)) - 1 for _ in range(20)]
-        print(f"no fees paid, blind choice: {np.mean(ends):+.1%} a year (from {min(ends):+.1%} to {max(ends):+.1%}), should be a small loss from costs")
+        print(f"no fees paid, blind choice: {np.mean(ends):+.1%} a year (from {min(ends):+.1%} to {max(ends):+.1%}), should be a small loss from costs and forced closings")
     else:
         marks, text = judge(p, a, b)
         print(f"STAGE 1: {text}\n  {'PASS' if all(marks.values()) else 'FAIL'} { {k: bool(v) for k, v in marks.items()} }")
