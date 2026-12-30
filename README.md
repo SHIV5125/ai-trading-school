@@ -26,6 +26,7 @@ D:\Claude
 │       ├── pages\            One file per screen
 │       ├── components\       Reusable UI pieces
 │       └── api\              Calls to the backend
+├── notebooks\                Jupyter: the school of the AI traders on a free graphics card, one click (Kaggle or Google Colab)
 ├── docs\                     next-steps.md (start here), findings.md (every test, failures included) and ideas\ (tests by others)
 └── .github\workflows\        Runs training and research on GitHub's free computers
 ```

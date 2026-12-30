@@ -21,6 +21,9 @@ only then think about real money. So far every idea has failed. A clean failure 
 4. **Run it:** `git push origin HEAD:research/NAME`. After a few minutes the answer is on a new branch `results/NAME-...` of your copy.
 5. **Write down the result** in the same file under `## Result`, pass or fail, with the numbers. Mark the pull request as ready.
 
+**Only want to watch AI traders at work?** Open the notebook [`notebooks/school.ipynb`](notebooks/school.ipynb) in [Kaggle](https://kaggle.com/kernels/welcome?src=https://github.com/SHIV5125/ai-trading-school/blob/main/notebooks/school.ipynb) or
+[Google Colab](https://colab.research.google.com/github/SHIV5125/ai-trading-school/blob/main/notebooks/school.ipynb), switch on the free graphics card, and run it.
+
 ## Rules that keep the results honest
 
 - The plan comes before the result, in its own commit. A check on every pull request looks for this.
