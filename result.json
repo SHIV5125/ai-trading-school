@@ -1,0 +1,32 @@
+{
+ "qwen-4b": {
+  "skill": -0.05357,
+  "t": -7.56,
+  "passed": false,
+  "week": {
+   "skill": -0.05892,
+   "t": -5.36,
+   "passed": false
+  }
+ },
+ "qwen-9b": {
+  "skill": -0.05765,
+  "t": -7.92,
+  "passed": false,
+  "week": {
+   "skill": -0.06361,
+   "t": -5.15,
+   "passed": false
+  }
+ },
+ "gpt-oss-20b": {
+  "skill": -0.04096,
+  "t": -5.69,
+  "passed": false,
+  "week": {
+   "skill": -0.03021,
+   "t": -4.2,
+   "passed": false
+  }
+ }
+}

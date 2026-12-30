@@ -1,0 +1,16 @@
+
+Held for a day, 289 days
+CHECK: 0.6% of blind guessers pass (at most 1%), a planted skill of 0.045 is found 98% of the time: fine
+qwen3.5:4b: skill -0.0536, t -7.6, halves -0.0614 and -0.0458, left out 0.0%: FAIL
+qwen3.5:9b: skill -0.0576, t -7.9, halves -0.0660 and -0.0494, left out 0.0%: FAIL
+gpt-oss:20b: skill -0.0410, t -5.7, halves -0.0424 and -0.0395, left out 0.3%: FAIL
+qwen3.5:9b against qwen3.5:4b: -0.0041, t -0.9: FAIL
+gpt-oss:20b against qwen3.5:9b: +0.0167, t +2.3: FAIL
+
+Held for a week, 282 days
+CHECK: 0.7% of blind guessers pass (at most 1%), a planted skill of 0.045 is found 62% of the time: fine
+qwen3.5:4b: skill -0.0589, t -5.4, halves -0.0566 and -0.0613, left out 0.0%: FAIL
+qwen3.5:9b: skill -0.0636, t -5.1, halves -0.0664 and -0.0608, left out 0.0%: FAIL
+gpt-oss:20b: skill -0.0302, t -4.2, halves -0.0374 and -0.0230, left out 0.4%: FAIL
+for comparison, no AI, last week's winners: skill -0.0575, t -5.2
+for comparison, no AI, yesterday's losers: skill +0.0305, t +4.0
