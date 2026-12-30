@@ -34,6 +34,8 @@ env:
   OLLAMA_MODELS: /home/runner/models
   MODEL: qwen3.5:4b
   MODEL_ID: d8b0f5e9760c # another version of the model would be another trader
+  LARGER: qwen3.5:9b # of the careful trader (backend/app/analyst/careful.py)
+  LARGER_ID: 56671c2ab938
   TEST: ${{ github.event_name == 'push' && !startsWith(github.ref_name, 'start/') && '--test' || '' }}
 
 jobs:
@@ -84,6 +86,15 @@ jobs:
           ollama list | grep -q "$MODEL_ID" || ollama pull "$MODEL" > /dev/null 2>&1
           ollama list
           ollama list | grep "$MODEL" | grep -q "$MODEL_ID"
+      - name: Get the larger model ready
+        # Only when a trader uses it. When this fails, that trader misses the round and the others decide as always.
+        if: steps.round.outputs.open
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          grep -q "\"$LARGER\"" /tmp/decisions/traders.json || exit 0
+          ollama pull "$LARGER" > /dev/null 2>&1
+          ollama list | grep "$LARGER" | grep -q "$LARGER_ID" || { ollama rm "$LARGER"; echo "::warning::another version of $LARGER, not used"; }
       - name: Get the prices ready
         if: steps.round.outputs.open
         run: |
@@ -96,6 +107,9 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python -u -m app.analyst.cloud decide /tmp/decisions $TEST
+      - name: Keep the larger model out of the stored files
+        if: always() && steps.round.outputs.open # both together would fill the free storage and push the small one out
+        run: ollama rm "$LARGER" > /dev/null 2>&1 || true
       - name: Keep the schedule switched on
         # GitHub pauses schedules in public projects after 60 quiet days.
         if: always() && github.event_name == 'schedule'

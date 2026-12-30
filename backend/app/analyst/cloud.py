@@ -216,7 +216,8 @@ def rebuild(folder: Path) -> None:
 async def let_them_decide(candle: datetime, end: datetime) -> None:
     """Tries again after a problem, such as a price that is not there yet, until time is up."""
     while traders := desk.undecided(candle):
-        if now() >= candle + SIZE - desk.CAREFUL_ENDS and all(t.analyst.get("careful") for t in traders):
+        others_done = all(t.analyst.get("careful") for t in traders)
+        if others_done and now() >= candle + SIZE - desk.CAREFUL_ENDS:
             return log.warning("The careful one took too long and misses this round")
         try:
             async with httpx.AsyncClient(timeout=30) as client:
@@ -226,7 +227,7 @@ async def let_them_decide(candle: datetime, end: datetime) -> None:
             await desk.decide(candle, traders)
         except Exception as error:
             log.warning("%s: %s. Trying again", type(error).__name__, error)
-            await asyncio.sleep(10)
+            await asyncio.sleep(60 if others_done else 10)  # each try loads prices and news again
         if now() >= end:
             return
 
