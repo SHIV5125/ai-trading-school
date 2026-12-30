@@ -2138,4 +2138,16 @@ At school no account of "thinks" was finished, so nothing wrong was saved, and t
 7. **"Buy" with 0 percent** counts as a purchase in the forms without "does what it says" (3 of 35 in "daily-large"). Those forms are out.
 8. **Every reason of the live traders stood in GitHub's public log,** although the branch `decisions` has them only in locked form, because they may repeat headlines. Closed on 30 December; error messages now show only their first line there too.
 **Checked and right:** no finished account has a missed or blocked round. All 52 accounts give the same money when they are worked out again, 5,760 prices match a second source, nothing from the future was found in a question, and no question was cut off.
-**Left for later:** save with every answer whether it was cut off; a careful trader is told that its blocked rounds were "right", so leave them out of its memory before hiring one.
+**Left for later:** save with every answer whether it was cut off. (That a careful trader was told its blocked rounds were "right" is repaired: such rounds are left out of its memory, live and at school. No finished account ever had one.)
+
+## 2026-12-30: Right days or any days? A sharper question than the exam
+**Why:** 1 in 5 dice traders passes the exam's money marks ("How much a pass is worth"). So a trader is also compared with itself (`research/right_days.py`): what it bought and sold in one part of 24 days is placed on the prices of another part, in all 720 orders of the 6 parts, with the same
+coins, amounts, holding times and costs. If its trades do as well on other days, it did not choose its days. No AI is needed, so it costs nothing.
+**Checked before use, on practice days only:**
+- 159 dice traders with a full account (automatic sale at -8%, no buying of what they own): called skilled in 3.8% of cases, 5% is allowed. The first way of copying (only the orders) said 15% for those that buy often, because a purchase could land on a coin already owned. It was thrown away.
+- Invented traders that see the direction 55% / 60% / 65% of the time: found in 90% / 100% / 100% when they decide once a day, in 37% / 83% / 100% once a week (30 each). These numbers are the best case: the invented ones are right or wrong for each coin separately, a real AI is often wrong for all coins on the same day.
+**Plan, written before any real trader was looked at:**
+1. It changes neither the choosing rule nor the six marks of the exam. It is reported next to them.
+2. Exam: 5% or less = its timing was no luck on these days, one more reason to take it seriously (the `skeptic` and live prices still decide). More than 5% = a pass may be luck, and Home says so.
+3. Practice versions are shown with it too, but the best of many is luck: with 12 versions, one below 5% is expected in about half of all cases without any skill.
+4. A version needs at least 5 whole parts (all 4 pairs of coins).

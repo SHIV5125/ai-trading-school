@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 14:27 UTC. Keep it short: finished things leave this page.
+Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 15:10 UTC. Keep it short: finished things leave this page.
 
 **When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
 new files on the branches `decisions`, `contest` and `past-days`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
@@ -16,7 +16,7 @@ prices by more than the trading costs.
   always on. The four number-based traders catch up when it is on again.
 - **What starts the jobs on GitHub:** its own timer does not fire reliably (never until 30 December, 07:14 UTC, then for the first time). So there are two more: the worker starts a missing job whenever this
   PC is on (`backend/app/live/start_jobs.py`, branches `start/...`), and the second timer `.github/workflows/clock.yml` works with this PC off. It is **on** since 30 December, 6:39 UTC, and started the round closing at 13:30 by itself: every run waits 30 minutes
-  in the environment `clock`, starts what is due, then starts itself again. If no run "Clock" is waiting, push `main` to the branch `start/clock` (delete the old branch first). Switch it off: cancel the waiting run.
+  in the environment `clock`, starts what is due, then starts itself again. If it ever stops, GitHub's hourly timer and the worker start it again. By hand: push `main` to the branch `start/clock` (delete the old branch first). Switch it off: Actions > Clock > Disable workflow (cancelling the waiting run is not enough any more).
 - The AI traders decide on GitHub (`.github/workflows/ai-traders.yml`), laptop on or off, from the round that closes on 30 December 2026 at 00:00 UTC.
   First thing to check: is there a file `rounds/2026-12-29T2000Z.json` on that branch, and one for every round after it? Their choices are on the branch `decisions`.
   Do not change their model, prompts, engine or signals: that ends the experiment.
@@ -44,7 +44,7 @@ Pass marks are already written in `findings.md`. Read each result once and recor
    If the chain stopped: push `main` to `past-days-run/big` (delete the old branch first). The mark is t above 4. Never calculate scores before all days are answered.
 2. **The school of the AI traders** (`research/ai_school.py`; findings: plan, choosing rule and exam marks). Traders live through 144 past days in 6 parts with 4 pairs of coins = 24 accounts each. All versions run on Kaggle's graphics cards, private notebook dfa2691b45:
    Version 1 in the background lives weekly, all-skills, words-large, experienced-large, daily-large and mirror (until about 16:30 UTC). Then `bash research/checks_on_card.sh /kaggle/working` (about an hour: `rule`, the check of the thinking trader, the words test of number 4). The forecaster is finished: no skill.
-   Then `python -m research.ai_school choose FOLDER yes|no` (yes = "does what it says" passed number 4; with no, nobody goes), then the exam **once** on Kaggle (about 3 hours): `bash research/graphics_card.sh 8 /kaggle/working/school exam NAME`, files into `exam-1`, then `python -m research.ai_school judge FOLDER NAME` (six marks). If Kaggle fails, GitHub can do it: write the name at `CHOSEN` in `ai-school.yml`, push `main` to `ai-school/exam`. After a pass: the `skeptic`, then hire it.
+   Then `python -m research.ai_school choose FOLDER yes|no` (yes = "does what it says" passed number 4; with no, nobody goes), then the exam **once** on Kaggle (about 3 hours): `bash research/graphics_card.sh 8 /kaggle/working/school exam NAME`, files into `exam-1`, then `python -m research.ai_school judge FOLDER NAME` (six marks; Home shows them after `school_results --upload`) and `python -m research.right_days FOLDER exam` (skill or luck: 1 in 5 dice traders passes the money marks). If Kaggle fails, GitHub can do it: write the name at `CHOSEN` in `ai-school.yml`, push `main` to `ai-school/exam`. After a pass: the `skeptic`, then hire it.
    Not needed for the choice, only for the picture on Home: `experienced daily small` (up to 6 hours, after the exam). The versions without "does what it says" always buy (findings: "Faults that looked like trading").
 3. **449 public strategies** (`research/public_strategies.py`, a video): the trial worked (52 of 65 can be judged, 6 look into the future), the full run began at 13:42 UTC, answer on `results/public_strategies-3`, about 70 minutes. The strangers' scripts run only there, never on our PCs.
 4. **Do the AI traders do what they say?** Only the run on Kaggle counts (`words-9b.txt`, last line "new form ... passed"), because the judge on GitHub could read the decision. Marks in `findings.md` under that name; the speed is read from the school accounts that lived on GitHub.
