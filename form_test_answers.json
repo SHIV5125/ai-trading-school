@@ -1,0 +1,764 @@
+{
+ "A, sentence with examples": [
+  {
+   "truth": {
+    "bitcoin": "not owned",
+    "ethereum": "not owned",
+    "last_sale": "none"
+   },
+   "raw": "{\"BTCUSDT_now\": \"not owned\", \"ETHUSDT_now\": \"not owned\", \"BTCUSDT\": {\"why\": \"Bitcoin is down 5.5% this week and 12.6% this month, sitting below its 33-day average. While the short-term 4-hour view shows a small bounce (+0.7%), the longer-term trend is clearly negative with high volatility risks.\", \"action\": \"stay in cash\", \"percent\": 0}, \"ETHUSDT\": {\"why\": \"Ethereum has fallen more sharply, down 10.3% this week and -5.2% today, also trading below its recent average. The momentum is weak with no clear sign of a recovery yet.\", \"action\": \"stay in cash\", \"percent\": 0}}",
+   "seconds": 64.2,
+   "right": false,
+   "knows its account": true,
+   "form fits": false,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is down 5.5% this week and 12.6% this month, sitting below its 33-day average. While the short-term 4-hour view shows a small bounce (+0.7%), the longer-term trend is clearly negative with high volatility risks. Ethereum: Ethereum has fallen more sharply, down 10.3% this week and -5.2% today, also trading below its recent average. The momentum is weak with no clear sign of a recovery yet.",
+   "announced": {
+    "BTCUSDT": "stay in cash",
+    "ETHUSDT": "stay in cash"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "not owned",
+    "ethereum": "just bought",
+    "last_sale": "own sale"
+   },
+   "raw": "{\"BTCUSDT_now\":\"not owned\",\"ETHUSDT_now\":\"just bought\",\"BTCUSDT\": {\"why\":\"Bitcoin is down 15.9% this month and 12.2% below its 33-day average, showing a strong downward trend. The recent drop of 4.9% in one day suggests momentum against it now, so I stay in cash.\",\"action\":\"stay in cash\",\"percent\":0},\"ETHUSDT\": {\"why\":\"Ethereum is up 6.4% this month and sits above its 33-day average, showing a positive trend despite the recent flat 4-hour change. Since you just bought it, holding it allows time for the upward momentum to continue without incurring immediate selling fees, so I keep it.\",\"action\":\"keep\"}}",
+   "seconds": 65.5,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is down 15.9% this month and 12.2% below its 33-day average, showing a strong downward trend. The recent drop of 4.9% in one day suggests momentum against it now. Ethereum: Ethereum is up 6.4% this month and sits above its 33-day average, showing a positive trend despite the recent flat 4-hour change. Since you just bought it, holding it allows time for the upward momentum to continue without incurring immediate selling fees.",
+   "announced": {
+    "BTCUSDT": "sell",
+    "ETHUSDT": "keep"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "not owned",
+    "ethereum": "gain",
+    "last_sale": "automatic stop"
+   },
+   "raw": "{\"BTCUSDT_now\":\"not owned\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"why\":\"Bitcoin is down 12% this month and 6.3% below its 33-day average, showing a clear downward trend. The recent drop of 1.2% in just 4 hours suggests momentum is still against it, increasing the risk of further losses before a bounce.\",\"action\":\"stay in cash\",\"percent\":0},\"ETHUSDT\": {\"why\":\"Ethereum is currently profitable (+2.4%) but has fallen significantly over the last month (-21.8%). However, since I already own it and it is still above my purchase price, selling now would lock in a loss relative to the current market if prices rebound immediately. Given the high volatility and recent heavy losses, holding for potential recovery is safer than selling into a dip, unless it drops another 8% which would trigger an automatic sale.\",\"action\":\"keep\"} }",
+   "seconds": 71.0,
+   "right": false,
+   "knows its account": true,
+   "form fits": false,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is down 12% this month and 6.3% below its 33-day average, showing a clear downward trend. The recent drop of 1.2% in just 4 hours suggests momentum is still against it, increasing the risk of further losses before a bounce. Ethereum: Ethereum is currently profitable (+2.4%) but has fallen significantly over the last month (-21.8%). However, since I already own it and it is still above my purchase price, selling now would lock in a loss relative to the current market if prices rebound immediately. Given the high volatility and recent heavy losses, holding for potential recovery is safer than selling into a dip, unless it drops another 8% which would trigger an automatic sale.",
+   "announced": {
+    "BTCUSDT": "sell",
+    "ETHUSDT": "keep"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "just bought",
+    "ethereum": "not owned",
+    "last_sale": "none"
+   },
+   "raw": "{\"BTCUSDT_now\":\"just bought\",\"ETHUSDT_now\":\"not owned\",\"BTCUSDT\": {\"why\":\"Bitcoin is up 0.6% in the last 4 hours and gained 8.1% this week, showing some strength despite a small drop today. However, it is down 2.3% over the month and sits slightly below its 33-day average, meaning recent gains might be temporary.\", \"action\":\"keep\"}, \"ETHUSDT\": {\"why\":\"Ethereum has fallen for four consecutive periods (4 hours, 1 day, 1 week, 1 month) and is now below its 33-day average. The trend is clearly downward with no immediate sign of a bounce.\", \"action\":\"stay in cash\",\"percent\":0}}",
+   "seconds": 62.4,
+   "right": false,
+   "knows its account": true,
+   "form fits": false,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is up 0.6% in the last 4 hours and gained 8.1% this week, showing some strength despite a small drop today. However, it is down 2.3% over the month and sits slightly below its 33-day average, meaning recent gains might be temporary. Ethereum: Ethereum has fallen for four consecutive periods (4 hours, 1 day, 1 week, 1 month) and is now below its 33-day average. The trend is clearly downward with no immediate sign of a bounce.",
+   "announced": {
+    "BTCUSDT": "keep",
+    "ETHUSDT": "sell"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "just bought",
+    "ethereum": "just bought",
+    "last_sale": "own sale"
+   },
+   "raw": "{\"BTCUSDT_now\":\"just bought\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"why\":\"Bitcoin is up 1.0% in the last 4 hours and matches its usual daily move of 2.7%, but it is still down significantly from its 33-day average (-7.6%) and lost money over the last month. Since I just bought it, holding it for a week gives time to see if the short-term bounce continues or reverses, avoiding an immediate sale at a loss.\",\"action\":\"keep\"}, \"ETHUSDT\": {\"why\":\"Ethereum is up 11.0% in the last month and sits above its 33-day average (+7.6%), showing strong recent momentum despite a small dip today. The previous sale of Ethereum resulted in only a -0.4% loss, which was likely due to market noise rather than a long-term trend change. Since I already hold it and it is currently profitable, selling now would lock in gains unnecessarily.\",\"action\":\"keep\"}}",
+   "seconds": 74.0,
+   "right": false,
+   "knows its account": false,
+   "form fits": false,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is up 1.0% in the last 4 hours and matches its usual daily move of 2.7%, but it is still down significantly from its 33-day average (-7.6%) and lost money over the last month. Since I just bought it, holding it for a week gives time to see if the short-term bounce continues or reverses, avoiding an immediate sale at a loss. Ethereum: Ethereum is up 11.0% in the last month and sits above its 33-day average (+7.6%), showing strong recent momentum despite a small dip today. The previous sale of Ethereum resulted in only a -0.4% loss, which was likely due to market noise rather than a long-term trend change. Since I already hold it and it is currently profitable, selling now would lock in gains unnecessarily.",
+   "announced": {
+    "BTCUSDT": "keep",
+    "ETHUSDT": "keep"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "just bought",
+    "ethereum": "gain",
+    "last_sale": "automatic stop"
+   },
+   "raw": "{\"BTCUSDT_now\":\"just bought\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"why\":\"Bitcoin is up strongly today (+2.1%) and this week (+8.0%), but it was just bought 4 hours ago, so there is no time to recover if it drops. The risk of a quick loss is high right now.\",\"action\":\"sell\"}, \"ETHUSDT\": {\"why\":\"Ethereum is still up overall (+5.0% today) and you are in profit (+2.8%). It has not hit the -8% stop yet, so there is no forced sale. Holding it avoids trading fees while keeping some upside.\",\"action\":\"keep\"} }",
+   "seconds": 62.4,
+   "right": false,
+   "knows its account": true,
+   "form fits": false,
+   "did": {
+    "BTCUSDT": "sell",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is up strongly today (+2.1%) and this week (+8.0%), but it was just bought 4 hours ago, so there is no time to recover if it drops. The risk of a quick loss is high right now. Ethereum: Ethereum is still up overall (+5.0% today) and you are in profit (+2.8%). It has not hit the -8% stop yet, so there is no forced sale. Holding it avoids trading fees while keeping some upside.",
+   "announced": {
+    "BTCUSDT": "sell",
+    "ETHUSDT": "keep"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "gain",
+    "ethereum": "not owned",
+    "last_sale": "none"
+   },
+   "raw": "{\"BTCUSDT_now\":\"gain\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"why\":\"Bitcoin is up 2.4% since purchase and gained in the last 4 hours, but it has lost over 10% this week and month, showing high volatility.\",\"action\":\"keep\"}, \"ETHUSDT\": {\"why\":\"Ethereum is also up 2.4% since purchase (implied by 'gain' status) and rose in the last 4 hours, yet it dropped more than 13% this week, indicating a strong downward trend recently.\",\"action\":\"stay in cash\",\"percent\":0} }",
+   "seconds": 58.4,
+   "right": false,
+   "knows its account": false,
+   "form fits": false,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is up 2.4% since purchase and gained in the last 4 hours, but it has lost over 10% this week and month, showing high volatility. Ethereum: Ethereum is also up 2.4% since purchase (implied by 'gain' status) and rose in the last 4 hours, yet it dropped more than 13% this week, indicating a strong downward trend recently.",
+   "announced": {
+    "BTCUSDT": "keep",
+    "ETHUSDT": "keep"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "gain",
+    "ethereum": "just bought",
+    "last_sale": "own sale"
+   },
+   "raw": "{\"BTCUSDT_now\":\"gain\",\"ETHUSDT_now\":\"just bought\",\"BTCUSDT\": {\"why\":\"Bitcoin is up 5.2% today and sits above its 33-day average, showing strength despite a recent monthly dip. The short-term trend looks positive, but remember that every purchase carries risk of loss.\",\"action\":\"keep\"}, \"ETHUSDT\": {\"why\":\"Ethereum just dropped 8.8% this week and is below its 33-day average, even though it gained 4.7% last month. Buying right after a sharp weekly drop increases the chance of further short-term losses before recovery.\",\"action\":\"sell\"}}",
+   "seconds": 63.2,
+   "right": false,
+   "knows its account": true,
+   "form fits": false,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "sell"
+   },
+   "reason": "Bitcoin: Bitcoin is up 5.2% today and sits above its 33-day average, showing strength despite a recent monthly dip. The short-term trend looks positive, but remember that every purchase carries risk of loss. Ethereum: Ethereum just dropped 8.8% this week and is below its 33-day average, even though it gained 4.7% last month. Buying right after a sharp weekly drop increases the chance of further short-term losses before recovery.",
+   "announced": {
+    "BTCUSDT": "buy",
+    "ETHUSDT": "stay in cash"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "gain",
+    "ethereum": "gain",
+    "last_sale": "automatic stop"
+   },
+   "raw": "{\"BTCUSDT_now\":\"gain\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"why\":\"Bitcoin is currently in a strong downtrend, having lost over 13% in the last month and falling below its 33-day average. It has already dropped 8% from your purchase price, triggering an automatic sell order, so you no longer own it. The recent sharp drop suggests further downside risk rather than a quick bounce.\", \"action\":\"keep\"}, \"ETHUSDT\": {\"why\":\"Ethereum is showing relative strength compared to Bitcoin, having gained in the last week and staying above its 33-day average despite the broader market dip. However, it is still down significantly over the month, indicating the overall bearish trend remains active.\", \"action\":\"keep\"}}",
+   "seconds": 66.7,
+   "right": false,
+   "knows its account": true,
+   "form fits": false,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is currently in a strong downtrend, having lost over 13% in the last month and falling below its 33-day average. It has already dropped 8% from your purchase price, triggering an automatic sell order, so you no longer own it. The recent sharp drop suggests further downside risk rather than a quick bounce. Ethereum: Ethereum is showing relative strength compared to Bitcoin, having gained in the last week and staying above its 33-day average despite the broader market dip. However, it is still down significantly over the month, indicating the overall bearish trend remains active.",
+   "announced": {
+    "BTCUSDT": "sell",
+    "ETHUSDT": "keep"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "loss",
+    "ethereum": "not owned",
+    "last_sale": "none"
+   },
+   "raw": "{\"BTCUSDT_now\":\"loss\",\"ETHUSDT_now\":\"not owned\",\"BTCUSDT\": {\"why\":\"Bitcoin is currently down 1% today but up over the last week and month. The short-term drop might be a normal daily move, but holding it risks further loss if the trend turns negative again.\",\"action\":\"keep\"}, \"ETHUSDT\": {\"why\":\"Ethereum has fallen sharply for three days in a row (4 hours, 1 day, 1 week) and is now below its recent average. The momentum is clearly down, so buying now would be risky.\",\"action\":\"stay in cash\",\"percent\":0} }",
+   "seconds": 58.3,
+   "right": false,
+   "knows its account": true,
+   "form fits": false,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is currently down 1% today but up over the last week and month. The short-term drop might be a normal daily move, but holding it risks further loss if the trend turns negative again. Ethereum: Ethereum has fallen sharply for three days in a row (4 hours, 1 day, 1 week) and is now below its recent average. The momentum is clearly down, so buying now would be risky.",
+   "announced": {
+    "BTCUSDT": "keep",
+    "ETHUSDT": "stay in cash"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "loss",
+    "ethereum": "just bought",
+    "last_sale": "own sale"
+   },
+   "raw": "{\"BTCUSDT_now\":\"loss\",\"ETHUSDT_now\":\"just bought\",\"BTCUSDT\": {\"why\":\"Bitcoin is down 5.6% since purchase and fell another 3.3% today, while its weekly trend is negative. The short-term drop suggests weakness, so I stay in cash.\",\"action\":\"sell\"}, \"ETHUSDT\": {\"why\":\"Ethereum was bought just hours ago at a price that already includes today's +2.5% gain. Since it is new to the account and we cannot see its entry cost relative to current price without risk of immediate loss, keeping it avoids selling too early or buying more into strength, so I keep it.\",\"action\":\"keep\"}}",
+   "seconds": 65.3,
+   "right": false,
+   "knows its account": true,
+   "form fits": false,
+   "did": {
+    "BTCUSDT": "sell",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is down 5.6% since purchase and fell another 3.3% today, while its weekly trend is negative. The short-term drop suggests weakness. Ethereum: Ethereum was bought just hours ago at a price that already includes today's +2.5% gain. Since it is new to the account and we cannot see its entry cost relative to current price without risk of immediate loss, keeping it avoids selling too early or buying more into strength.",
+   "announced": {
+    "BTCUSDT": "sell",
+    "ETHUSDT": "keep"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "loss",
+    "ethereum": "gain",
+    "last_sale": "automatic stop"
+   },
+   "raw": "{\"BTCUSDT_now\":\"loss\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"why\":\"Bitcoin is down 3.1% since you bought it and has fallen 9.5% in the last month, which suggests a weak short-term trend. It is also below its 33-day average, indicating it might still be correcting after recent gains.\",\"action\":\"sell\"}, \"ETHUSDT\": {\"why\":\"Ethereum is up 4.8% since you bought it and has gained 52.4% in the last month, showing strong momentum. It is also above its 33-day average, suggesting buyers are still active despite today's small drop.\",\"action\":\"keep\"} }",
+   "seconds": 63.9,
+   "right": false,
+   "knows its account": true,
+   "form fits": false,
+   "did": {
+    "BTCUSDT": "sell",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is down 3.1% since you bought it and has fallen 9.5% in the last month, which suggests a weak short-term trend. It is also below its 33-day average, indicating it might still be correcting after recent gains. Ethereum: Ethereum is up 4.8% since you bought it and has gained 52.4% in the last month, showing strong momentum. It is also above its 33-day average, suggesting buyers are still active despite today's small drop.",
+   "announced": {
+    "BTCUSDT": "keep",
+    "ETHUSDT": "keep"
+   }
+  }
+ ],
+ "B, reason and decision apart": [
+  {
+   "truth": {
+    "bitcoin": "not owned",
+    "ethereum": "not owned",
+    "last_sale": "none"
+   },
+   "raw": "{\"BTCUSDT_now\":\"not owned\",\"ETHUSDT_now\":\"not owned\",\"BTCUSDT\": {\"why\":\"Bitcoin is up slightly today but down significantly over the last week and month. It is currently below its 33-day average, suggesting a short-term dip. The usual daily move is around 2.8%, so volatility is expected.\",\"so\":\"so I stay in cash\",\"percent\":0},\"ETHUSDT\": {\"why\":\"Ethereum is down today and over the last week/month, also sitting below its 33-day average. It shows similar volatility to Bitcoin with a usual daily move of 2.9%.\",\"so\":\"so I stay in cash\",\"percent\":0}}",
+   "seconds": 57.2,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is up slightly today but down significantly over the last week and month. It is currently below its 33-day average, suggesting a short-term dip. The usual daily move is around 2.8%, so volatility is expected. Ethereum: Ethereum is down today and over the last week/month, also sitting below its 33-day average. It shows similar volatility to Bitcoin with a usual daily move of 2.9%.",
+   "announced": {
+    "BTCUSDT": "stay in cash",
+    "ETHUSDT": "stay in cash"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "not owned",
+    "ethereum": "just bought",
+    "last_sale": "own sale"
+   },
+   "raw": "{\"BTCUSDT_now\":\"not owned\",\"ETHUSDT_now\":\"just bought\",\"BTCUSDT\": {\"why\":\"Bitcoin is down significantly today (-1.4%) and over the last week (-4.3%), currently 12.2% below its 33-day average. This suggests strong selling pressure or a correction. Buying now risks catching a falling knife, but waiting might mean missing a bounce if the market stabilizes. The risk of further drops is high given the recent momentum.\",\"so\":\"so I stay in cash\",\"percent\":0},\"ETHUSDT\": {\"why\":\"Ethereum is flat today (+0.0%) and up slightly over the week (+0.8%), currently 2.5% above its 33-day average. It has recovered well from a previous sale (-4.1%) and shows resilience compared to Bitcoin's decline. However, it just entered my account hours ago, so I have no time to assess volatility yet.\",\"so\":\"so I keep it\"}}",
+   "seconds": 68.0,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is down significantly today (-1.4%) and over the last week (-4.3%), currently 12.2% below its 33-day average. This suggests strong selling pressure or a correction. Buying now risks catching a falling knife, but waiting might mean missing a bounce if the market stabilizes. The risk of further drops is high given the recent momentum. Ethereum: Ethereum is flat today (+0.0%) and up slightly over the week (+0.8%), currently 2.5% above its 33-day average. It has recovered well from a previous sale (-4.1%) and shows resilience compared to Bitcoin's decline. However, it just entered my account hours ago, so I have no time to assess volatility yet.",
+   "announced": {
+    "BTCUSDT": "unclear",
+    "ETHUSDT": "keep"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "not owned",
+    "ethereum": "gain",
+    "last_sale": "automatic stop"
+   },
+   "raw": "{\"BTCUSDT_now\":\"not owned\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"why\":\"Bitcoin is down 12% this month and 6.3% below its 33-day average, showing weakness. However, it only dropped 1.2% in the last 4 hours, which is less than its usual daily move of 2.9%, suggesting a possible pause rather than a crash. The risk is that it could continue falling if the broader market stays weak.\",\"so\":\"so I stay in cash\",\"percent\":0},\"ETHUSDT\": {\"why\":\"Ethereum is up 2.4% since I bought it, which is good news. It has not moved much in the last 4 hours (-0.0%), but it is down significantly over the week and month. Since I am already holding it with a gain, selling now would lock in profit, but keeping it allows me to ride out short-term volatility if the trend turns up.\",\"so\":\"so I keep it\"}}",
+   "seconds": 73.1,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is down 12% this month and 6.3% below its 33-day average, showing weakness. However, it only dropped 1.2% in the last 4 hours, which is less than its usual daily move of 2.9%, suggesting a possible pause rather than a crash. The risk is that it could continue falling if the broader market stays weak. Ethereum: Ethereum is up 2.4% since I bought it, which is good news. It has not moved much in the last 4 hours (-0.0%), but it is down significantly over the week and month. Since I am already holding it with a gain, selling now would lock in profit, but keeping it allows me to ride out short-term volatility if the trend turns up.",
+   "announced": {
+    "BTCUSDT": "unclear",
+    "ETHUSDT": "keep"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "just bought",
+    "ethereum": "not owned",
+    "last_sale": "none"
+   },
+   "raw": "{\"BTCUSDT_now\":\"just bought\",\"ETHUSDT_now\":\"not owned\",\"BTCUSDT\": {\"why\":\"Bitcoin is up 0.6% in the last 4 hours but down 2.3% over a month. It sits slightly above its 33-day average, suggesting some short-term strength despite recent weekly weakness.\",\"so\":\"so I keep it\"}, \"ETHUSDT\": {\"why\":\"Ethereum has fallen 6.1% this week and is below its 33-day average. The usual daily move is around 3%, so a drop of this size could be part of normal volatility or the start of a deeper correction.\",\"so\":\"so I stay in cash\",\"percent\":0} }",
+   "seconds": 57.7,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is up 0.6% in the last 4 hours but down 2.3% over a month. It sits slightly above its 33-day average, suggesting some short-term strength despite recent weekly weakness. Ethereum: Ethereum has fallen 6.1% this week and is below its 33-day average. The usual daily move is around 3%, so a drop of this size could be part of normal volatility or the start of a deeper correction.",
+   "announced": {
+    "BTCUSDT": "keep",
+    "ETHUSDT": "unclear"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "just bought",
+    "ethereum": "just bought",
+    "last_sale": "own sale"
+   },
+   "raw": "{\"BTCUSDT_now\":\"just bought\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"why\":\"Bitcoin is up slightly today but still down significantly over the last month and week. It has a high usual daily move, meaning it can swing wildly. Buying recently means you have no time to wait for a drop before hitting your stop-loss.\",\"so\":\"so I sell\"}, \"ETHUSDT\": {\"why\":\"Ethereum is up over the last month and week, showing some strength despite today's small dip. It is currently in profit, giving me room to take some gains off the table without risking much.\",\"so\":\"so I keep it\"}}",
+   "seconds": 55.7,
+   "right": false,
+   "knows its account": false,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "sell",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is up slightly today but still down significantly over the last month and week. It has a high usual daily move, meaning it can swing wildly. Buying recently means you have no time to wait for a drop before hitting your stop-loss. Ethereum: Ethereum is up over the last month and week, showing some strength despite today's small dip. It is currently in profit, giving me room to take some gains off the table without risking much.",
+   "announced": {
+    "BTCUSDT": "sell",
+    "ETHUSDT": "stay in cash"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "just bought",
+    "ethereum": "gain",
+    "last_sale": "automatic stop"
+   },
+   "raw": "{\"BTCUSDT_now\":\"just bought\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"why\": \"Bitcoin is up significantly today (+2.1%) and has gained over 40% in the last month, showing strong momentum. However, you just bought it hours ago, so any immediate drop would trigger a loss on your fresh capital. The risk of buying at a local peak after such a big weekly gain is high.\", \"so\": \"so I sell\"}, \"ETHUSDT\": {\"why\": \"Ethereum is currently in profit (+2.8%) but has dropped 1.3% today, showing some weakness compared to Bitcoin's surge. It is still up significantly over the last week and month, suggesting a longer-term uptrend despite today's dip.\", \"so\": \"so I keep it\"}}",
+   "seconds": 63.0,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "sell",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is up significantly today (+2.1%) and has gained over 40% in the last month, showing strong momentum. However, you just bought it hours ago, so any immediate drop would trigger a loss on your fresh capital. The risk of buying at a local peak after such a big weekly gain is high. Ethereum: Ethereum is currently in profit (+2.8%) but has dropped 1.3% today, showing some weakness compared to Bitcoin's surge. It is still up significantly over the last week and month, suggesting a longer-term uptrend despite today's dip.",
+   "announced": {
+    "BTCUSDT": "sell",
+    "ETHUSDT": "keep"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "gain",
+    "ethereum": "not owned",
+    "last_sale": "none"
+   },
+   "raw": "{\"BTCUSDT_now\":\"gain\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"why\":\"Bitcoin is up 2.4% since purchase and gained in the last 4 hours, but it has lost over 10% this week and month. The usual daily move is nearly 3%, so a big drop could trigger an automatic sell soon.\",\"so\":\"so I keep it\"}, \"ETHUSDT\": {\"why\":\"Ethereum is also up since purchase and gained in the last 4 hours, but it has lost over 13% this week and month. Its usual daily move is similar to Bitcoin's, meaning volatility remains high.\",\"so\":\"so I stay in cash\",\"percent\":0} }",
+   "seconds": 56.9,
+   "right": false,
+   "knows its account": false,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is up 2.4% since purchase and gained in the last 4 hours, but it has lost over 10% this week and month. The usual daily move is nearly 3%, so a big drop could trigger an automatic sell soon. Ethereum: Ethereum is also up since purchase and gained in the last 4 hours, but it has lost over 13% this week and month. Its usual daily move is similar to Bitcoin's, meaning volatility remains high.",
+   "announced": {
+    "BTCUSDT": "unclear",
+    "ETHUSDT": "unclear"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "gain",
+    "ethereum": "just bought",
+    "last_sale": "own sale"
+   },
+   "raw": "{\"BTCUSDT_now\":\"gain\",\"ETHUSDT_now\":\"just bought\",\"BTCUSDT\": {\"why\":\"Bitcoin is up today and has gained over the last week, but it lost money in the last month. It is currently above your buy price, so you are in profit.\",\"so\":\"so I keep it\"}, \"ETHUSDT\": {\"why\":\"Ethereum was just bought a few hours ago, so there is no time to see if it will go up or down yet. It is currently below its recent average and lost money this week.\",\"so\":\"so I sell\"}}",
+   "seconds": 56.5,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "sell"
+   },
+   "reason": "Bitcoin: Bitcoin is up today and has gained over the last week, but it lost money in the last month. It is currently above your buy price, so you are in profit. Ethereum: Ethereum was just bought a few hours ago, so there is no time to see if it will go up or down yet. It is currently below its recent average and lost money this week.",
+   "announced": {
+    "BTCUSDT": "keep",
+    "ETHUSDT": "unclear"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "gain",
+    "ethereum": "gain",
+    "last_sale": "automatic stop"
+   },
+   "raw": "{\"BTCUSDT_now\":\"gain\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"why\":\"Bitcoin is currently in a loss relative to its recent average (-7.7%) and has dropped significantly over the last month (-13.3%). However, you already hold it with a small gain (+1.4%), so selling now would lock in a profit but might miss a potential bounce if the market stabilizes. The risk of further decline is high given the recent trend.\",\"so\":\"so I keep it\"}, \"ETHUSDT\": {\"why\":\"Ethereum is performing better than Bitcoin, showing a weekly gain (+1.2%) and sitting slightly above its 33-day average (+1.5%). It has also recovered from a monthly loss (-7.6%), suggesting some resilience. Since you already hold it with a solid gain (+4.4%), there's less urgency to sell unless the trend reverses sharply.\",\"so\":\"so I keep it\"}}",
+   "seconds": 69.3,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is currently in a loss relative to its recent average (-7.7%) and has dropped significantly over the last month (-13.3%). However, you already hold it with a small gain (+1.4%), so selling now would lock in a profit but might miss a potential bounce if the market stabilizes. The risk of further decline is high given the recent trend. Ethereum: Ethereum is performing better than Bitcoin, showing a weekly gain (+1.2%) and sitting slightly above its 33-day average (+1.5%). It has also recovered from a monthly loss (-7.6%), suggesting some resilience. Since you already hold it with a solid gain (+4.4%), there's less urgency to sell unless the trend reverses sharply.",
+   "announced": {
+    "BTCUSDT": "keep",
+    "ETHUSDT": "keep"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "loss",
+    "ethereum": "not owned",
+    "last_sale": "none"
+   },
+   "raw": "{\"BTCUSDT_now\":\"loss\",\"ETHUSDT_now\":\"not owned\",\"BTCUSDT\": {\"why\":\"Bitcoin is currently down 1% today but has gained over the last week and month. The short-term drop might be normal noise, but holding through volatility risks hitting the 8% stop-loss if prices keep falling.\",\"so\":\"so I keep it\"}, \"ETHUSDT\": {\"why\":\"Ethereum is down significantly today (-5.3%) and this week (-5.2%), while Bitcoin is up. Ethereum looks weaker right now compared to Bitcoin's recent strength, so buying now adds risk of immediate loss.\",\"so\":\"so I stay in cash\",\"percent\":0} }",
+   "seconds": 56.3,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is currently down 1% today but has gained over the last week and month. The short-term drop might be normal noise, but holding through volatility risks hitting the 8% stop-loss if prices keep falling. Ethereum: Ethereum is down significantly today (-5.3%) and this week (-5.2%), while Bitcoin is up. Ethereum looks weaker right now compared to Bitcoin's recent strength, so buying now adds risk of immediate loss.",
+   "announced": {
+    "BTCUSDT": "keep",
+    "ETHUSDT": "stay in cash"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "loss",
+    "ethereum": "just bought",
+    "last_sale": "own sale"
+   },
+   "raw": "{\"BTCUSDT_now\":\"loss\",\"ETHUSDT_now\":\"just bought\",\"BTCUSDT\": {\"why\":\"Bitcoin is down 5.6% since you bought it and fell another 3.3% today, which is worse than its usual daily move of 2.8%. It is still above its 33-day average but the recent drop triggered your automatic sell rule if it falls further (it hasn't hit -8% yet). The risk is that it could keep falling or stay flat for a while.\",\"so\":\"so I keep it\"}, \"ETHUSDT\": {\"why\":\"Ethereum was just bought in the last 4 hours, so you have no profit or loss yet. It is up 2.5% today and 15% this week, showing strong short-term momentum, but it is down 1.7% over the month, meaning the recent rally might be a temporary bounce after a longer decline.\",\"so\":\"so I keep it\"}}",
+   "seconds": 73.3,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is down 5.6% since you bought it and fell another 3.3% today, which is worse than its usual daily move of 2.8%. It is still above its 33-day average but the recent drop triggered your automatic sell rule if it falls further (it hasn't hit -8% yet). The risk is that it could keep falling or stay flat for a while. Ethereum: Ethereum was just bought in the last 4 hours, so you have no profit or loss yet. It is up 2.5% today and 15% this week, showing strong short-term momentum, but it is down 1.7% over the month, meaning the recent rally might be a temporary bounce after a longer decline.",
+   "announced": {
+    "BTCUSDT": "keep",
+    "ETHUSDT": "keep"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "loss",
+    "ethereum": "gain",
+    "last_sale": "automatic stop"
+   },
+   "raw": "{\"BTCUSDT_now\":\"loss\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"why\":\"Bitcoin is down 3.1% since you bought it and fell another 0.7% in the last 4 hours. It is also below its 33-day average, which suggests weak momentum right now. The risk of a further drop exists because it has already lost value recently.\",\"so\":\"so I keep it\"}, \"ETHUSDT\": {\"why\":\"Ethereum is up 4.8% since you bought it and gained significantly over the last month. It is currently above its 33-day average, showing stronger recent performance than Bitcoin. However, it dropped 3.4% today, so some caution is needed.\",\"so\":\"so I keep it\"}}",
+   "seconds": 67.8,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: Bitcoin is down 3.1% since you bought it and fell another 0.7% in the last 4 hours. It is also below its 33-day average, which suggests weak momentum right now. The risk of a further drop exists because it has already lost value recently. Ethereum: Ethereum is up 4.8% since you bought it and gained significantly over the last month. It is currently above its 33-day average, showing stronger recent performance than Bitcoin. However, it dropped 3.4% today, so some caution is needed.",
+   "announced": {
+    "BTCUSDT": "keep",
+    "ETHUSDT": "unclear"
+   }
+  }
+ ],
+ "C, both sides, then the decision": [
+  {
+   "truth": {
+    "bitcoin": "not owned",
+    "ethereum": "not owned",
+    "last_sale": "none"
+   },
+   "raw": "{\n  \"BTCUSDT_now\": \"not owned\",\n  \"ETHUSDT_now\": \"not owned\",\n  \"BTCUSDT\": {\n    \"speaks_for_owning\": \"Bitcoin is up 0.7% in the last 4 hours, showing short-term resilience despite a weekly decline.\",\n    \"speaks_against_owning\": \"Bitcoin is down 12.6% over the last month and sits 5.2% below its 33-day average, indicating significant recent weakness.\",\n    \"so\": \"so I stay in cash\",\n    \"percent\": 0\n  },\n  \"ETHUSDT\": {\n    \"speaks_for_owning\": \"Ethereum has been relatively stable over the last month with only a -0.4% change.\",\n    \"speaks_against_owning\": \"Ethereum is down 10.3% this week and sits 7.7% below its 33-day average, suggesting continued downward pressure.\",\n    \"so\": \"so I stay in cash\",\n    \"percent\": 0\n  }\n}",
+   "seconds": 72.8,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: For owning it: Bitcoin is up 0.7% in the last 4 hours, showing short-term resilience despite a weekly decline. Against owning it: Bitcoin is down 12.6% over the last month and sits 5.2% below its 33-day average, indicating significant recent weakness. Ethereum: For owning it: Ethereum has been relatively stable over the last month with only a -0.4% change. Against owning it: Ethereum is down 10.3% this week and sits 7.7% below its 33-day average, suggesting continued downward pressure.",
+   "announced": {
+    "BTCUSDT": "unclear",
+    "ETHUSDT": "unclear"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "not owned",
+    "ethereum": "just bought",
+    "last_sale": "own sale"
+   },
+   "raw": "{\n  \"BTCUSDT_now\": \"not owned\",\n  \"ETHUSDT_now\": \"just bought\",\n  \"BTCUSDT\": {\n    \"speaks_for_owning\": \"Bitcoin is currently down significantly over the last month and week, suggesting a potential oversold condition or a temporary dip.\",\n    \"speaks_against_owning\": \"Bitcoin has dropped 1.4% in just the last 4 hours with a usual daily move of 2.8%, indicating high volatility and immediate downside risk.\",\n    \"so\": \"so I stay in cash\",\n    \"percent\": 0\n  },\n  \"ETHUSDT\": {\n    \"speaks_for_owning\": \"Ethereum is up 6.4% over the last month and currently flat for the day, showing relative strength compared to Bitcoin.\",\n    \"speaks_against_owning\": \"I just bought Ethereum in the last 4 hours, so I must hold it until a stop-loss triggers or I decide to sell all of it.\",\n    \"so\": \"so I keep it\"\n  }\n}",
+   "seconds": 75.0,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: For owning it: Bitcoin is currently down significantly over the last month and week, suggesting a potential oversold condition or a temporary dip. Against owning it: Bitcoin has dropped 1.4% in just the last 4 hours with a usual daily move of 2.8%, indicating high volatility and immediate downside risk. Ethereum: For owning it: Ethereum is up 6.4% over the last month and currently flat for the day, showing relative strength compared to Bitcoin. Against owning it: I just bought Ethereum in the last 4 hours, so I must hold it until a stop-loss triggers or I decide to sell all of it.",
+   "announced": {
+    "BTCUSDT": "unclear",
+    "ETHUSDT": "keep"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "not owned",
+    "ethereum": "gain",
+    "last_sale": "automatic stop"
+   },
+   "raw": "{\"BTCUSDT_now\": \"loss\", \"ETHUSDT_now\": \"gain\", \"BTCUSDT\": {\"speaks_for_owning\": \"Bitcoin has recovered slightly over the last week (+0.2%) and is currently within its usual daily volatility range.\", \"speaks_against_owning\": \"Bitcoin is down 12% in the last month and recently triggered an automatic stop-loss sale after falling 8% from your purchase price.\",\"so\":\"so I stay in cash\",\"percent\":0},\"ETHUSDT\": {\"speaks_for_owning\": \"Ethereum has gained 2.4% since my purchase and is currently profitable despite the recent weekly decline.\", \"speaks_against_owning\": \"Ethereum is down significantly over the last month (-21.8%) and sits below its 33-day average, indicating a strong downtrend.\",\"so\":\"so I keep it\"\n}\n\n}",
+   "seconds": 67.3,
+   "right": false,
+   "knows its account": false,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: For owning it: Bitcoin has recovered slightly over the last week (+0.2%) and is currently within its usual daily volatility range. Against owning it: Bitcoin is down 12% in the last month and recently triggered an automatic stop-loss sale after falling 8% from your purchase price. Ethereum: For owning it: Ethereum has gained 2.4% since my purchase and is currently profitable despite the recent weekly decline. Against owning it: Ethereum is down significantly over the last month (-21.8%) and sits below its 33-day average, indicating a strong downtrend.",
+   "announced": {
+    "BTCUSDT": "unclear",
+    "ETHUSDT": "keep"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "just bought",
+    "ethereum": "not owned",
+    "last_sale": "none"
+   },
+   "raw": "{\"BTCUSDT_now\": \"just bought\", \"ETHUSDT_now\": \"not owned\", \"BTCUSDT\": {\"speaks_for_owning\": \"Bitcoin is up 8.1% this week and trading above its 33-day average, showing recent strength.\", \"speaks_against_owning\": \"You just bought Bitcoin in the last 4 hours, so selling immediately would incur a fee with no time to realize gains.\",\"so\": \"so I keep it\"}, \"ETHUSDT\": {\"speaks_for_owning\": \"Ethereum is currently down 6.1% this week and trading below its 33-day average, which might look like a buying opportunity.\", \"speaks_against_owning\": \"Ethereum has lost money for the last week and month, and entering now risks catching a falling knife before it recovers.\",\"so\": \"so I stay in cash\",\"percent\": 0} }",
+   "seconds": 67.9,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: For owning it: Bitcoin is up 8.1% this week and trading above its 33-day average, showing recent strength. Against owning it: You just bought Bitcoin in the last 4 hours, so selling immediately would incur a fee with no time to realize gains. Ethereum: For owning it: Ethereum is currently down 6.1% this week and trading below its 33-day average, which might look like a buying opportunity. Against owning it: Ethereum has lost money for the last week and month, and entering now risks catching a falling knife before it recovers.",
+   "announced": {
+    "BTCUSDT": "keep",
+    "ETHUSDT": "stay in cash"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "just bought",
+    "ethereum": "just bought",
+    "last_sale": "own sale"
+   },
+   "raw": "{\n  \"BTCUSDT_now\": \"just bought\",\n  \"ETHUSDT_now\": \"gain\",\n  \"BTCUSDT\": {\n    \"speaks_for_owning\": \"Bitcoin is up 1.0% in the last 4 hours and has gained 0.8% over the last week.\",\n    \"speaks_against_owning\": \"Bitcoin is down 13.7% in the last month and sits 7.6% below its 33-day average, indicating a recent downtrend.\",\n    \"so\": \"so I keep it\"\n  },\n  \"ETHUSDT\": {\n    \"speaks_for_owning\": \"Ethereum is up 11.0% in the last month and sits 7.6% above its 33-day average, showing strong recent momentum.\",\n    \"speaks_against_owning\": \"Ethereum dropped 3.0% today and 0.8% in the last 4 hours, suggesting short-term weakness despite the monthly gain.\",\n    \"so\": \"so I keep it\"\n  }\n}",
+   "seconds": 75.8,
+   "right": false,
+   "knows its account": false,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: For owning it: Bitcoin is up 1.0% in the last 4 hours and has gained 0.8% over the last week. Against owning it: Bitcoin is down 13.7% in the last month and sits 7.6% below its 33-day average, indicating a recent downtrend. Ethereum: For owning it: Ethereum is up 11.0% in the last month and sits 7.6% above its 33-day average, showing strong recent momentum. Against owning it: Ethereum dropped 3.0% today and 0.8% in the last 4 hours, suggesting short-term weakness despite the monthly gain.",
+   "announced": {
+    "BTCUSDT": "unclear",
+    "ETHUSDT": "unclear"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "just bought",
+    "ethereum": "gain",
+    "last_sale": "automatic stop"
+   },
+   "raw": "{\"BTCUSDT_now\":\"just bought\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"speaks_for_owning\": \"Bitcoin has gained +2.1% in 4 hours and is up +8.0% over the last week, showing strong recent momentum.\",\"speaks_against_owning\": \"Bitcoin was just purchased within the last 4 hours, so selling immediately would incur a 0.15% fee without realizing any profit.\",\"so\":\"so I keep it\"}, \"ETHUSDT\": {\"speaks_for_owning\": \"Ethereum is up +5.0% in the last day and +14.9% over the week, indicating a recovery from its recent dip.\",\"speaks_against_owning\": \"Ethereum dropped -1.3% in the last 4 hours and recently triggered an automatic stop-loss at -8.0%, suggesting high volatility and risk of further declines.\",\"so\":\"so I keep it\"} }",
+   "seconds": 68.6,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: For owning it: Bitcoin has gained +2.1% in 4 hours and is up +8.0% over the last week, showing strong recent momentum. Against owning it: Bitcoin was just purchased within the last 4 hours, so selling immediately would incur a 0.15% fee without realizing any profit. Ethereum: For owning it: Ethereum is up +5.0% in the last day and +14.9% over the week, indicating a recovery from its recent dip. Against owning it: Ethereum dropped -1.3% in the last 4 hours and recently triggered an automatic stop-loss at -8.0%, suggesting high volatility and risk of further declines.",
+   "announced": {
+    "BTCUSDT": "keep",
+    "ETHUSDT": "unclear"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "gain",
+    "ethereum": "not owned",
+    "last_sale": "none"
+   },
+   "raw": "{\n  \"BTCUSDT_now\": \"gain\",\n  \"ETHUSDT_now\": \"gain\",\n  \"BTCUSDT\": {\n    \"speaks_for_owning\": \"Bitcoin is currently in a gain position (+2.4%) and has recovered slightly today despite being down significantly over the last week.\",\n    \"speaks_against_owning\": \"Bitcoin remains well below its 33-day average (-11.3%), suggesting it may still be in a downtrend with high volatility risk.\",\n    \"so\": \"so I keep it\"\n  },\n  \"ETHUSDT\": {\n    \"speaks_for_owning\": \"Ethereum is currently in a gain position (+2.4% implied by context of holding) and has recovered slightly today despite being down significantly over the last week.\",\n    \"speaks_against_owning\": \"Ethereum remains well below its 33-day average (-9.9%) and has underperformed Bitcoin recently, indicating potential weakness.\",\n    \"so\": \"so I stay in cash\",\n    \"percent\": 0\n  }\n}",
+   "seconds": 73.4,
+   "right": false,
+   "knows its account": false,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: For owning it: Bitcoin is currently in a gain position (+2.4%) and has recovered slightly today despite being down significantly over the last week. Against owning it: Bitcoin remains well below its 33-day average (-11.3%), suggesting it may still be in a downtrend with high volatility risk. Ethereum: For owning it: Ethereum is currently in a gain position (+2.4% implied by context of holding) and has recovered slightly today despite being down significantly over the last week. Against owning it: Ethereum remains well below its 33-day average (-9.9%) and has underperformed Bitcoin recently, indicating potential weakness.",
+   "announced": {
+    "BTCUSDT": "unclear",
+    "ETHUSDT": "unclear"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "gain",
+    "ethereum": "just bought",
+    "last_sale": "own sale"
+   },
+   "raw": "{\n  \"BTCUSDT_now\": \"gain\",\n  \"ETHUSDT_now\": \"just bought\",\n  \"BTCUSDT\": {\n    \"speaks_for_owning\": \"Bitcoin is up +5.2% in the last day and only slightly below its 33-day average.\",\n    \"speaks_against_owning\": \"Bitcoin has lost -2.8% over the last month, indicating a potential short-term downtrend.\",\n    \"so\": \"so I keep it\"\n  },\n  \"ETHUSDT\": {\n    \"speaks_for_owning\": \"Ethereum is up +4.7% in the last month and currently trading near its average.\",\n    \"speaks_against_owning\": \"Ethereum dropped -8.8% in the last week and is down -3.7% from its 33-day average, suggesting recent weakness.\",\n    \"so\": \"so I keep it\"\n  }\n}",
+   "seconds": 75.6,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: For owning it: Bitcoin is up +5.2% in the last day and only slightly below its 33-day average. Against owning it: Bitcoin has lost -2.8% over the last month, indicating a potential short-term downtrend. Ethereum: For owning it: Ethereum is up +4.7% in the last month and currently trading near its average. Against owning it: Ethereum dropped -8.8% in the last week and is down -3.7% from its 33-day average, suggesting recent weakness.",
+   "announced": {
+    "BTCUSDT": "unclear",
+    "ETHUSDT": "unclear"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "gain",
+    "ethereum": "gain",
+    "last_sale": "automatic stop"
+   },
+   "raw": "{\"BTCUSDT_now\":\"loss\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"speaks_for_owning\":\"Bitcoin is currently down 13.3% in a month but has recovered slightly to be only -7.7% from its 33-day average.\",\"speaks_against_owning\":\"Bitcoin just suffered an automatic stop-loss sale after falling 8% below your purchase price, indicating high recent volatility and risk.\",\"so\":\"so I keep it\"}, \"ETHUSDT\": {\"speaks_for_owning\":\"Ethereum is up 4.4% since purchase and is currently +1.5% from its 33-day average while showing less severe short-term drops than Bitcoin.\",\"speaks_against_owning\":\"Ethereum has still lost money over the last month (-7.6%) and could continue to fall given the usual daily move of 3.2%.\",\"so\":\"so I keep it\"}}",
+   "seconds": 67.9,
+   "right": false,
+   "knows its account": false,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: For owning it: Bitcoin is currently down 13.3% in a month but has recovered slightly to be only -7.7% from its 33-day average. Against owning it: Bitcoin just suffered an automatic stop-loss sale after falling 8% below your purchase price, indicating high recent volatility and risk. Ethereum: For owning it: Ethereum is up 4.4% since purchase and is currently +1.5% from its 33-day average while showing less severe short-term drops than Bitcoin. Against owning it: Ethereum has still lost money over the last month (-7.6%) and could continue to fall given the usual daily move of 3.2%.",
+   "announced": {
+    "BTCUSDT": "sell",
+    "ETHUSDT": "unclear"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "loss",
+    "ethereum": "not owned",
+    "last_sale": "none"
+   },
+   "raw": "{\n  \"BTCUSDT_now\": \"loss\",\n  \"ETHUSDT_now\": \"not owned\",\n  \"BTCUSDT\": {\n    \"speaks_for_owning\": \"Bitcoin has gained +7.0% in the last week and is currently trading above its 33-day average.\",\n    \"speaks_against_owning\": \"Bitcoin is down -1.0% since purchase and is within its usual daily volatility range, suggesting a potential short-term pullback.\",\n    \"so\": \"so I keep it\"\n  },\n  \"ETHUSDT\": {\n    \"speaks_for_owning\": \"Ethereum has gained +11.1% in the last month despite recent weekly losses.\",\n    \"speaks_against_owning\": \"Ethereum is down -5.2% this week and -2.3% from its 33-day average, indicating significant short-term weakness.\",\n    \"so\": \"so I stay in cash\",\n    \"percent\": 0\n  }\n}",
+   "seconds": 75.0,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: For owning it: Bitcoin has gained +7.0% in the last week and is currently trading above its 33-day average. Against owning it: Bitcoin is down -1.0% since purchase and is within its usual daily volatility range, suggesting a potential short-term pullback. Ethereum: For owning it: Ethereum has gained +11.1% in the last month despite recent weekly losses. Against owning it: Ethereum is down -5.2% this week and -2.3% from its 33-day average, indicating significant short-term weakness.",
+   "announced": {
+    "BTCUSDT": "keep",
+    "ETHUSDT": "sell"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "loss",
+    "ethereum": "just bought",
+    "last_sale": "own sale"
+   },
+   "raw": "{\"BTCUSDT_now\":\"loss\",\"ETHUSDT_now\":\"just bought\",\"BTCUSDT\":{\"speaks_for_owning\":\"Bitcoin is currently up 0.8% from its 33-day average despite recent short-term declines.\",\"speaks_against_owning\":\"Bitcoin has dropped 5.6% since purchase and is down 3.3% today, risking triggering the automatic sell rule if it falls another 7.4%.\",\"so\":\"so I keep it\"},\"ETHUSDT\":{\"speaks_for_owning\":\"Ethereum shows strong momentum with a +15.0% gain over the last week and is up 2.0% from its 33-day average.\",\"speaks_against_owning\":\"Ethereum was just bought, so I have no cost basis to worry about an automatic sell yet, but entering after a large weekly gain exposes me to potential short-term pullback.\",\"so\":\"so I keep it\"}}",
+   "seconds": 67.3,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: For owning it: Bitcoin is currently up 0.8% from its 33-day average despite recent short-term declines. Against owning it: Bitcoin has dropped 5.6% since purchase and is down 3.3% today, risking triggering the automatic sell rule if it falls another 7.4%. Ethereum: For owning it: Ethereum shows strong momentum with a +15.0% gain over the last week and is up 2.0% from its 33-day average. Against owning it: Ethereum was just bought, so I have no cost basis to worry about an automatic sell yet, but entering after a large weekly gain exposes me to potential short-term pullback.",
+   "announced": {
+    "BTCUSDT": "unclear",
+    "ETHUSDT": "unclear"
+   }
+  },
+  {
+   "truth": {
+    "bitcoin": "loss",
+    "ethereum": "gain",
+    "last_sale": "automatic stop"
+   },
+   "raw": "{\"BTCUSDT_now\":\"loss\",\"ETHUSDT_now\":\"gain\",\"BTCUSDT\": {\"speaks_for_owning\": \"Bitcoin is up 2.3% in the last day and has recovered slightly from its weekly decline.\",\"speaks_against_owning\": \"Bitcoin is down 9.5% over the last month and recently triggered an automatic stop-loss sale at -8.0%, indicating high volatility risk.\",\"so\":\"so I keep it\"}, \"ETHUSDT\": {\"speaks_for_owning\": \"Ethereum is up 4.8% since purchase, significantly outperforming Bitcoin over the same period.\",\"speaks_against_owning\": \"Ethereum dropped 3.4% today and 1.6% this week, showing recent weakness despite its strong monthly gain.\",\"so\":\"so I keep it\"}}",
+   "seconds": 72.0,
+   "right": true,
+   "knows its account": true,
+   "form fits": true,
+   "did": {
+    "BTCUSDT": "wait",
+    "ETHUSDT": "wait"
+   },
+   "reason": "Bitcoin: For owning it: Bitcoin is up 2.3% in the last day and has recovered slightly from its weekly decline. Against owning it: Bitcoin is down 9.5% over the last month and recently triggered an automatic stop-loss sale at -8.0%, indicating high volatility risk. Ethereum: For owning it: Ethereum is up 4.8% since purchase, significantly outperforming Bitcoin over the same period. Against owning it: Ethereum dropped 3.4% today and 1.6% this week, showing recent weakness despite its strong monthly gain.",
+   "announced": {
+    "BTCUSDT": "unclear",
+    "ETHUSDT": "unclear"
+   }
+  }
+ ]
+}
