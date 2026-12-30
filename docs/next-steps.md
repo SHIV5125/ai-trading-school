@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 16:45 UTC. Keep it short: finished things leave this page.
+Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 16:52 UTC. Keep it short: finished things leave this page.
 
 **When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
 new files on the branches `decisions`, `contest` and `past-days`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
@@ -64,7 +64,7 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 (branch `ai-traders/careful`), restart worker and dashboard. The whole way is tested in `test_cloud.py`.
 
 **Videos the owner sent:** what came out is in `findings.md` under that name; look there before watching one again. **Real cost of a trade:** measured, same file.
-**Ideas left:** `docs/data.md` ("Not tried yet"); telling the traders that Bitcoin and Ethereum together are only about 1.1 bets. A version where the AI may only refuse a rule's signal is not worth building without skill. From SSRN: bonds or cash by four signals in six countries, choosing countries once a year (both papers are so young that a test would be weak).
+**Ideas left:** `docs/data.md` ("Not tried yet"); selling insurance on Bitcoin and Ethereum (options; volatility index free from March 2021, `www.deribit.com/api/v2/public/get_volatility_index_data`; first ask whether the test is strong enough); collecting the futures fee live as soon as 20 coins pay more than 10% a year (3 on 30 December, `findings.md`); telling the traders that Bitcoin and Ethereum together are only about 1.1 bets. A version where the AI may only refuse a rule's signal is not worth building without skill. From SSRN: bonds or cash by four signals in six countries, choosing countries once a year (both papers are so young that a test would be weak).
 
 **Only on this PC, not on GitHub:** all of `data/` (`docs/data.md` says where to load it again), old programs in `data/old_scripts`, the backups, and the key `data/decisions-private-key.asc`. Without the key nobody can open the locked reasons of the AI traders again. The owner has a private second copy of the backups and the key since 30 December.
 **Taxes can decide more than the strategy:** see "Tax and costs in India" in `findings.md`. Say this before any real money.

@@ -1392,6 +1392,8 @@ day later; 6. at most 1% of 500 blind choosers do as well (each sees the fees of
 - **What it means:** the income is real and very steady, and choosing by past fees works. But outside a boom (2021) it pays about what a government bond pays, and a bond has no exchange that can fail.
   It is a job for boom times, not a trader that makes someone rich.
 - Do not rescue it on these years with other limits, more coins or interest on waiting money. What it teaches a future brain: when the fees of many coins are high, somebody pays well for the other side.
+- **Is it a boom now? (30 December 2026, 16:48 UTC, fees only, no profit calculated)** No: of 41 coins with $5 million of trading only 3 paid more than 10% a year over the last 30 days, the middle one 3.9%, 14 less than zero. The trader would fill 3 of its 20 places.
+  In the old years it was worth it only when most places were filled. Look again now and then; starting it live with pretend money makes sense when at least 20 coins pay more than 10%.
 
 ## 2026-12-30: Betting against young coins. Plan, written before any result.
 
