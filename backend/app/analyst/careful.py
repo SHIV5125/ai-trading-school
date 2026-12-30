@@ -89,13 +89,13 @@ def correction(wrong: list[str], truth: dict[str, str]) -> str:
     return "That is wrong. " + " ".join(f"{NAMES.get(s, s)}: {say[truth[s]]}." for s in wrong) + " Read \"Your account\" again and fill in the whole form again."
 
 
-async def ask_carefully(model: str, question: str, truth: dict[str, str], instructions: str = INSTRUCTIONS, words: bool = False) -> tuple[Reply, int]:
+async def ask_carefully(model: str, question: str, truth: dict[str, str], instructions: str = INSTRUCTIONS, words: bool = False, think: bool = False) -> tuple[Reply, int]:
     """The decision and how many tries it took. 0 tries means it never read its account correctly and is not allowed to trade."""
     if words:
         instructions = instructions.replace(WHOLE_REASON, OWN_REASONS)
     talk, sheet = [{"role": "system", "content": instructions}, {"role": "user", "content": question}], form(truth, words)
     for number in range(1, TRIES + 1):
-        text = await chat(model, talk, sheet.model_json_schema(), CONTEXT)
+        text = await chat(model, talk, sheet.model_json_schema(), CONTEXT, **({"think": True} if think else {}))
         try:
             answer = sheet.model_validate_json(text)
         except ValidationError:
