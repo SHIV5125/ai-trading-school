@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: ai-school
-  cancel-in-progress: ${{ github.ref_name == 'ai-school/practice' }} # the whole school replaces the small early start, whose finished days are kept
+  cancel-in-progress: ${{ github.ref_name != 'ai-school/try' }} # a newer school replaces the one that is running. Finished days are kept, half ones are lost
 
 defaults:
   run:
@@ -44,14 +44,16 @@ jobs:
           python3 - >> "$GITHUB_OUTPUT" <<'END'
           import json, os
           whole, few = os.environ["ROUNDS"] == "144", os.environ["GITHUB_REF_NAME"] == "ai-school/quick"
-          names = {"small": "qwen3.5:4b", "learns": "qwen3.5:4b", "careful-small": "qwen3.5:4b", "careful-large": "qwen3.5:9b", "daily": "qwen3.5:4b", "experienced": "qwen3.5:4b", "daily-large": "qwen3.5:9b", "experienced-large": "qwen3.5:9b", "rule": "none"}
-          with_news = lambda n, p, c: not n.endswith("-news") or (whole and p < 3 and c == 0)
+          # In this order. The large model comes first: the small one does not know what it owns. "small" is as the live traders are today.
+          names = {"patient": "qwen3.5:9b", "all-skills": "qwen3.5:9b", "words-large": "qwen3.5:9b", "experienced-large": "qwen3.5:9b", "daily-large": "qwen3.5:9b", "rule": "none",
+                   "all-skills-news": "qwen3.5:9b", "daily": "qwen3.5:4b", "experienced": "qwen3.5:4b", "small": "qwen3.5:4b"}
+          with_news = lambda n, p, c: not n.endswith("-news") or (whole and not few and p < 3 and c == 0)
           # The quick versions come first. Pair after pair, so that an evening that is too short still leaves complete pairs for every version.
-          print("work=" + json.dumps([{"name": n, "model": m, "part": p, "pair": c} for quick in ((True,) if few else (True, False)) for c in range((2 if few else 4) if whole else 1) for p in range(6 if whole else 1) for n, m in names.items() if (n not in ("small", "learns", "careful-small", "careful-large")) == quick and with_news(n, p, c)]))
+          print("work=" + json.dumps([{"name": n, "model": m, "part": p, "pair": c} for quick in ((True,) if few else (True, False)) for c in range((2 if few else 4) if whole else 1) for p in range(6 if whole else 1) for n, m in names.items() if (n != "small") == quick and with_news(n, p, c)]))
           END
 
   headlines:
-    # The texts belong to the news pages, so they stay in the cache of this repository and are never published.
+    # The texts belong to the news pages, so they stay in the cache of this repository and are never published. Usually headlines.yml has loaded them before.
     needs: plan
     if: contains(needs.plan.outputs.work, '-news')
     runs-on: ubuntu-latest
@@ -75,7 +77,7 @@ jobs:
 
   live:
     needs: [plan, headlines]
-    if: always() && needs.plan.result == 'success'
+    if: ${{ !cancelled() && needs.plan.result == 'success' }} # also when there are no headlines to load
     runs-on: ubuntu-latest
     timeout-minutes: 345
     permissions:
@@ -135,7 +137,8 @@ jobs:
             mkdir -p "/tmp/branch/$CLASS" "/tmp/branch/$CLASS-unfinished"
             if [ -f "/tmp/school/$FILE" ]; then cp "/tmp/school/$FILE" "/tmp/branch/$CLASS/" && rm -f "/tmp/branch/$CLASS-unfinished/$FILE"
             else cp "/tmp/school-unfinished/$FILE" "/tmp/branch/$CLASS-unfinished/"; fi # out of time: the next start goes on from here
-            python -m research.ai_school report "/tmp/branch/$CLASS" > "/tmp/branch/report-$CLASS.json" # what the dashboard shows
+            # What the dashboard shows. A mistake in it must not cost the days that were just lived.
+            python -m research.ai_school report "/tmp/branch/$CLASS" > /tmp/report.json && cp /tmp/report.json "/tmp/branch/report-$CLASS.json" || echo "::warning::no new report"
             cd /tmp/branch
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

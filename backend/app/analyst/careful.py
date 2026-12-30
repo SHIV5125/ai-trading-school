@@ -42,6 +42,11 @@ OWN_REASONS = f"""2. For each coin first "why": one or two short sentences in pl
    It must end with your decision, in exactly these words: {", ".join(f'"{e}"' for e in ENDINGS.values())}.
 3. Then the same decision as your choice for this coin. When you are not sure, do not trade."""
 ONCE_A_DAY = INSTRUCTIONS.replace("You decide once every 4 hours.", "You decide once a day, so choose what you want to own for the next days.")
+ONCE_A_WEEK = INSTRUCTIONS.replace("You decide once every 4 hours.", "You decide only once a week, so choose what you want to own for the next 7 days.")
+
+
+def rules_for(skills: dict) -> str:
+    return ONCE_A_WEEK if skills.get("weekly") else ONCE_A_DAY if skills.get("daily") else INSTRUCTIONS
 
 
 def states(positions: dict[str, dict], prices: dict[str, float]) -> dict[str, str]:

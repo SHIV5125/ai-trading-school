@@ -164,3 +164,51 @@ def test_headlines_are_those_of_the_day_and_never_later(monkeypatch, tmp_path):
     history = History(history.time - history.time[215] + int((day + timedelta(hours=20)).timestamp() * 1000), *history[1:])
     text, _ = s.question({"news": True}, history, 215, None, [], [], {})
     assert text.endswith("Morning") and "Your account" in text
+
+
+def test_a_silent_model_stops_the_account_and_is_no_missed_round(monkeypatch):
+    calls = []
+
+    async def dead(*_):
+        calls.append(1)
+        raise s.httpx.ConnectError("refused")
+
+    async def at_once(_):
+        pass
+
+    monkeypatch.setattr(s, "ask", dead)
+    monkeypatch.setattr(s.asyncio, "sleep", at_once)
+    assert asyncio.run(s.live({"model": "m"}, prices(), 210)) == {"rounds": []} and len(calls) == 3
+
+
+def test_the_patient_one_decides_on_the_first_midnight_and_every_seventh_after_it(monkeypatch):
+    rules = []
+
+    async def carefully(model, text, truth, instructions, words):
+        rules.append(instructions)
+        return await planned([])("m", "", ""), 1
+
+    monkeypatch.setattr(s, "ask_carefully", carefully)
+    done = asyncio.run(s.live(s.VARIANTS["patient"], prices(), 210))
+    at = [s.datetime.fromisoformat(n["candle"]) for n in done["rounds"]]
+    assert len(at) == 2 and at[1] - at[0] == timedelta(days=7) and at[0].hour == s.MIDNIGHT and "only once a week" in rules[0]
+
+
+def test_what_becomes_public(monkeypatch, tmp_path):
+    """No words of a trader that read news, and no account in which the model hardly ever answered."""
+    async def load(*_):
+        return prices(), 210
+
+    def run(name, choices):
+        async def lived(*_):
+            return {"equity": [10_000.0], "market": [0.0], "fills": [], "rounds": [{"candle": "", "owned": [], "choices": c, "reason": "A headline", "tries": 1, "seconds": 1.0} for c in choices]}
+        monkeypatch.setattr(s, "live", lived)
+        monkeypatch.setattr(s.sys, "argv", ["x", "live", name, "0", "0", str(tmp_path)])
+        asyncio.run(s.main())
+        return s.json.loads((tmp_path / f"{name}-0-0.json").read_text())["rounds"][0]["reason"]
+
+    monkeypatch.setattr(s, "load", load)
+    wait = {c: {"action": "wait", "percent": 0} for c in s.settings.symbols}
+    assert run("all-skills-news", [wait] * 24) == "" and run("all-skills", [wait] * 24) == "A headline"
+    with pytest.raises(SystemExit, match="2 of 24 rounds missed"):
+        run("daily", [wait] * 22 + [None] * 2)

@@ -1,0 +1,42 @@
+# Loads the headlines of past days for the school of the AI traders (backend/research/past_news.py), one request at a time, about an hour.
+# They stay in the cache of this repository, where ai-school.yml finds them, and are never published: the texts belong to the news pages.
+name: Headlines
+
+on:
+  push:
+    branches: [main] # only what is saved from here can be read by the other branches
+    paths: [backend/research/past_news.py, .github/workflows/headlines.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: headlines
+
+jobs:
+  load:
+    if: github.repository == 'SHIV5125/ai-trading-school' # copies of the project must not run this
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DB_PASSWORD: unused
+    steps:
+      - uses: actions/checkout@v4
+      - id: kept
+        uses: actions/cache@v4
+        with:
+          path: data/past_news
+          key: past-news-2026-03-15-to-05-25
+      - uses: actions/setup-python@v5
+        if: steps.kept.outputs.cache-hit != 'true'
+        with:
+          python-version: "3.13"
+          cache: pip
+      - if: steps.kept.outputs.cache-hit != 'true'
+        shell: bash
+        run: |
+          pip install -q -r requirements.txt
+          python -u -m research.past_news > /tmp/first.txt 2>&1 || python -u -m research.past_news # a second try for days that did not arrive

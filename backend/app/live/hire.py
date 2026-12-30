@@ -45,10 +45,10 @@ def hire_learner(model: str) -> None:
                           first_candle=forming_candle(datetime.now(timezone.utc))))
 
 
-def hire_careful(model: str, news: bool = False, daily: bool = False, experience: bool = False, words: bool = False) -> None:
+def hire_careful(model: str, news: bool = False, daily: bool = False, experience: bool = False, words: bool = False, weekly: bool = False) -> None:
     """Sees prices and the results of its own past choices, and may only trade after it has said correctly what it owns (app/analyst/careful.py).
     Give it exactly the skills of the version that did best at school (research/ai_school.py)."""
-    skills = {"careful": True} | {k: True for k, v in (("daily", daily), ("experience", experience), ("words", words)) if v}
+    skills = {"careful": True} | {k: True for k, v in (("daily", daily or weekly), ("weekly", weekly), ("experience", experience), ("words", words)) if v}
     with Session.begin() as db:
         db.add(LiveTrader(name="Careful AI", analyst={"model": model, "reads_news": news, **skills}, first_candle=forming_candle(datetime.now(timezone.utc))))
 
@@ -62,6 +62,7 @@ if __name__ == "__main__":
     options.add_argument("--careful", metavar="MODEL")
     options.add_argument("--news", action="store_true", help="the careful one reads news")
     options.add_argument("--daily", action="store_true", help="the careful one decides once a day")
+    options.add_argument("--weekly", action="store_true", help="the careful one decides once a week")
     options.add_argument("--experience", action="store_true", help="the careful one knows what happened after situations like today's")
     options.add_argument("--words", action="store_true", help="the careful one may only do what its own reason says")
     chosen = options.parse_args()
@@ -70,7 +71,7 @@ if __name__ == "__main__":
     elif chosen.learner:
         hire_learner(chosen.learner)
     elif chosen.careful:
-        hire_careful(chosen.careful, chosen.news, chosen.daily, chosen.experience, chosen.words)
+        hire_careful(chosen.careful, chosen.news, chosen.daily, chosen.experience, chosen.words, chosen.weekly)
     elif chosen.brain and chosen.name:
         hire(chosen.brain, chosen.name)
     else:

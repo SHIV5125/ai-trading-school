@@ -48,6 +48,7 @@ VARIANTS = {
     "experienced-large": {"model": LARGE, "careful": True, "daily": True, "experience": True},
     "words-large": {"model": LARGE, "careful": True, "daily": True, "words": True},  # must do what it says
     "all-skills": {"model": LARGE, "careful": True, "daily": True, "words": True, "experience": True},
+    "patient": {"model": LARGE, "careful": True, "daily": True, "weekly": True, "words": True, "experience": True},  # all skills, but it decides once a week
     "all-skills-news": {"model": LARGE, "careful": True, "daily": True, "words": True, "experience": True, "news": True},
     "rule": {"rule": True, "daily": True},  # no AI, only for comparison: owns a coin while it is above its average of the last 33 days
 }
@@ -57,6 +58,7 @@ PAIRS = (("BTCUSDT", "ETHUSDT"), ("SOLUSDT", "XRPUSDT"), ("BNBUSDT", "DOGEUSDT")
 LEVEL = (50_000.0, 1_600.0)  # a disguised coin starts here, so that the name on it is believable
 BEFORE = 210  # candles a trader must be able to look back on
 CONVINCING = 3.0
+MOST_MISSED = 0.05  # with more, something was broken, and the account says nothing about the trader
 MIDNIGHT = 20  # the candle that opens at this hour closes at midnight UTC
 STEP = timedelta(hours=4)
 
@@ -111,18 +113,34 @@ def follow_rule(known: History, prices: dict[str, float], owned: dict) -> dict:
     return {"owned": sorted(owned), "choices": choices, "reason": "", "tries": 1, "seconds": 0.0}
 
 
+class Broken(Exception):
+    """The language model does not answer at all. That is no missed round, the account has to go on later."""
+
+
 async def decide(kind: dict, text: str, prices: dict[str, float], owned: dict) -> dict:
     """One round: what it chose, why, and how it went."""
     began, tries, reply = time.monotonic(), 1, None
     try:
         if kind.get("careful"):
-            reply, tries = await ask_carefully(kind["model"], text, states(owned, prices), careful.ONCE_A_DAY if kind.get("daily") else careful.INSTRUCTIONS, bool(kind.get("words")))
+            reply, tries = await ask_carefully(kind["model"], text, states(owned, prices), careful.rules_for(kind), bool(kind.get("words")))
         else:
             reply = await ask(kind["model"], desk.INSTRUCTIONS, text)
-    except (ValueError, httpx.HTTPError) as error:  # live, this round would be missed too
+    except (ValueError, httpx.TimeoutException) as error:  # live, this round would be missed too
         log.warning("missed: %s", type(error).__name__)
+    except httpx.HTTPError as error:
+        raise Broken(type(error).__name__) from error
     return {"owned": sorted(owned), "choices": {s: getattr(reply, s).model_dump() for s in settings.symbols} if reply else None, "reason": reply.reason.strip() if reply else "",
             "tries": tries if reply else None, "seconds": round(time.monotonic() - began, 1)}
+
+
+async def patiently(*asked) -> dict:
+    """Ollama starts a model that has crashed again by itself, so ask three times before giving up."""
+    for pause in (20, 60):
+        try:
+            return await decide(*asked)
+        except Broken:
+            await asyncio.sleep(pause)
+    return await decide(*asked)
 
 
 async def live(kind: dict, history: History, start: int, earlier: list[dict] = (), until: float = float("inf")) -> dict:
@@ -133,14 +151,18 @@ async def live(kind: dict, history: History, start: int, earlier: list[dict] = (
     decisions, held, notes, last, fills = [], {}, [], None, []
     for i in range(start, len(history.time)):
         at = moment(history.time[i])
-        if not kind.get("daily") or at.hour == MIDNIGHT:
+        if not kind.get("daily") or (at.hour == MIDNIGHT and (not kind.get("weekly") or (i - start) // 6 % 7 == 0)):
             note = before.get(at.isoformat())
             if not note:
                 if time.monotonic() > until:
                     return {"rounds": notes}
                 text, prices = question(kind, history, i, last, fills, decisions, held)
                 owned = desk.owned_now(last)
-                note = {"candle": at.isoformat(), **(follow_rule(History(*(c[..., :i] for c in history)), prices, owned) if kind.get("rule") else await decide(kind, text, prices, owned))}
+                try:
+                    note = {"candle": at.isoformat(), **(follow_rule(History(*(c[..., :i] for c in history)), prices, owned) if kind.get("rule") else await patiently(kind, text, prices, owned))}
+                except Broken as error:
+                    log.warning("stopped: %s", error)
+                    return {"rounds": notes}
             notes.append(note)
             if note["choices"]:
                 decisions.append(SimpleNamespace(candle=at, choices=note["choices"], reason=note["reason"]))
@@ -182,7 +204,7 @@ def measure(found: dict[tuple[int, int], dict]) -> dict:
     return {"days": round(days), "result": round(float(np.prod(1 + mine) - 1), 4), "market": round(float(np.prod(1 + market) - 1), 4),
             "extra a year": round(extra * CANDLES_PER_YEAR, 3), "t": round(t, 2), "trades a month": round(sum(len(p["fills"]) for p in parts) / accounts * 30, 1),
             "costs a year": round(paid / Rules().start_cash / accounts * 365, 3), "rounds with coins": round(float(np.mean([bool(n["owned"]) for n in notes])), 3),
-            "impossible choices": sum(map(impossible, notes)), "missed": sum(n["choices"] is None for n in notes), "wrong account at first": round(float(np.mean([n["tries"] != 1 for n in notes])), 3),
+            "impossible choices": sum(map(impossible, notes)), "missed": sum(n["choices"] is None for n in notes), "blocked": sum(n["tries"] == 0 for n in notes), "wrong account at first": round(float(np.mean([n["tries"] != 1 for n in notes])), 3),
             "seconds": round(float(np.median([n["seconds"] for n in notes])), 1)}
 
 
@@ -223,10 +245,11 @@ def report(folder: Path) -> dict:
         if name in VARIANTS and len(place) == 2:
             found.setdefault(name, {})[int(place[0]), int(place[1])] = json.loads(file.read_text(encoding="utf-8"))
     whole = len(PRACTICE) * len(PAIRS)
-    result = {"accounts": whole, "traders": {n: {"accounts": len(p), "of": len(WITH_NEWS) if VARIANTS[n].get("news") else whole, **measure(p)} for n, p in found.items()}, "compared": {}}
+    result = {"accounts": whole, "traders": {n: {"accounts": len(p), "of": len(WITH_NEWS) if VARIANTS[n].get("news") else whole, **measure(p),
+                                                     "result per pair": {pair: measure({k: a for k, a in p.items() if k[1] == pair})["result"] for pair in sorted({c for _, c in p})}} for n, p in found.items()}, "compared": {}}
     for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small"), ("daily", "small"), ("daily", "careful-small"), ("experienced", "daily"), ("daily-large", "daily"), ("daily-large", "careful-large"),
                          ("experienced-large", "daily-large"), ("daily-large", "small"), ("experienced-large", "small"), ("daily-large", "rule"), ("experienced-large", "rule"),
-                         ("words-large", "daily-large"), ("all-skills", "words-large"), ("all-skills", "small"), ("all-skills", "rule"), ("all-skills-news", "all-skills")):
+                         ("words-large", "daily-large"), ("all-skills", "words-large"), ("all-skills", "experienced-large"), ("patient", "all-skills"), ("patient", "experienced-large"), ("patient", "small"), ("patient", "rule"), ("all-skills", "small"), ("all-skills", "rule"), ("all-skills-news", "all-skills")):
         if both := found.get(better, {}).keys() & found.get(than, {}).keys():
             result["compared"][f"{better} against {than}"] = {"accounts": len(both), **compare(found[better], found[than])}
     if found:
@@ -257,8 +280,13 @@ async def main() -> None:
     file, unfinished = folder / f"{name}-{part}-{pair}.json", folder.with_name(f"{folder.name}-unfinished") / f"{name}-{part}-{pair}.json"
     earlier = json.loads(unfinished.read_text(encoding="utf-8"))["rounds"] if unfinished.exists() else []
     done = await live(VARIANTS[name], history, start, earlier, time.monotonic() + chosen.minutes * 60)
+    if VARIANTS[name].get("news"):
+        for note in done["rounds"]:
+            note["reason"] = ""  # it may repeat headlines, which are not ours, and this file becomes public
     if "equity" not in done:
         file = unfinished
+    elif (missed := sum(n["choices"] is None for n in done["rounds"])) > max(1, MOST_MISSED * len(done["rounds"])):
+        raise SystemExit(f"{name} {part} {pair}: {missed} of {len(done['rounds'])} rounds missed, not saved")
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(json.dumps(done, indent=1), encoding="utf-8")
     if file is unfinished:

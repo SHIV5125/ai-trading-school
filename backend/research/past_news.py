@@ -6,6 +6,7 @@ The texts belong to the news pages: data/past_news stays on this PC and is never
 """
 import json
 import logging
+import re
 import sys
 import time
 from datetime import date, datetime, timedelta, timezone
@@ -49,7 +50,14 @@ def last_copies(rows: list[list[str]], days: list[date]) -> dict[date, str]:
 
 def known_then(source: str, content: bytes, seen: datetime) -> list[dict]:
     """The stories of the 24 hours before the copy was made."""
-    return [{**s, "published_at": s["published_at"].isoformat(), "seen_at": seen.isoformat()} for s in parse_feed(source, content, seen) if seen - DAY < s["published_at"] <= seen]
+    stories = parse_feed(source, content, seen + timedelta(days=9999))  # it moves later times back to this one, so a story from after the copy stays recognisable
+    return [{**s, "published_at": s["published_at"].isoformat(), "seen_at": seen.isoformat()} for s in stories if seen - DAY < s["published_at"] <= seen]
+
+
+def made(reply: httpx.Response, stamp: str) -> datetime:
+    """When the copy was really made. The archive may answer with a neighbour of the one that was asked for."""
+    found = re.search(r"/web/(\d{14})", str(reply.url))
+    return moment(found[1] if found else stamp)
 
 
 def main(first: date, last: date) -> None:
@@ -63,17 +71,30 @@ def main(first: date, last: date) -> None:
             rows = get(client, INDEX, params={"url": url, "from": f"{days[0]:%Y%m%d}", "to": f"{days[-1]:%Y%m%d}", "output": "json", "fl": "timestamp", "filter": "statuscode:200"}).json()[1:]
             copies[source] = last_copies(rows, days)
             print(source, "has copies of", len(copies[source]), "of", len(days), "days", flush=True)
+        failed = 0
         for day in days:
-            stories, sources = [], []
+            stories, sources, whole = [], [], True
+            midnight = datetime(day.year, day.month, day.day, tzinfo=timezone.utc)
             for source, url in FEEDS.items():
                 if stamp := copies[source].get(day):
                     try:
-                        stories += known_then(source, get(client, COPY.format(stamp, url)).content, moment(stamp))
+                        reply = get(client, COPY.format(stamp, url))
+                        if not midnight <= (seen := made(reply, stamp)) <= midnight + ASKED:
+                            raise ValueError(f"the archive gave a copy from {seen}")
+                        stories += known_then(source, reply.content, seen)
                         sources.append(source)
-                    except (ElementTree.ParseError, ValueError, RuntimeError) as error:
+                    except RuntimeError as error:
+                        whole = False
+                        log.warning("%s %s: %s", day, source, error)
+                    except (ElementTree.ParseError, ValueError) as error:
                         log.warning("%s %s skipped: %s", day, source, error)
+            if not whole:  # never keep half a day: the next start loads it again
+                failed += 1
+                continue
             (FOLDER / f"{day}.json").write_text(json.dumps({"sources": sources, "stories": stories}, ensure_ascii=False, indent=1), encoding="utf-8")
             print(day, len(stories), "stories from", len(sources), "pages", flush=True)
+    if failed:
+        raise SystemExit(f"{failed} days are missing, start again")
 
 
 if __name__ == "__main__":

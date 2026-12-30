@@ -11,8 +11,7 @@ import httpx
 import numpy as np
 from sqlalchemy import func, select
 
-from app.analyst.careful import INSTRUCTIONS as EVERY_ROUND
-from app.analyst.careful import ONCE_A_DAY, ask_carefully, states
+from app.analyst.careful import ask_carefully, rules_for, states
 from app.analyst.experience import describe_experience
 from app.analyst.memory import describe_memory
 from app.analyst.model import ask
@@ -119,11 +118,17 @@ def midnight_round(candle: datetime) -> datetime:
 
 
 def undecided(candle: datetime) -> list[LiveTrader]:
-    """Who still has to decide. A trader that decides once a day does so for the close at midnight UTC, or in the next round when that one was missed."""
+    """Who still has to decide. A trader that decides once a day does so for the close at midnight UTC, or in the next round when that one was missed.
+    One that decides once a week does it 7 days after its last decision."""
+    def due(trader: LiveTrader) -> datetime:
+        if not trader.analyst.get("daily"):
+            return candle
+        return midnight_round(candle) - timedelta(days=6 if trader.analyst.get("weekly") else 0)
+
     with Session() as db:
         newest = dict(db.execute(select(LiveDecision.trader_id, func.max(LiveDecision.candle)).group_by(LiveDecision.trader_id)).all())
         traders = db.scalars(select(LiveTrader).where(LiveTrader.analyst.is_not(None), LiveTrader.first_candle <= candle).order_by(LiveTrader.id)).all()
-    return [t for t in traders if t.id not in newest or newest[t.id] < (midnight_round(candle) if t.analyst.get("daily") else candle)]
+    return [t for t in traders if t.id not in newest or newest[t.id] < due(t)]
 
 
 async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
@@ -153,8 +158,7 @@ async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
         prompt = "\n\n".join(parts)
         if careful:
             left = (candle + INTERVALS[settings.interval] - CAREFUL_ENDS - datetime.now(timezone.utc)).total_seconds()
-            rules = ONCE_A_DAY if trader.analyst.get("daily") else EVERY_ROUND
-            answer, tries = await asyncio.wait_for(ask_carefully(trader.analyst["model"], prompt, states(owned_now(last), prices), rules, bool(trader.analyst.get("words"))), max(1, left))
+            answer, tries = await asyncio.wait_for(ask_carefully(trader.analyst["model"], prompt, states(owned_now(last), prices), rules_for(trader.analyst), bool(trader.analyst.get("words"))), max(1, left))
             prompt += f"\n\n(Read its account correctly at try {tries}.)" if tries else "\n\n(Never read its account correctly.)"
         else:
             answer = await ask(trader.analyst["model"], INSTRUCTIONS, prompt)

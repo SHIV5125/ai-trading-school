@@ -4,7 +4,7 @@ from datetime import timedelta, timezone
 
 import pytest
 from pydantic import ValidationError
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from test_analyst import FEED, FORMING, FOUR_HOURS, NOW, WAIT, candles, shown_to_analysts
 
 from app.analyst import careful, cloud, desk
@@ -141,6 +141,19 @@ def test_once_a_day_means_the_close_at_midnight_or_the_first_round_after_it(empt
     with empty_database.begin() as db:
         db.add(LiveDecision(trader_id=3, candle=midnight + FOUR_HOURS, choices={"BTCUSDT": WAIT, "ETHUSDT": WAIT}, reason="", story_ids=[], prompt=""))
     assert not waits(midnight + FOUR_HOURS) and not waits(midnight + 5 * FOUR_HOURS) and waits(midnight + 6 * FOUR_HOURS)
+
+
+def test_once_a_week_means_seven_days_after_the_last_decision(empty_database):
+    hired(empty_database, weekly=True)
+    with empty_database.begin() as db:
+        db.get(LiveTrader, 3).first_candle = FORMING - timedelta(days=20)
+    midnight, day = desk.midnight_round(FORMING), timedelta(days=1)
+    waits = lambda candle: 3 in [t.id for t in desk.undecided(candle)]
+    for last in (midnight, midnight + FOUR_HOURS):  # on time, or one round late because the first was missed
+        with empty_database.begin() as db:
+            db.execute(delete(LiveDecision).filter_by(trader_id=3))
+            db.add(LiveDecision(trader_id=3, candle=last, choices={"BTCUSDT": WAIT, "ETHUSDT": WAIT}, reason="", story_ids=[], prompt=""))
+        assert not any(waits(midnight + n * day) for n in range(7) if midnight + n * day >= last) and not waits(midnight + 7 * day - FOUR_HOURS) and waits(midnight + 7 * day)
 
 
 def test_the_skills_from_school_arrive_in_the_live_question(empty_database, monkeypatch):
