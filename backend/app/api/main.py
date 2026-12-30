@@ -36,6 +36,7 @@ from app.market_data.binance import BASE_URL, INTERVALS
 
 DASHBOARD = Path(__file__).parents[3] / "frontend" / "dist"
 TESTED = Path(__file__).parents[3] / "docs" / "tested.md"
+SKILLS = TESTED.with_name("skills.md")
 PRICE_SECONDS = 5
 MOST_LOST = 6  # rounds a week without any decision of an AI, before Home warns
 GRACE = timedelta(minutes=5)
@@ -229,18 +230,33 @@ def _idea_status(result: str, nothing_passed: bool) -> str:
     return "close" if re.search(r"narrow|ranks well", text) else "failed"
 
 
+def _table(file: Path, head: list[str]) -> tuple[str, list[list[str]]]:
+    """The whole text and the rows of the only table in it. No rows when the file is missing or its table looks different."""
+    try:
+        text = file.read_text(encoding="utf-8")
+    except (OSError, ValueError):
+        return "", []
+    table = [[re.sub(r"[*`]", "", cell).strip() for cell in row.strip()[1:-1].split("|")] for row in text.splitlines() if row.startswith("|")]
+    if len(table) < 3 or table[0] != head or any(len(row) != len(head) or not all(row) for row in table):
+        return text, []
+    return text, table[2:]
+
+
+@app.get("/api/skills")
+def skills() -> list[dict] | None:
+    """The skills of the one trader and how far each is, from docs/skills.md. A state nobody knows counts as searching, never as in."""
+    _, rows = _table(SKILLS, ["Skill", "Field", "State", "Now"])
+    return [{"name": name, "field": field, "state": state if state in ("testing", "in", "out") else "searching", "now": now} for name, field, state, now in rows] or None
+
+
 @app.get("/api/ideas")
 def ideas() -> list[dict] | None:
     """Every idea tested so far, from the table in docs/tested.md. Nothing when the file is missing or its table looks different."""
-    try:
-        text = TESTED.read_text(encoding="utf-8")
-    except (OSError, ValueError):
-        return None
-    table = [[re.sub(r"[*`]", "", cell).strip() for cell in row.strip()[1:-1].split("|")] for row in text.splitlines() if row.startswith("|")]
-    if len(table) < 3 or table[0] != ["Idea", "Market", "Result"] or any(len(row) != 3 or not all(row) for row in table):
+    text, rows = _table(TESTED, ["Idea", "Market", "Result"])
+    if not rows:
         return None
     found = []
-    for idea, market, result in table[2:]:
+    for idea, market, result in rows:
         names, results = idea.split("; "), result.split("; ")  # "one idea; another" with "its result; the other result"
         for name, said in zip(names, results) if len(names) == len(results) else [(idea, result)]:
             found.append({"name": name[0].upper() + name[1:], "market": market, "result": said, "status": _idea_status(said, "passed: nothing" in text.lower())})

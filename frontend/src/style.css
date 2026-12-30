@@ -302,3 +302,12 @@ details.card[open] summary { margin-bottom: 12px; }
 .chance { position: relative; height: 6px; margin-right: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--up) 5%, var(--rule) 5%); }
 .chance i { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transform: translate(-50%, -50%); }
 .chance i.up { background: var(--up); }
+
+/* The one trader and its skills: a dashed slot is still empty. */
+.skills-head { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; } .skills-head b { font-size: 24px; }
+.skills { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.skills li { margin: 0; padding: 12px 14px; border: 1px dashed var(--dim); border-radius: 8px; display: grid; gap: 4px; align-content: start; justify-items: start; }
+.skills .state { font-weight: 600; font-size: 14px; }
+.skills .testing { border: 1px solid var(--line-1); } .skills .testing .state { color: var(--line-1); }
+.skills .in { border: 2px solid var(--up); } .skills .in .state { color: var(--up); }
+.skills .out { border: 1px solid var(--rule); } .skills .out > * { opacity: .75; } .skills .out .state { color: var(--down); }

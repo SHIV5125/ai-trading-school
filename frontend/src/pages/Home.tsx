@@ -5,6 +5,7 @@ import { Contest } from '../components/Contest'
 import { Ideas } from '../components/Ideas'
 import { LineChart } from '../components/LineChart'
 import { Office } from '../components/Office'
+import { OneTrader } from '../components/OneTrader'
 import { PastDays } from '../components/PastDays'
 import { NeedsYou } from '../components/RightNow'
 import { TrainingSchool } from '../components/TrainingSchool'
@@ -27,6 +28,8 @@ export function Home({ overview, prices }: { overview: Overview; prices: Prices 
     <>
       <NeedsYou />
       <Office overview={overview} prices={prices} equity={equity} />
+
+      <OneTrader />
 
       <WorkingNow />
 
