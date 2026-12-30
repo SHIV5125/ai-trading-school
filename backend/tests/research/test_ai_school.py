@@ -221,6 +221,25 @@ def test_a_blocked_patient_one_is_asked_again_and_does_not_sit_still_for_a_week(
     assert [b - a for a, b in zip(at, at[1:])] == [timedelta(days=7), timedelta(hours=4), timedelta(hours=4), timedelta(days=6, hours=16)] and at[4].hour == s.MIDNIGHT
 
 
+def test_a_blocked_round_is_no_choice_of_its_own(monkeypatch):
+    """It was made to wait. Told that this was "right", it would learn from something it never did."""
+    asked = []
+
+    def carefully(blocked):
+        async def answer(_, text, *__, **___):
+            asked[-1].append(text)
+            wait = {"action": "wait", "percent": 0}
+            return Reply(reason="Because.", BTCUSDT=wait, ETHUSDT=wait), 0 if blocked and len(asked[-1]) == 3 else 1
+        return answer
+
+    for blocked in (False, True):
+        asked.append([])
+        monkeypatch.setattr(s, "ask_carefully", carefully(blocked))
+        asyncio.run(s.live({"model": "m", "careful": True}, prices(230), 210))
+    count = [int(texts[-1].split("Bitcoin, stayed in cash: right ")[1].split(" of ")[1].split(" ")[0]) for texts in asked]
+    assert len(asked[0]) == len(asked[1]) and count[0] - count[1] == 1
+
+
 def test_what_becomes_public(monkeypatch, tmp_path):
     """No words of a trader that read news, and no account in which the model hardly ever answered."""
     async def load(*_):

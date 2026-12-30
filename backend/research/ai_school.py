@@ -118,7 +118,7 @@ def question(kind: dict, history: History, i: int, last, fills: list, decisions:
     if kind.get("news"):
         parts.append(headlines(moment(history.time[i]).replace(hour=0)))
     if kind.get("learns") or kind.get("careful"):
-        parts.append(describe_memory(decisions, held, known, reasons=bool(kind.get("learns")), weekly=bool(kind.get("weekly"))))
+        parts.append(describe_memory([d for d in decisions if not getattr(d, "blocked", False)], held, known, reasons=bool(kind.get("learns")), weekly=bool(kind.get("weekly"))))
     if kind.get("mirror"):
         parts.append(describe_habits(fills, moment(history.time[i])))
     if kind.get("experience"):
@@ -197,7 +197,7 @@ async def live(kind: dict, history: History, start: int, earlier: list[dict] = (
             notes.append(note)
             if note["choices"] and (note["tries"] or not kind.get("weekly")):
                 newest = at
-                decisions.append(SimpleNamespace(candle=at, choices=note["choices"], reason=note["reason"], chances=note.get("chances")))
+                decisions.append(SimpleNamespace(candle=at, choices=note["choices"], reason=note["reason"], chances=note.get("chances"), blocked=note["tries"] == 0))
                 orders[:, i] = analyst_orders(decisions[-1:], history)[:, i]
         result = follow(orders, market, start, i + 1, record=True)
         last = SimpleNamespace(**account_row(0, moment(history.time[i]), result))

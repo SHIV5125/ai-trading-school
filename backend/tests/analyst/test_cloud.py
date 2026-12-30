@@ -73,6 +73,17 @@ def test_without_the_private_key_only_the_public_part_arrives(db, monkeypatch, t
     assert [(d[0], d[3], d[4], d[5]) for d in decisions(db)] == [(5, "", "", 0), (7, "Prices rose", "", 0)]
 
 
+def test_a_blocked_round_is_known_as_one_without_the_private_key(db, monkeypatch, tmp_path):
+    with db.begin() as session:
+        session.get(LiveDecision, (5, FORMING - 2 * FOUR_HOURS)).prompt = f"Secret question\n\n{cloud.desk.BLOCKED}"
+    published = cloud.pack(FORMING - 2 * FOUR_HOURS)
+    assert "Secret" not in json.dumps(published) and [t.get("blocked", False) for t in published["traders"].values()] == [True, False]
+    forget(db, LiveDecision)
+    monkeypatch.setattr(cloud, "PRIVATE_KEY", tmp_path / "missing")
+    cloud.unpack(published)
+    assert [cloud.desk.was_blocked(d[4]) for d in decisions(db)] == [True, False]
+
+
 def test_a_learner_stays_home_until_its_reasons_may_be_public(db, monkeypatch):
     monkeypatch.setattr(cloud, "LEARNERS_REASONS_ARE_PUBLIC", False)
     published = cloud.pack(FORMING - 2 * FOUR_HOURS)

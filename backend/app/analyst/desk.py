@@ -106,6 +106,10 @@ def that_fit(stories: list[NewsStory]) -> list[NewsStory]:
     return kept
 
 
+def was_blocked(prompt: str | None) -> bool:
+    return (prompt or "").endswith(BLOCKED)
+
+
 def save_decision(trader_id: int, candle: datetime, reply, stories: list[NewsStory], prompt: str, chances: dict[str, int] | None = None) -> bool:
     """False when the candle has already closed: that decision came too late to count. `chances`: only the forecaster has them."""
     with Session.begin() as db:
@@ -152,7 +156,7 @@ def blocked() -> list[str]:
     with Session() as db:
         traders = db.scalars(select(LiveTrader).where(LiveTrader.analyst.is_not(None)).order_by(LiveTrader.id)).all()
         last = {t.name: db.scalars(select(LiveDecision.prompt).filter_by(trader_id=t.id).order_by(LiveDecision.candle.desc()).limit(2)).all() for t in traders}
-    return [name for name, prompts in last.items() if len(prompts) == 2 and all((p or "").endswith(BLOCKED) for p in prompts)]
+    return [name for name, prompts in last.items() if len(prompts) == 2 and all(map(was_blocked, prompts))]
 
 
 async def forecast(trader: LiveTrader, last: LiveCandle | None, history: History, prices: dict[str, float], seconds: float) -> tuple:
@@ -181,7 +185,7 @@ async def decide_one(trader: LiveTrader, candle: datetime, now: datetime, histor
     learns, careful = trader.analyst.get("learns"), trader.analyst.get("careful")
     if learns or careful:
         with Session() as db:
-            past = list(db.scalars(select(LiveDecision).filter_by(trader_id=trader.id).order_by(LiveDecision.candle)))
+            past = [d for d in db.scalars(select(LiveDecision).filter_by(trader_id=trader.id).order_by(LiveDecision.candle)) if not was_blocked(d.prompt)]  # not its own choice
             accounts = db.scalars(select(LiveCandle).filter_by(trader_id=trader.id)).all()
         # The reasons of the careful one are locked on GitHub, where it decides. It is told only what it did and how that turned out.
         parts.append(describe_memory(past, {a.candle: set(a.positions) for a in accounts}, history, reasons=bool(learns), weekly=bool(trader.analyst.get("weekly"))))

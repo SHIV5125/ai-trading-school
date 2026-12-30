@@ -99,6 +99,8 @@ def pack(candle: datetime) -> dict | None:
             if not may_go(trader):
                 continue
             shown[str(trader.id)] = {"name": trader.name, "decided_at": d.recorded_at.astimezone(timezone.utc).isoformat(), "choices": d.choices}
+            if desk.was_blocked(d.prompt):
+                shown[str(trader.id)]["blocked"] = True  # its next question must not call this wait a choice of its own, and there the prompt is locked
             if trader.analyst.get("learns"):
                 shown[str(trader.id)]["reason"] = d.reason  # its next decision needs this, and it never sees any news
             stories = db.scalars(select(NewsStory).where(NewsStory.id.in_(d.story_ids)).order_by(NewsStory.published_at.desc(), NewsStory.id))
@@ -126,7 +128,7 @@ def unpack(published: dict) -> int:
         with Session.begin() as db:
             ids = dict(db.execute(select(NewsStory.link, NewsStory.id).where(NewsStory.link.in_([s["link"] for s in stories]))).all())
             db.add(LiveDecision(trader_id=trader_id, candle=candle, choices=choices, recorded_at=decided_at, reason=secret.get("reason", shown.get("reason", "")),
-                                prompt=secret.get("prompt", ""), story_ids=[ids[s["link"]] for s in stories]))
+                                prompt=secret.get("prompt", desk.BLOCKED if shown.get("blocked") else ""), story_ids=[ids[s["link"]] for s in stories]))
         new += 1
     return new
 
