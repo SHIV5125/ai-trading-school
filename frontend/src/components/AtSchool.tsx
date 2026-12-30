@@ -2,12 +2,16 @@ import { useLive } from '../api/client'
 import { share, traderColor } from '../format'
 import { LineChart } from './LineChart'
 import { ResultBar } from './ResultBar'
+import { SchoolRoad, type Exam } from './SchoolRoad'
 import { SchoolFilm, type Film } from './SchoolFilm'
 
 type School = {
   traders: { id: string; name: string; done: number; result: number; holding: number; costs: number; trades: number; line: [number, number][] }[]
   holding: [number, number][]
   film: Film | null
+  practice: number
+  exam: Exam
+  live: boolean
 } | null
 
 /** The most interesting first. Only the first five that have finished something get a line, so the lines can be told apart. The boxes below show everybody. */
@@ -31,6 +35,7 @@ export function AtSchool() {
     <>
       <h2>AI traders at school</h2>
       <section className="card contest">
+        <SchoolRoad practice={data.practice} exam={data.exam} live={data.live} />
         {data.film && <SchoolFilm key={data.film.begins + data.film.name} film={data.film} />}
         <LineChart lines={lines} />
         <div className="lived">

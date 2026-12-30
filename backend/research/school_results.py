@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from research.ai_school import EXAM, PAIRS, PRACTICE, ROUNDS, VARIANTS, live, load, report
+from research.ai_school import EXAM, PAIRS, PRACTICE, ROUNDS, VARIANTS, judge, live, load, report
 
 REPOSITORY = "https://github.com/SHIV5125/ai-trading-school.git"
 FOLDERS = {"practice-1": PRACTICE, "exam-1": EXAM}
@@ -47,6 +47,14 @@ async def problem(name: str, account: dict, parts, prices: dict) -> str:
     return "" if same else "its decisions give another result"
 
 
+def exam_marks(found: dict) -> dict | None:
+    """The six marks for Home, only when every account of the exam is there."""
+    chosen = [n for n in found["traders"] if n not in ("small", "rule")]
+    if len(chosen) != 1 or any(found["traders"].get(n, {}).get("accounts") != found["accounts"] for n in (chosen[0], "small", "rule")):
+        return None
+    return {"name": chosen[0], "marks": judge(found, chosen[0])}
+
+
 def git(folder: Path, *command: str) -> str:
     return subprocess.run(["git", *command], cwd=folder, check=True, capture_output=True, text=True, encoding="utf-8", timeout=120).stdout.strip()
 
@@ -76,6 +84,9 @@ async def main() -> None:
             if not new:
                 continue
             result = report(branch / folder)
+            if FOLDERS[folder] is EXAM and (marks := exam_marks(result)):
+                result["exam"] = marks
+                print("\n".join(f"  {'yes' if ok else 'NO '} {mark}" for mark, ok in marks["marks"].items()))
             (branch / f"report-{folder}.json").write_text(json.dumps(result), encoding="utf-8", newline="\n")
             for name, t in result["traders"].items():
                 print(f"  {name:18} {t['accounts']:2} of {t['of']} accounts {t['result']:+7.1%}, doing nothing {t['market']:+7.1%}, {t['trades a month']} trades a month, costs {t['costs a year']:.0%} a year {t.get('forecasts', '')}")

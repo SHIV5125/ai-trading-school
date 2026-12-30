@@ -274,3 +274,13 @@ details.card[open] summary { margin-bottom: 12px; }
   .trades tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); } .trades tr:last-child { border-bottom: 0; }
   .trades td { padding: 0; border: 0; } .trades td:nth-child(6) { grid-area: 1 / 2; } .trades td:nth-child(2) { grid-area: 2 / 1; } .trades td:nth-child(3) { grid-area: 2 / 2; }
 }
+
+/* The way of an AI trader: practice, exam, live */
+.road { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; grid-template-columns: 1fr minmax(0, 2.2fr) 1fr; }
+.road > li { margin: 0; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 8px; color: var(--dim); }
+.road > li.now { border-color: var(--line-1); color: var(--ink); } .road > li.done { border-color: var(--up); color: var(--ink); } .road > li.failed { border-color: var(--down); color: var(--ink); }
+.road h3 { margin: 0 0 8px; font-size: 15px; }
+.marks { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px 14px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.marks li { margin: 0; display: flex; gap: 7px; font-size: 14px; } .marks i { font-style: normal; font-weight: 700; width: 1em; }
+.road .results { margin: 10px 0 0; } .road .results li { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 54px; }
+@media (max-width: 760px) { .road { grid-template-columns: minmax(0, 1fr); } }

@@ -39,3 +39,20 @@ def test_the_film_shows_the_most_able_trader(github):
     quiet = {**one("c"), "trades": []}
     assert school.film({"watch": {"daily": one("a"), "daily-large": quiet}})["name"] == "Decides once a day"  # nothing happens in the other film
     assert school.film({"watch": {"daily-large": quiet}})["name"] == "Bigger AI, once a day" and school.film({}) is None
+
+
+def test_the_exam_is_shown_with_its_six_marks(monkeypatch):
+    from research import ai_school, school_results
+
+    one = {"accounts": 24, "rounds": 576, "missed": 0, "blocked": 0, "impossible choices": 0, "result": 0.04, "market": -0.1}
+    found = {"accounts": 24, "traders": {"weekly": one, "small": {**one, "result": -0.3}, "rule": {**one, "result": 0.05}}, "compared": {"weekly against small": {"t": 2.5}}}
+    marks = school_results.exam_marks(found)
+    assert set(marks["marks"]) == set(school.MARKS) == set(ai_school.judge(found, "weekly"))  # one name changed, and Home would show nothing
+    answer = httpx.Response(200, json={**found, "exam": marks}, request=httpx.Request("GET", school.EXAM))
+    monkeypatch.setattr(school.httpx, "get", lambda url, **_: answer)
+    exam = school.read_exam()
+    assert exam["name"] == "All skills, once a week" and [m for m, ok in exam["marks"].items() if not ok] == ["Beats a simple rule"] and exam["holding"] == -0.1
+    found["traders"]["small"]["accounts"] = 23
+    assert school_results.exam_marks(found) is None
+    answer = httpx.Response(404, request=httpx.Request("GET", school.EXAM))
+    assert school.read_exam() is None

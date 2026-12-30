@@ -187,8 +187,12 @@ def contest() -> dict:
 @app.get("/api/school")
 def school() -> dict | None:
     """What each version of the AI traders made of $10,000 on past days, from GitHub. The prices of the film are our own."""
-    found = read_school()
-    if not found or not found["film"]:
+    if not (found := read_school()):
+        return None
+    with Session() as db:
+        hired = db.scalars(select(LiveTrader.analyst).where(LiveTrader.analyst.is_not(None))).all()
+    found = {**found, "live": any(a.get("careful") or a.get("forecasts") for a in hired)}  # only somebody from school has these skills
+    if not found["film"]:
         return found
     begins = datetime.fromtimestamp(found["film"]["begins"] / 1000, timezone.utc)
     prices: dict[str, list[float]] = {s: [] for s in settings.symbols}
