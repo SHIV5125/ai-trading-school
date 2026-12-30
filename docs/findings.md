@@ -1517,3 +1517,16 @@ coins" (futures for at least 7 days, more than $5 million of spot trading a day)
 Also reported, not judged: only coins older than a year, only the bets against, only the purchases.
 **Counts:** on a middle day 23, 12, 10, 22 coins to bet against and 43, 40, 37, 52 to buy (2021 to 2024). 58 days of 2023 without a trade. **Check with made-up skill:** luck alone passed 0 of 100 times; made to fall 0.5%, 1%, 1.5%, 2% more
 a week, the bets against passed 26%, 68%, 80%, 90%. The account equals a separate simple one (test).
+
+## 2026-12-30: Coins against their income. Plan, written before the data arrived.
+
+**Why it could work:** some projects behind coins really earn money (fees paid by users), others only have a story. For companies, cheap against income did better than dear for decades (published in 1977 and 1992, much weaker since
+about 2007). Coins are younger, and few traders look at income. **Against it:** the numbers are public on a well-known website, and income of a project often does not reach those who own its coin.
+**Data:** daily fees per project from DefiLlama, joined to the futures by a helper; number of coins from Coin Metrics (as in "Coins that are diluted"). **The past is often filled in later there**, so a coin counts only from the day on
+which its income numbers were really public.
+
+**The trader:** at every daily close, with futures: market value (number of coins, 2 days late, times today's price) divided by the income of the last 90 days, made yearly. Only coins with at least $1 million a year. **Buy** the cheapest
+third, **bet against** the dearest third, equal parts, at most 5% of the money per coin, at most half the money on each side, at least 5 coins on each side or no trade. Everything else (which coins can be traded, 7 parts, fees, costs) as
+in "Coins that are diluted". Income means all fees that users pay; the project's own part is used only if fees turn out to be unusable, decided from counts, before any result.
+**Stage 1, 1 January 2021 to 10 February 2025:** the same marks as in "Coins that are diluted", all of them or the idea ends here. A year without trades counts as a year without profit. **Stage 2, only after stage 1 and the `skeptic`:**
+one look at 11 February 2025 to the newest finished week with the same marks.
