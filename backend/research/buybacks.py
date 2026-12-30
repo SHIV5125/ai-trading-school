@@ -1,8 +1,9 @@
 """Company buybacks in India, the part reserved for small shareholders. Plan and marks: docs/findings.md, "Company buybacks".
 
 Run from backend: python -m research.buybacks --data | --check | (nothing: stage 1)
-Pages of chittorgarh.com in data/buybacks/pages (private research, never republish), prices in data/shares_nse.
+Pages of chittorgarh.com in data/buybacks/pages (private research, never republish), official closing announcements in data/buybacks/official.csv, prices in data/shares_nse.
 """
+import csv
 import html
 import re
 import sys
@@ -14,6 +15,7 @@ import numpy as np
 from research.shares_factory import STOP, Shares, load
 
 PAGES = Path(__file__).parents[2] / "data" / "buybacks" / "pages"
+OFFICIAL = PAGES.with_name("official.csv")
 MONEY, LIMIT, COST, FIXED = 180_000, 200_000, 0.0025, 50
 BUY_BEFORE, SELL_AFTER, UNKNOWN_END, STAGE1 = 3, 2, 30, "2017-01-01"
 DATE = r"(?:[A-Z][a-z]{2}, )?([A-Z][a-z]{2})[a-z]* (\d{1,2}), (\d{4})"
@@ -54,9 +56,34 @@ def read(page: str) -> Offer:
                  number(price[1]) if price else np.nan, min(1.0, number(ratio[1]) / number(ratio[2])) if ratio else np.nan, published)
 
 
+def official(rows: list[dict]) -> list[Offer]:
+    """The table made from the closing announcements at SEBI."""
+    number = lambda t: float(t) if t.strip() else np.nan
+    date = lambda t: np.datetime64(t.strip()[:10], "D") if t.strip() else np.datetime64("NaT", "D")
+    return [Offer(r["company"], r["nse_symbol"].strip(), True, date(r["record_date"]), date(r["settled"]), number(r["price"]), number(r["sure"]), number(r["acceptance_small"])) for r in rows if r["record_date"].strip()]
+
+
+def join(pages: list[Offer], papers: list[Offer]) -> list[Offer]:
+    """One row per offer: what the official papers say, and what only the page knows."""
+    short = lambda o: re.sub(r"[^a-z]", "", re.sub(r"\b(limited|ltd|the|india)\b", "", o.company.lower()))[:8]
+    out, left = [], list(pages)
+    for o in papers:
+        twin = next((p for p in left if abs((p.record - o.record).astype(int)) <= 10 and (p.symbol and p.symbol == o.symbol or short(p) == short(o))), None)
+        if twin:
+            left.remove(twin)
+            better = lambda a, b: b if (np.isnat(a) if isinstance(a, np.datetime64) else np.isnan(a)) else a
+            o = o._replace(symbol=o.symbol or twin.symbol, settled=better(o.settled, twin.settled), price=better(o.price, twin.price), sure=better(o.sure, twin.sure), published=better(o.published, twin.published))
+        out.append(o)
+    return out + left
+
+
 def offers() -> list[Offer]:
     found = [read(f.read_text(encoding="utf-8")) for f in PAGES.glob("*.html")]
-    return sorted((o for o in found if o.tender and not np.isnat(o.record)), key=lambda o: o.record)
+    found = [o for o in found if o.tender and not np.isnat(o.record)]
+    if OFFICIAL.exists():
+        with OFFICIAL.open(encoding="utf-8-sig", newline="") as f:
+            found = join(found, official(list(csv.DictReader(f))))
+    return sorted(found, key=lambda o: o.record)
 
 
 class Case(NamedTuple):
