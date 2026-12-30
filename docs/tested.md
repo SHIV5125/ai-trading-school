@@ -40,6 +40,7 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | Shares with few short sales, and betting against those with many | US companies, 2014-2017 | fail: +0.8% and -0.8% a year; better than blind lists, but the lead is as small as the costs |
 | Companies that rewrite their yearly report (Lazy Prices) | US companies, 2014-2017 | fail: +0.1% and -1.8% a year, second half worse |
 | Shares that more big funds own than a quarter ago, and betting against those they left | US companies, 2014-2017 | fail: -2.0% and -5.9% a year, the same as blind lists, so only the costs are left |
+| Buying less when prices swing more than usual | made-up prices only | not run: the test would miss a skill that truly works 5 times out of 8 |
 | Three AIs on 289 past days they cannot know | 160 coins | running: result expected on 30 December 2026 |
 | Daily contest of five ways to use an AI | 160 coins | running: judged after 30 and 90 days |
 | Evolving brain, a new grade every month | 2 and 20 coins | running: can pass in June 2027 at the earliest |

@@ -1816,3 +1816,10 @@ words, or a purchase of 0 percent, and asks again; after three wrong tries it ma
 **The test** (`research/words_test.py`): the 48 made-up accounts of the reading test, for both models, with the new form; and the old answers of the entrance exam. A judge (the larger model) reads only the words and says what they announce, without seeing the
 choices. **Marks for the new form:** at most 3% of the choices against its own words, at least 80% right at the first try (account and words), at most 5% blocked, slowest decision at most 300 seconds.
 **What follows:** a model that passes goes to school with this form ("daily" and "experienced" versions). The old forms stay in school for comparison.
+
+## 2026-12-30: How much to buy? Stopped before any real price was looked at.
+
+**Why:** in the school's trial the AI traders that decide once a day put 50% + 50% into the two coins at their first decision. Many real traders buy less when prices swing more than usual.
+**The idea of the test:** traders that decide by dice trade the same choices twice, once with 30% of the account and once with 30% times usual swings / swings of the last 30 days, with the live rules and costs, compared with the same sizes on wrong dates.
+**Strength check first, on made-up prices:** with two coins it passed 3 of 12 times when the skill truly helped, with twelve coins 3 of 8 times; when it did not help it passed 0 of 12 and 0 of 8. The gain is about +0.05 to +0.1 in Sharpe ratio, smaller than
+the luck of a few years. So a run on real prices could not have answered the question, and it was not started. The size of a purchase stays the choice of the AI, at most 50% per coin.
