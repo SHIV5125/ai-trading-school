@@ -201,6 +201,7 @@ def publish() -> None:
 
 
 def write(file: Path, value) -> None:
+    file.parent.mkdir(parents=True, exist_ok=True)  # a new branch has no rounds yet
     file.write_text(json.dumps(value, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 

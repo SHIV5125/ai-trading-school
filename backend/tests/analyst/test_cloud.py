@@ -12,7 +12,7 @@ from app.analyst import cloud, desk
 from app.analyst.model import Reply
 from app.analyst.news import save_stories
 from app.database.tables import LiveCandle, LiveDecision, LiveFill, LiveTrader, NewsStory
-from app.live.hire import forming_candle
+from app.live.hire import forming_candle, hire_careful
 from app.live.paper_trader import update_all
 from app.market_data.ingest import save
 from tests.analyst.test_analyst import candles
@@ -92,10 +92,14 @@ def test_late_impossible_and_worked_out_decisions_do_not_count(db):
     assert cloud.unpack(published) == 0 and decisions(db) == []
 
 
-def test_the_whole_way_from_github_to_this_pc(db, monkeypatch, tmp_path):
-    """The PC publishes, GitHub decides with an empty database, and the PC catches up after days without power."""
+def pretend_github(monkeypatch, tmp_path):
+    """A public repository in a folder, with prices and AI replaced. Returns how to call git there."""
     async def answer(*_):
         return Reply(reason="Because.", BTCUSDT={"action": "buy", "percent": 10}, ETHUSDT=WAIT)
+
+    async def carefully(model, question, truth, rules, words):
+        assert model == "large" and words and "once a day" in rules and "not owned" == truth["BTCUSDT"]
+        return await answer(), 1
 
     async def nothing(*_):
         return 0
@@ -103,7 +107,7 @@ def test_the_whole_way_from_github_to_this_pc(db, monkeypatch, tmp_path):
     async def ticker(*_):
         return SimpleNamespace(json=lambda: [{"symbol": "BTCUSDT", "price": "110"}, {"symbol": "ETHUSDT", "price": "90"}])
 
-    for where, name, value in ((desk, "ask", answer), (desk, "collect_news", nothing), (desk, "get_with_retry", ticker), (cloud, "ingest", nothing),
+    for where, name, value in ((desk, "ask", answer), (desk, "ask_carefully", carefully), (desk, "collect_news", nothing), (desk, "get_with_retry", ticker), (cloud, "ingest", nothing),
                                (cloud, "REPOSITORY", str(tmp_path / "public")), (cloud, "COPY", tmp_path / "pc")):
         monkeypatch.setattr(where, name, value)
     run = lambda *command, at=tmp_path: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *command], cwd=at, check=True, capture_output=True, text=True)
@@ -113,6 +117,12 @@ def test_the_whole_way_from_github_to_this_pc(db, monkeypatch, tmp_path):
     run("push", "-q", "origin", "HEAD:decisions", at=tmp_path / "first")
     for name in ("GIT_AUTHOR_NAME", "GIT_COMMITTER_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_EMAIL"):
         monkeypatch.setenv(name, "t")
+    return run
+
+
+def test_the_whole_way_from_github_to_this_pc(db, monkeypatch, tmp_path):
+    """The PC publishes, GitHub decides with an empty database, and the PC catches up after days without power."""
+    run = pretend_github(monkeypatch, tmp_path)
     monkeypatch.setattr(cloud, "LEARNERS_REASONS_ARE_PUBLIC", False)
     cloud.publish()
     published = lambda: json.loads(cloud.round_file(cloud.COPY, FORMING - 2 * FOUR_HOURS).read_text())["traders"]
@@ -174,3 +184,27 @@ def test_git_never_reaches_the_project_around_a_broken_copy(tmp_path):
     (tmp_path / "copy").mkdir()
     with pytest.raises(RuntimeError):
         cloud.git(tmp_path / "copy", "status")
+
+
+def test_the_winner_of_the_school_makes_the_whole_way(empty_database, monkeypatch, tmp_path):
+    """Hired with all its skills, it decides on GitHub, its reason is public only in locked form, and it is not asked again before the next midnight."""
+    for symbol in ("BTCUSDT", "ETHUSDT"):
+        save(candles(symbol))
+    run = pretend_github(monkeypatch, tmp_path)
+    hire_careful("large", daily=True, experience=True, words=True)
+    cloud.publish()
+    skills = json.loads((cloud.COPY / "traders.json").read_text())[0]["analyst"]
+    forget(empty_database, LiveTrader)
+    run("clone", "-q", "--branch", "decisions", "public", "github")
+    with monkeypatch.context() as on_github:
+        on_github.setattr(cloud, "PRIVATE_KEY", tmp_path / "missing")
+        asyncio.run(cloud.decide(tmp_path / "github", test=True))
+        assert desk.undecided(FORMING) == []
+        forget(empty_database, LiveFill, LiveCandle, LiveDecision)
+    run("fetch", "-q", "origin", at=tmp_path / "first")
+    run("push", "-q", "--force", "origin", "origin/decisions-test:decisions", at=tmp_path / "first")
+    assert "Because" not in cloud.round_file(tmp_path / "github", FORMING).read_text()
+    assert skills == {"model": "large", "reads_news": False, "careful": True, "daily": True, "experience": True, "words": True}
+    assert asyncio.run(cloud.bring()) == 1 and desk.undecided(FORMING) == []
+    (_, candle, choices, reason, question, stories, _), = decisions(empty_database)
+    assert (candle, choices["BTCUSDT"]["percent"], reason, stories) == (FORMING, 10, "Because.", 0) and "situations like this" in question
