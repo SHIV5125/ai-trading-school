@@ -1993,3 +1993,22 @@ From a video about three models (30 December). A helper wrote plan and marks fir
 - **Does their last week reach its next week?** Strong enough (about 66%), run once: **FAIL, all three marks.** Skill +0.012 (t 0.94) and +0.017 (t 2.22) in the two halves, mark t > 2 in both; 13% and 1% of wrong dates as good, mark 5%; after costs 8% a year ahead of all coins, then 2% behind.
 
 So there is no reason to build a network of connected coins. Seen on the way, not judged: a coin's own last week says three times as much as its neighbours, in the opposite direction (what rose falls back a little); the big learner already uses that and earns too little.
+
+## Bonds at the end of the month (30 December 2026)
+**Idea** (from the SSRN search; Hartley and Schwarz, November 2019): big funds that copy a bond index must buy long bonds on the last days of a month, because the index is put together again then. The paper: US bonds with 10 years to go made 0.25% above cash in the last three trading days of a month and about nothing on all other days, 1990 to 2018, before costs.
+**Rule:** buy a 10-year government bond at the close of the fourth last trading day of a month, sell at the close of the last one, otherwise cash. **Costs** 0.05% to buy and 0.05% to sell.
+**Data:** official daily 10-year yields of Japan (July 1986), the UK (November 1993) and Germany (August 1997), countries which the paper did not look at. The gain is counted from the change of the yield only; interest above cash for three days is about 0.01% and left out. The US from 2000 on stays closed (sealed exam),
+the US from 1971 (before that the file has no 10-year yields) to 1989 is shown for information only, because hardly any fund copied an index then.
+**Marks (all of them, the three countries together, one number a month):** t above 3 after costs; above zero before and after December 2019; better than the other three-day stretches of the same months with t above 2. A pass goes to the `skeptic` and then once to the closed US days from 2020. Script: `research/month_end_bonds.py`.
+**Strength:** a real gain of 0.10% a month after costs is found in 91% of cases, 0.15% (what the paper promises after our costs) in 99%, no gain in 0%.
+**Result: FAIL.** Average of a month after costs:
+
+| | Months | Each | t | Before / after December 2019 | Better than other days, t |
+|---|---|---|---|---|---|
+| **All three together** | 484 | **-0.06%** | **-2.7** | -0.05% / -0.11% | 1.5 |
+| Japan | 484 | -0.11% | -5.0 | -0.10% / -0.15% | -1.1 |
+| UK | 396 | +0.01% | 0.3 | +0.03% / -0.07% | 3.2 |
+| Germany | 351 | -0.05% | -1.3 | -0.02% / -0.12% | 1.7 |
+| US 1971-1989, information | 219 | -0.08% | -1.5 | | 0.3 |
+
+Before costs the three days bring about 0.04% a month, not 0.25%. In the UK they really are better than other days, but the gain only pays for the trade. The closed US days stay closed.

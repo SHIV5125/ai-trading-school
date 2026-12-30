@@ -25,6 +25,7 @@ Nothing here has to be used. The list exists so that no good source is forgotten
 | New listings in India: prices, requests, 1,036 companies | 2005 | yes | Kaggle, rohandeogaonkar/india-mainboard-ipos-20yr, CC BY 4.0 | `research/listings.py` |
 | Buybacks in India: price, dates, guaranteed part for small holders, about 275 offers | 2018 | yes | chittorgarh.com, pages /buyback/NAME/NUMBER/ from its sitemap (robots.txt allows it; slow, 1.5 s apart, never republish); complete official lists per year: sebi.gov.in, "Buyback ... Final" PDFs | `research/buybacks.py` |
 | Daily returns of whole share markets: USA, Europe, Japan, Asia-Pacific | 1926; 1990 | - | Kenneth French's library, `..._3_Factors_Daily_CSV.zip` | `research/published_timing.py` |
+| Government bond yields, 1 to 30 years, daily | US 1961 (10 years: 1971), Japan 1974 (10 years: 1986), UK 1993, Germany 1997 | - | Federal Reserve `feds200628.csv`, Ministry of Finance Japan `jgbcme_all.csv`, Bank of England series IUDMNPY, Bundesbank series R10XX | `research/month_end_bonds.py`, files in `data/bonds` |
 | Bets on events: 154 million trades, 17 million markets with results | June 2021 to Jan 2026 | yes | Hugging Face TrevorJS/kalshi-trades, 5.7 GB, CC BY 4.0. Not open to people in every country | not used |
 | 153 published share signals, 93 countries, long minus short | up to 1988 | yes | jkpfactors.com, CC BY-NC 4.0 | not used |
 | US bond yields; gold month ends; gold and bond funds | 1962; 1968 | - | FRED DGS10; Kaggle lbronchal and lsind18; defeatbeta | `research/calm.py` |
