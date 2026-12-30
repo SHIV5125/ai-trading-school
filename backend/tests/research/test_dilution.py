@@ -54,3 +54,22 @@ def test_blind_choosers_bet_on_equally_many_coins_and_too_few_means_no_trade():
     assert ((a[0] > 0).sum(0) == (b[0] > 0).sum(0)).all() and ((a[1] > 0).sum(0) == (b[1] > 0).sum(0)).all() and not ((b[0] > 0) & (b[1] > 0)).any()
     w["grew"][4:12] = 0.05
     assert all(not side.any() for side in d.wanted(w))
+
+
+def test_blind_choosers_of_the_same_age_take_equally_many_young_coins():
+    w = world()
+    w["age"][::3] = 100
+    a, b, young = d.wanted(w), d.wanted(w, np.random.default_rng(1).random(40), same_age=True), w["age"] <= 365
+    for mine, theirs in zip(a, b):
+        assert ((mine > 0) & young).sum(0).tolist() == ((theirs > 0) & young).sum(0).tolist() and (mine > 0).sum(0).tolist() == (theirs > 0).sum(0).tolist()
+    assert not ((b[0] > 0) & (b[1] > 0)).any()
+
+
+def test_overlapping_parts_do_not_flatter_the_sharpe_ratio():
+    luck, honest, smooth = np.random.default_rng(2), [], []
+    for _ in range(60):
+        daily = luck.normal(0.001, 0.01, 7 * 210)
+        money = np.mean([np.r_[1, np.cumprod(1 + daily[part : 7 * 200 + part].reshape(-1, 7).sum(1))] for part in range(7)], axis=0)
+        honest.append(daily.mean() / daily.std() * 365**0.5)
+        smooth.append(d.sharpe(money))
+    assert np.mean(smooth) == pytest.approx(np.mean(honest), rel=0.06)

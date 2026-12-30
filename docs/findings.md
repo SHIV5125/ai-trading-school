@@ -1517,6 +1517,11 @@ coins" (futures for at least 7 days, more than $5 million of spot trading a day)
 Also reported, not judged: only coins older than a year, only the bets against, only the purchases.
 **Counts:** on a middle day 23, 12, 10, 22 coins to bet against and 43, 40, 37, 52 to buy (2021 to 2024). 58 days of 2023 without a trade. **Check with made-up skill:** luck alone passed 0 of 100 times; made to fall 0.5%, 1%, 1.5%, 2% more
 a week, the bets against passed 26%, 68%, 80%, 90%. The account equals a separate simple one (test).
+**Changed after a second pair of eyes checked program and data, 30 December, 12:32, still no result seen:** 1. **The Sharpe ratio was 1.2 times too good**, because the mean of 7 overlapping parts moves too smoothly. Now the link between
+neighbouring weeks is taken out; the mark stays at 1. (Two older tests used the same calculation, "Learner on every coin, betting on both sides" and "young coins". Both had failed, and are a little worse than written.) The worst
+drop is seen once a week, days in between can be about 2 points deeper. 2. POL took over MATIC's coins in September 2024, that is no growth: unknown until mid-December. 3. FLOW used the shorter of two equal series. 4. "Not luck"
+must also hold against 500 blind traders who choose equally many young coins (38% of the bets against are at most a year old, 16% of all). **Look-ahead:** 60 archived web pages of 17 coins from those days show the same numbers, so they
+were not filled in later. **Weak points:** about 6% of the bets against come from corrections or late updates, not new coins; some numbers were not updated for months. Both make a pass harder. Strength now: 0%, 22%, 64%, 80%, 90%.
 
 ## 2026-12-30: Coins against their income. Plan, written before the data arrived.
 

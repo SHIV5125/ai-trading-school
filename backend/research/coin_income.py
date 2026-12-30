@@ -10,7 +10,8 @@ from functools import lru_cache
 import numpy as np
 
 from research import all_coins, all_futures, dilution, young_coins
-from research.both_sides import by_period, sharpe, worst_drop
+from research.both_sides import by_period, worst_drop
+from research.dilution import sharpe
 from research.toolkit import FIRST
 
 FILE = all_coins.FILE.with_name("coin_income.npz")

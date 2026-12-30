@@ -14,14 +14,15 @@ import numpy as np
 from research import all_coins, all_futures, young_coins
 from research.all_futures import PREFIXES
 from research.big_learner import WEEK
-from research.both_sides import by_period, sharpe, worst_drop
+from research.both_sides import by_period, worst_drop
 from research.toolkit import FIRST, STOP
 
 FILE = all_coins.FILE.with_name("coin_supply.npz")
 API = "https://community-api.coinmetrics.io/v4"
 MONTHS3, LATE, SMOOTH = 90, 2, 5  # days: growth is measured over 90, known 2 days late, each end is the middle of 5 days
 DILUTED, STILL = 0.10, (-0.05, 0.01)  # growth in 90 days. Falls below -5% are moves to a new coin or corrections, not known growth
-SIDE, MOST_EACH, LEAST = 0.5, 0.05, 5
+SIDE, MOST_EACH, LEAST, YOUNG = 0.5, 0.05, 5, 365
+MOVED = {"POLUSDT": "2024-12-15"}  # took over all coins of MATIC in September 2024: its growth is unknown until then
 COST, GUESSERS = young_coins.COST, 500
 
 
@@ -75,9 +76,9 @@ def supply(names: np.ndarray, close: np.ndarray) -> np.ndarray:
             ratio = ratio[np.isfinite(ratio)]
             if len(ratio) >= 20:
                 unit = min((1, 1e3, 1e4, 1e6), key=lambda u: abs(np.log(np.median(ratio) / u)))
-                fits.append((np.mean(np.abs(ratio / unit - 1) < 0.05), i))
+                fits.append((np.mean(np.abs(ratio / unit - 1) < 0.05), len(ratio), i))  # when two agree equally, the longer one
         if fits and max(fits)[0] >= 0.9:
-            out[k] = count[max(fits)[1]]
+            out[k] = count[max(fits)[2]]
     return out
 
 
@@ -95,7 +96,10 @@ def growth(count: np.ndarray) -> np.ndarray:
 def load() -> dict:
     w, f = young_coins.load(), np.load(all_futures.FILE)
     days = young_coins.period()
-    grew = growth(supply(f["names"], f["close"]))[:, days]
+    grew = growth(supply(f["names"], f["close"]))
+    for name, until in MOVED.items():
+        grew[f["names"] == name, : int(np.datetime64(until, "D").astype(int)) - FIRST] = np.nan
+    grew = grew[:, days]
     can = w["can"][:, days] & np.isfinite(w["gains"][:, days])
     ever = (can & np.isfinite(grew)).any(1)  # the others can never be chosen
     return {"days": days} | {k: v[ever] for k, v in {"names": w["names"], "grew": grew, "can": can, "age": w["age"][:, days], "change": np.nan_to_num(w["gains"][:, days]), "fees": w["fees"][:, days]}.items()}
@@ -105,15 +109,17 @@ def equal(chosen: np.ndarray) -> np.ndarray:
     return chosen * np.minimum(SIDE / np.maximum(chosen.sum(0), 1), MOST_EACH)
 
 
-def wanted(w: dict, luck: np.ndarray | None = None, oldest: int = 0) -> tuple[np.ndarray, np.ndarray]:
+def wanted(w: dict, luck: np.ndarray | None = None, oldest: int = 0, same_age: bool = False) -> tuple[np.ndarray, np.ndarray]:
     """What to bet against and what to buy at the close of every day, as shares of the money (coins x days)."""
     can = w["can"] & (w["age"] > oldest)
     against, still = can & (w["grew"] >= DILUTED), can & (w["grew"] >= STILL[0]) & (w["grew"] <= STILL[1])
-    if luck is not None:  # equally many on both sides, always preferring the same coins
-        known = can & (w["grew"] >= STILL[0])
-        place = np.argsort(np.argsort(np.where(known, luck[:, None], 9.0), axis=0, kind="stable"), axis=0)
-        n, m = against.sum(0), still.sum(0)
-        against, still = known & (place < n), known & (place >= n) & (place < n + m)
+    if luck is not None:  # equally many on both sides, always preferring the same coins. same_age: also equally many young ones
+        known, young, sides = can & (w["grew"] >= STILL[0]), w["age"] <= YOUNG, []
+        for group in (known & young, known & ~young) if same_age else (known,):
+            place = np.argsort(np.argsort(np.where(group, luck[:, None], 9.0), axis=0, kind="stable"), axis=0)
+            n, m = (against & group).sum(0), (still & group).sum(0)
+            sides.append((group & (place < n), group & (place >= n) & (place < n + m)))
+        against, still = (np.any(side, axis=0) for side in zip(*sides))
     enough = (against.sum(0) >= LEAST) & (still.sum(0) >= LEAST)
     down, up = equal(against & enough), equal(still & enough)
     both = np.minimum(down.sum(0), up.sum(0))  # the same money on both sides
@@ -133,12 +139,19 @@ def trade(w: dict, down: np.ndarray, up: np.ndarray, cost: float = COST, drift: 
     return np.hstack([np.ones((WEEK, 1)), np.cumprod(factor.reshape(-1, WEEK).T, axis=1)]).mean(0), earned.sum(1) / WEEK
 
 
+def sharpe(money: np.ndarray) -> float:
+    """The 7 parts overlap, so their mean moves too smoothly from week to week. Neighbouring weeks are linked by that, and the link is taken out."""
+    change = np.diff(money) / money[:-1]
+    link = max(0.0, float(np.corrcoef(change[1:], change[:-1])[0, 1]))
+    return float(change.mean() / change.std(ddof=1) * np.sqrt(365 / WEEK / (1 + 2 * link)))
+
+
 def everything(w: dict, down: np.ndarray, up: np.ndarray, drift: float = 0.0) -> tuple[np.ndarray, dict[str, bool], float, float, np.ndarray]:
     money, per_coin = trade(w, down, up, drift=drift)
     best = np.argsort(per_coin)[-3:]
     keep = ~np.isin(np.arange(len(down)), best)[:, None]
     double, without = trade(w, down, up, 2 * COST, drift)[0][-1] - 1, trade(w, down * keep, up * keep, drift=drift)[0][-1] - 1
-    return money, young_coins.judge(money, w["days"], double, without), double, without, best
+    return money, young_coins.judge(money, w["days"], double, without) | {"sharpe": sharpe(money) >= 1}, double, without, best
 
 
 def main(option: str) -> None:
@@ -167,12 +180,12 @@ def main(option: str) -> None:
                 print(f"coins chosen by luck, those bet against are made to fall {drift:.1%} more a week: passed {share:.0%}")
         return
     with ThreadPoolExecutor(4) as pool:
-        blind = np.array(list(pool.map(lambda n: trade(w, *wanted(w, luck(10, n)))[0][-1], range(GUESSERS))))
+        blind, alike = (np.array(list(pool.map(lambda n: trade(w, *wanted(w, luck(kind, n), same_age=same))[0][-1], range(GUESSERS)))) for kind, same in ((10, False), (14, True)))
     down, up = wanted(w)
     money, marks, double, without, best = everything(w, down, up)
-    marks["not luck"] = float(np.mean(blind >= money[-1])) <= 0.01
+    marks["not luck"] = max(float(np.mean(b >= money[-1])) for b in (blind, alike)) <= 0.01
     print(f"STAGE 1: {money[-1] - 1:+.0%} after costs and fees, Sharpe {sharpe(money):.2f}, worst drop {worst_drop(money):.0%}, years " + ", ".join(f"{y} {v:+.0%}" for y, v in by_period(money, w["days"], 4).items()))
-    print(f"  double costs {double:+.0%}, without {', '.join(w['names'][best])} {without:+.0%}; blind: middle {np.median(blind) - 1:+.0%}, best 1% {np.quantile(blind, 0.99) - 1:+.0%}, as good {np.mean(blind >= money[-1]):.1%}")
+    print(f"  double costs {double:+.0%}, without {', '.join(w['names'][best])} {without:+.0%}; blind: middle {np.median(blind) - 1:+.0%}, best 1% {np.quantile(blind, 0.99) - 1:+.0%}, as good {np.mean(blind >= money[-1]):.1%}; blind with equally many young coins: middle {np.median(alike) - 1:+.0%}, as good {np.mean(alike >= money[-1]):.1%}")
     for name, sides in (("only coins older than a year", wanted(w, oldest=365)), ("only the bets against", (down, 0 * up)), ("only the purchases", (0 * down, up))):
         m = trade(w, *sides)[0]
         print(f"  {name}: {m[-1] - 1:+.0%}, Sharpe {sharpe(m):.2f}, worst drop {worst_drop(m):.0%}")
