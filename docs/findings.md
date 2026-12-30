@@ -1662,6 +1662,10 @@ In % of the index a year after costs (t by month). Nifty 2001 to June 2023, Bank
   years are not opened for it. If options are tried again, this is a claim for new months only.
 - The mark "refused entries as losses" was made for sellers and is unfair to buyers; every strategy also fails without it.
 - Only options that end with the month, held to the end. Weekly options and options closed early were not tested.
+**Repaired after a helper's check, no result seen (30 December, before the run):** 1. Six companies had been given the numbers of another company's preferred share (CpN is not CPN), and Berkshire had none. 2. Four short names belonged to
+another company before a date in 2015 or 2016: left out until then. Right from the start: directions, no look at the future, costs, 43 periods, reports for 99.7% of the company days, the signal is no copy of size, price or past result.
+**What the test can notice** (all marks, true lead before costs): A 0.4/0.6/0.8% a period in 13/80/100%, B 0.8/1.0/1.2/1.5% in 4/23/62/98%. So a fail of B does not prove that the effect of 2008 (1.2%) is gone. For B the blind lists are too
+kind, t above 3 decides. **Doubt about the meaning:** these are trades outside the exchanges, where market makers sell short to serve buyers. If the result is the reverse, it is not turned into a new claim on the same years.
 
 ## 2026-12-30: Rewritten yearly reports. Plan, written before the texts were loaded.
 

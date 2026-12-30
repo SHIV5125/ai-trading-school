@@ -12,11 +12,16 @@ from research.short_sales_data import FOLDER
 
 LOOK, KNOWN = 21, 15  # trading days looked back, and at least so many with a report
 BORROW = 0.02 * HOLD / 252  # 2% a year for lent shares
+OTHER_BEFORE = {"JCI": "2016-09-06", "TIVO": "2016-09-08", "AGN": "2015-06-15", "TAL": "2016-10-03"}  # until then the short name belonged to another company
+
+
+def plain(name: str) -> str:
+    """The same share is written BRK.B, BRK/B, BRK-B or BRK_B. A small letter means another kind of share (BACpI) or a warrant: no name."""
+    return "" if name != name.upper() else name.replace(".", "").replace("/", "").replace("-", "").replace("_", "").replace(" ", "")
 
 
 def shares_sold(m: dict) -> tuple[np.ndarray, np.ndarray]:
-    """Sold short and traded in all, company x day. Another spelling of the same share (BRK.B, BRK/B, BRK-B) counts too."""
-    plain = lambda s: s.upper().replace(".", "").replace("/", "").replace("-", "").replace(" ", "")
+    """Sold short and traded in all, company x day."""
     row = {}
     for k, n in enumerate(m["names"]):
         row.setdefault(plain(n), k)
@@ -26,7 +31,7 @@ def shares_sold(m: dict) -> tuple[np.ndarray, np.ndarray]:
         if not file.exists():
             continue
         with np.load(file) as z:
-            found = [(row[p], i) for i, n in enumerate(z["names"].tolist()) if (p := plain(n)) in row]
+            found = [(row[p], i) for i, n in enumerate(z["names"].tolist()) if (p := plain(n)) in row and str(day) >= OTHER_BEFORE.get(p, "")]
             if found:
                 k, i = np.array(found).T
                 short[k, t], total[k, t] = z["short"][i], z["total"][i]

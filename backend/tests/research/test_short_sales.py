@@ -25,3 +25,12 @@ def test_marks():
     good = 0.01 + luck.normal(0, 0.01, 43)
     assert all(s.judge(good, luck.normal(0, 0.001, 1000), good - 0.002)[0].values())
     assert not s.judge(good - 0.01, luck.normal(0, 0.001, 1000), good - 0.012)[0]["t"]
+
+
+def test_a_preferred_share_is_not_another_company(monkeypatch, tmp_path):
+    monkeypatch.setattr(s, "FOLDER", tmp_path)
+    np.savez(tmp_path / "2016-01-04.npz", names=["BRK/B", "CPN", "CpN", "JCI"], short=[1.0, 2.0, 99.0, 3.0], total=[10.0, 20.0, 100.0, 30.0])
+    np.savez(tmp_path / "2016-10-04.npz", names=["JCI"], short=[4.0], total=[40.0])
+    short, total = s.shares_sold({"names": ["BRK_B", "CPN", "JCI"], "days": np.array(["2016-01-04", "2016-10-04"], "datetime64[D]")})
+    assert short[:2, 0].tolist() == [1, 2] and total[1, 0] == 20
+    assert np.isnan(short[2, 0]) and short[2, 1] == 4  # Johnson Controls took over this name in September 2016
