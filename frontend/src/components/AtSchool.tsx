@@ -4,7 +4,7 @@ import { LineChart } from './LineChart'
 import { SchoolFilm, type Film } from './SchoolFilm'
 
 type School = {
-  traders: { id: string; name: string; done: number; result: number; costs: number; trades: number; line: [number, number][] }[]
+  traders: { id: string; name: string; done: number; result: number; holding: number; costs: number; trades: number; line: [number, number][] }[]
   holding: [number, number][]
   film: Film | null
 } | null
@@ -29,14 +29,14 @@ export function AtSchool() {
       <section className="card contest">
         {data.film && <SchoolFilm key={data.film.begins + data.film.name} film={data.film} />}
         <LineChart lines={lines} />
-        {[...data.traders].sort((a, b) => b.result - a.result).map((t) => (
-          <div key={t.id} className="contest-row">
+        {[...data.traders].sort((a, b) => b.result - b.holding - (a.result - a.holding)).map((t) => (
+          <div key={t.id} className="contest-row school-row">
             <span>{t.name}</span>
             <span className="bar" title={`${Math.round(t.done * 100)}% of school finished`}><span style={{ width: `${t.done * 100}%`, background: drawn.includes(t) ? COLORS[t.id] : 'var(--dim)' }} /></span>
-            <span className={`number ${t.result < 0 ? 'down' : 'up'}`}>{percent(t.result)}</span>
+            <span className={`number ${t.result < 0 ? 'down' : 'up'}`}>{percent(t.result)}<small className="dim">holding {percent(t.holding)}</small></span>
           </div>
         ))}
-        <p className="dim">Real past prices, pretend money. Bars: how much of school is done.</p>
+        <p className="dim">Real past prices, pretend money. Bars: how much of school is done. The best compared with holding on the same days comes first.</p>
       </section>
     </>
   )

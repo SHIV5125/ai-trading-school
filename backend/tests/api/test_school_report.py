@@ -4,7 +4,7 @@ import pytest
 from app.api import school
 
 DAY = 86_400_000
-ONE = {"accounts": 3, "result": -0.02, "costs a year": 0.4, "trades a month": 9.5, "t": 1}
+ONE = {"accounts": 3, "result": -0.02, "market": 0.01, "costs a year": 0.4, "trades a month": 9.5, "t": 1}
 REPORT = {"accounts": 24, "traders": {"daily": ONE, "unknown": ONE}, "lines": {"daily": [[0, 10_000], [DAY, 9_800]], "holding": [[0, 10_000], [DAY, 9_900]]}}
 
 

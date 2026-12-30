@@ -236,3 +236,6 @@ summary { cursor: pointer; color: var(--dim); }
 .film-track .ahead { stroke: var(--rule); } .film-track .passed { stroke: var(--dim); } .film-track .owned { stroke: var(--up); stroke-width: 4; }
 .film-track .buy { fill: var(--up); } .film-track .sell { fill: var(--down); } .film-track circle { fill: var(--ink); }
 .film-thought { display: block; min-height: 3em; margin-top: 6px; font-size: 14px; color: var(--dim); }
+.contest-row.school-row { grid-template-columns: minmax(88px, 200px) minmax(0, 1fr) 90px; }
+@media (max-width: 600px) { .contest-row.school-row { grid-template-columns: 104px minmax(0, 1fr) 84px; } }
+.contest-row small { display: block; font-size: 12px; font-weight: 400; white-space: nowrap; }
