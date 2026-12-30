@@ -8,14 +8,15 @@ type School = {
   holding: [number, number][]
 } | null
 
-const COLOR: Record<string, string> = { small: traderColor(1), learns: traderColor(2), 'careful-small': traderColor(3), 'careful-large': traderColor(4), daily: traderColor(7), experienced: traderColor(5), rule: 'var(--ink)', 'daily-large': traderColor(6), 'experienced-large': traderColor(8) }
+/** Only these get a line, so the lines can be told apart. The bars below show everybody. */
+const LINES: Record<string, string> = { small: traderColor(1), 'daily-large': traderColor(4), 'experienced-large': traderColor(5), 'words-large': traderColor(7), 'all-skills': traderColor(3), rule: 'var(--ink)' }
 const percent = (part: number) => `${part < 0 ? '−' : '+'}${(Math.abs(part) * 100).toFixed(1)}%`
 
 /** AI traders living through past months in one night: what $10,000 became for each version, next to simply holding the coins. */
 export function AtSchool() {
   const { data } = useLive<School>('school', 300)
   if (!data?.traders.length) return null
-  const lines = [...data.traders.map((t) => ({ name: t.name, color: COLOR[t.id] ?? 'var(--ink)', points: t.line })), { name: 'Just holding', color: 'var(--dim)', points: data.holding }]
+  const lines = [...data.traders.filter((t) => t.id in LINES).map((t) => ({ name: t.name, color: LINES[t.id] ?? '', points: t.line })), { name: 'Just holding', color: 'var(--dim)', points: data.holding }]
   return (
     <>
       <h2>AI traders at school</h2>
@@ -24,7 +25,7 @@ export function AtSchool() {
         {[...data.traders].sort((a, b) => b.result - a.result).map((t) => (
           <div key={t.id} className="contest-row">
             <span>{t.name}</span>
-            <span className="bar" title={`${t.done} of ${data.accounts} practice accounts finished`}><span style={{ width: `${(t.done / data.accounts) * 100}%`, background: COLOR[t.id] }} /></span>
+            <span className="bar" title={`${t.done} of ${data.accounts} practice accounts finished`}><span style={{ width: `${(t.done / data.accounts) * 100}%`, background: LINES[t.id] ?? 'var(--dim)' }} /></span>
             <span className={`number ${t.result < 0 ? 'down' : 'up'}`}>{percent(t.result)}</span>
           </div>
         ))}

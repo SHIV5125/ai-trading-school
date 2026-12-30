@@ -74,7 +74,7 @@ def test_later_prices_change_no_question_and_no_trade(monkeypatch, kind):
         asked = []
         ask = planned(asked)
 
-        async def careful(model, question, truth, instructions):
+        async def careful(model, question, truth, instructions, words):
             assert ("once a day" in instructions) == bool(kind.get("daily"))
             return await ask(model, "", question), 1
 

@@ -7,7 +7,7 @@ import httpx
 log = logging.getLogger("school")
 REPORT = "https://raw.githubusercontent.com/SHIV5125/ai-trading-school/school/report-practice-1.json"
 NAMES = {"small": "Like the live one", "learns": "Learns from its past", "careful-small": "Checks what it owns", "careful-large": "Bigger AI, checks what it owns",
-         "daily": "Decides once a day", "experienced": "Once a day, with experience", "daily-large": "Bigger AI, once a day", "experienced-large": "Bigger AI, once a day, experience", "rule": "Simple rule, no AI"}
+         "daily": "Decides once a day", "experienced": "Once a day, with experience", "daily-large": "Bigger AI, once a day", "experienced-large": "Bigger AI, once a day, experience", "words-large": "Does what it says", "all-skills": "All skills in one AI", "rule": "Simple rule, no AI"}
 FRESH, RETRY = 600, 300  # seconds
 _saved: dict = {"next": 0.0, "value": None}
 

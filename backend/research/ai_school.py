@@ -44,6 +44,8 @@ VARIANTS = {
     "experienced": {"model": SMALL, "careful": True, "daily": True, "experience": True},
     "daily-large": {"model": LARGE, "careful": True, "daily": True},  # added after the entrance exam: only the larger model knows what it owns
     "experienced-large": {"model": LARGE, "careful": True, "daily": True, "experience": True},
+    "words-large": {"model": LARGE, "careful": True, "daily": True, "words": True},  # must do what it says
+    "all-skills": {"model": LARGE, "careful": True, "daily": True, "words": True, "experience": True},
     "rule": {"rule": True, "daily": True},  # no AI, only for comparison: owns a coin while it is above its average of the last 33 days
 }
 FIRST, ROUNDS, PRACTICE, EXAM = datetime(2026, 3, 15, tzinfo=timezone.utc), 144, range(6), range(6, 12)  # parts of 24 days; the exam ends on 27 December 2026
@@ -99,7 +101,7 @@ async def decide(kind: dict, text: str, prices: dict[str, float], owned: dict) -
     began, tries, reply = time.monotonic(), 1, None
     try:
         if kind.get("careful"):
-            reply, tries = await ask_carefully(kind["model"], text, states(owned, prices), careful.ONCE_A_DAY if kind.get("daily") else careful.INSTRUCTIONS)
+            reply, tries = await ask_carefully(kind["model"], text, states(owned, prices), careful.ONCE_A_DAY if kind.get("daily") else careful.INSTRUCTIONS, bool(kind.get("words")))
         else:
             reply = await ask(kind["model"], desk.INSTRUCTIONS, text)
     except (ValueError, httpx.HTTPError) as error:  # live, this round would be missed too
@@ -199,7 +201,8 @@ def report(folder: Path) -> dict:
             found.setdefault(name, {})[int(place[0]), int(place[1])] = json.loads(file.read_text(encoding="utf-8"))
     result = {"accounts": len(PRACTICE) * len(PAIRS), "traders": {n: {"accounts": len(p), **measure(p)} for n, p in found.items()}, "compared": {}}
     for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small"), ("daily", "small"), ("daily", "careful-small"), ("experienced", "daily"), ("daily-large", "daily"), ("daily-large", "careful-large"),
-                         ("experienced-large", "daily-large"), ("daily-large", "small"), ("experienced-large", "small"), ("daily-large", "rule"), ("experienced-large", "rule")):
+                         ("experienced-large", "daily-large"), ("daily-large", "small"), ("experienced-large", "small"), ("daily-large", "rule"), ("experienced-large", "rule"),
+                         ("words-large", "daily-large"), ("all-skills", "words-large"), ("all-skills", "small"), ("all-skills", "rule")):
         if both := found.get(better, {}).keys() & found.get(than, {}).keys():
             result["compared"][f"{better} against {than}"] = {"accounts": len(both), **compare(found[better], found[than])}
     if found:

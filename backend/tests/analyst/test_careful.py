@@ -113,8 +113,8 @@ def test_it_decides_with_the_others_and_leaves_their_question_alone(empty_databa
     hired(empty_database)
     asked = []
 
-    async def ask(name, question, truth, rules):
-        assert "once every 4 hours" in rules
+    async def ask(name, question, truth, rules, words):
+        assert "once every 4 hours" in rules and not words
         asked.append((name, question, truth))
         return careful.Reply(reason="Fine.", BTCUSDT=WAIT, ETHUSDT=WAIT), 2
 
@@ -144,18 +144,18 @@ def test_once_a_day_means_the_close_at_midnight_or_the_first_round_after_it(empt
 
 
 def test_the_skills_from_school_arrive_in_the_live_question(empty_database, monkeypatch):
-    hired(empty_database, daily=True, experience=True)
+    hired(empty_database, daily=True, experience=True, words=True)
     asked = []
 
-    async def ask(name, question, truth, rules):
-        asked.append((question, rules))
+    async def ask(name, question, truth, rules, words):
+        asked.append((question, rules, words))
         return careful.Reply(reason="Fine.", BTCUSDT=WAIT, ETHUSDT=WAIT), 1
 
     monkeypatch.setattr(desk, "ask_carefully", ask)
     monkeypatch.setattr(desk, "CAREFUL_ENDS", timedelta(0))
     others = asyncio.run(shown_to_analysts(monkeypatch))
-    (question, rules), = asked
-    assert "once a day" in rules and "situations like this" in question and "News" not in question
+    (question, rules, words), = asked
+    assert words and "once a day" in rules and "situations like this" in question and "News" not in question
     assert not any("situations like this" in o for o in others)
 
 
