@@ -54,6 +54,7 @@ the slow part any more. What is missing is information that is not in the prices
 but half the profit of shares. **The lottery of new listings (IPOs)** failed too: small and not certain. **Collecting the futures fee on every coin** (`research/all_fees.py`) failed closely: +7.7% a year, no losing year, worst
 drop 1.2%, but outside 2021 it only paid what government bonds pay. It is the steadiest income found so far. **Betting against young coins** (`research/young_coins.py`) failed clearly. **Five famous
 timing rules** (`research/published_timing.py`): +3.0% a year before they were published, +0.3% after. What everybody can read stops paying.
+**Company buybacks** (`research/buybacks.py`, 167 offers with the official papers) failed clearly: the gain on the accepted shares is eaten by the fall of those that come back.
 **Nothing is running on this PC now.** Ideas left are in `docs/data.md` ("Not tried yet").
 **Taxes can decide more than the strategy:** they differ by country and by market. Example with numbers: "Tax and costs in India" in `findings.md`. Say this before any real money.
 

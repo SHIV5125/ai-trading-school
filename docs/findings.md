@@ -1478,8 +1478,23 @@ offers are too few, and "above the market, t above 2" refuses even a sure gain o
 is known (middle 45%), for 51 only the guaranteed part, for 17 neither, so nothing counts as accepted there. Two of the 17 were stopped by the authority after the record date (Thomas Cook 2020; Larsen & Toubro 2018 as far as
 known); they stay in, bought and not accepted, because nobody could know that before. 45 offers have no prices (nearly all trade only at the other exchange, BSE) and 24 known ones are missing from the papers, 14 of them of 2023
 and covered by the website. **Check with made-up offers:** a gift of 0, 1, 2, 3% passes in 0%, 40%, 94%, 100% of 200 tries. So a real gain of 2% per offer would be found.
-**Changed after a second pair of eyes checked program and data, 30 December, 9:30, still no profit seen:** 1. Where only the last day to offer shares is known, they count as back 9 days later (the middle of 149 offers with both
+**Changed after a second pair of eyes checked program and data, 30 December, 9:22, still no profit seen:** 1. Where only the last day to offer shares is known, they count as back 9 days later (the middle of 149 offers with both
 dates). The 30-day rule would have sold 14 times before the offer had ended. 2. Settlement up to 200 days after the record date is believed, not 120. 3. No purchase on a day without trading (2 offers left out), and a sale waits for the
 next day with trading. 4. Three renamed companies found again. That gives **167 offers**. 5. **The strength stated above was too good**, because everything counted as accepted there. With the real accepted parts, all offers moved to
 another time together and a made-up price: 0% above the market passes in 3% of 150 tries, 5% in 27%, 8% in 75%, 10% in 92%, 15% in 100%. So a FAIL would not disprove a small advantage. 6. Tax is calculated only if the test passes.
 **Honest limits:** one person can put in at most 200,000 rupees per offer, so this can never grow big. It needs an Indian share account. Missing offers in the list would matter: the list is compared with the official one.
+
+**Result, one run on 30 December 2026: FAIL, the idea ends here.**
+| 167 offers, 2017 to June 2023 | per offer (at most 180,000 rupees, about 39 trading days) |
+|---|---|
+| profit | +1,944 rupees (+1.1%), t +0.95, 54% with a profit, worst -81,762, best +81,204 |
+| the same money in the average company | +4,346 rupees |
+| left without the market's share | -385 rupees, t -0.22 |
+| without the best five | +10 rupees |
+| careful version (guaranteed part only) | -1,685 rupees |
+| if nothing had been accepted | -5,839 rupees |
+
+Years: 2017 +50,962, 2018 -186,164, 2019 +8,687, 2020 +160,781, 2021 +239,255, 2022 -18,317, 2023 +69,462. Passed: only "without the best five" (just). Failed: t, without the market, years (5 of 7), careful.
+**What it teaches:** the accepted shares do bring money (about 7,800 rupees per offer against accepting nothing), but the shares that come back lost about 3% while the average company gained 2.4%. The price already contains the offer
+and falls once the right to it is gone. A rule that keeps big money out does not leave a free gift behind. As written before the run, a small advantage (below about 5% above the market) is not disproved, but it would not be worth
+the work. The offers after June 2023 stay sealed, and nothing is tried again on these offers.
