@@ -56,7 +56,7 @@ def round_file(folder: Path, candle: datetime) -> Path:
 
 def git(folder: Path, *command: str) -> str:
     """Runs without a window, and fails instead of asking for a password."""
-    done = subprocess.run(["git", "-C", str(folder), "-c", "core.autocrlf=false", *command], capture_output=True, text=True, timeout=90,
+    done = subprocess.run(["git", "-C", str(folder), "-c", "core.autocrlf=false", "-c", "http.lowSpeedLimit=1000", "-c", "http.lowSpeedTime=60", *command], capture_output=True, text=True, timeout=90,
                           env={**os.environ, "GIT_CEILING_DIRECTORIES": str(folder.resolve().parent)},  # a broken copy must never lead to the project around it
                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     if done.returncode:
@@ -254,7 +254,7 @@ async def decide(folder: Path, test: bool) -> None:
         try:
             git(folder, "push", "-q", "origin", *(("--force", f"HEAD:{BRANCH}-test") if test else (f"HEAD:{BRANCH}",)))
             return log.info("Saved %s decisions, %.0f minutes before the close", len(published["traders"]), (candle + SIZE - now()).total_seconds() / 60)
-        except RuntimeError as error:
+        except (RuntimeError, subprocess.TimeoutExpired) as error:
             log.warning("%s", error)
             await asyncio.sleep(3)
             catch_up(folder)

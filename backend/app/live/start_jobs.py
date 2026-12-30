@@ -50,6 +50,7 @@ def fetch(branch: str) -> str:
     if not (FOLDER / ".git").exists():
         FOLDER.mkdir(parents=True, exist_ok=True)
         cloud.git(FOLDER, "init", "-q")
+    (FOLDER / ".git" / "shallow.lock").unlink(missing_ok=True)  # left by a power cut, it would block every later look
     here = f"refs/seen/{branch}"
     cloud.git(FOLDER, "fetch", "-q", "--depth", "1", cloud.REPOSITORY, f"+refs/heads/{branch}:{here}")
     return here
@@ -59,11 +60,14 @@ def is_there(result: str, branch: str) -> bool:
     here = fetch(branch)
     if "/" in result:
         return bool(cloud.git(FOLDER, "ls-tree", "--name-only", here, result).strip())
-    return cloud.git(FOLDER, "log", "-1", "--format=%cd", "--date=format-local:%Y-%m", here).strip() >= result
+    return cloud.git(FOLDER, "log", "-1", "--format=%cd", "--date=format:%Y-%m", here).strip() >= result
 
 
 def start(job: Job) -> None:
-    cloud.git(FOLDER, "push", "-q", "--force", cloud.REPOSITORY, f"{fetch('main')}:refs/heads/start/{job.name}")
+    here, there = fetch("main"), f"refs/heads/start/{job.name}"
+    if cloud.git(FOLDER, "ls-remote", cloud.REPOSITORY, there):  # left by a run that was cancelled. Pushing the same again would start nothing
+        cloud.git(FOLDER, "push", "-q", cloud.REPOSITORY, f":{there}")
+    cloud.git(FOLDER, "push", "-q", cloud.REPOSITORY, f"{here}:{there}")
 
 
 def look(now: datetime, settled: set) -> list[str]:

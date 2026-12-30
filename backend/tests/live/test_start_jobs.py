@@ -50,6 +50,18 @@ def test_only_missing_results_start_a_job_and_only_once(github):
     assert start_jobs.look(at(30, 15, 30), settled) == ["ai-traders"]  # the next round
 
 
+def test_a_branch_left_by_a_cancelled_run_does_not_block_the_next_start(github, tmp_path):
+    hook = tmp_path / "public" / "hooks" / "post-receive"
+    hook.write_text("#!/bin/sh\nwhile read old new ref; do echo $new $ref >> ../events; done\n")
+    hook.chmod(0o755)
+    settled = set()
+    start_jobs.look(at(30, 11, 30), settled)
+    (start_jobs.FOLDER / ".git" / "shallow.lock").write_text("")
+    assert start_jobs.look(at(30, 15, 30), settled) == ["ai-traders"]
+    started = [line for line in (tmp_path / "events").read_text().splitlines() if line.endswith("start/ai-traders") and set(line.split()[0]) != {"0"}]
+    assert len(started) == 2
+
+
 def test_without_internet_it_tries_again(github, monkeypatch):
     settled, there = set(), cloud.REPOSITORY
     monkeypatch.setattr(cloud, "REPOSITORY", there + "-gone")

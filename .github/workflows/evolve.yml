@@ -9,7 +9,6 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - "evolve/**"
       - "start/evolve" # our PC pushes this when the timer did not fire (backend/app/live/start_jobs.py)
 
 permissions:
