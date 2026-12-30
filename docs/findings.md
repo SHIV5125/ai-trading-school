@@ -1714,6 +1714,18 @@ halves, double costs, at most 1% of 1,000 blind lists as good. Exam only after a
 would need another source.
 **What the test can notice** (all marks, true lead a year AFTER costs, final program, `data/report_changes_check.txt`): A 2/5/7% in 20/95/100%, B 2/5/7/12% in 7/35/82/100%. No lead: 0%.
 
+### Result of the rewritten yearly reports, 30 December 2026: both claims fail. The sealed years stay sealed.
+
+43 periods, April 2014 to October 2017, after costs (`data/report_changes_stage1.txt`):
+
+| | a year | t | halves | double costs | blind lists, middle | as good |
+|---|---|---|---|---|---|---|
+| A: only buying "same", against the average company | +0.1% | +0.1 | +0.8%, -0.7% | -0.8% | -1.1% | 7.5% |
+| B: buying "same", betting against "changed" | -1.8% | -1.0 | +0.3%, -3.9% | -3.7% | -4.1% | 2.7% |
+
+- **Nothing left of the famous result** (up to 1.9% a month). The lead over blind lists is about 1% (A) and 2% (B) a year, less than the costs, and the second half is worse than the first.
+- A lead of 5% a year would have been found in A in 95 of 100 cases, in B only in 35 of 100. With the error in the dates we would have judged texts from the future.
+
 ## 2026-12-30: Reading test for AI models. Plan, written before any answer.
 
 **Why:** the small AI traders misread their own account (see above). Whether a model can trade takes months to find out. Whether it can read takes hours, because the right answers are known.

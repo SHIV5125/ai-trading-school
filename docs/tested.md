@@ -38,11 +38,12 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | Buying a coin in a panic (deep fall in 4 hours with a rush of trading), sold after 24 hours, bitcoin sold against it | 363 futures, hourly, 2021 to Feb 2025 | fail: -1.1% each, coins that crash alone go on falling |
 | Twelve option strategies and the "radar" from a video | Nifty 2001 to June 2023, Bank Nifty 2009 to June 2023 | fail, 0 of 26. Selling options lost money although most months were won; closest: buying the Bank Nifty straddle, +8% a year, t 2.8 |
 | Shares with few short sales, and betting against those with many | US companies, 2014-2017 | fail: +0.8% and -0.8% a year; better than blind lists, but the lead is as small as the costs |
+| Companies that rewrite their yearly report (Lazy Prices) | US companies, 2014-2017 | fail: +0.1% and -1.8% a year, second half worse |
 | Three AIs on 289 past days they cannot know | 160 coins | running: result expected on 30 December 2026 |
 | Daily contest of five ways to use an AI | 160 coins | running: judged after 30 and 90 days |
 | Evolving brain, a new grade every month | 2 and 20 coins | running: can pass in June 2027 at the earliest |
 
-**Still sealed exams:** all coins and futures from 11 February 2025; Indian shares from July 2023; the 212 published signals from 2008; bosses' purchases and short sales from October 2024; the calm trader from 2000; new listings from 2020; company buybacks from July 2023; option prices of Nifty and Bank Nifty from July 2023.
+**Still sealed exams:** all coins and futures from 11 February 2025; Indian shares from July 2023; the 212 published signals from 2008; bosses' purchases, short sales and yearly reports from October 2024; the calm trader from 2000; new listings from 2020; company buybacks from July 2023; option prices of Nifty and Bank Nifty from July 2023.
 
 **The mean of overlapping parts looks calmer than it is:** the Sharpe ratio in `both_sides.py` is 1.2 times too good, use the one in `dilution.py`.
 
