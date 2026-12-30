@@ -8,7 +8,7 @@ type School = {
   holding: [number, number][]
 } | null
 
-const COLOR: Record<string, string> = { small: traderColor(1), learns: traderColor(2), 'careful-small': traderColor(3), 'careful-large': traderColor(4), daily: traderColor(7), experienced: traderColor(5), rule: traderColor(6) }
+const COLOR: Record<string, string> = { small: traderColor(1), learns: traderColor(2), 'careful-small': traderColor(3), 'careful-large': traderColor(4), daily: traderColor(7), experienced: traderColor(5), rule: 'var(--ink)', 'daily-large': traderColor(6), 'experienced-large': traderColor(8) }
 const percent = (part: number) => `${part < 0 ? '−' : '+'}${(Math.abs(part) * 100).toFixed(1)}%`
 
 /** AI traders living through past months in one night: what $10,000 became for each version, next to simply holding the coins. */

@@ -43,9 +43,9 @@ jobs:
           python3 - >> "$GITHUB_OUTPUT" <<'END'
           import json, os
           whole, few = os.environ["ROUNDS"] == "144", os.environ["GITHUB_REF_NAME"] == "ai-school/quick"
-          names = {"small": "qwen3.5:4b", "learns": "qwen3.5:4b", "careful-small": "qwen3.5:4b", "careful-large": "qwen3.5:9b", "daily": "qwen3.5:4b", "experienced": "qwen3.5:4b", "rule": "none"}
+          names = {"small": "qwen3.5:4b", "learns": "qwen3.5:4b", "careful-small": "qwen3.5:4b", "careful-large": "qwen3.5:9b", "daily": "qwen3.5:4b", "experienced": "qwen3.5:4b", "daily-large": "qwen3.5:9b", "experienced-large": "qwen3.5:9b", "rule": "none"}
           # The quick versions come first. Pair after pair, so that an evening that is too short still leaves complete pairs for every version.
-          print("work=" + json.dumps([{"name": n, "model": m, "part": p, "pair": c} for quick in ((True,) if few else (True, False)) for c in range((2 if few else 4) if whole else 1) for p in range(6 if whole else 1) for n, m in names.items() if (n in ("daily", "experienced", "rule")) == quick]))
+          print("work=" + json.dumps([{"name": n, "model": m, "part": p, "pair": c} for quick in ((True,) if few else (True, False)) for c in range((2 if few else 4) if whole else 1) for p in range(6 if whole else 1) for n, m in names.items() if (n not in ("small", "learns", "careful-small", "careful-large")) == quick]))
           END
 
   live:

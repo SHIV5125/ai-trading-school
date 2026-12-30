@@ -42,6 +42,8 @@ VARIANTS = {
     "careful-large": {"model": LARGE, "careful": True},
     "daily": {"model": SMALL, "careful": True, "daily": True},  # one decision a day, because costs ate the live traders
     "experienced": {"model": SMALL, "careful": True, "daily": True, "experience": True},
+    "daily-large": {"model": LARGE, "careful": True, "daily": True},  # added after the entrance exam: only the larger model knows what it owns
+    "experienced-large": {"model": LARGE, "careful": True, "daily": True, "experience": True},
     "rule": {"rule": True, "daily": True},  # no AI, only for comparison: owns a coin while it is above its average of the last 33 days
 }
 FIRST, ROUNDS, PRACTICE, EXAM = datetime(2026, 3, 15, tzinfo=timezone.utc), 144, range(6), range(6, 12)  # parts of 24 days; the exam ends on 27 December 2026
@@ -196,7 +198,8 @@ def report(folder: Path) -> dict:
         if name in VARIANTS and len(place) == 2:
             found.setdefault(name, {})[int(place[0]), int(place[1])] = json.loads(file.read_text(encoding="utf-8"))
     result = {"accounts": len(PRACTICE) * len(PAIRS), "traders": {n: {"accounts": len(p), **measure(p)} for n, p in found.items()}, "compared": {}}
-    for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small"), ("daily", "small"), ("daily", "careful-small"), ("experienced", "daily"), ("daily", "rule"), ("experienced", "rule"), ("careful-large", "rule")):
+    for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small"), ("daily", "small"), ("daily", "careful-small"), ("experienced", "daily"), ("daily-large", "daily"), ("daily-large", "careful-large"),
+                         ("experienced-large", "daily-large"), ("daily-large", "small"), ("experienced-large", "small"), ("daily-large", "rule"), ("experienced-large", "rule")):
         if both := found.get(better, {}).keys() & found.get(than, {}).keys():
             result["compared"][f"{better} against {than}"] = {"accounts": len(both), **compare(found[better], found[than])}
     if found:

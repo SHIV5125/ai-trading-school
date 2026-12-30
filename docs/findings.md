@@ -1766,6 +1766,16 @@ a larger model, on GitHub, and stops 3 minutes before the close, so that it neve
 than 300 seconds. Impossible choices cannot happen by design; if one does, the program is wrong. If both models pass, the larger one is hired.
 **What it does not show:** that it earns money. It joins with 10,000 pretend dollars like the others and is judged after 30 days at the earliest. It differs in several things at once, so it is no part of the experiment on news and learning.
 
+## 2026-12-30: Entrance exam of the careful AI trader. Result: the larger model passes, the small one fails.
+
+| Model | Knew what it owned at the first try (80% needed) | Blocked after three wrong answers (at most 5%) | Slowest decision (at most 300 s) | Impossible choices |
+|---|---|---|---|---|
+| qwen3.5:9b | 96% | 0% | 51 s | 0 |
+| qwen3.5:4b, the model of the three live AI traders | 69% | 23% | 39 s | 0 |
+
+So a careful trader works with the larger model only. **It is not hired yet:** the school (next heading) showed on the same day that deciding every 4 hours costs far more than it can earn. The version that is hired is the one that does best in practice and passes the exam
+days. Answers: `data/careful_test_answers.json`.
+
 ## 2026-12-30: The school of the AI traders. Plan, written before any answer.
 
 **Why:** the AI traders cannot get better when every version needs 30 days of live trading before a first opinion. In the school a version lives through 144 past days in one night.
@@ -1779,5 +1789,6 @@ impossible choices; 3. fewer than 2% missed rounds. A pass means only that this 
 too often?
 **Two more versions, added before any answer** because the three live AI traders paid $30 to $40 each in costs in their first 8 rounds: "daily" (careful, small model, decides once a day at midnight UTC) and "experienced" (the same, and it is told how often the price
 was higher a week after a situation like today's, counted from Bitcoin and Ethereum 2018 to February 2026, `app/analyst/experience.py`). Questions: does deciding less often help, and does experience help?
+**Two more after the entrance exam, before any practice result:** "daily-large" and "experienced-large", the same with the larger model, because only that one knows what it owns.
 **For comparison, no AI:** "rule" owns 40% of a coin while it is above its average of the last 33 days, looked at once a day. On the 24 practice accounts it made -11.2% while holding made -17.3% (extra -18% a year, t -0.8: no skill). An AI that is not better
 than this rule is not worth its electricity.
