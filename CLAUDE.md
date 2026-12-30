@@ -23,6 +23,9 @@ When the owner says that this is another PC of theirs, follow `docs/second-pc.md
 - The worker also backs up the database daily to `data/backups` (no candles, keeps 14) and keeps the PC awake (`app/live/power.py`).
 - `app/analyst/contest.py`: every day on GitHub (`contest.yml`) five ways of using an AI predict 160 coins; scores and report on the branch `contest`. Its plan is in `findings.md`. Changing a model, question or the coins ends the record. Judged only after 30 and 90 days.
 - `research/past_days.py` (`past-days.yml`, branch `past-days`): asks AIs about past days that came after their files were published, so they cannot know them. The fast way to test an AI: hundreds of days in one night. It judges itself once. Never score it earlier, never edit the branch.
+- **School of the AI traders** (`research/ai_school.py`, `ai-school.yml`): versions of an AI trader live through past days round by round, 24 days in about 80 minutes, saved on the branch `school`, shown on Home. Make traders better here, not live. Push `main` to
+  `ai-school/practice` (all), `ai-school/quick` or `ai-school/try`. A changed version needs a new `CLASS` number. The exam days (from 6 August 2026) are used once, for one version. `research/ai_school_check.py`: differences under about 35% a year are luck.
+- Skills of an AI trader are switches in `analyst` (`app/analyst/careful.py`): `careful` (knows what it owns), `daily`, `experience`, `words` (does what it says). New traders get the switches that won at school: `-m app.live.hire --careful MODEL --daily ...`.
 - `/api/health` feeds the warnings on Home (also low memory and disk space, `app/live/laptop.py`); `app/live/verdict.py` judges skill or luck (|t| > 3, no opinion before 30 days).
 - Changing the analysts' model, instructions or prompt ends the running news experiment: hire a new pair.
 - Dashboard: `frontend/`, build with `npm.cmd run build` (`C:\Program Files\nodejs` on PATH).

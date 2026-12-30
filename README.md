@@ -18,7 +18,7 @@ D:\Claude
 │   │   ├── analyst\          AI traders that read news and explain their choices, and the daily AI contest (both on GitHub)
 │   │   ├── api\              Web API used by the dashboard
 │   │   └── database\         Tables and database connection
-│   ├── research\             One script per idea: does this information predict prices?
+│   ├── research\             One script per idea: does this information predict prices? And the school where AI traders practise on past days
 │   ├── migrations\           Database changes, in order
 │   └── tests\                Automated checks, same folder names as app\
 ├── frontend\                 React + TypeScript dashboard
