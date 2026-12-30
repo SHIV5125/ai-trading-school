@@ -2037,6 +2037,16 @@ None of the eight best papers is proven after costs in the years after its publi
 **Rules (only purchases):** an order is very big if it is at least as big as the usual biggest order of a day (median of the 30 days before). 15 minutes later: (1) a big buy and the price stands higher than before it: buy; (2) a big sale and the price does **not** stand lower: buy, because the sellers are trapped. Bought one minute later, held 4 hours or a day,
 never two at once in one coin. **Costs** 0.30% for buying and selling.
 **Marks for each of the 4 (all of them):** t above 3 after costs (one number a day); better than any other moment of the same month with t above 2; above zero before and from 2023 and in both coins. Strength check first, then one look. A pass goes to the `skeptic` and then once to the exam days. Program: `research/big_trades.py`, `big-trades.yml`.
+**Result (30 December 2026, one look): FAIL, 0 of 4.** Read on Kaggle in under two hours. Strength before the look: held 4 hours a real gain of 0.3% a trade after costs passes in 97% (buys) and 87% (sales) of the cases, held a day only 0.5% would be seen in 30% and 21%, so the two day rules were weak from the start.
+
+| Rule | Trades | Each, after costs | t (needed 3) | Better than other moments, t (needed 2) |
+|---|---|---|---|---|
+| Big buy, price follows, 4 hours | 1,187 | -0.33% | -6.4 | -2.0 |
+| Big buy, price follows, a day | 881 | +0.19% | 0.9 | 0.6 |
+| Big sale, price does not follow, 4 hours | 1,034 | -0.13% | -2.0 | 2.1 |
+| Big sale, price does not follow, a day | 788 | +0.05% | 0.4 | 0.3 |
+
+After a big buy that lifts the price nothing goes on: before costs these trades earn nothing (-0.03%). After a big sale that does not move the price it rises a little (+0.17% before costs), as the video says, but buying and selling costs 0.30%.
 
 ## The forecaster (30 December 2026, 12:00 UTC)
 **What the first school days show** (15 March to 7 April, read decision by decision): "experienced-large" traded 36 times in 24 days. Whenever it owned the coins it sold them, whenever it did not it bought them, in most cases a day later, and often right after writing "I will wait for a clearer sign". "daily-large" did the same more slowly.
