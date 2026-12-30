@@ -65,3 +65,17 @@ def test_failed_backup_leaves_nothing_that_looks_finished(monkeypatch, tmp_path)
     with pytest.raises(RuntimeError):
         backup.back_up(tmp_path)
     assert backup.last_backup(tmp_path) is None
+
+
+def test_a_failed_backup_leaves_nothing_behind(monkeypatch, tmp_path):
+    def cut_off(*options):
+        (tmp_path / options[options.index("-f") + 1]).write_bytes(b"half")
+        raise RuntimeError("disk full")
+
+    (tmp_path / "trading_school-20260101-000000.part").write_bytes(b"older half")
+    finished = tmp_path / "trading_school-20260101-000000.dump"
+    finished.write_bytes(b"good")
+    monkeypatch.setattr(backup, "run_tool", cut_off)
+    with pytest.raises(RuntimeError):
+        backup.back_up(tmp_path)
+    assert list(tmp_path.iterdir()) == [finished]

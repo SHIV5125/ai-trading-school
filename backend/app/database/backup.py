@@ -44,7 +44,13 @@ def back_up(folder: Path = FOLDER) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / f"trading_school-{datetime.now(timezone.utc):%Y%m%d-%H%M%S}.dump"
     unfinished = target.with_suffix(".part")  # only renamed when complete, so a broken file never counts as a backup
-    run_tool("pg_dump", "--format=custom", "--no-owner", "--exclude-table-data=candles", "-f", str(unfinished), settings.db_name)
+    for left in folder.glob("trading_school-*.part"):  # from a backup that was cut off
+        left.unlink()
+    try:
+        run_tool("pg_dump", "--format=custom", "--no-owner", "--exclude-table-data=candles", "-f", str(unfinished), settings.db_name)
+    except Exception:
+        unfinished.unlink(missing_ok=True)  # a new one every ten minutes would fill the disk
+        raise
     unfinished.replace(target)
     for old in backups(folder)[:-KEEP]:
         old.unlink()

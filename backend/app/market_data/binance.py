@@ -3,6 +3,7 @@ import asyncio
 import os
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
+from email.utils import parsedate_to_datetime
 
 import httpx
 
@@ -52,6 +53,12 @@ async def get_with_retry(client: httpx.AsyncClient, url: str, params: dict) -> h
     raise AssertionError("unreachable")
 
 
+def right_now(response: httpx.Response) -> datetime:
+    """The earlier of this computer's clock and Binance's: with a clock that runs fast, an unfinished candle would be saved for good."""
+    here, there = datetime.now(timezone.utc), response.headers.get("date")
+    return min(here, parsedate_to_datetime(there) + timedelta(seconds=1)) if there else here
+
+
 async def fetch_candles(client: httpx.AsyncClient, symbol: str, interval: str, start: datetime) -> list[dict]:
     """The finished candles among the 1,000 that begin at `start`."""
     response = await get_with_retry(
@@ -60,4 +67,4 @@ async def fetch_candles(client: httpx.AsyncClient, symbol: str, interval: str, s
         {"symbol": symbol, "interval": interval, "startTime": to_ms(start),
          "endTime": to_ms(start + INTERVALS[interval] * MAX_CANDLES) - 1, "limit": MAX_CANDLES},
     )
-    return parse_closed(response.json(), symbol, interval, datetime.now(timezone.utc))
+    return parse_closed(response.json(), symbol, interval, right_now(response))

@@ -90,3 +90,13 @@ def test_fetch_asks_binance_for_the_right_candles():
     assert len(asyncio.run(run())) == 1
     assert seen == {"symbol": "ETHUSDT", "interval": "4h", "startTime": str(to_ms(START)),
                     "endTime": str(to_ms(START + FOUR_HOURS * 1000) - 1), "limit": "1000"}
+
+
+def test_a_clock_that_runs_fast_does_not_finish_a_candle_early():
+    from email.utils import format_datetime
+
+    from app.market_data.binance import right_now
+
+    real = datetime.now(timezone.utc) - timedelta(minutes=10)  # Binance says it is ten minutes earlier
+    assert abs(right_now(httpx.Response(200, headers={"date": format_datetime(real, usegmt=True)})) - real) < timedelta(seconds=2)
+    assert abs(right_now(httpx.Response(200)) - datetime.now(timezone.utc)) < timedelta(seconds=2)

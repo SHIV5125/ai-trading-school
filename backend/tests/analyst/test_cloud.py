@@ -142,3 +142,35 @@ def test_the_whole_way_from_github_to_this_pc(db, monkeypatch, tmp_path):
     assert after[:2] == before and [(d[0], d[1], d[3]) for d in after[2:]] == [(5, FORMING, "Because."), (7, FORMING, "Because.")]
     update_all()
     assert asyncio.run(cloud.bring()) == 0
+
+
+def test_a_round_is_saved_although_something_else_arrived_first(tmp_path, monkeypatch):
+    for name in ("GIT_AUTHOR_NAME", "GIT_COMMITTER_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_EMAIL"):
+        monkeypatch.setenv(name, "t")
+    run = lambda *command, at=tmp_path: subprocess.run(["git", *command], cwd=at, check=True, capture_output=True, text=True).stdout
+
+    def save(where, name):
+        (tmp_path / where / name).write_text(name)
+        run("add", ".", at=tmp_path / where)
+        run("commit", "-q", "-m", name, at=tmp_path / where)
+
+    run("init", "-q", "--bare", "-b", "decisions", "public")
+    run("clone", "-q", "public", "pc")
+    save("pc", "start")
+    run("push", "-q", "origin", "HEAD:decisions", at=tmp_path / "pc")
+    run("clone", "-q", "--depth", "1", "--branch", "decisions", (tmp_path / "public").as_uri(), "github")
+    save("github", "round")
+    save("pc", "new trader")
+    run("push", "-q", "origin", "HEAD:decisions", at=tmp_path / "pc")
+    with pytest.raises(RuntimeError):
+        cloud.git(tmp_path / "github", "push", "-q", "origin", "HEAD:decisions")
+    cloud.catch_up(tmp_path / "github")
+    cloud.git(tmp_path / "github", "push", "-q", "origin", "HEAD:decisions")
+    assert run("ls-tree", "--name-only", "decisions", at=tmp_path / "public").split() == ["new", "trader", "round", "start"]
+
+
+def test_git_never_reaches_the_project_around_a_broken_copy(tmp_path):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / "copy").mkdir()
+    with pytest.raises(RuntimeError):
+        cloud.git(tmp_path / "copy", "status")
