@@ -1,0 +1,751 @@
+{
+ "equity": [
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10028.3024,
+  9990.3087,
+  9887.9921,
+  9767.1002,
+  9771.0613,
+  9802.3602,
+  9808.3069,
+  9755.0603,
+  9740.7195,
+  9674.4247,
+  9682.5141,
+  9679.1963,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336,
+  9679.2336
+ ],
+ "market": [
+  0.00069644,
+  -0.00117354,
+  0.00520088,
+  -0.00884629,
+  0.00171196,
+  0.02161019,
+  0.01827044,
+  0.00848264,
+  -0.01087879,
+  -0.00352545,
+  0.01466488,
+  0.00605186,
+  -0.01137534,
+  -0.00495827,
+  -0.00674919,
+  -0.00182451,
+  0.00549968,
+  -0.00299345,
+  0.00868427,
+  -0.00754449,
+  -0.02053139,
+  -0.02472179,
+  0.00091357,
+  0.00650043,
+  0.00124139,
+  -0.01102366,
+  -0.00302782,
+  -0.01094424,
+  0.00416969,
+  0.00042977,
+  0.0071541,
+  -0.00024829,
+  -0.00203145,
+  -0.00019109,
+  -0.00277076,
+  0.00379214,
+  0.00318996,
+  -0.00128518,
+  -0.00146891,
+  0.00263539,
+  -0.00395226,
+  -0.02301098,
+  0.00881147,
+  -0.00771358,
+  -0.00437763,
+  0.00423186,
+  -0.00796128,
+  -0.00270741,
+  0.00276558,
+  -0.00280317,
+  0.02275668,
+  0.00585242,
+  0.00615447,
+  -0.00273084,
+  -0.00704037,
+  0.01191609,
+  -0.00445765,
+  -0.01085113,
+  -0.00187761,
+  0.01698566,
+  0.00364105,
+  0.009401,
+  0.00465108,
+  -0.00739971,
+  0.00275071,
+  -8.644e-05,
+  -0.01194818,
+  -0.01559015,
+  -0.01254183,
+  -0.00389316,
+  -0.00020279,
+  0.00770787,
+  -0.00098843,
+  0.00152507,
+  -0.02521999,
+  0.00099608,
+  -0.00195073,
+  0.00332779,
+  -0.00345383,
+  0.00948011,
+  0.000199,
+  0.01822122,
+  -0.01007056,
+  -0.01141438,
+  0.00495787,
+  -0.00173111,
+  -0.00108858,
+  -0.0076418,
+  0.00227812,
+  -0.00362513,
+  0.01890245,
+  0.00681345,
+  -0.00281188,
+  0.00061227,
+  -0.01691943,
+  -0.00168568,
+  0.00805033,
+  -0.0042458,
+  -0.0097856,
+  0.00253778,
+  0.01598427,
+  0.00233282,
+  0.00022375,
+  0.00396949,
+  -0.00477054,
+  0.00260384,
+  -0.00209754,
+  -0.0060108,
+  -0.02641378,
+  0.00046302,
+  -0.01049822,
+  -0.00410707,
+  0.00801168,
+  0.00062629,
+  0.00307699,
+  0.0037172,
+  0.00225154,
+  -2.461e-05,
+  0.00284297,
+  -0.00144145,
+  -0.00095855,
+  0.00134955,
+  -0.0017454,
+  0.0047117,
+  0.00475798,
+  -0.00122209,
+  -0.00357995,
+  -0.00960639,
+  0.00436807,
+  0.00100844,
+  -0.00133297,
+  0.01778684,
+  -0.00111865,
+  0.00150979,
+  0.00633183,
+  0.00137004,
+  -0.00630978,
+  -0.01270128,
+  -0.00116952,
+  0.00056707,
+  -0.00221348,
+  0.00047946,
+  0.01870825,
+  0.02385557
+ ],
+ "rounds": [
+  {
+   "candle": "2026-03-15T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is up 2.4% today and sits above its 33-day average after a strong week. History shows that weeks starting this way end higher about half the time, but past patterns are not guarantees. The risk is that the recent rise could reverse quickly, so I stay in cash. Ethereum: Ethereum is also up 1.4% today and above its 33-day average with similar historical odds of continuing higher. However, it has a larger usual daily move than Bitcoin, which increases short-term risk. There is no clear reason to buy right now, so I stay in cash.",
+   "tries": 1,
+   "seconds": 7.9
+  },
+  {
+   "candle": "2026-03-16T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is up today and above its 33-day average, which historically happens in about half of such weeks. The main point for buying is that the trend looks positive so far, but the risk is that past patterns do not guarantee future moves and a sudden drop could trigger an automatic sell if it falls 8% below your entry, so I stay in cash. Ethereum: Ethereum is also up today and above its 33-day average, with similar historical odds of continuing higher. The main point for buying is the same positive trend, but the risk is that it has lost ground over the last month and could reverse quickly; trading too soon adds fees and exposes me to loss, so I stay in cash.",
+   "tries": 1,
+   "seconds": 8.7
+  },
+  {
+   "candle": "2026-03-17T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "buy",
+     "percent": 25
+    },
+    "ETHUSDT": {
+     "action": "buy",
+     "percent": 25
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is currently down slightly today but has risen significantly over the last week and month. It is trading above its 33-day average, which historically suggests a higher price next week about half the time. However, you have missed out on gains twice recently by staying in cash, showing that waiting too long can be costly, so I buy. Ethereum: Ethereum is also down today but has performed well over the last week and month, sitting above its 33-day average. Like Bitcoin, history shows a slight edge to holding when this pattern occurs. Yet, staying in cash twice recently caused you to miss clear upward moves, indicating that caution might be costing more than trading fees, so I buy.",
+   "tries": 1,
+   "seconds": 8.9
+  },
+  {
+   "candle": "2026-03-18T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is currently down 2.6% since purchase but has gained 0.1% this week and sits above its 33-day average, which historically suggests a higher price next week in about half the cases. However, it lost money yesterday (-2.4%) and you are already in a loss position; buying more now adds risk to a depreciating asset, so I keep it. Ethereum: Ethereum is down 5.0% since purchase and sits below its 33-day average after a quiet week, a pattern that historically leads to higher prices only about half the time with very small gains. It also lost nearly 6% this month, showing recent weakness; holding it while in a loss risks further decline without a clear catalyst, so I keep it.",
+   "tries": 1,
+   "seconds": 9.4
+  },
+  {
+   "candle": "2026-03-19T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "sell",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is currently down 4.6% since purchase and below its 33-day average. History shows that after a quiet week where price was above the 33-day average, it rose later 54% of the time. However, your recent habit of buying Bitcoin has led to losses, and staying in cash recently avoided falls but also missed rises. The risk of further decline exists given the current loss position, so I sell. Ethereum: Ethereum is down 7.1% this month and below its 33-day average. Your history shows that buying Ethereum has resulted in losses, while staying in cash avoided falls but missed some rises. The automatic stop-loss triggered on a previous Ethereum trade indicates high volatility risk, so I stay in cash.",
+   "tries": 1,
+   "seconds": 9.5
+  },
+  {
+   "candle": "2026-03-20T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is up slightly today and above its recent average, which looks good. However, your history shows that buying or keeping Bitcoin recently led to losses, and staying in cash was better twice out of three times. The risk of losing money again seems higher than the chance of a big gain right now, so I stay in cash. Ethereum: Ethereum is down today and below its recent average, which looks bad. Your history shows that buying or keeping Ethereum recently led to losses every single time, while staying in cash was better twice out of three times. The risk of losing money again seems very high, so I stay in cash.",
+   "tries": 1,
+   "seconds": 8.5
+  },
+  {
+   "candle": "2026-03-21T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is down today but historically recovers in about half of such weeks. Buying now risks another drop; staying in cash avoids immediate loss but may miss a bounce, so I stay in cash. Ethereum: Ethereum has fallen more than Bitcoin and is below its long-term average. History shows it often recovers, but recent losses suggest caution. Buying now risks further decline; waiting preserves capital, so I stay in cash.",
+   "tries": 1,
+   "seconds": 6.7
+  },
+  {
+   "candle": "2026-03-22T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is down slightly today and below its recent average after a week of falling. History shows that after such weeks, the price often rises again over the next few days (about 54% of the time), but it can also fall further. Buying now risks losing money if the drop continues, while staying in cash avoids immediate loss but might miss a small rebound, so I stay in cash. Ethereum: Ethereum is down more than Bitcoin today and also below its recent average after a week of falling. Like Bitcoin, history suggests a chance of a rebound soon (about 54% of the time), but it has been more volatile recently. Buying now carries higher risk because it has fallen more sharply, so I stay in cash.",
+   "tries": 1,
+   "seconds": 9.6
+  },
+  {
+   "candle": "2026-03-23T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is up today but still below its 33-day average after a big weekly drop. History shows that weeks starting this way often end higher, but your past trades show you lose money when buying or holding it right now. The risk of another drop is real, so I stay in cash. Ethereum: Ethereum is down today and below its 33-day average after a bad week. History says there is a slight chance it will recover, but your track record shows buying or holding Ethereum now usually leads to losses. The cost of trading often outweighs the small gains seen in history, so I stay in cash.",
+   "tries": 1,
+   "seconds": 8.6
+  },
+  {
+   "candle": "2026-03-24T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is up slightly today but still down over the last week. History shows that after a week of falling, Bitcoin often rises next week (64% chance), but your past attempts to buy or hold have lost money recently. The risk of losing more on a single trade is high given your track record, so I stay in cash. Ethereum: Ethereum is up today but down over the last week and month. History suggests it might rise after a quiet week, yet your recent buys and holds have lost money. Buying now risks repeating past losses, so I stay in cash.",
+   "tries": 1,
+   "seconds": 8.1
+  },
+  {
+   "candle": "2026-03-25T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is up today and above its recent average, which looks good. However, your history shows that buying or keeping Bitcoin often leads to losses, and you have missed several small rises by staying in cash. The risk of losing money again seems higher than the chance of a big gain right now, so I stay in cash. Ethereum: Ethereum is also up today but has had a recent automatic stop-loss triggered, showing it can drop fast. Your past results with Ethereum are mostly losses when you bought or kept it, while staying in cash saved you money more often. The pattern suggests avoiding this coin for now, so I stay in cash.",
+   "tries": 1,
+   "seconds": 8.6
+  },
+  {
+   "candle": "2026-03-26T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is currently below its 33-day average and has lost value today. History shows that after such weeks, the price often rises later (49% of cases), but it can also fall further. Buying now risks losing more if the trend continues down, while staying in cash avoids immediate loss but might miss a recovery, so I stay in cash. Ethereum: Ethereum is also below its 33-day average and has dropped significantly today (-4.3%). Like Bitcoin, history suggests a 50/50 chance of rising next week, but the recent losses show high volatility. Buying now exposes the account to further drops without any safety margin, so I stay in cash.",
+   "tries": 1,
+   "seconds": 9.1
+  },
+  {
+   "candle": "2026-03-27T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is down 4.4% this week and below its 33-day average. History shows that after a week starting like this, the price often rises later (54% of cases), but it has also fallen recently. Buying now risks another drop; staying in cash avoids immediate loss but misses a possible rebound, so I stay in cash. Ethereum: Ethereum is down 10.7% this month and below its 33-day average after a quiet week. Historically, weeks starting like this end higher only half the time (+0.1% on average). It has lost money in my recent trades. Buying now is risky; waiting keeps me safe from further drops, so I stay in cash.",
+   "tries": 1,
+   "seconds": 9.4
+  },
+  {
+   "candle": "2026-03-28T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is down today and below its recent average. History shows that after such weeks, the price often rises later (54% of cases), but it can also fall further. Buying now risks a short-term drop; staying in cash avoids immediate loss but misses a possible rebound, so I stay in cash. Ethereum: Ethereum is down today and below its recent average. History shows that after such weeks, the price often rises later (49% of cases), but it can also fall further. Buying now risks a short-term drop; staying in cash avoids immediate loss but misses a possible rebound, so I stay in cash.",
+   "tries": 1,
+   "seconds": 8.5
+  },
+  {
+   "candle": "2026-03-29T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is down today and below its recent average. History shows that after such weeks, the price often rises again (54% of past cases), but it can also fall further. Buying now risks a short-term drop, while staying in cash avoids immediate loss but might miss a rebound, so I stay in cash. Ethereum: Ethereum is also down today and below its average. Like Bitcoin, history suggests a slight chance of recovery (49% of past cases), but the risk of further decline remains high. Buying now adds exposure to a volatile asset without clear confirmation of a trend reversal, so I stay in cash.",
+   "tries": 1,
+   "seconds": 8.5
+  },
+  {
+   "candle": "2026-03-30T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is down slightly today but still below its 33-day average after a week of falling. History shows that when Bitcoin starts a week this way, it often goes up the next week (54% chance), but your past record of buying or holding has been poor recently. Staying in cash has worked best for you so far, so I stay in cash. Ethereum: Ethereum is also down and below its 33-day average after a quiet week. The historical data here is weaker (only 49% chance of rising next week) and your history of buying or holding Ethereum has been very bad recently. Buying now risks repeating past losses, so I stay in cash.",
+   "tries": 1,
+   "seconds": 9.1
+  },
+  {
+   "candle": "2026-03-31T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is up slightly today but still below its 33-day average after a week of falling. History shows that when Bitcoin starts a week below its average, it often rises the next day (54% chance), but your past record of buying or holding has been poor recently. Staying in cash has worked well for you lately by avoiding falls, though you have missed some small rises, so I stay in cash. Ethereum: Ethereum is also up today but below its 33-day average after a quiet week. The historical hint suggests it might rise next (49% chance), but your history of buying or holding Ethereum has been very bad recently, with many losses. Staying in cash has protected your account from big drops, so I stay in cash.",
+   "tries": 1,
+   "seconds": 9.7
+  },
+  {
+   "candle": "2026-04-01T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is down today and below its recent average. History shows that after such weeks, the price often rises later (54% of cases), but it can also fall further. Buying now risks a short-term drop, while waiting might miss a bounce if one happens soon, so I stay in cash. Ethereum: Ethereum is also down today and below its average. Like Bitcoin, history suggests a slight chance of rising later (49% of cases), but the risk of further loss remains high. Buying now adds exposure to a falling market without clear signs of a reversal, so I stay in cash.",
+   "tries": 1,
+   "seconds": 8.3
+  },
+  {
+   "candle": "2026-04-02T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is down 4.5% today and sits below its 33-day average after a week of falling. History shows that when Bitcoin starts like this, it recovers in about half the weeks, but your past record shows you missed every rise while staying in cash. Buying now risks another drop, but waiting also means missing potential gains, so I stay in cash. Ethereum: Ethereum is down 1.9% today and is below its 33-day average after a quiet week. The historical data suggests it only rises slightly on average in these situations, and your history shows you missed every rise while staying in cash. Buying now risks another drop, but waiting also means missing potential gains, so I stay in cash.",
+   "tries": 1,
+   "seconds": 9.5
+  },
+  {
+   "candle": "2026-04-03T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is slightly below its recent average and has fallen over the last week. History shows that after such weeks, prices often rise later (54% of cases), but it can also fall further. Buying now risks a short-term drop, while staying in cash avoids immediate loss but misses any potential rebound, so I stay in cash. Ethereum: Ethereum is below its recent average after a quiet week. Historical data suggests only a 49% chance of rising next week, with very small average gains. Buying now carries similar risks to Bitcoin but with less historical support for an immediate bounce, so I stay in cash.",
+   "tries": 1,
+   "seconds": 8.5
+  },
+  {
+   "candle": "2026-04-04T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is flat today but down over the week and month. It is below its 33-day average after a falling week. History shows that in similar weeks, price was higher next day only 54% of the time with a small average gain. Buying now risks catching a continuing fall; staying in cash avoids immediate loss but misses any bounce, so I stay in cash. Ethereum: Ethereum is slightly up today but down over the month and below its 33-day average after a quiet week. History shows that in similar weeks, price was higher next day only 49% of the time with a tiny average gain. Buying now risks catching a continuing fall; staying in cash avoids immediate loss but misses any bounce, so I stay in cash.",
+   "tries": 1,
+   "seconds": 9.6
+  },
+  {
+   "candle": "2026-04-05T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is up today but still below its 33-day average after a quiet week. History shows that weeks starting this way often rise later, but half the time they do not. Buying now risks missing a small gain or catching a drop before the rise, so I stay in cash. Ethereum: Ethereum is also up today and slightly below its 33-day average. Like Bitcoin, past weeks starting this way have risen later about half the time. Buying now risks paying fees and losing money if the price dips again, so I stay in cash.",
+   "tries": 1,
+   "seconds": 7.9
+  },
+  {
+   "candle": "2026-04-06T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is down today and below its recent average. History shows that after such weeks, the price often rises a week later (49% of cases), but it can also fall further. Buying now risks losing more if the drop continues; staying in cash avoids immediate loss but might miss a rebound, so I stay in cash. Ethereum: Ethereum is also down today and below its recent average, similar to Bitcoin's pattern. Historical data suggests a 49% chance of a rise next week, but the risk of further decline remains high. Since my track record shows frequent missed gains when staying in cash, I must balance that against the cost of trading often, so I stay in cash.",
+   "tries": 1,
+   "seconds": 9.1
+  },
+  {
+   "candle": "2026-04-07T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin: Bitcoin is up today but still below its 33-day average. History shows that after such weeks, the price often rises later (49% of cases), but it has also fallen many times. Buying now risks a drop before the expected rise; staying in cash avoids immediate loss but misses potential gain, so I stay in cash. Ethereum: Ethereum is up today and above its 33-day average, which historically happens more often after quiet weeks (54% of cases). However, past data shows that even when above average, prices can still drop. Buying now risks a correction; staying in cash keeps the account safe while waiting for clearer signs, so I stay in cash.",
+   "tries": 1,
+   "seconds": 9.0
+  }
+ ],
+ "fills": [
+  {
+   "trader_id": 0,
+   "number": 0,
+   "candle": "2026-03-18T00:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_buy",
+   "price": 51669.989644673195,
+   "quantity": 0.048311408946785914,
+   "cash_change": -2500.0
+  },
+  {
+   "trader_id": 0,
+   "number": 1,
+   "candle": "2026-03-18T00:00:00+00:00",
+   "symbol": "ETHUSDT",
+   "reason": "trader_buy",
+   "price": 1631.2735416878754,
+   "quantity": 1.5302461152021967,
+   "cash_change": -2500.0
+  },
+  {
+   "trader_id": 0,
+   "number": 2,
+   "candle": "2026-03-19T12:00:00+00:00",
+   "symbol": "ETHUSDT",
+   "reason": "stop_loss",
+   "price": 1503.0261976493196,
+   "quantity": -1.5302461152021967,
+   "cash_change": 2296.5500000000006
+  },
+  {
+   "trader_id": 0,
+   "number": 3,
+   "candle": "2026-03-20T00:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_sell",
+   "price": 49393.363317413954,
+   "quantity": -0.048311408946785914,
+   "cash_change": 2382.6835800230324
+  }
+ ]
+}

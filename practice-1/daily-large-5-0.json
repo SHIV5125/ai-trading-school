@@ -1,0 +1,925 @@
+{
+ "equity": [
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10000.0,
+  10004.2787,
+  10000.377,
+  10035.4164,
+  10219.5536,
+  10214.7125,
+  10254.9069,
+  10222.6802,
+  10204.5035,
+  10232.2672,
+  10326.4741,
+  10297.5271,
+  10279.8637,
+  10275.5909,
+  10248.997,
+  10214.147,
+  10227.3269,
+  10201.1933,
+  10168.2706,
+  10140.7792,
+  10077.431,
+  10110.9786,
+  10105.6886,
+  10152.0997,
+  10140.3705,
+  10149.4696,
+  10146.3972,
+  10150.9898,
+  10151.1402,
+  10188.3821,
+  10205.4713,
+  10211.7418,
+  10216.1889,
+  10217.8162,
+  10217.1148,
+  10205.1342,
+  10218.9666,
+  10229.0373,
+  10197.3211,
+  10249.7206,
+  10271.9365,
+  10259.3034,
+  10269.9424,
+  10269.9424,
+  10269.9424,
+  10269.9424,
+  10269.9424,
+  10269.9424,
+  10269.9424,
+  10233.3938,
+  10193.6717,
+  10221.9311,
+  10248.5838,
+  10214.3637,
+  10237.7072,
+  10195.0444,
+  10177.074,
+  10198.8287,
+  10122.2482,
+  10085.9442,
+  10101.9209,
+  10122.0756,
+  10148.4377,
+  10110.0365,
+  10029.1606,
+  10038.4432,
+  10030.7013,
+  10023.8829,
+  10015.7621,
+  10021.3219,
+  10042.8894,
+  10063.364,
+  10062.9534,
+  10062.9379,
+  10062.9379,
+  10062.9379,
+  10062.9379,
+  10062.9379,
+  10062.9379,
+  10052.5178,
+  10059.1217,
+  10054.8552,
+  10030.0841,
+  10047.233,
+  9999.763,
+  9987.7193,
+  9991.4644,
+  9986.9357,
+  10016.5204,
+  10017.2793,
+  10017.4481,
+  9999.8068,
+  10028.631,
+  10022.9606,
+  10002.7405,
+  9995.1726,
+  10012.6032,
+  10012.6034,
+  10012.6034,
+  10012.6034,
+  10012.6034,
+  10012.6034,
+  10012.6034,
+  9978.1562,
+  9945.7498,
+  9935.1142,
+  9879.3641,
+  9892.7004,
+  9884.29,
+  9895.4603,
+  9896.7942,
+  9894.5631,
+  9895.7584,
+  9846.9232,
+  9863.9302,
+  9917.4173,
+  9917.3981,
+  9878.303,
+  9887.1751,
+  9922.1987,
+  9929.0006,
+  9878.1547,
+  9856.6784,
+  9850.5493,
+  9909.9328,
+  9922.4495,
+  9901.5863,
+  9914.0566,
+  9910.2017,
+  9926.9942,
+  9933.3191,
+  9938.9337,
+  9929.2911,
+  9929.5738,
+  9933.6109,
+  9927.4632,
+  9942.2949,
+  10001.1116,
+  9987.2552
+ ],
+ "market": [
+  -0.01489663,
+  0.00340001,
+  -0.00257637,
+  -0.00330464,
+  -0.00321844,
+  0.00087582,
+  0.00386507,
+  -0.00077676,
+  0.0070087,
+  0.03655636,
+  -0.00094163,
+  0.0077044,
+  -0.00611012,
+  -0.00348235,
+  0.00531444,
+  0.01792874,
+  -0.00546217,
+  -0.00333554,
+  -0.00083365,
+  -0.00505842,
+  -0.00649752,
+  0.00259123,
+  -0.00501897,
+  -0.00633622,
+  -0.00530414,
+  -0.01231555,
+  0.00661621,
+  -0.00100479,
+  0.00910001,
+  -0.00228186,
+  0.00176516,
+  -0.00059457,
+  0.00089323,
+  3.341e-05,
+  0.0072274,
+  0.00329898,
+  0.00021256,
+  0.00088655,
+  -0.00157322,
+  0.00078171,
+  -0.00323261,
+  0.00466353,
+  0.00319391,
+  -0.00879867,
+  0.01346229,
+  0.00700149,
+  -0.00450119,
+  0.00253312,
+  0.00815473,
+  0.00663346,
+  0.00161791,
+  0.00149191,
+  -0.00391732,
+  0.00258262,
+  -0.00294239,
+  -0.00648001,
+  0.00464351,
+  0.00434905,
+  -0.00554892,
+  0.00381699,
+  -0.00696208,
+  -0.00295655,
+  0.00357592,
+  -0.01254799,
+  -0.0060233,
+  0.00267376,
+  0.00335708,
+  0.00440073,
+  -0.00635724,
+  -0.01347303,
+  0.00156532,
+  -0.00130813,
+  -0.00115119,
+  -0.0013727,
+  0.00093841,
+  0.00364729,
+  0.00344935,
+  -7.197e-05,
+  0.00336831,
+  -0.001621,
+  0.00220954,
+  0.00964536,
+  -0.00067183,
+  0.01602589,
+  -0.00218627,
+  0.00329755,
+  -0.00212545,
+  -0.01234372,
+  0.00866581,
+  -0.02376694,
+  -0.0061771,
+  0.00193386,
+  -0.00234128,
+  0.01531479,
+  0.00038421,
+  8.347e-05,
+  -0.0089457,
+  0.01479281,
+  -0.00286902,
+  -0.01025641,
+  -0.00386592,
+  0.00896867,
+  0.00119752,
+  -0.00282668,
+  0.01119434,
+  -0.00157627,
+  0.00178397,
+  -0.00155252,
+  -0.00562006,
+  -0.00816042,
+  -0.00270105,
+  -0.01419322,
+  0.00344814,
+  -0.00216402,
+  0.0028813,
+  0.00034358,
+  -0.00057554,
+  0.00030787,
+  -0.01255678,
+  0.00443139,
+  0.0138825,
+  -7.92e-06,
+  -0.01000213,
+  0.00227717,
+  0.00903719,
+  0.0017377,
+  -0.01296473,
+  -0.00554777,
+  -0.00159138,
+  0.01544591,
+  0.00321043,
+  -0.00532842,
+  0.00319578,
+  -0.00098404,
+  0.00430337,
+  0.00160831,
+  0.00142575,
+  -0.00245608,
+  6.622e-05,
+  0.00104108,
+  -0.00156733,
+  0.00377533,
+  0.01501742,
+  -0.00346765
+ ],
+ "rounds": [
+  {
+   "candle": "2026-07-13T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "buy",
+     "percent": 25
+    },
+    "ETHUSDT": {
+     "action": "buy",
+     "percent": 25
+    }
+   },
+   "reason": "Bitcoin is down 2.3% today and Ethereum is down 1.7%, showing some short-term weakness. Both are still below their recent averages, which increases the risk of further drops before any recovery. Since I have no coins yet, I will stay in cash to avoid buying at these lower prices.",
+   "tries": 1,
+   "seconds": 6.0
+  },
+  {
+   "candle": "2026-07-14T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both Bitcoin and Ethereum are currently profitable for you. The market is showing positive momentum today, but remember that prices can drop quickly.",
+   "tries": 1,
+   "seconds": 3.9
+  },
+  {
+   "candle": "2026-07-15T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "I hold both Bitcoin and Ethereum, and both are currently profitable. The market is slightly down today, but long-term trends remain positive. I will keep both coins to avoid trading fees and let profits grow.",
+   "tries": 1,
+   "seconds": 4.0
+  },
+  {
+   "candle": "2026-07-16T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both Bitcoin and Ethereum are currently profitable for you. Bitcoin is down slightly today but still up overall since purchase. Ethereum is also up despite a small drop in the last few hours.",
+   "tries": 1,
+   "seconds": 4.4
+  },
+  {
+   "candle": "2026-07-17T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently profitable. Bitcoin is slightly down today but still up overall. Ethereum is also up despite a small drop in the last day. Past history shows mixed results for keeping or selling, so I will keep both to avoid trading fees and potential losses.",
+   "tries": 1,
+   "seconds": 4.5
+  },
+  {
+   "candle": "2026-07-18T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "sell",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both Bitcoin and Ethereum are currently profitable for you. However, your history shows that keeping both coins often leads to losses over the next 24 hours. Since trading costs money, selling one coin now locks in profit and avoids the risk of a sudden drop.",
+   "tries": 1,
+   "seconds": 5.2
+  },
+  {
+   "candle": "2026-07-19T20:00:00+00:00",
+   "owned": [
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "buy",
+     "percent": 10
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "I hold Ethereum which is currently up 5.2%. Bitcoin is not owned yet. Both coins are showing positive momentum today, but I will keep my current position to avoid trading fees and risk.",
+   "tries": 1,
+   "seconds": 4.7
+  },
+  {
+   "candle": "2026-07-20T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "sell",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "sell",
+     "percent": 0
+    }
+   },
+   "reason": "Both Bitcoin and Ethereum are currently profitable. However, recent history shows that keeping both coins often leads to losses over the next 24 hours. Selling Bitcoin recently avoided a small loss, while selling Ethereum previously helped avoid larger drops.",
+   "tries": 1,
+   "seconds": 5.0
+  },
+  {
+   "candle": "2026-07-21T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "buy",
+     "percent": 30
+    },
+    "ETHUSDT": {
+     "action": "buy",
+     "percent": 30
+    }
+   },
+   "reason": "I have no coins right now because I sold them recently to lock in profits. The market is up today, but my history shows that keeping coins often leads to small losses over 24 hours. I will wait for a clearer signal before buying again to avoid trading fees and bad timing.",
+   "tries": 1,
+   "seconds": 5.9
+  },
+  {
+   "candle": "2026-07-22T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin is down 0.8% since purchase and near its usual daily move range; keep it to avoid selling too early if it bounces, but watch for a stop-loss trigger. Ethereum is up 0.1% since purchase and has been gaining over the past month; holding it captures this upward trend while waiting for a better exit point. Cash is an option if both coins show weakness, but current data suggests staying invested with small adjustments.",
+   "tries": 1,
+   "seconds": 6.3
+  },
+  {
+   "candle": "2026-07-23T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently down since purchase. Bitcoin is up slightly today but still below my buy price. Ethereum dropped more today and is also in a loss position.",
+   "tries": 1,
+   "seconds": 4.3
+  },
+  {
+   "candle": "2026-07-24T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently in a loss position relative to my purchase price. Bitcoin has dropped 3.8% and Ethereum has dropped 3.7%. Since I do not own cash, I must decide whether to hold these losing positions or sell them to stop the bleeding before they hit the automatic 8% stop-loss limit.",
+   "tries": 1,
+   "seconds": 5.4
+  },
+  {
+   "candle": "2026-07-25T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "sell",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "sell",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently in a loss position relative to my purchase price. My history shows that keeping losing positions often leads to further losses, while selling has sometimes avoided bigger drops but also missed gains. I need to decide whether to cut losses now or wait for a recovery.",
+   "tries": 1,
+   "seconds": 5.1
+  },
+  {
+   "candle": "2026-07-26T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "buy",
+     "percent": 10
+    },
+    "ETHUSDT": {
+     "action": "buy",
+     "percent": 10
+    }
+   },
+   "reason": "Both Bitcoin and Ethereum are up significantly today, but my history shows that selling too often causes me to miss big gains (I sold twice recently and missed rises). Keeping cash is safe but leaves money on the table. I will buy a small amount of both coins to participate in this rally without risking too much.",
+   "tries": 1,
+   "seconds": 6.3
+  },
+  {
+   "candle": "2026-07-27T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are down today and have lost money since purchase. Selling now would trigger an 8% stop-loss on Bitcoin but not Ethereum yet. Buying more while prices are falling risks losing the initial capital.",
+   "tries": 1,
+   "seconds": 4.6
+  },
+  {
+   "candle": "2026-07-28T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently losing money since I bought them. Selling now would trigger an automatic stop-loss because the drop is near 8%, but selling early also means missing any potential recovery. Keeping them risks further losses, and buying more right now adds risk to a portfolio that is already down.",
+   "tries": 1,
+   "seconds": 5.4
+  },
+  {
+   "candle": "2026-07-29T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "sell",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "sell",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently in a loss position relative to my purchase price. My history shows that keeping these assets often leads to small losses, and selling recently has caused me to miss out on gains. I need to decide whether to cut losses now or wait for a potential recovery.",
+   "tries": 1,
+   "seconds": 5.2
+  },
+  {
+   "candle": "2026-07-30T20:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "buy",
+     "percent": 20
+    },
+    "ETHUSDT": {
+     "action": "buy",
+     "percent": 20
+    }
+   },
+   "reason": "I have no coins right now because I sold everything recently. The market is slightly up today, but my history shows that keeping or buying often leads to small losses over the next day. Since trading costs money and I cannot predict short-term moves perfectly, staying in cash avoids losing value immediately.",
+   "tries": 1,
+   "seconds": 6.2
+  },
+  {
+   "candle": "2026-07-31T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are down about 3% since purchase. Recent history shows selling often misses big gains, but holding risks further drops. I will keep both to avoid missing a rebound while waiting for a clearer signal.",
+   "tries": 1,
+   "seconds": 4.4
+  },
+  {
+   "candle": "2026-08-01T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently losing money since I bought them. My history shows that selling often misses big price rises later, but keeping also leads to losses sometimes. The market is volatile today with small gains in the last 4 hours but overall negative trends over a week.",
+   "tries": 1,
+   "seconds": 5.2
+  },
+  {
+   "candle": "2026-08-02T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently losing money since I bought them. Bitcoin is down 2.0% and Ethereum is down 1.9%. My history shows that keeping these coins often leads to small losses, while selling sometimes misses gains but also risks missing further drops if the market turns.",
+   "tries": 1,
+   "seconds": 5.0
+  },
+  {
+   "candle": "2026-08-03T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently losing money relative to your purchase price. Bitcoin is down 2.1% and Ethereum is down 3.2%. The market has been slightly negative over the last few hours, but both are still within their usual daily move ranges. Since you already hold these assets, selling now would lock in a loss and incur trading fees.",
+   "tries": 1,
+   "seconds": 5.6
+  },
+  {
+   "candle": "2026-08-04T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently losing money since purchase. Bitcoin is down 1.2% and Ethereum is down 2.7%. Recent history shows that selling often misses price rises, but holding too long risks hitting the automatic sell limit if prices drop further.",
+   "tries": 1,
+   "seconds": 5.0
+  },
+  {
+   "candle": "2026-08-05T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently down since purchase. Recent history shows that selling often misses price rises, but buying now risks further drops. Keeping them exposes the account to today's losses and potential future declines.",
+   "tries": 1,
+   "seconds": 4.6
+  }
+ ],
+ "fills": [
+  {
+   "trader_id": 0,
+   "number": 0,
+   "candle": "2026-07-14T00:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_buy",
+   "price": 62334.52,
+   "quantity": 0.04004602907024872,
+   "cash_change": -2500.0
+  },
+  {
+   "trader_id": 0,
+   "number": 1,
+   "candle": "2026-07-14T00:00:00+00:00",
+   "symbol": "ETHUSDT",
+   "reason": "trader_buy",
+   "price": 1776.71,
+   "quantity": 1.4049844938115956,
+   "cash_change": -2500.0
+  },
+  {
+   "trader_id": 0,
+   "number": 2,
+   "candle": "2026-07-19T00:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_sell",
+   "price": 64834.21,
+   "quantity": -0.04004602907024872,
+   "cash_change": 2592.4581294190007
+  },
+  {
+   "trader_id": 0,
+   "number": 3,
+   "candle": "2026-07-20T00:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_buy",
+   "price": 64722.55,
+   "quantity": 0.0157651979367917,
+   "cash_change": -1021.8966567089612
+  },
+  {
+   "trader_id": 0,
+   "number": 4,
+   "candle": "2026-07-21T00:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_sell",
+   "price": 65255.51,
+   "quantity": -0.0157651979367917,
+   "cash_change": 1027.222882568866
+  },
+  {
+   "trader_id": 0,
+   "number": 5,
+   "candle": "2026-07-21T00:00:00+00:00",
+   "symbol": "ETHUSDT",
+   "reason": "trader_sell",
+   "price": 1904.77,
+   "quantity": -1.4049844938115956,
+   "cash_change": 2672.158055806097
+  },
+  {
+   "trader_id": 0,
+   "number": 6,
+   "candle": "2026-07-22T00:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_buy",
+   "price": 66556.15,
+   "quantity": 0.04622204333093956,
+   "cash_change": -3080.982723325501
+  },
+  {
+   "trader_id": 0,
+   "number": 7,
+   "candle": "2026-07-22T00:00:00+00:00",
+   "symbol": "ETHUSDT",
+   "reason": "trader_buy",
+   "price": 1930.09,
+   "quantity": 1.5938952324712903,
+   "cash_change": -3080.982723325501
+  },
+  {
+   "trader_id": 0,
+   "number": 8,
+   "candle": "2026-07-26T00:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_sell",
+   "price": 64375.01,
+   "quantity": -0.04622204333093956,
+   "cash_change": 2971.081184897193
+  },
+  {
+   "trader_id": 0,
+   "number": 9,
+   "candle": "2026-07-26T00:00:00+00:00",
+   "symbol": "ETHUSDT",
+   "reason": "trader_sell",
+   "price": 1874.88,
+   "quantity": -1.5938952324712903,
+   "cash_change": 2983.8797500155893
+  },
+  {
+   "trader_id": 0,
+   "number": 10,
+   "candle": "2026-07-27T00:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_buy",
+   "price": 65400.0,
+   "quantity": 0.015363675064981291,
+   "cash_change": -1006.2937899346784
+  },
+  {
+   "trader_id": 0,
+   "number": 11,
+   "candle": "2026-07-27T00:00:00+00:00",
+   "symbol": "ETHUSDT",
+   "reason": "trader_buy",
+   "price": 1954.72,
+   "quantity": 0.5140298095122454,
+   "cash_change": -1006.2937899346784
+  },
+  {
+   "trader_id": 0,
+   "number": 12,
+   "candle": "2026-07-30T00:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_sell",
+   "price": 63984.29,
+   "quantity": -0.015363675064981291,
+   "cash_change": 981.5592900622966
+  },
+  {
+   "trader_id": 0,
+   "number": 13,
+   "candle": "2026-07-30T00:00:00+00:00",
+   "symbol": "ETHUSDT",
+   "reason": "trader_sell",
+   "price": 1910.72,
+   "quantity": -0.5140298095122454,
+   "cash_change": 980.6937870747907
+  },
+  {
+   "trader_id": 0,
+   "number": 14,
+   "candle": "2026-07-31T00:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_buy",
+   "price": 64780.03,
+   "quantity": 0.03086625458963077,
+   "cash_change": -2002.520679322903
+  },
+  {
+   "trader_id": 0,
+   "number": 15,
+   "candle": "2026-07-31T00:00:00+00:00",
+   "symbol": "ETHUSDT",
+   "reason": "trader_buy",
+   "price": 1918.32,
+   "quantity": 1.042327087401434,
+   "cash_change": -2002.520679322903
+  }
+ ]
+}
