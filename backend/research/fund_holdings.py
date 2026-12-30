@@ -114,7 +114,7 @@ def main(option: str) -> None:
         raise SystemExit(f"unknown option {option}")
     if option == "--pack":
         return pack()
-    m = world(0)
+    m = world(0, bosses=False)
     value = signal(m)
     entering, leaving = lists(m, value, int(np.searchsorted(m["days"], LAST_DAY, side="right")) - HOLD)
     if option == "--data":  # counts only

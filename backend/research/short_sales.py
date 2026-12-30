@@ -79,7 +79,7 @@ def judge(lead: np.ndarray, luck: np.ndarray, double: np.ndarray) -> tuple[dict[
 def main(option: str) -> None:
     if option not in ("", "--data", "--check"):
         raise SystemExit(f"unknown option {option}")
-    m = world(0)
+    m = world(0, bosses=False)
     short, total = shares_sold(m)
     few, many = lists(m, short, total, int(np.searchsorted(m["days"], LAST_DAY, side="right")) - HOLD)
     if option == "--data":  # counts only

@@ -1701,6 +1701,15 @@ companies and look-alike groups as in the test of short sales.
 **Claims, costs, marks and exam** exactly as in the test of short sales: A, only buying "same", against the average company; B, also betting against "changed"; 0.2% per trade, 2% a year for lent shares; t above 3, at least 3% a year, both
 halves, double costs, at most 1% of 1,000 blind lists as good. Exam only after a pass: October 2024 to March 2026.
 **Before the run:** counts, made-up skill, a second pair of eyes.
+**Repaired after a helper's check, no result seen (30 December, before the run):**
+1. **A look into the future, found in time.** The collection sorts a text by the calendar year in which the business year ended, not by the year of filing. So 78% of the signal used texts written about a year later. Checked a second way: of 705
+   companies whose last report was filed in 2015 about 2014, 642 have a text under 2014, 128 under 2015. Now the text counts from its own filing day; with a corrected version, or two business years ending in one year, from the last of the days.
+   **Lesson:** a year in somebody else's data is a claim. Compare it with a few real dates before using it.
+2. **Measure changed from the cosine to the part of all different words that both reports use** (`shared`, also one of the measures of the study). About 85% of the cosine came from ten words such as "the" and "of", and a change from "the
+   Company" to "we" looked like a rewritten report. Only this one measure is judged.
+3. **Pairs whose length changed more than 1.5 times are left out** (2% of all): mostly reports whose main part sat in another file one year, not rewritten ones.
+**Known and left as it is:** banks and insurers are a quarter of "same" and few of "changed", so B is partly a bet on them; if B passes, the `skeptic` repeats it inside industries. The texts end about 2020, the exam would need another source.
+**What the test can notice** (all marks, true lead before costs, a period of 21 days, calculated with the cosine): A 0.2/0.3/0.4/0.5% in 4/23/62/89%, B 0.6/0.8/1.0% in 15/61/95%.
 
 ## 2026-12-30: Reading test for AI models. Plan, written before any answer.
 

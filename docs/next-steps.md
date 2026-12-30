@@ -59,11 +59,11 @@ Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner
 
 **In work now (30 December, 13:40 IST), go on here:**
 1. Done today: option strategies, 0 of 26 passed. **Short sales of US shares: both claims fail** (+0.8% and -0.8% a year, the lead is as small as the costs).
-2. **Rewritten yearly reports** (`research/report_changes.py`): the texts are compared (`data/report_changes.npz`, 33,477 pairs). A second pair of eyes is checking. Next: repair what it finds, write that down before the run, ONE run, record it.
+2. **Rewritten yearly reports** (`research/report_changes.py`): the texts are compared (`data/report_changes.npz`, 33,477 pairs). The check found a look into the future (78% of the signal), repaired. The helper looks at the repair once more. Next: ONE run, record it.
 3. **Reading test for AI models:** the small AI traders misread their own account in 5 of 12 rounds with coins (`findings.md`). Before a new AI trader is hired, its model must show on made-up accounts that it reads them correctly.
    The three running ones stay unchanged.
 4. **What the big funds buy:** plan in `findings.md`, files load with `research/fund_holdings_data.py`. Next: the program, then the same steps as 2.
-5. Loading the US prices takes 80 seconds, nearly all of it for the bosses' reports that most tests do not need (`insiders.world`). Split it when no test is running.
+5. Done: loading the US prices takes 5 seconds instead of 80 (`insiders.world(0, bosses=False)`).
 
 **Only on this PC, not on GitHub:** all of `data/` (prices can be loaded again, `docs/data.md` says where), the programs of the helpers in `data/old_scripts`, the backups, and the key `data/decisions-private-key.asc`. Without the key nobody can
 open the locked reasons of the AI traders again.

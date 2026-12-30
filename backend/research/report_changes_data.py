@@ -16,7 +16,7 @@ import numpy as np
 
 FOLDER = Path(__file__).parents[2] / "data" / "reports"
 URL = "https://huggingface.co/datasets/eloukas/edgar-corpus/resolve/7e90f0f342569b35213445f809cfaf3b91f9964f/{0}/{1}.jsonl"
-YEARS = range(2012, 2018)  # the year in which the report was filed
+YEARS = range(2012, 2018)  # the calendar year in which the reported business year ended, not the year of filing
 WORD = re.compile(r"[a-z]{2,}")  # numbers are left out, they change every year
 LEAST = 1000  # words; shorter ones only point to another document
 

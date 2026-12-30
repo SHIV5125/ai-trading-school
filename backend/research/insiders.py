@@ -5,6 +5,7 @@ Plan and marks: docs/findings.md, "company bosses buying their own shares". Repo
 """
 import csv
 import io
+import json
 import re
 import sys
 import time
@@ -88,13 +89,19 @@ def read(path) -> tuple[list[tuple], set[str]]:
     return [(*reports[a], day, boss[a], money, money / shares, a) for (a, day), (shares, money) in spent.items()], companies
 
 
-def world(which: int) -> dict:
-    """Prices of one period and the purchases that count: company, day of the list (first trading day after the report), person."""
-    parts = [read(FOLDER / f"{q}.zip") for q in quarters(*YEARS[which])]
-    companies = set().union(*(c for _, c in parts)) - {"", "NONE", "N-A", "NA"}
+def world(which: int, bosses: bool = True) -> dict:
+    """Prices of one period and the purchases that count: company, day of the list (first trading day after the report), person.
+    Without the bosses' purchases it takes seconds instead of more than a minute: the list of companies is kept from the first time."""
+    kept, parts = FOLDER / f"companies{which}.json", []
+    if bosses or not kept.exists():
+        parts = [read(FOLDER / f"{q}.zip") for q in quarters(*YEARS[which])]
+        kept.write_text(json.dumps(sorted(set().union(*(c for _, c in parts)))), encoding="utf-8")
+    companies = set(json.loads(kept.read_text(encoding="utf-8"))) - {"", "NONE", "N-A", "NA"}
     with np.load(PRICES[which]) as z:
         named = {n: symbol(n) for n in z["Symbol__names"].tolist()}
     m = prices(PRICES[which], {n for n, s in named.items() if s in companies})
+    if not bosses:
+        return m
     row = {named[n]: k for k, n in enumerate(m["names"])}
     close, days, found, dropped = m["close"], m["days"], {}, 0
     for name, filed, day, person, money, price, report in (p for part, _ in parts for p in part):

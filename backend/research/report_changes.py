@@ -5,9 +5,11 @@ Run from backend: python -W ignore -m research.report_changes --data | --check |
 """
 import csv
 import io
+import re
 import sys
 import zipfile
 from collections import Counter
+from datetime import datetime
 
 import numpy as np
 
@@ -17,22 +19,37 @@ from research.sec_files import FOLDER as ACCOUNTS, quarters
 from research.short_sales import gains, judge
 
 VALID = 252  # trading days a comparison counts, until the next report
+LONGER = 1.5  # a text that grew or shrank more than this is usually one whose main part sits in another file that year
 
 
 def table(archive: zipfile.ZipFile, name: str):
     return csv.DictReader(io.TextIOWrapper(archive.open(name), encoding="utf-8", errors="replace"), delimiter="\t", quoting=csv.QUOTE_NONE)
 
 
+def year_end(period: str, instance: str) -> np.datetime64:
+    """The exact end of the business year. `period` is rounded to the end of a month, the name of the file often is not (jnj-20160103.xml)."""
+    day = lambda text: np.datetime64(datetime.strptime(text, "%Y%m%d").date())
+    end = day(period)
+    for found in re.findall(r"(?<!\d)20\d{6}(?!\d)", instance):
+        try:
+            if abs(day(found) - end) <= np.timedelta64(16, "D"):
+                return day(found)
+        except ValueError:  # not a date
+            pass
+    return end
+
+
 def filed() -> dict[tuple[int, int], np.datetime64]:
-    """Company number and year: the day its first yearly report of that year reached the SEC. Corrected versions do not count."""
+    """Company number and the calendar year in which its business year ended (that is how the texts are sorted): the day the report reached the SEC.
+    With a corrected version, or two business years ending in one year, nobody knows which text we have. Then the last day counts, so it is never too early."""
     out = {}
     for quarter in quarters("2013q1", "2017q4"):
         with zipfile.ZipFile(ACCOUNTS / f"{quarter}.zip") as z:
             for r in table(z, "sub.txt"):
-                if r["form"] == "10-K" and len(r["filed"]) == 8:
+                if r["form"] in ("10-K", "10-K/A", "10-KT", "10-KT/A") and len(r["filed"]) == len(r["period"]) == 8:
                     day = np.datetime64(f"{r['filed'][:4]}-{r['filed'][4:6]}-{r['filed'][6:]}")
-                    key = int(r["cik"]), int(r["filed"][:4])
-                    out[key] = min(out.get(key, day), day)
+                    key = int(r["cik"]), int(str(year_end(r["period"], r["instance"]))[:4])
+                    out[key] = max(out.get(key, day), day)
     return out
 
 
@@ -47,14 +64,15 @@ def numbers() -> dict[str, int]:
     return {s: c.most_common(1)[0][0] for s, c in seen.items() if s}
 
 
-def signal(m: dict, which: str = "cosine") -> np.ndarray:
+def signal(m: dict, which: str = "shared") -> np.ndarray:
     """Company x day: how alike the last two yearly reports are. Known from the trading day after the filing."""
     with np.load(FOLDER.with_name("report_changes.npz")) as z:
-        like = {(int(c), int(y)): float(v) for c, y, v in zip(z["company"], z["year"], z[which])}
+        longer = z["words"] / z["words_before"]
+        like = {(int(c), int(y)): float(v) for c, y, v, n in zip(z["company"], z["year"], z[which], longer) if 1 / LONGER <= n <= LONGER}
     day_of, number, out = filed(), numbers(), np.full((len(m["names"]), len(m["days"])), np.nan)
     for k, n in enumerate(m["names"]):
         c = number.get(symbol(n))
-        for year in range(2013, 2018):
+        for year in range(2013, 2018):  # in this order: a newer report replaces the older one
             if (c, year) in like and (c, year) in day_of:
                 t = int(np.searchsorted(m["days"], day_of[c, year], side="right"))
                 out[k, t : t + VALID] = like[c, year]
@@ -80,7 +98,7 @@ def lists(m: dict, value: np.ndarray, end: int) -> tuple[list, list]:
 def main(option: str) -> None:
     if option not in ("", "--data", "--check"):
         raise SystemExit(f"unknown option {option}")
-    m = world(0)
+    m = world(0, bosses=False)
     value = signal(m)
     same, changed = lists(m, value, int(np.searchsorted(m["days"], LAST_DAY, side="right")) - HOLD)
     if option == "--data":  # counts only
@@ -97,9 +115,10 @@ def main(option: str) -> None:
     for key, name in names.items():
         all_ = np.array([c[key].mean() for c in chance])
         if option == "--check":  # blind lists with a planted lead and the real lists' larger swings, never the real result
+            second = (real[key] - double[key]).mean()  # what costs take a second time
             more = max(real[key].std(ddof=1) ** 2 - np.mean([c[key].std(ddof=1) ** 2 for c in chance]), 0) ** 0.5
             for skill in (0, 0.002, 0.004, 0.006, 0.01):
-                ok = [all(judge(d := c[key] - all_.mean() + skill + luck.normal(0, more, len(same)), all_ - 1, d)[0].values()) for c in chance]
+                ok = [all(judge(d := c[key] - all_.mean() + skill + luck.normal(0, more, len(same)), all_ - all_.mean(), d - second)[0].values()) for c in chance]
                 print(f"{name}: planted {skill * 12:.0%} a year after costs, passed {np.mean(ok):.0%} (spread of a period {real[key].std(ddof=1):.1%})")
             continue
         marks, text = judge(real[key], all_, double[key])
