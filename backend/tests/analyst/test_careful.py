@@ -24,7 +24,7 @@ def answer(bitcoin="loss", ethereum="not owned", action="sell", percent=20):
 def model(monkeypatch, *answers):
     talks = []
 
-    async def chat(name, messages, form, context):
+    async def chat(name, messages, form, context, **_):
         talks.append([dict(m) for m in messages])
         return answers[min(len(talks), len(answers)) - 1]
 
@@ -59,6 +59,13 @@ def test_one_that_never_reads_its_account_may_not_trade(monkeypatch):
         talks = model(monkeypatch, broken)
         reply, tries = run()
         assert (reply.BTCUSDT.action, reply.ETHUSDT.action, tries, len(talks)) == ("wait", "wait", 0, careful.TRIES)
+
+
+def test_an_answer_that_was_cut_off_is_asked_for_in_new_words(monkeypatch):
+    talks, problems = model(monkeypatch, answer()[:60], answer(bitcoin="gain"), answer()), []
+    reply, tries = asyncio.run(careful.ask_carefully("m", "question", TRUTH, problems=problems))
+    assert tries == 3 and "shorter sentences" in talks[1][-1]["content"] and talks[1][-2]["content"] == answer()[:60]
+    assert problems[0].startswith("unreadable") and "Bitcoin: you own it" in problems[1] and len(problems) == 2
 
 
 def worded(bitcoin="It fell and the week is weak, so I sell.", ethereum="It is quiet, so I stay in cash.", action="stay in cash", percent=0):

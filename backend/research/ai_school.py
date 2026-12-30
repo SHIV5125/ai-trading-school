@@ -123,10 +123,10 @@ class Broken(Exception):
 
 async def decide(kind: dict, text: str, prices: dict[str, float], owned: dict) -> dict:
     """One round: what it chose, why, and how it went."""
-    began, tries, reply = time.monotonic(), 1, None
+    began, tries, reply, problems = time.monotonic(), 1, None, []
     try:
         if kind.get("careful"):
-            reply, tries = await ask_carefully(kind["model"], text, states(owned, prices), careful.rules_for(kind), bool(kind.get("words")), **({"think": True} if kind.get("thinks") else {}))
+            reply, tries = await ask_carefully(kind["model"], text, states(owned, prices), careful.rules_for(kind), bool(kind.get("words")), **({"think": True} if kind.get("thinks") else {}), problems=problems)
         else:
             reply = await ask(kind["model"], desk.INSTRUCTIONS, text)
     except (ValueError, httpx.TimeoutException) as error:  # live, this round would be missed too
@@ -134,7 +134,7 @@ async def decide(kind: dict, text: str, prices: dict[str, float], owned: dict) -
     except httpx.HTTPError as error:
         raise Broken(type(error).__name__) from error
     return {"owned": sorted(owned), "choices": {s: getattr(reply, s).model_dump() for s in settings.symbols} if reply else None, "reason": reply.reason.strip() if reply else "",
-            "tries": tries if reply else None, "seconds": round(time.monotonic() - began, 1)}
+            "tries": tries if reply else None, "seconds": round(time.monotonic() - began, 1), **({"problems": problems} if problems else {})}
 
 
 async def patiently(*asked) -> dict:
@@ -286,6 +286,7 @@ async def main() -> None:
     done = await live(VARIANTS[name], history, start, earlier, time.monotonic() + chosen.minutes * 60)
     if VARIANTS[name].get("news"):
         for note in done["rounds"]:
+            note.pop("problems", None)
             note["reason"] = ""  # it may repeat headlines, which are not ours, and this file becomes public
     if "equity" not in done:
         file = unfinished

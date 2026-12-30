@@ -21,9 +21,9 @@ class Choice(BaseModel):
 Reply = create_model("Reply", reason=(str, ...), **{symbol: (Choice, ...) for symbol in settings.symbols})
 
 
-async def chat(model: str, messages: list[dict], form: dict, context: int = CONTEXT, think: bool = False) -> str:
+async def chat(model: str, messages: list[dict], form: dict, context: int = CONTEXT, think: bool = False, answer_length: int = ANSWER) -> str:
     """The model can only fill in a form. It has no tools and cannot do anything else. What it thinks before that is thrown away."""
-    length = ANSWER + THOUGHTS * think
+    length = answer_length + THOUGHTS * think
     async with httpx.AsyncClient(timeout=httpx.Timeout(1200 if think else 600, connect=5)) as client:
         reply = await client.post(f"{OLLAMA}/api/chat", json={
             "model": model, "stream": False, "think": think, "format": form, "messages": messages,

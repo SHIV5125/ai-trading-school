@@ -22,6 +22,7 @@ ENDINGS = {"buy": "so I buy", "stay in cash": "so I stay in cash", "keep": "so I
 SAID = re.compile(r"\bso i (?:will )?(buy|stay in cash|keep|sell)\b", re.IGNORECASE)
 STATES = ("not owned", "just bought", "gain", "loss")
 TRIES, CONTEXT = 3, 8192  # it runs on GitHub, where the memory is larger than here
+LONGER = 900  # room for an answer with a reason for every coin; one that is cut off cannot be read
 RULES = Rules()
 INSTRUCTIONS = f"""You manage a practice account with pretend money. You can hold Bitcoin, Ethereum and cash.
 Goal: grow the account over many months while avoiding large losses.
@@ -94,17 +95,23 @@ def correction(wrong: list[str], truth: dict[str, str]) -> str:
     return "That is wrong. " + " ".join(f"{NAMES.get(s, s)}: {say[truth[s]]}." for s in wrong) + " Read \"Your account\" again and fill in the whole form again."
 
 
-async def ask_carefully(model: str, question: str, truth: dict[str, str], instructions: str = INSTRUCTIONS, words: bool = False, think: bool = False) -> tuple[Reply, int]:
-    """The decision and how many tries it took. 0 tries means it never read its account correctly and is not allowed to trade."""
+async def ask_carefully(model: str, question: str, truth: dict[str, str], instructions: str = INSTRUCTIONS, words: bool = False, think: bool = False,
+                        problems: list[str] | None = None) -> tuple[Reply, int]:
+    """The decision and how many tries it took. 0 tries means it never read its account correctly and is not allowed to trade.
+    `problems` collects what was wrong at each try."""
+    problems = [] if problems is None else problems
     if words:
         instructions = instructions.replace(WHOLE_REASON, OWN_REASONS)
     talk, sheet = [{"role": "system", "content": instructions}, {"role": "user", "content": question}], form(truth, words)
     for number in range(1, TRIES + 1):
-        text = await chat(model, talk, sheet.model_json_schema(), CONTEXT, **({"think": True} if think else {}))
+        text = await chat(model, talk, sheet.model_json_schema(), CONTEXT, **({"think": True} if think else {}), **({"answer_length": LONGER} if words else {}))
         try:
             answer = sheet.model_validate_json(text)
         except ValidationError:
             log.warning("try %s: the form could not be read", number)
+            problems.append(f"unreadable, it ended with: {text[-80:]}")
+            # Without new words the same model would give the same answer again.
+            talk += [{"role": "assistant", "content": text}, {"role": "user", "content": "Your form could not be read. Fill in the whole form again, with shorter sentences."}]
             continue
         wrong = [s for s in settings.symbols if getattr(answer, f"{s}_now") != truth[s]]
         problem = correction(wrong, truth) if wrong else ""
@@ -115,6 +122,7 @@ async def ask_carefully(model: str, question: str, truth: dict[str, str], instru
             choices = {s: getattr(answer, s) for s in settings.symbols}
             reason = " ".join(f"{NAMES.get(s, s)}: {c.why.strip()}" for s, c in choices.items()) if words else answer.reason
             return Reply(reason=reason, **{s: Choice(action=word.get(c.action, c.action), percent=c.percent if c.action == "buy" else 0) for s, c in choices.items()}), number
+        problems.append(problem)
         log.warning("try %s: %s", number, f"wrong about {' and '.join(wrong)}" if wrong else "words and choices do not fit")
         talk += [{"role": "assistant", "content": text}, {"role": "user", "content": problem}]
     return Reply(reason=f"It read its own account wrong {TRIES} times, so it was not allowed to trade in this round." if not words else

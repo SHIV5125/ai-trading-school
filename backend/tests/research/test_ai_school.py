@@ -74,7 +74,7 @@ def test_later_prices_change_no_question_and_no_trade(monkeypatch, kind):
         asked = []
         ask = planned(asked)
 
-        async def careful(model, question, truth, instructions, words):
+        async def careful(model, question, truth, instructions, words, problems):
             assert ("once a day" in instructions) == bool(kind.get("daily"))
             return await ask(model, "", question), 1
 
@@ -142,7 +142,7 @@ def test_the_exam_days_are_closed():
 
 
 def test_the_film_has_real_coins_and_no_news(tmp_path, monkeypatch):
-    async def careful(*_):
+    async def careful(*_, **__):
         return await planned([])(*("m", "", "")), 1
 
     monkeypatch.setattr(s, "ask_carefully", careful)
@@ -185,7 +185,7 @@ def test_a_silent_model_stops_the_account_and_is_no_missed_round(monkeypatch):
 def test_the_patient_one_decides_on_the_first_midnight_and_every_seventh_after_it(monkeypatch, name):
     rules = []
 
-    async def carefully(model, text, truth, instructions, words, think=False):
+    async def carefully(model, text, truth, instructions, words, problems, think=False):
         assert words and think == (name == "thinks")
         rules.append(instructions)
         return await planned([])("m", "", ""), 1
