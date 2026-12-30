@@ -1797,3 +1797,13 @@ was higher a week after a situation like today's, counted from Bitcoin and Ether
 
 **For comparison, no AI:** "rule" owns 40% of a coin while it is above its average of the last 33 days, looked at once a day. On the 24 practice accounts it made -11.2% while holding made -17.3% (extra -18% a year, t -0.8: no skill). An AI that is not better
 than this rule is not worth its electricity.
+
+## 2026-12-30: Do the AI traders do what they say? Plan, written before any answer.
+
+**Why:** reading the answers of the entrance exam and the school's trial showed that both models often write one thing and do another: "it is wise to wait for a clearer sign", then buying both coins; "I will wait to see if the trend continues before
+investing", then buying with everything. The three live traders write reasons that never reach a decision. The form asked for one reason for both coins, and then for the choices. So part of the trading so far was not thinking, but noise that costs money.
+**The new skill** (`words` in `app/analyst/careful.py`): every coin gets its own reason, right before its choice, and it must end with the decision ("so I buy", "so I stay in cash", "so I keep it", "so I sell"). The program refuses a choice that does not fit these
+words, or a purchase of 0 percent, and asks again; after three wrong tries it may not trade in this round.
+**The test** (`research/words_test.py`): the 48 made-up accounts of the reading test, for both models, with the new form; and the old answers of the entrance exam. A judge (the larger model) reads only the words and says what they announce, without seeing the
+choices. **Marks for the new form:** at most 3% of the choices against its own words, at least 80% right at the first try (account and words), at most 5% blocked, slowest decision at most 300 seconds.
+**What follows:** a model that passes goes to school with this form ("daily" and "experienced" versions). The old forms stay in school for comparison.

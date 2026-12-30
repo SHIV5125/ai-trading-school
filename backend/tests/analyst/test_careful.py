@@ -61,6 +61,33 @@ def test_one_that_never_reads_its_account_may_not_trade(monkeypatch):
         assert (reply.BTCUSDT.action, reply.ETHUSDT.action, tries, len(talks)) == ("wait", "wait", 0, careful.TRIES)
 
 
+def worded(bitcoin="It fell and the week is weak, so I sell.", ethereum="It is quiet, so I stay in cash.", action="stay in cash", percent=0):
+    return json.dumps({"BTCUSDT_now": "loss", "ETHUSDT_now": "not owned", "BTCUSDT": {"why": bitcoin, "action": "sell"}, "ETHUSDT": {"why": ethereum, "action": action, "percent": percent}})
+
+
+def with_words():
+    return asyncio.run(careful.ask_carefully("m", "question", TRUTH, words=True))
+
+
+def test_one_that_does_what_it_says_may_trade(monkeypatch):
+    talks = model(monkeypatch, worded())
+    reply, tries = with_words()
+    assert (reply.BTCUSDT.action, reply.ETHUSDT.action, tries) == ("sell", "wait", 1) and "Bitcoin: It fell" in reply.reason and "Ethereum: It is quiet" in reply.reason
+    assert '"so I stay in cash"' in talks[0][0]["content"] and "at most three short sentences" not in talks[0][0]["content"]
+
+
+def test_words_and_choices_must_fit(monkeypatch):
+    for broken, said in ((worded(action="buy", percent=30), 'you wrote "so I stay in cash" but chose "buy"'), (worded(ethereum="I will wait.", action="buy", percent=30), "does not end with a decision"),
+                         (worded(ethereum="Up, so I will buy", action="buy", percent=0), "with 0 percent")):
+        talks = model(monkeypatch, broken, worded())
+        assert with_words()[1] == 2 and said in talks[1][-1]["content"]
+    model(monkeypatch, worded(action="buy", percent=30))
+    reply, tries = with_words()
+    assert (reply.BTCUSDT.action, tries) == ("wait", 0)
+    model(monkeypatch, worded(ethereum="I first thought so I buy, but no, so I stay in cash."))
+    assert with_words()[1] == 1  # the last words count
+
+
 def test_impossible_choices_are_not_offered():
     sheet = careful.form(TRUTH)
     sheet.model_validate_json(answer(action="keep"))
