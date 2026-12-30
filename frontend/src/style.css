@@ -298,3 +298,7 @@ details.card[open] summary { margin-bottom: 12px; }
 .cells > .right { background: var(--up); border-color: var(--up); color: var(--card); }
 .cells > .wrong { border-color: var(--down); background: linear-gradient(to top right, transparent 46%, var(--down) 47% 53%, transparent 54%); }
 .key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 13px; } .key > span { white-space: nowrap; } .every { margin-top: 12px; } .every h3 { margin-top: 0; }
+.days { flex: 1; text-align: center; font-size: 13px; }
+.chance { position: relative; height: 6px; margin-right: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--up) 5%, var(--rule) 5%); }
+.chance i { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); transform: translate(-50%, -50%); }
+.chance i.up { background: var(--up); }

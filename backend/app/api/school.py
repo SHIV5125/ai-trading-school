@@ -51,7 +51,8 @@ def read_school() -> dict | None:
         return _saved["value"]
     try:
         found = httpx.get(REPORT, timeout=8).raise_for_status().json()
-        traders = [{"id": key, "name": name, "done": int(t["accounts"]) / int(t.get("of", found["accounts"])), "result": float(t["result"]), "holding": float(t["market"]), "costs": float(t["costs a year"]), "trades": float(t["trades a month"]), "line": points(found["lines"][key])}
+        traders = [{"id": key, "name": name, "done": int(t["accounts"]) / int(t.get("of", found["accounts"])), "result": float(t["result"]), "holding": float(t["market"]), "costs": float(t["costs a year"]), "trades": float(t["trades a month"]), "line": points(found["lines"][key]),
+                    "luck": None if (luck := found.get("as good on other days", {}).get(key)) is None else float(luck)}
                    for key, name in NAMES.items() if (t := found["traders"].get(key))]
         _saved.update(value={"traders": traders, "holding": points(found["lines"]["holding"]), "film": film(found), "practice": sum(t["done"] for t in traders if t["id"] in NEEDED) / len(NEEDED), "exam": read_exam()}, next=time.time() + FRESH)
     except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError) as error:

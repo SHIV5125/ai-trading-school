@@ -56,3 +56,9 @@ def test_the_exam_is_shown_with_its_six_marks(monkeypatch):
     assert school_results.exam_marks(found) is None
     answer = httpx.Response(404, request=httpx.Request("GET", school.EXAM))
     assert school.read_exam() is None
+
+
+def test_the_luck_number_is_shown_only_where_it_is_known(github):
+    assert school.read_school()["traders"][0]["luck"] is None
+    github["reply"], school._saved["next"] = httpx.Response(200, json={**REPORT, "as good on other days": {"daily": 0.87, "stranger": 0.1}}), 0.0
+    assert school.read_school()["traders"][0]["luck"] == 0.87

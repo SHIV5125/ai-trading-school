@@ -85,10 +85,10 @@ async def main() -> None:
             if not new:
                 continue
             result = report(branch / folder)
+            result["as good on other days"] = {name: timing["as good on other days"] for name, timing in (await judge_folder(branch / folder, FOLDERS[folder])).items() if timing}
             if FOLDERS[folder] is EXAM and (marks := exam_marks(result)):
-                timing = (await judge_folder(branch / folder, EXAM))[marks["name"]]
-                result["exam"] = {**marks, "as good on other days": timing["as good on other days"]}
-                print(f"  the same trades are as good on other days in {timing['as good on other days']:.0%} of the orders")
+                result["exam"] = {**marks, "as good on other days": result["as good on other days"][marks["name"]]}
+                print(f"  the same trades are as good on other days in {result['exam']['as good on other days']:.0%} of the orders")
                 print("\n".join(f"  {'yes' if ok else 'NO '} {mark}" for mark, ok in marks["marks"].items()))
             (branch / f"report-{folder}.json").write_text(json.dumps(result), encoding="utf-8", newline="\n")
             for name, t in result["traders"].items():

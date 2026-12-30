@@ -6,7 +6,7 @@ import { SchoolRoad, type Exam } from './SchoolRoad'
 import { SchoolFilm, type Film } from './SchoolFilm'
 
 type School = {
-  traders: { id: string; name: string; done: number; result: number; holding: number; costs: number; trades: number; line: [number, number][] }[]
+  traders: { id: string; name: string; done: number; result: number; holding: number; costs: number; trades: number; line: [number, number][]; luck: number | null }[]
   holding: [number, number][]
   film: Film | null
   practice: number
@@ -48,8 +48,24 @@ export function AtSchool() {
               </ul>
             </div>
           ))}
+          {data.traders.some((t) => t.luck !== null) && <SkillOrLuck traders={data.traders} />}
         </div>
       </section>
     </>
+  )
+}
+
+/** Each trader's own purchases and sales, placed on other days: how often they do as well there. Only in the green part at the left were its days well chosen. */
+function SkillOrLuck({ traders }: { traders: { id: string; name: string; luck: number | null }[] }) {
+  const judged = traders.flatMap((t) => (t.luck === null ? [] : [{ ...t, luck: t.luck }])).sort((a, b) => a.luck - b.luck)
+  return (
+    <div title="What it bought and sold, placed on other days with the same amounts and costs. 5% or less: its days were well chosen.">
+      <div className="lived-head"><b className="up">Skill</b><span className="dim days">as good on other days</span><b>Luck 🎲</b></div>
+      <ul className="results">
+        {judged.map((t) => (
+          <li key={t.id}><span>{t.name}</span><span className="chance"><i className={t.luck <= 0.05 ? 'up' : ''} style={{ left: `${t.luck * 100}%` }} /></span><b>{share(t.luck)}</b></li>
+        ))}
+      </ul>
+    </div>
   )
 }
