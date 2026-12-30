@@ -14,6 +14,8 @@ export interface Trader {
   cash: number
   positions: Record<string, { quantity: number; paid_price: number }>
   orders: Record<string, number>
+  /** The account with the last orders already carried out. The books show that only a round later. */
+  now: { cash: number; positions: Trader['positions'] }
   trades: number
   holding: Record<string, number> | null
   last_decision: string | null

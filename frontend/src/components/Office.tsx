@@ -171,7 +171,7 @@ export function Office({ overview, prices, equity }: { overview: Overview; price
           const state = stateOf(t, trades, next, now)
           const value = values[i]!, change = value / start_cash - 1
           // Share of the account in each coin, with the last orders already carried out.
-          const shares = { ...Object.fromEntries(Object.entries(t.positions).map(([symbol, p]) => [symbol, (p.quantity * (prices?.[symbol] ?? p.paid_price)) / value])), ...t.orders }
+          const shares = Object.fromEntries(Object.entries(t.now.positions).map(([symbol, p]) => [symbol, (p.quantity * (prices?.[symbol] ?? p.paid_price)) / value]))
           const coins = Object.fromEntries(Object.entries(shares).filter(([, share]) => share > 0).sort()
             .map(([symbol, share]) => [symbol, Math.max(1, Math.min(5, Math.round(share * 10)))])) // a full pile is half the account, the most one coin may take
           return (

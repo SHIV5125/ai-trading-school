@@ -66,6 +66,24 @@ def _holding(db, first_candle: datetime) -> dict[str, float] | None:
     return {symbol: each / float(price) for symbol, price in opens.items()}
 
 
+def after_orders(last: LiveCandle, closes: dict[str, float]) -> dict:
+    """The account once the last orders are carried out, which happens as soon as the round is over. The books show it only when the next
+    candle closes, four hours later. Same steps as the engine (`exchange.open_candle`); a candle opens where the one before it closed."""
+    rules, cash, positions = Rules(), last.cash, dict(last.positions)
+    for symbol in settings.symbols:
+        order, price = last.orders.get(symbol, 0), closes.get(symbol)
+        if price is None:
+            continue
+        if order < 0 and symbol in positions:
+            cash += positions.pop(symbol)["quantity"] * price * (1 - rules.cost)
+        elif order > 0 and symbol not in positions:
+            spend = min(cash, last.equity * min(order, rules.max_position))
+            if spend > rules.min_order:
+                positions[symbol] = {"quantity": spend * (1 - rules.cost) / price, "paid_price": price / (1 - rules.cost)}
+                cash -= spend
+    return {"cash": cash, "positions": positions}
+
+
 def _due(now: datetime) -> datetime:
     """The newest candle that must be stored by now. A candle that has just closed gets a moment to be processed."""
     forming = forming_candle(now)
@@ -103,12 +121,15 @@ def overview() -> dict:
         for trader in db.scalars(select(LiveTrader).order_by(LiveTrader.id)):
             last = db.scalar(select(LiveCandle).filter_by(trader_id=trader.id).order_by(LiveCandle.candle.desc()).limit(1))
             members = db.get(Brain, trader.brain_id).members if trader.brain_id else []
+            closes = {s: float(p) for s, p in db.execute(select(Candle.symbol, Candle.close).filter_by(interval=settings.interval, open_time=last.candle)
+                                                         .where(Candle.symbol.in_(last.orders)))} if last and last.orders else {}
             traders.append({
                 "id": trader.id, "name": trader.name, "brain_id": trader.brain_id, "analyst": trader.analyst,
                 "style": members[0]["style"] if len(members) == 1 else None, "first_candle": trader.first_candle,
                 "last_candle": last.candle if last else None,
                 "equity": last.equity if last else Rules().start_cash, "cash": last.cash if last else Rules().start_cash,
                 "positions": last.positions if last else {}, "orders": last.orders if last else {},
+                "now": after_orders(last, closes) if last else {"cash": Rules().start_cash, "positions": {}},
                 "trades": sales.get(trader.id, 0), "holding": _holding(db, trader.first_candle),
                 "last_decision": decided.get(trader.id), "break_until": breaks.get(trader.id),
                 "up_to_date": trader.first_candle > due or (last is not None and last.candle >= due),

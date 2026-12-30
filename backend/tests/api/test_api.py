@@ -1,11 +1,14 @@
 from datetime import datetime, timedelta, timezone
 
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
 from app.api import main
 from app.api.main import app
 from app.database.tables import Brain, LiveCandle, LiveDecision, LiveFill, LiveTrader
+from app.engine.exchange import close_candle, new_account, new_fills, open_candle
+from app.engine.rules import Rules
 from app.live.hire import forming_candle
 from app.market_data.ingest import save
 
@@ -38,6 +41,34 @@ def test_overview_shows_the_latest_account(client):
     assert (old["equity"], old["trades"], old["up_to_date"]) == (9900, 1, True)
     assert old["holding"]["ETHUSDT"] == pytest.approx(499.25)  # $5,000 minus 0.15%, at $10
     assert (new["equity"], new["last_candle"], new["holding"], new["up_to_date"]) == (10000, None, None, True)
+
+
+def test_waiting_orders_are_carried_out_as_the_engine_does_it():
+    rules, account = Rules(), new_account(2, Rules())
+    closes = {"BTCUSDT": 100.0, "ETHUSDT": 10.0}
+    fills, prices = new_fills(9), np.array([100.0, 10.0])
+    for orders in ({"BTCUSDT": 0.4, "ETHUSDT": 0.9}, {"BTCUSDT": -1.0}):
+        names = ["BTCUSDT", "ETHUSDT"]
+        last = LiveCandle(equity=account.equity[0], cash=account.cash[0], orders=orders,
+                          positions={s: {"quantity": account.quantity[k], "paid_price": account.paid_price[k]} for k, s in enumerate(names) if account.quantity[k] > 0})
+        shown = main.after_orders(last, closes)
+        for k, s in enumerate(names):
+            account.order[k] = orders.get(s, 0.0)
+        open_candle(account, rules, fills, 0, prices, prices)
+        close_candle(account, rules, 0, prices)
+        assert shown["cash"] == pytest.approx(account.cash[0])
+        assert {s: p["quantity"] for s, p in shown["positions"].items()} == pytest.approx({s: account.quantity[k] for k, s in enumerate(names) if account.quantity[k] > 0})
+        assert all(p["paid_price"] == pytest.approx(account.paid_price[names.index(s)]) for s, p in shown["positions"].items())
+    assert main.after_orders(last, {})["positions"] == last.positions  # no price yet: nothing is guessed
+
+
+def test_overview_shows_orders_as_carried_out(client, empty_database):
+    with empty_database.begin() as db:
+        row = db.get(LiveCandle, (1, NOW - FOUR_HOURS))
+        row.orders = {"ETHUSDT": 0.5}
+        db.query(main.Candle).filter_by(symbol="ETHUSDT").update({"open_time": NOW - FOUR_HOURS})
+    now = client.get("/api/overview").json()["traders"][0]["now"]
+    assert now["cash"] == pytest.approx(4950) and now["positions"]["ETHUSDT"]["quantity"] == pytest.approx(4950 * 0.9985 / 10)
 
 
 def test_trader_that_missed_a_candle_is_not_up_to_date(client, empty_database, monkeypatch):

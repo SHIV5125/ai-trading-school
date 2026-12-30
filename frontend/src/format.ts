@@ -44,9 +44,9 @@ function sellValue(quantities: Record<string, number>, prices: Prices | null, co
 
 /** Account value at live prices, or at the last finished candle when prices are unavailable. */
 export function valueNow(trader: Trader, prices: Prices | null, overview: Overview): number {
-  const quantities = Object.fromEntries(Object.entries(trader.positions).map(([symbol, p]) => [symbol, p.quantity]))
+  const quantities = Object.fromEntries(Object.entries(trader.now.positions).map(([symbol, p]) => [symbol, p.quantity]))
   const coins = sellValue(quantities, prices, overview.cost)
-  return coins === null ? trader.equity : trader.cash + coins
+  return coins === null ? trader.equity : trader.now.cash + coins
 }
 
 export function holdingNow(trader: Trader, prices: Prices | null, overview: Overview): number | null {

@@ -8,14 +8,12 @@ const FOUR_HOURS = 4 * 3600_000
 function doing(trader: Trader, prices: Prices | null): string {
   if (!trader.last_candle) return `Makes its first choice at ${clock(Date.parse(trader.first_candle) + FOUR_HOURS)}`
   // An order is filled the moment the round is over, but the row that says so is only written one round later.
-  const lines = Object.entries(trader.positions).map(([symbol, position]) => {
-    if ((trader.orders[symbol] ?? 0) < 0) return `Just sold its ${coin(symbol)}`
-    const price = prices?.[symbol]
-    if (price === undefined) return `Owns ${coin(symbol)}`
-    const change = price / position.paid_price - 1
-    return `Owns ${coin(symbol)}, ${change >= 0 ? 'up' : 'down'} ${Math.abs(change * 100).toFixed(1)}% since buying`
-  })
-  for (const [symbol, order] of Object.entries(trader.orders)) if (order > 0) lines.push(`Just bought ${coin(symbol)}`)
+  const lines = Object.keys(trader.positions).filter((symbol) => !(symbol in trader.now.positions)).map((symbol) => `Just sold its ${coin(symbol)}`)
+  for (const [symbol, position] of Object.entries(trader.now.positions)) {
+    const has = symbol in trader.positions ? 'Owns' : 'Just bought', price = prices?.[symbol]
+    const change = price === undefined ? null : price / position.paid_price - 1
+    lines.push(`${has} ${coin(symbol)}${change === null ? '' : `, ${change >= 0 ? 'up' : 'down'} ${Math.abs(change * 100).toFixed(1)}% since buying`}`)
+  }
   return lines.join('. ') || 'In cash'
 }
 
