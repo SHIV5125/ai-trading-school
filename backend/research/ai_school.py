@@ -208,7 +208,7 @@ def measure(found: dict[tuple[int, int], dict]) -> dict:
     return {"days": round(days), "result": round(float(np.prod(1 + mine) - 1), 4), "market": round(float(np.prod(1 + market) - 1), 4),
             "extra a year": round(extra * CANDLES_PER_YEAR, 3), "t": round(t, 2), "trades a month": round(sum(len(p["fills"]) for p in parts) / accounts * 30, 1),
             "costs a year": round(paid / Rules().start_cash / accounts * 365, 3), "rounds with coins": round(float(np.mean([bool(n["owned"]) for n in notes])), 3),
-            "impossible choices": sum(map(impossible, notes)), "missed": sum(n["choices"] is None for n in notes), "blocked": sum(n["tries"] == 0 for n in notes), "wrong account at first": round(float(np.mean([n["tries"] != 1 for n in notes])), 3),
+            "impossible choices": sum(map(impossible, notes)), "rounds": len(notes), "missed": sum(n["choices"] is None for n in notes), "blocked": sum(n["tries"] == 0 for n in notes), "wrong account at first": round(float(np.mean([n["tries"] != 1 for n in notes])), 3),
             "seconds": round(float(np.median([n["seconds"] for n in notes])), 1)}
 
 
@@ -253,7 +253,7 @@ def report(folder: Path) -> dict:
                                                      "result per pair": {pair: measure({k: a for k, a in p.items() if k[1] == pair})["result"] for pair in sorted({c for _, c in p})}} for n, p in found.items()}, "compared": {}}
     for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small"), ("daily", "small"), ("daily", "careful-small"), ("experienced", "daily"), ("daily-large", "daily"), ("daily-large", "careful-large"),
                          ("experienced-large", "daily-large"), ("daily-large", "small"), ("experienced-large", "small"), ("daily-large", "rule"), ("experienced-large", "rule"),
-                         ("words-large", "daily-large"), ("all-skills", "words-large"), ("all-skills", "experienced-large"), ("weekly", "all-skills"), ("weekly", "experienced-large"), ("weekly", "small"), ("weekly", "rule"), ("thinks", "weekly"), ("mirror", "all-skills"), ("mirror", "weekly"), ("all-skills", "small"), ("all-skills", "rule"), ("all-skills-news", "all-skills")):
+                         ("words-large", "daily-large"), ("all-skills", "words-large"), ("all-skills", "experienced-large"), ("weekly", "all-skills"), ("weekly", "experienced-large"), ("weekly", "small"), ("weekly", "rule"), ("thinks", "weekly"), ("mirror", "all-skills"), ("mirror", "small"), ("words-large", "small"), ("thinks", "small"), ("mirror", "weekly"), ("all-skills", "small"), ("all-skills", "rule"), ("all-skills-news", "all-skills")):
         if both := found.get(better, {}).keys() & found.get(than, {}).keys():
             result["compared"][f"{better} against {than}"] = {"accounts": len(both), **compare(found[better], found[than])}
     if found:
@@ -264,9 +264,23 @@ def report(folder: Path) -> dict:
     return result
 
 
+def judge(found: dict, name: str) -> dict[str, bool]:
+    """The marks of the exam, fixed on 30 December 2026 before any practice result of the large model (docs/findings.md). A pass means: this one may
+    trade live with pretend money. It makes nobody ready for real money."""
+    him, rounds = found["traders"][name], found["traders"][name]["rounds"]
+    if any(found["traders"].get(n, {}).get("accounts") != found["accounts"] for n in (name, "small", "rule")):
+        raise SystemExit("Not all accounts are finished, so nothing is judged yet")
+    return {"better than the small trader, t above 2": found["compared"][f"{name} against small"]["t"] > 2,
+            "fewer than 1% impossible choices": him["impossible choices"] < 0.01 * rounds * len(settings.symbols),
+            "fewer than 2% missed rounds": him["missed"] < 0.02 * rounds,
+            "at most 5% blocked rounds": him["blocked"] <= 0.05 * rounds,
+            "better than the simple rule": him["result"] > found["traders"]["rule"]["result"],
+            "better than doing nothing": him["result"] > 0}
+
+
 async def main() -> None:
     options = argparse.ArgumentParser()
-    options.add_argument("what", choices=["live", "report"])
+    options.add_argument("what", choices=["live", "report", "judge"])
     options.add_argument("where", nargs="+")
     options.add_argument("--exam", action="store_true", help="only for the one version chosen in practice, once")
     options.add_argument("--rounds", type=int, default=ROUNDS, help="fewer, for a try")
@@ -274,6 +288,9 @@ async def main() -> None:
     chosen = options.parse_args()
     if chosen.what == "report":
         return print(json.dumps(report(Path(chosen.where[0]))))
+    if chosen.what == "judge":  # FOLDER NAME, only for the exam
+        marks = judge(report(Path(chosen.where[0])), chosen.where[1])
+        return print("\n".join(f"{'yes' if ok else 'NO '} {mark}" for mark, ok in marks.items()), "\nPASSED" if all(marks.values()) else "\nFAILED")
     name, part, pair, folder = chosen.where[0], int(chosen.where[1]), int(chosen.where[2]), Path(chosen.where[3])
     if VARIANTS[name].get("news") and (pair or part not in WITH_NEWS):
         raise SystemExit("No headlines for these days or coins")

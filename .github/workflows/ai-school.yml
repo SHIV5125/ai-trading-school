@@ -1,6 +1,7 @@
 # The AI traders live through past days, round by round (backend/research/ai_school.py). Every computer saves its days at once on the branch "school".
 # Push the branch "ai-school/practice" (all versions, all practice days), "ai-school/quick" (only the versions that decide once a day, half of the
 # coins, on two computers while other work is running) or "ai-school/try" (8 rounds each, to see how fast it is).
+# "ai-school/exam": the exam days (from 6 August 2026), once, only for the version written at CHOSEN below, the small trader and the simple rule.
 # Days that are already saved are not repeated, so a night that was interrupted can simply be started again.
 # Uses public prices and free language models. No private passwords or secrets are needed.
 name: AI school
@@ -28,7 +29,9 @@ env:
   OLLAMA_VERSION: 0.40.26
   OLLAMA_MODELS: /home/runner/models
   ROUNDS: ${{ github.ref_name == 'ai-school/try' && 8 || 144 }}
-  CLASS: ${{ github.ref_name == 'ai-school/try' && 'try' || 'practice-1' }} # a new number when a version changes: its old days no longer count
+  CHOSEN: "" # the one version that practice has chosen by the rule in docs/findings.md; empty means there is no exam yet
+  EXAM: ${{ github.ref_name == 'ai-school/exam' && '--exam' || '' }}
+  CLASS: ${{ github.ref_name == 'ai-school/try' && 'try' || github.ref_name == 'ai-school/exam' && 'exam-1' || 'practice-1' }} # a new number when a version changes: its old days no longer count
 
 jobs:
   plan:
@@ -47,9 +50,13 @@ jobs:
           # In this order. The large model comes first: the small one does not know what it owns. "small" is as the live traders are today.
           names = {"weekly": "qwen3.5:9b", "all-skills": "qwen3.5:9b", "mirror": "qwen3.5:9b", "words-large": "qwen3.5:9b", "experienced-large": "qwen3.5:9b", "daily-large": "qwen3.5:9b", "rule": "none",
                    "all-skills-news": "qwen3.5:9b", "daily": "qwen3.5:4b", "experienced": "qwen3.5:4b", "small": "qwen3.5:4b"}
+          exam, chosen = bool(os.environ["EXAM"]), os.environ["CHOSEN"]
+          if exam:
+              assert chosen in names and "news" not in chosen, "write the chosen version at CHOSEN first"
+              names = {n: names[n] for n in (chosen, "small", "rule")}
           with_news = lambda n, p, c: not n.endswith("-news") or (whole and not few and p < 3 and c == 0)
           # The quick versions come first. Pair after pair, so that an evening that is too short still leaves complete pairs for every version.
-          print("work=" + json.dumps([{"name": n, "model": m, "part": p, "pair": c} for quick in ((True,) if few else (True, False)) for c in range((2 if few else 4) if whole else 1) for p in range(6 if whole else 1) for n, m in names.items() if (n != "small") == quick and with_news(n, p, c)]))
+          print("work=" + json.dumps([{"name": n, "model": m, "part": p, "pair": c} for quick in ((True,) if few else (True, False)) for c in range((2 if few else 4) if whole else 1) for p in (range(6, 12) if exam else range(6 if whole else 1)) for n, m in names.items() if (n != "small") == quick and with_news(n, p, c)]))
           END
 
   headlines:
@@ -123,7 +130,7 @@ jobs:
           ollama list
       - name: Live through the days
         if: steps.done.outputs.saved != 'yes'
-        run: python -u -m research.ai_school live "${{ matrix.name }}" "${{ matrix.part }}" "${{ matrix.pair }}" /tmp/school --rounds "$ROUNDS" --minutes 320
+        run: python -u -m research.ai_school live "${{ matrix.name }}" "${{ matrix.part }}" "${{ matrix.pair }}" /tmp/school --rounds "$ROUNDS" --minutes 320 $EXAM
       - name: Save them
         if: steps.done.outputs.saved != 'yes'
         env:

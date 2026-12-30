@@ -15,7 +15,7 @@ prices by more than the trading costs.
 - Worker and dashboard (http://localhost:8000): 7 live traders with pretend money, from 26 December 2026. The laptop is not
   always on. The four number-based traders catch up when it is on again.
 - **What starts the jobs on GitHub:** its own timer does not fire reliably (never until 30 December, 07:14 UTC, then for the first time). So there are two more: the worker starts a missing job whenever this
-  PC is on (`backend/app/live/start_jobs.py`, branches `start/...`), and the second timer `.github/workflows/clock.yml` works with this PC off. It is **on** since 30 December, 12:09 IST: every run waits 30 minutes
+  PC is on (`backend/app/live/start_jobs.py`, branches `start/...`), and the second timer `.github/workflows/clock.yml` works with this PC off. It is **on** since 30 December, 12:09 IST, and started the round closing at 13:30 by itself: every run waits 30 minutes
   in the environment `clock`, starts what is due, then starts itself again. If no run "Clock" is waiting, push `main` to the branch `start/clock` (delete the old branch first). Switch it off: cancel the waiting run.
 - The AI traders decide on GitHub (`.github/workflows/ai-traders.yml`), laptop on or off, from the round that closes on 30 December 2026 at 00:00 UTC.
   First thing to check: is there a file `rounds/2026-12-29T2000Z.json` on that branch, and one for every round after it? Their choices are on the branch `decisions`.
@@ -61,7 +61,8 @@ Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner
 1. **The school of the AI traders** (`research/ai_school.py`, `.github/workflows/ai-school.yml`, plan, choosing rule and exam marks in `findings.md`): AI traders live through past days round by round, months in one night. The candidate for the one final AI trader is "weekly":
    larger model, knows what it owns, does what it says, has experience, decides once a week. Checked by a helper before the big run, all faults repaired. `ai-school/quick` runs now on two computers (half of the accounts). **Next:** when `past-days` has ended (about 20:00-21:00 IST),
    push `main` to `ai-school/practice` (243 accounts, 12 computers, about 9 hours; it replaces the quick run, finished days are kept). Every computer saves its days on the branch `school` (folder `practice-1`); fetch it and run `python -m research.ai_school report FOLDER`, or read
-   `report-practice-1.json` there. An account that ran out of time or whose model died goes on at the next push. Home shows it (`AtSchool.tsx`, film `SchoolFilm.tsx`). The exam days (from 6 August 2026) are used once, for one version.
+   `report-practice-1.json` there. An account that ran out of time or whose model died goes on at the next push. Home shows it (`AtSchool.tsx`, film `SchoolFilm.tsx`). The exam days (from 6 August 2026) are used once, for one version: write its name at `CHOSEN` in
+   `ai-school.yml`, push `main` to `ai-school/exam` (72 accounts, folder `exam-1`), then `python -m research.ai_school judge FOLDER NAME` gives the six marks. After a pass: the `skeptic`, then hire it.
    "mirror" (learns from its own mistakes: the program counts its habits, `describe_habits` in `memory.py`) joins in the big run. A changed version needs a new name or a new `CLASS` number.
    Headlines: `.github/workflows/headlines.yml` loads them on GitHub whenever `past_news.py` changes, into the job cache.
 2. **The careful AI trader** (`app/analyst/careful.py`): entrance exam done, the larger model (9b) passed, the small one failed. **Not hired yet on purpose:** a random trader that decides every 4 hours loses about 70% a year to costs, once a day almost

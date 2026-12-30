@@ -1788,6 +1788,7 @@ published by 2 March 2026, the first day is 15 March 2026, so they cannot know w
 **Correction, the same day, before any result:** the Internet Archive did keep them. It has copies of the same feeds the live AI reads, about every 15 minutes from March to May 2026 (few in June and July, some later). `research/past_news.py` takes the last copy before
 23:45 UTC of each day. So the version "all-skills-news" can read the news of 15 March to 25 May 2026 (72 days), only for Bitcoin and Ethereum, because the other pairs are disguised. That is little: only a very large effect can be seen. Whether news helps stays the
 question of the live twins, the school only shows whether reading it does great harm.
+Loaded on 30 December: 67 days with 5 to 6 news pages (29 to 112 stories a day), almost nothing for 21 to 25 May, where the archive has few copies. On those five days the trader reads that there is no news.
 **Practice days** (15 March to 5 August 2026, 6 parts of 24 days): may be used as often as we like to make the traders better. Every number from them is a hint, never a proof, because we choose with them.
 **Exam days** (6 August to 27 December 2026): closed in the program. Used once, for the one version that practice has chosen, against the small trader as it is live today. **Marks:** 1. better than the small trader with t above 2; 2. fewer than 1%
 impossible choices; 3. fewer than 2% missed rounds. A pass means only that this version replaces the small one for new traders. **It makes nobody ready for real money:** that needs an own gain beyond the market with t above 3, live.
@@ -1825,7 +1826,8 @@ that it helps, so it is the other way round here: it replaces "patient" only whe
 **"mirror", written before its first account:** all skills, once a day, and the program also counts its habits from its own purchases and sales and tells it: how many, what they cost, how many finished trades lost money and after how many days, how often it bought a coin
 back within two days and at what price. That is learning from its own mistakes. The two accounts of the small trader gave the idea. It is judged against "all-skills" and gets into the final trader only when it is better with t above 2; then the weekly trader gets it too.
 **How weak this rule is** (helper, 53 equal dice traders): the best of 11 equal versions leads their average by 18% a year only by luck. A skill that costs 20% a year is found out in 21% of cases, 30% in 45%, 50% in 88%. So "it stayed in" does not mean "it helps".
-**Exam marks 4 and 5, added:** nearly every trader that decides rarely beats the small one that decides every 4 hours (94% of dice traders), so mark 1 proves little. The chosen version must also end above the simple rule and above doing nothing (more than $10,000 on average).
+**Exam marks 4 and 5, added:** nearly every trader that decides rarely beats the small one that decides every 4 hours (94% of dice traders), so mark 1 proves little. The chosen version must also end above the simple rule and above doing nothing (more than $10,000 on average). **Mark 6:** at most 5% blocked rounds.
+All six are written in the program (`judge` in `ai_school.py`), which refuses to judge before every account is finished.
 **For comparison, no AI:** "rule" owns 40% of a coin while it is above its average of the last 33 days, looked at once a day. On the 24 practice accounts it made -11.2% while holding made -17.3% (extra -18% a year, t -0.8: no skill). An AI that is not better
 than this rule is not worth its electricity.
 

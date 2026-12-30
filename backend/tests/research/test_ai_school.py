@@ -141,6 +141,17 @@ def test_the_exam_days_are_closed():
     assert timedelta(days=24) == s.ROUNDS * s.STEP and FOUR_HOURS == s.STEP and FORMING
 
 
+def test_the_marks_of_the_exam():
+    him = {"accounts": 24, "rounds": 96, "impossible choices": 0, "missed": 1, "blocked": 4, "result": 0.03}
+    found = {"accounts": 24, "traders": {"weekly": him, "small": {"accounts": 24}, "rule": {"accounts": 24, "result": 0.01}}, "compared": {"weekly against small": {"t": 2.1}}}
+    assert all(s.judge(found, "weekly").values())
+    for worse in ({"missed": 2}, {"blocked": 5}, {"impossible choices": 2}, {"result": 0.005}, {"result": -0.01}):
+        assert not all(s.judge({**found, "traders": {**found["traders"], "weekly": {**him, **worse}}}, "weekly").values())
+    assert not all(s.judge({**found, "compared": {"weekly against small": {"t": 1.9}}}, "weekly").values())
+    with pytest.raises(SystemExit, match="nothing is judged"):
+        s.judge({**found, "traders": {**found["traders"], "small": {"accounts": 23}}}, "weekly")
+
+
 def test_the_film_has_real_coins_and_no_news(tmp_path, monkeypatch):
     async def careful(*_, **__):
         return await planned([])(*("m", "", "")), 1
