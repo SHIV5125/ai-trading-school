@@ -6,6 +6,7 @@
 """
 import re
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -18,7 +19,7 @@ COINS = ("BTCUSDT", "ETHUSDT")
 FIRST, HALF, EXAM = date(2017, 8, 19), datetime(2023, 3, 1, tzinfo=timezone.utc), date(2025, 2, 9)
 COST = 0.003  # there and back
 MARKS = (-1440, -1, 0, 1, 5, 15, 60, 240, 255, 1455)  # minutes from the news at which a price is needed
-MONTHS = {m: i for i, m in enumerate("January February March April May June July August September October November December".split(), 1)}
+MONTHS = {m: i for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
 
 
 def new_york(day: date, hour: int, minute: int) -> datetime:
@@ -28,17 +29,13 @@ def new_york(day: date, hour: int, minute: int) -> datetime:
 
 
 def fed_days(page: str) -> set[date]:
-    """Last days of the planned meetings, from the calendar (newer years) or the page of one older year."""
-    found, text = set(), re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
+    """Last days of the planned meetings, from the calendar (newer years) or the page of one older year. "Oct/Nov 31-1" ends in November."""
+    text, months = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page)), r"\b([A-Z][a-z]+(?:/[A-Z][a-z]+)?) \d+-(\d+)"
+    found = [(year, m, d) for m, d, year in re.findall(months + r" Meeting - (20\d\d)", text)]
     for part in re.split(r"(?=\b20\d\d FOMC Meetings)", text):
         if (year := re.match(r"(20\d\d) FOMC Meetings", part)):
-            for months, days, rest in re.findall(r"\b([A-Z][a-z]+(?:/[A-Z][a-z]+)?) (\d+(?:-\d+)?)\*? ?(\([a-z ]+\))?", part):
-                if (month := next((n for m, n in MONTHS.items() if m.startswith(months.split("/")[-1][:3])), 0)) and "-" in days and not rest:
-                    found.add(date(int(year[1]), month, int(days.split("-")[1])))
-    for months, days, year in re.findall(r"\b([A-Z][a-z]+(?:/[A-Z][a-z]+)?) (\d+-(?:[A-Z][a-z]+ )?\d+) Meeting - (20\d\d)", text):
-        if (month := MONTHS.get(months.split("/")[-1])):
-            found.add(date(int(year), month, int(re.split(r"[- ]", days)[-1])))
-    return found
+            found += [(year[1], m, d) for m, d in re.findall(months, part)]
+    return {date(int(year), MONTHS[last], int(day)) for year, month, day in found if (last := month.split("/")[-1][:3]) in MONTHS}
 
 
 def get() -> None:
@@ -47,7 +44,8 @@ def get() -> None:
     with httpx.Client(timeout=40, follow_redirects=True, headers={"User-Agent": "research-script/1.0"}) as web:
         for kind, number in (("jobs", 50), ("inflation", 10)):
             days = sorted({date.fromisoformat(d) for d in re.findall(r"^(\d{4}-\d\d-\d\d)\s*$", web.get(f"https://alfred.stlouisfed.org/release/downloaddates?rid={number}&ff=txt").text, re.M)})
-            events += [(kind, new_york(d, 8, 30)) for d in days if FIRST < d < EXAM]
+            # The archive also lists days on which only old numbers were corrected: after the jobs of that month, but before its inflation.
+            events += [(kind, new_york(d, 8, 30)) for d in {(d.year, d.month): d for d in sorted(days, reverse=kind == "jobs")}.values() if FIRST < d < EXAM]
         pages = [web.get(f"https://www.federalreserve.gov/monetarypolicy/{p}.htm").text for p in ("fomccalendars", *(f"fomchistorical{y}" for y in range(2017, 2021)))]
         events += [("interest", new_york(d, 14, 0)) for d in sorted(set().union(*map(fed_days, pages))) if FIRST < d < EXAM]
     busy = {at.date() for _, at in events}
@@ -58,12 +56,14 @@ def get() -> None:
     def price(job) -> list[float]:
         coin, at = job
         start = int(at.timestamp() * 1000)
-        ask = lambda first, count: client.get("/api/v3/klines", params={"symbol": coin, "interval": "1m", "startTime": first, "limit": count}).raise_for_status().json()
-        near = {(r[0] - start) // 60_000: float(r[1]) for r in ask(start - 60_000, 260)}
-        far = {m: r[0] for m in (-1440, 1455) if (r := ask(start + m * 60_000, 1))}
-        return [float(far[m][1]) if m in far and far[m][0] - start == m * 60_000 else near.get(m, np.nan) for m in MARKS]
+        opens = {}
+        for interval, first, count in (("15m", -1440, 194), ("1m", -1, 260)):  # the day before and after, then the minutes around it
+            answer = client.get("/api/v3/klines", params={"symbol": coin, "interval": interval, "startTime": start + first * 60_000, "limit": count}).raise_for_status()
+            opens |= {(r[0] - start) // 60_000: float(r[1]) for r in answer.json()}
+            time.sleep(0.25)  # the live traders ask the same computers, so stay far below the limit
+        return [opens.get(m, np.nan) for m in MARKS]
 
-    with httpx.Client(base_url="https://data-api.binance.vision", timeout=30) as client, ThreadPoolExecutor(8) as pool:
+    with httpx.Client(base_url="https://data-api.binance.vision", timeout=30) as client, ThreadPoolExecutor(4) as pool:
         found = np.array(list(pool.map(price, [(c, at) for _, at in rows for c in COINS]))).reshape(len(rows), len(COINS), len(MARKS))
     np.savez_compressed(FOLDER / "prices.npz", kind=np.array([r[0] for r in rows]), at=np.array([int(r[1].timestamp()) for r in rows]), price=found)
     print("prices missing:", int(np.isnan(found).sum()), "of", found.size)

@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 14:40 IST.
+Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 11:20 UTC.
 
 **When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
 new files on the branches `decisions`, `contest` and `past-days`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
@@ -15,7 +15,7 @@ prices by more than the trading costs.
 - Worker and dashboard (http://localhost:8000): 7 live traders with pretend money, from 26 December 2026. The laptop is not
   always on. The four number-based traders catch up when it is on again.
 - **What starts the jobs on GitHub:** its own timer does not fire reliably (never until 30 December, 07:14 UTC, then for the first time). So there are two more: the worker starts a missing job whenever this
-  PC is on (`backend/app/live/start_jobs.py`, branches `start/...`), and the second timer `.github/workflows/clock.yml` works with this PC off. It is **on** since 30 December, 12:09 IST, and started the round closing at 13:30 by itself: every run waits 30 minutes
+  PC is on (`backend/app/live/start_jobs.py`, branches `start/...`), and the second timer `.github/workflows/clock.yml` works with this PC off. It is **on** since 30 December, 6:39 UTC, and started the round closing at 13:30 by itself: every run waits 30 minutes
   in the environment `clock`, starts what is due, then starts itself again. If no run "Clock" is waiting, push `main` to the branch `start/clock` (delete the old branch first). Switch it off: cancel the waiting run.
 - The AI traders decide on GitHub (`.github/workflows/ai-traders.yml`), laptop on or off, from the round that closes on 30 December 2026 at 00:00 UTC.
   First thing to check: is there a file `rounds/2026-12-29T2000Z.json` on that branch, and one for every round after it? Their choices are on the branch `decisions`.
@@ -39,7 +39,7 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 
 **Open: does a bigger AI predict better?** Plan in `findings.md` ("Test on past days no AI can know"), program `backend/research/past_days.py`, answers on the
 branch `past-days`. Three AIs answer 289 past days on GitHub (`past-days.yml`), which starts itself again until all days are answered, probably on
-30 December 2026 between 20:00 and 21:00 IST (each of the 14 computers saves its answers in batches, so the count stands still for hours). If a chain stopped, push `main` to `past-days-run/small` or `past-days-run/big` (delete the old branch first).
+30 December 2026 between 14:30 and 15:30 UTC (each of the 14 computers saves its answers in batches, so the count stands still for hours). If a chain stopped, push `main` to `past-days-run/small` or `past-days-run/big` (delete the old branch first).
 GitHub then judges once by itself: `result.txt` and `result.json` on that branch, and the skill on Home. Copy the result into `findings.md`, pass or fail,
 and tell the user. The same answers are judged twice: held for a day (a skill of 0.049 pays the costs) and held for a week (0.018 is enough). The mark is t
 above 4, because guessers with favourite coins pass a mark of 3 too often. Do not calculate scores before all days are answered.
@@ -55,8 +55,10 @@ timing rules** (`research/published_timing.py`): +3.0% a year before they were p
 **Company buybacks** (`research/buybacks.py`, 167 offers with the official papers) failed clearly: the gain on the accepted shares is eaten by the fall of those that come back.
 **Coins that are diluted** (`research/dilution.py`) failed clearly too: releases of new coins are known long before. **The five setups of Quant OS** (a video the owner sent, `research/five_setups.py`): 0 of 10 passed.
 **Buying in a panic** (`research/panic.py`): fail, -1.1% each. **Option strategies on Nifty and Bank Nifty** (`research/index_options.py`, `data/options_india`): 0 of 26, selling options lost money. **Not run, too little data: coins against their income** (`research/coin_income.py`), plan written, needs `data/coin_income.npz`.
-**449 public strategies** (from a video, plan in `findings.md`): the runner, the judge and their tests are written (`backend/research/public_strategies.py`, `public_strategies_judge.py`, `.github/workflows/public-strategies.yml`). Nothing ran yet. Start: push `main` to `public-strategies/try` (12
-strategies, shows no result), look at its numbers, then `public-strategies/all`, not in the hour before a live round. The strangers' scripts never run on our PCs.
+**449 public strategies** (from a video, plan in `findings.md`, `backend/research/public_strategies.py`): the first trial (12 strategies, shows no result) worked; it found that daily candles were supplied under the wrong name, corrected.
+Next: push `main` to `public-strategies/try` again (now 60 strategies, shows only what ran and why not), then `public-strategies/all` (about 70 minutes), not in the hour before a live round. The strangers' scripts never run on our PCs.
+**Big US news** (from a video, plan in `findings.md`, `backend/research/news_times.py`): what coins do after the jobs, inflation and interest rate news; commands `get`, `strength`, `result`.
+**A lesson about shared movements** (video): measured on our coins, `findings.md`, "How many different bets are there among the coins?": Bitcoin and Ethereum together are about 1.1 bets. Idea for a later class of traders: tell them.
 **Four more videos, nothing to do:** free tools for Claude (free access to big AI models needs an account at each provider; wait for the result of the past days, which says whether a bigger AI is better at all), order books (tested on 29 December, failed), data that sees the
 future (our programs have tests against it), and OpenBB, camera recognition and the code of a book on machine learning.
 **Eight videos of 30 December:** tools for programmers (nothing to test); three models (calm or wild market, trees, connected coins) and the New York opening rule from a series about prop firms. Two helpers test the new ones: "calm or wild", "who does a move reach" and the
@@ -65,9 +67,9 @@ direction (true for our coins too, `findings.md`, "A small AI sees how wild the 
 
 Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner had nothing to test: seven AI agents as a team (that is the contest) and the option tool above.
 
-**In work now (30 December, 15:30 IST), go on here. Making the traders better comes first, new price ideas second:**
+**In work now (30 December, 11:20 UTC), go on here. Making the traders better comes first, new price ideas second:**
 1. **The school of the AI traders** (`research/ai_school.py`, `.github/workflows/ai-school.yml`, plan, choosing rule and exam marks in `findings.md`): AI traders live through past days round by round, months in one night. The candidate for the one final AI trader is "weekly":
-   larger model, knows what it owns, does what it says, has experience, decides once a week. Checked by a helper before the big run, all faults repaired. `ai-school/quick` runs now on two computers (half of the accounts). **Next:** when `past-days` has ended (about 20:00-21:00 IST),
+   larger model, knows what it owns, does what it says, has experience, decides once a week. Checked by a helper before the big run, all faults repaired. `ai-school/quick` runs now on two computers (half of the accounts). **Next:** when `past-days` has ended (about 14:30-15:30 UTC),
    push `main` to `ai-school/practice` (243 accounts, 12 computers, about 9 hours; it replaces the quick run, finished days are kept). Every computer saves its days on the branch `school` (folder `practice-1`); fetch it and run `python -m research.ai_school report FOLDER`, or read
    `report-practice-1.json` there. An account that ran out of time or whose model died goes on at the next push. Home shows it (`AtSchool.tsx`, film `SchoolFilm.tsx`). The exam days (from 6 August 2026) are used once, for one version: write its name at `CHOSEN` in
    `ai-school.yml`, push `main` to `ai-school/exam` (72 accounts, folder `exam-1`), then `python -m research.ai_school judge FOLDER NAME` gives the six marks. After a pass: the `skeptic`, then hire it.
@@ -77,7 +79,7 @@ Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner
    nothing (`research/ai_school_check.py`). So the version that wins at school is hired, probably larger model + once a day. Live support is ready:
    `-m app.live.hire --careful qwen3.5:9b [--weekly or --daily] [--experience] [--words]`, give it exactly the skills of the winner. The whole way (hire, publish, decide on GitHub, bring back) is tested in `test_cloud.py`. Then `-m app.analyst.cloud publish`, one test round
    (branch `ai-traders/careful`), restart worker and dashboard.
-3. **New skill "does what it says"** (`words` in `careful.py`): both models often wrote "I will wait" and then bought. Now each coin has its own reason that must end with the decision. Its exam runs on GitHub (`research/words_test.py`, branch
+3. **New skill "does what it says"** (`words` in `careful.py`): both models often wrote "I will wait" and then bought. Now each coin has its own reason that must end with the decision. **This form loses decisions** (the model leaves out the fixed words): three forms are compared (`research/form_test.py`, answers on `results/form_test-N`, rule for choosing in `findings.md`). Until then `ai-school.yml` leaves out all versions with `words` (one filter line, remove it afterwards). A blocked weekly trader is asked again 4 hours later (done, school and live). Its exam runs on GitHub (`research/words_test.py`, branch
    `research/words_test`, answers on `results/words_test-N` -> `data/words_test_answers.json`; marks in `findings.md`, "Do the AI traders do what they say?"). "words-large", "all-skills" and "weekly" already run at school; if the larger model fails this exam, "experienced-large" is the starting point instead.
    Idea after that: let it think before it answers (`think` in `model.py`), possible because it decides once a day.
    News for the school: `research/past_news.py` loads the headlines of 15 March to 25 May 2026 from the Internet Archive (`data/past_news`, never published; GitHub keeps them in its job cache). Version "all-skills-news", only in the big run.

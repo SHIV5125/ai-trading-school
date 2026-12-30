@@ -127,7 +127,7 @@ generations did not reliably improve them.
 ## 2026-12-27: Live experiment started: does reading news help an AI trader?
 
 Two copies of qwen3:4b (free, on this PC, no randomness) with $10,000 of pretend money each, from the candle of
-26 December 2026, 21:30 IST. Same prices, same rules, same moment. Only "AI with news" sees up to 25 headlines.
+26 December 2026, 16:00 UTC. Same prices, same rules, same moment. Only "AI with news" sees up to 25 headlines.
 
 Decided before the first decision:
 - Question 1: does news help? Answer yes only if the difference between the two accounts, after removing market moves,
@@ -822,7 +822,7 @@ the one the study describes, but far too weak to tell from luck. Wrong dates pas
 ## 2026-12-30: The AI traders decide on GitHub from now on
 
 They decided in only 5 of their first 18 rounds, because the laptop was off, and a missed round cannot be repeated. From the round closing at
-5:30 IST on 30 December, GitHub decides (`backend/app/analyst/cloud.py`). The user agreed that the choices are public.
+0:00 UTC on 30 December, GitHub decides (`backend/app/analyst/cloud.py`). The user agreed that the choices are public.
 
 - Unchanged: the model (the exact version is checked in every run), instructions, prompts, rules and accounts. So the two live experiments go on.
 - Changed: a processor instead of this PC's graphics card may word an answer differently. Headlines are read once per round instead of every
@@ -889,7 +889,7 @@ after that date are as good as new ones, and hundreds of them can be asked at on
 - **What the contest's test run showed (one day, no score):** the picks of all five AIs are alike (correlation 0.66 to 0.80), and they follow the simplest rule,
   "last week's winners" (0.49 to 0.67), and go against "yesterday's losers" (-0.52 to -0.62). So far they look like costly trend followers.
 
-### Second question to the same answers: held for a week. Plan, added on 30 December 2026 at 1:40 IST, before any score existed.
+### Second question to the same answers: held for a week. Plan, added on 29 December 2026 at 20:10 UTC, before any score existed.
 
 Costs are paid once per trade, but prices move further in a week than in a day. Artificial pickers on the real days need a skill of 0.049 to pay the 0.3%
 costs when they hold for one day, 0.031 for three days and only 0.018 for a week. So a small skill that is worthless for a day can be worth money for a week.
@@ -904,7 +904,7 @@ costs when they hold for one day, 0.031 for three days and only 0.018 for a week
 - **Money, only after a pass:** the best picks must beat the average coin by more than 0.3% a week.
 - **For comparison only, no claims:** the two simple rules of the contest. An AI that is not better than "last week's winners" adds nothing to it.
 - Together with the five claims above these are eight. No other holding time will be tried on these answers.
-- **Changed on 30 December 2026 at 1:46 IST, still before any score: the mark for all eight claims is t above 4, not 3.** Blind guessers who like the same
+- **Changed on 29 December 2026 at 20:16 UTC, still before any score: the mark for all eight claims is t above 4, not 3.** Blind guessers who like the same
   coins every day passed the mark of 3 in 2.2% (day) and 2.3% (week) of 2,500 tries, because some coins kept rising or falling for months. With 4 it is
   0.3% and 0.6%. Guessers without favourites pass in at most 0.1%. An AI can have favourites, so the easier check was not enough.
 - What the stricter test can still find: held for a day, a skill of 0.045 in 97% of cases, so everything that would pay the costs. Held for a week, the same
@@ -955,7 +955,7 @@ The spread comes from four ordinary signals; whether they work was not looked at
 - **After a pass:** one look at the exam period, only on coins outside our 86, because the basket has already seen the exam with those. Then the `skeptic`,
   then live with pretend money. This plan allows no second version on the same years.
 
-**Result of the first stage, 30 December 2026, 2:15 IST: every mark was met. Under review, NOT passed yet.** 1,491 days, 81 to 351 coins a day.
+**Result of the first stage, 29 December 2026, 20:45 UTC: every mark was met. Under review, NOT passed yet.** 1,491 days, 81 to 351 coins a day.
 
 | | Whole | First half | Second half |
 |---|---|---|---|
@@ -1056,7 +1056,7 @@ hired traders earned in the months AFTER they were hired. However many traders a
   marks, a profit in 2025 and in 2026. Then live with pretend money, where the factory keeps hiring and firing by itself.
 - No second version on these years.
 
-**Checks, 30 December 2026, 3:05 IST.** 36 made-up signals: the hired teams lost 21%, so the factory does not fool itself. The same with one real link: +55%, and 99%
+**Checks, 29 December 2026, 21:35 UTC.** 36 made-up signals: the hired teams lost 21%, so the factory does not fool itself. The same with one real link: +55%, and 99%
 of the hired used it. The fast calculation equals a slow, simple one (test).
 
 **Result of stage 1: FAIL. The idea ends here and the exam period stays closed.** 31,104 traders, built and judged in 42 seconds.
@@ -1070,7 +1070,7 @@ of the hired used it. The fast calculation equals a slow, simple one (test).
 - Only 21% of the traders earned anything after July 2021. Hiring on the record does help a lot, but not enough to pay for the trading.
 - **Lesson: the search is no longer the slow part. What is missing is information that is worth more than the costs of using it.**
 
-### What trading really costs, measured on 30 December 2026 at 3:07 IST
+### What trading really costs, measured on 29 December 2026 at 21:37 UTC
 
 Buying or selling $500 at once, three looks at the public order books of 194 coins, without the exchange's fee:
 
@@ -1120,7 +1120,7 @@ companies, and prices that no test of ours has ever used. **Why slow:** costs at
   least 2 of 3 years, and t of the lead over all seven years above 3.
 - The program refuses to calculate anything after 30 June 2023 until stage 1 is met. No second version on these years.
 
-**Changes to this plan on 30 December 2026, 3:30 IST, before any real trader was built.** The prices matched a second source (46,403 company-days of the 50 biggest companies,
+**Changes to this plan on 29 December 2026, 22:00 UTC, before any real trader was built.** The prices matched a second source (46,403 company-days of the 50 biggest companies,
 0 different). A helper then checked the data up to 30 June 2023 and found mistakes in the rules above:
 
 - **Splits:** a fall of more than 20.5% (not 19%) from one trading day to the next. 27 nights near 20% were real crashes, mostly in March 2020, and would have been
@@ -1143,7 +1143,7 @@ companies, and prices that no test of ours has ever used. **Why slow:** costs at
 - **Crypto coins:** 30%, losses may not be subtracted, not even between coins (section 194). **Crypto futures:** no official statement found, only opinions.
 - **Programs that trade shares:** up to 10 orders per second without registration, but with a fixed internet address registered at the broker, and a daily sign-in at some.
 
-### Result of the share factory, stage 1, 30 December 2026, 3:28 IST: FAIL. The exam (July 2023 to August 2026) stays sealed.
+### Result of the share factory, stage 1, 29 December 2026, 21:58 UTC: FAIL. The exam (July 2023 to August 2026) stays sealed.
 
 Checks before: made-up signals ended 12% behind the average; a hidden skill of 0.10 was found (90% of the hired used it, 23% ahead), one of 0.05 was not (8% behind). So this
 rules out strong skill, not a small one. A helper checked the data, 97 changed names were joined.
@@ -1366,7 +1366,7 @@ swapped for a better one; only coins with more than $5 million of trading a day 
 **Forced closing counts as a real loss now:** when the day's highest price, plus 2%, is 40% above the last adjustment, the security is gone and the coin is sold on the next day. A contract or coin that ends
 is closed at its last price. Money that waits earns nothing. Profit is compared with short US government bonds (bills), which need no exchange.
 
-**Changed before any result, 30 December, 5:45 IST:** the check without any fees and with blind choices should lose only small costs, but lost 19% a year. The bookkeeping is right (without costs and forced
+**Changed before any result, 30 December, 0:15 UTC:** the check without any fees and with blind choices should lose only small costs, but lost 19% a year. The bookkeeping is right (without costs and forced
 closings exactly 0.0%); small coins jump so often that half a position as security was used up 191 times. So the security is now as large as the position: every position needs 2 times its size in
 money, and the forced closing comes 90% above the last adjustment. Everything else stays. This lowers the income by a quarter, for the good years too.
 **Data:** `data/daily_all.npz` and `data/daily_futures.npz`, 715 coins, ended ones included, to 10 February 2025.
@@ -1917,3 +1917,18 @@ from shares as the drift before the Fed).
 **Pass mark for each rule:** t > 3 after costs, better than the same rule on ordinary days with t > 2, and a gain both before and after March 2023. First the strength on ordinary days with a made-up gain. A pass goes
 to the `skeptic` and then once to the exam days. Script: `research/news_times.py`.
 
+## How many different bets are there among the coins?
+
+A video about eigenvectors (30 December; a lesson with made-up shares, no rule) made us measure it on real daily prices of the up to 100 biggest coins of each year (`data/daily_all.npz`, before the exam):
+
+| Year | Coins | One shared movement explains | Coins count as | Bitcoin with Ethereum | Both together count as |
+|---|---|---|---|---|---|
+| 2019 | 17 | 69% | 2.1 bets | 0.82 | 1.10 bets |
+| 2020 | 78 | 61% | 2.7 | 0.87 | 1.07 |
+| 2021 | 100 | 53% | 3.5 | 0.78 | 1.12 |
+| 2022 | 100 | 67% | 2.2 | 0.90 | 1.05 |
+| 2023 | 100 | 52% | 3.7 | 0.83 | 1.09 |
+| 2024 | 100 | 55% | 3.2 | 0.80 | 1.11 |
+
+With the days shuffled the first movement explains 2 to 9%, so this is real. (Bets = 1 / sum of the squared shares of all movements.) What it means: a trader that owns both coins has not spread its money, it has made one bet twice as big.
+More coins do not add much either; for that we need markets that move differently (shares, bonds, gold). Our AI traders are not told this. Idea for a later class, not started: one line about it in their question.
