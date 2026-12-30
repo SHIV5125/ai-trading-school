@@ -3,7 +3,6 @@ import { traderColor } from '../format'
 import { LineChart } from './LineChart'
 
 type School = {
-  accounts: number
   traders: { id: string; name: string; done: number; result: number; costs: number; trades: number; line: [number, number][] }[]
   holding: [number, number][]
 } | null
@@ -25,7 +24,7 @@ export function AtSchool() {
         {[...data.traders].sort((a, b) => b.result - a.result).map((t) => (
           <div key={t.id} className="contest-row">
             <span>{t.name}</span>
-            <span className="bar" title={`${t.done} of ${data.accounts} practice accounts finished`}><span style={{ width: `${(t.done / data.accounts) * 100}%`, background: LINES[t.id] ?? 'var(--dim)' }} /></span>
+            <span className="bar" title={`${Math.round(t.done * 100)}% of school finished`}><span style={{ width: `${t.done * 100}%`, background: LINES[t.id] ?? 'var(--dim)' }} /></span>
             <span className={`number ${t.result < 0 ? 'down' : 'up'}`}>{percent(t.result)}</span>
           </div>
         ))}

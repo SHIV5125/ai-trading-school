@@ -44,12 +44,37 @@ jobs:
           import json, os
           whole, few = os.environ["ROUNDS"] == "144", os.environ["GITHUB_REF_NAME"] == "ai-school/quick"
           names = {"small": "qwen3.5:4b", "learns": "qwen3.5:4b", "careful-small": "qwen3.5:4b", "careful-large": "qwen3.5:9b", "daily": "qwen3.5:4b", "experienced": "qwen3.5:4b", "daily-large": "qwen3.5:9b", "experienced-large": "qwen3.5:9b", "rule": "none"}
+          with_news = lambda n, p, c: not n.endswith("-news") or (whole and p < 3 and c == 0)
           # The quick versions come first. Pair after pair, so that an evening that is too short still leaves complete pairs for every version.
-          print("work=" + json.dumps([{"name": n, "model": m, "part": p, "pair": c} for quick in ((True,) if few else (True, False)) for c in range((2 if few else 4) if whole else 1) for p in range(6 if whole else 1) for n, m in names.items() if (n not in ("small", "learns", "careful-small", "careful-large")) == quick]))
+          print("work=" + json.dumps([{"name": n, "model": m, "part": p, "pair": c} for quick in ((True,) if few else (True, False)) for c in range((2 if few else 4) if whole else 1) for p in range(6 if whole else 1) for n, m in names.items() if (n not in ("small", "learns", "careful-small", "careful-large")) == quick and with_news(n, p, c)]))
           END
 
-  live:
+  headlines:
+    # The texts belong to the news pages, so they stay in the cache of this repository and are never published.
     needs: plan
+    if: contains(needs.plan.outputs.work, '-news')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - id: kept
+        uses: actions/cache@v4
+        with:
+          path: data/past_news
+          key: past-news-2026-03-15-to-05-25
+      - uses: actions/setup-python@v5
+        if: steps.kept.outputs.cache-hit != 'true'
+        with:
+          python-version: "3.13"
+          cache: pip
+      - if: steps.kept.outputs.cache-hit != 'true'
+        run: |
+          pip install -q -r requirements.txt
+          python -u -m research.past_news | tail -3
+
+  live:
+    needs: [plan, headlines]
+    if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 345
     permissions:
@@ -77,6 +102,12 @@ jobs:
           cache: pip
       - run: pip install -q -r requirements.txt
         if: steps.done.outputs.saved != 'yes'
+      - uses: actions/cache/restore@v4
+        if: steps.done.outputs.saved != 'yes' && endsWith(matrix.name, '-news')
+        with:
+          path: data/past_news
+          key: past-news-2026-03-15-to-05-25
+          fail-on-cache-miss: true
       - name: Get the language model ready
         if: steps.done.outputs.saved != 'yes' && matrix.model != 'none'
         run: |

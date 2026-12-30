@@ -139,3 +139,15 @@ def test_the_report_reads_the_files(tmp_path, monkeypatch):
 def test_the_exam_days_are_closed():
     assert s.FIRST + 12 * s.ROUNDS * s.STEP == s.datetime(2026, 12, 28, tzinfo=s.timezone.utc) and not set(s.PRACTICE) & set(s.EXAM)
     assert timedelta(days=24) == s.ROUNDS * s.STEP and FOUR_HOURS == s.STEP and FORMING
+
+
+def test_headlines_are_those_of_the_day_and_never_later(monkeypatch, tmp_path):
+    monkeypatch.setattr(s.past_news, "FOLDER", tmp_path)
+    story = lambda title, at: {"link": f"https://x/{title}", "source": "A", "title": title, "summary": "", "published_at": f"2026-03-{at}:00+00:00"}
+    (tmp_path / "2026-03-15.json").write_text(s.json.dumps({"stories": [story("Evening", "15T22:45"), story("Later", "15T23:50"), story("Morning", "15T08:45"), story("Old", "14T20:00")]}))
+    day = s.datetime(2026, 3, 15, tzinfo=s.timezone.utc)
+    assert s.headlines(day) == "News\n- 1h ago, A: Evening\n- 15h ago, A: Morning"
+    history = prices()
+    history = History(history.time - history.time[215] + int((day + timedelta(hours=20)).timestamp() * 1000), *history[1:])
+    text, _ = s.question({"news": True}, history, 215, None, [], [], {})
+    assert text.endswith("Morning") and "Your account" in text

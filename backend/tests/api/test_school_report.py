@@ -18,7 +18,7 @@ def github(monkeypatch):
 
 def test_only_known_versions_are_shown(github):
     found = school.read_school()
-    assert [t["name"] for t in found["traders"]] == ["Decides once a day"] and found["traders"][0]["done"] == 3 and found["holding"][-1] == [DAY, 9_900]
+    assert [t["name"] for t in found["traders"]] == ["Decides once a day"] and found["traders"][0]["done"] == 3 / 24 and found["holding"][-1] == [DAY, 9_900]
 
 
 def test_nothing_before_the_first_day_and_the_last_good_answer_stays(github):

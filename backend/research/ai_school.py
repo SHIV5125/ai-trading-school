@@ -1,7 +1,8 @@
 """The school of the AI traders: they live through past days round by round, with real prices, the live question and the live rules.
 
 Live trading gives a first opinion after 30 days. Here a night is enough for months. The models were published before the first of these days, so they
-cannot know them. Plan and marks: docs/findings.md, "The school of the AI traders". It has no news, because nobody kept the headlines of those days.
+cannot know them. Plan and marks: docs/findings.md, "The school of the AI traders". Headlines exist for the first 72 days (research/past_news.py), and only the pair with
+its real names can use them.
 More coins than live, so that small differences can be seen: their prices are scaled and called Bitcoin and Ethereum.
 
 On GitHub (.github/workflows/ai-school.yml, branch ai-school/...): python -m research.ai_school live VARIANT PART PAIR FOLDER, then: python -m research.ai_school report FOLDER
@@ -32,6 +33,7 @@ from app.market_data.binance import BASE_URL, get_with_retry
 from app.market_data.history import History
 from app.traders.signals import build_signals
 from app.training.replay import Market, follow
+from research import past_news
 
 log = logging.getLogger("school")
 SMALL, LARGE = "qwen3.5:4b", "qwen3.5:9b"  # both published by 2 March 2026
@@ -46,9 +48,11 @@ VARIANTS = {
     "experienced-large": {"model": LARGE, "careful": True, "daily": True, "experience": True},
     "words-large": {"model": LARGE, "careful": True, "daily": True, "words": True},  # must do what it says
     "all-skills": {"model": LARGE, "careful": True, "daily": True, "words": True, "experience": True},
+    "all-skills-news": {"model": LARGE, "careful": True, "daily": True, "words": True, "experience": True, "news": True},
     "rule": {"rule": True, "daily": True},  # no AI, only for comparison: owns a coin while it is above its average of the last 33 days
 }
 FIRST, ROUNDS, PRACTICE, EXAM = datetime(2026, 3, 15, tzinfo=timezone.utc), 144, range(6), range(6, 12)  # parts of 24 days; the exam ends on 27 December 2026
+WITH_NEWS = range(3)  # parts whose headlines were kept, 15 March to 25 May 2026
 PAIRS = (("BTCUSDT", "ETHUSDT"), ("SOLUSDT", "XRPUSDT"), ("BNBUSDT", "DOGEUSDT"), ("ADAUSDT", "LINKUSDT"))
 LEVEL = (50_000.0, 1_600.0)  # a disguised coin starts here, so that the name on it is believable
 BEFORE = 210  # candles a trader must be able to look back on
@@ -78,10 +82,21 @@ def market_of(history: History) -> Market:
     return Market(history.open, history.low, history.close, build_signals(history.high, history.close, history.volume))
 
 
+def headlines(day: datetime) -> str:
+    """What the live AI would have read shortly before midnight UTC, from copies made on that day. The same choice of stories as live."""
+    now = day + past_news.ASKED
+    kept = json.loads((past_news.FOLDER / f"{day:%Y-%m-%d}.json").read_text(encoding="utf-8"))["stories"]
+    stories = {s["link"]: SimpleNamespace(**{**s, "published_at": datetime.fromisoformat(s["published_at"])}) for s in kept}
+    recent = sorted((s for s in stories.values() if now - timedelta(hours=24) < s.published_at <= now), key=lambda s: s.published_at, reverse=True)[:25]
+    return desk.describe_news(desk.that_fit(recent), now)
+
+
 def question(kind: dict, history: History, i: int, last, fills: list, decisions: list, held: dict) -> tuple[str, dict[str, float]]:
     """What the trader would be asked live shortly before candle `i` closes. Prices after that are cut off before anything is written."""
     known, prices = History(*(column[..., :i] for column in history)), {s: float(history.close[k, i]) for k, s in enumerate(settings.symbols)}
     parts = [desk.describe_market(known, prices), desk.describe_account(last, fills, prices)]
+    if kind.get("news"):
+        parts.append(headlines(moment(history.time[i]).replace(hour=0)))
     if kind.get("learns") or kind.get("careful"):
         parts.append(describe_memory(decisions, held, known, reasons=bool(kind.get("learns"))))
     if kind.get("experience"):
@@ -199,10 +214,11 @@ def report(folder: Path) -> dict:
         name, *place = file.stem.rsplit("-", 2)
         if name in VARIANTS and len(place) == 2:
             found.setdefault(name, {})[int(place[0]), int(place[1])] = json.loads(file.read_text(encoding="utf-8"))
-    result = {"accounts": len(PRACTICE) * len(PAIRS), "traders": {n: {"accounts": len(p), **measure(p)} for n, p in found.items()}, "compared": {}}
+    whole = len(PRACTICE) * len(PAIRS)
+    result = {"accounts": whole, "traders": {n: {"accounts": len(p), "of": len(WITH_NEWS) if VARIANTS[n].get("news") else whole, **measure(p)} for n, p in found.items()}, "compared": {}}
     for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small"), ("daily", "small"), ("daily", "careful-small"), ("experienced", "daily"), ("daily-large", "daily"), ("daily-large", "careful-large"),
                          ("experienced-large", "daily-large"), ("daily-large", "small"), ("experienced-large", "small"), ("daily-large", "rule"), ("experienced-large", "rule"),
-                         ("words-large", "daily-large"), ("all-skills", "words-large"), ("all-skills", "small"), ("all-skills", "rule")):
+                         ("words-large", "daily-large"), ("all-skills", "words-large"), ("all-skills", "small"), ("all-skills", "rule"), ("all-skills-news", "all-skills")):
         if both := found.get(better, {}).keys() & found.get(than, {}).keys():
             result["compared"][f"{better} against {than}"] = {"accounts": len(both), **compare(found[better], found[than])}
     if found:
@@ -222,6 +238,8 @@ async def main() -> None:
     if chosen.what == "report":
         return print(json.dumps(report(Path(chosen.where[0]))))
     name, part, pair, folder = chosen.where[0], int(chosen.where[1]), int(chosen.where[2]), Path(chosen.where[3])
+    if VARIANTS[name].get("news") and (pair or part not in WITH_NEWS):
+        raise SystemExit("No headlines for these days or coins")
     if part not in (EXAM if chosen.exam else PRACTICE):
         raise SystemExit("These days belong to the exam" if part in EXAM else "No such part")
     history, start = await load(part, pair)

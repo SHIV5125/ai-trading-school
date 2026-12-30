@@ -32,6 +32,7 @@ Nothing here has to be used. The list exists so that no good source is forgotten
 | Income (fees) of the projects behind coins, 3,559 projects; locked money | 2018 | partly, and the past is often filled in later | api.llama.fi, no key | collected on 30 December 2026 |
 | US short sales per share and day | 2009 | yes | cdn.finra.org, three files a day (FNSQ, FNYX, FNRA; the combined one is closed for old years) | `data/short_sales` |
 | Headlines of 6 coin news pages | live | - | their RSS pages | `app/` (news) |
+| The same headlines as they stood on past days | copies about every 15 minutes in March, April, May and October 2026, fewer in other months | yes | Internet Archive: list at web.archive.org/cdx/search/cdx, copy at web.archive.org/web/TIMEid_/PAGE; slowly, one at a time; texts are never republished | `research/past_news.py`, `data/past_news` |
 
 **Loaded:** holdings of big US funds, third quarter of 2013 to 2017 (SEC form 13F, free and official, `research/fund_holdings_data.py`, `data/fund_holdings`); the SEC's lists of undelivered shares also translate share numbers (CUSIP) into short names.
 **Not tried yet:** bets of big traders in futures

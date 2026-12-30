@@ -1785,6 +1785,9 @@ days. Answers: `data/careful_test_answers.json`.
 **How** (`research/ai_school.py`, `.github/workflows/ai-school.yml`): round by round with real prices, the live question (a test compares it word for word), the live rules, costs and stop loss, and its own account and past choices. The models were
 published by 2 March 2026, the first day is 15 March 2026, so they cannot know what comes. Bitcoin with Ethereum, and three more pairs in disguise (Solana/XRP, BNB/Dogecoin, Cardano/Chainlink, scaled and called Bitcoin and Ethereum).
 **What is missing:** news, because nobody kept the headlines of those days. So the school says nothing about reading news.
+**Correction, the same day, before any result:** the Internet Archive did keep them. It has copies of the same feeds the live AI reads, about every 15 minutes from March to May 2026 (few in June and July, some later). `research/past_news.py` takes the last copy before
+23:45 UTC of each day. So the version "all-skills-news" can read the news of 15 March to 25 May 2026 (72 days), only for Bitcoin and Ethereum, because the other pairs are disguised. That is little: only a very large effect can be seen. Whether news helps stays the
+question of the live twins, the school only shows whether reading it does great harm.
 **Practice days** (15 March to 5 August 2026, 6 parts of 24 days): may be used as often as we like to make the traders better. Every number from them is a hint, never a proof, because we choose with them.
 **Exam days** (6 August to 27 December 2026): closed in the program. Used once, for the one version that practice has chosen, against the small trader as it is live today. **Marks:** 1. better than the small trader with t above 2; 2. fewer than 1%
 impossible choices; 3. fewer than 2% missed rounds. A pass means only that this version replaces the small one for new traders. **It makes nobody ready for real money:** that needs an own gain beyond the market with t above 3, live.
