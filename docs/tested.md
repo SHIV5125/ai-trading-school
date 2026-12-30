@@ -47,6 +47,7 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | Before and after big US news (jobs, inflation, Fed) | BTC, ETH, 238 days | fail, 0 of 6: prices jump 3 times as much, but not in a direction one can know |
 | Government bonds in the last three days of a month (SSRN) | Japan, UK, Germany, 1986-2026 | fail: +0.04% a month before costs, -0.06% after (t -2.7) |
 | Cheap, profitable, slowly growing big companies outside the US (SSRN) | Europe, Japan, Asia-Pacific, 1990-2026 | fail: +0.7% a year over the market, t 1.7 (needed 3) |
+| Owning a coin after a week in which more people read its Wikipedia page (SSRN) | BTC, ETH, Sept 2018 to Feb 2025 | fail: +8.0% a year over always owning the same share, t 0.65 (needed 2), Bitcoin only +1.0% |
 | Three AIs on 289 past days they cannot know | 160 coins | running: result expected on 30 December 2026 |
 | Daily contest of five ways to use an AI | 160 coins | running: judged after 30 and 90 days |
 | Evolving brain, a new grade every month | 2 and 20 coins | running: can pass in June 2027 at the earliest |

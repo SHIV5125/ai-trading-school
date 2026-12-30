@@ -37,4 +37,5 @@ Nothing here has to be used. The list exists so that no good source is forgotten
 
 **Loaded:** holdings of big US funds, third quarter of 2013 to 2017 (SEC form 13F, free and official, `research/fund_holdings_data.py`, `data/fund_holdings`); the SEC's lists of undelivered shares also translate share numbers (CUSIP) into short names.
 **Not tried yet:** bets of big traders in futures
-(CFTC: files are open, but free futures prices are missing; the collection paperswithbacktest is locked), attention (Wikipedia page views).
+(CFTC: files are open, but free futures prices are missing; the collection paperswithbacktest is locked), Google searches (no free official source).
+**Loaded and tested:** readers per day of the Wikipedia pages Bitcoin and Ethereum since 2017 (wikimedia.org page views API, no key, CC0), `research/attention.py`, `data/attention.npz`.

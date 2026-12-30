@@ -2045,3 +2045,13 @@ The versions that must do what they say no longer do that, but they sit in cash 
 A fixed rule trades: the expected gain is (2 x chance - 1) x the coin's usual move in a week. Bought (40% of the account per coin) when that pays for buying and selling (0.30%), sold when the expected loss is as large, otherwise nothing is done. The numbers come from the costs and the prices, none was tried out. The automatic sale at -8% stays.
 **How it is judged:** same 24 practice accounts. It takes the place of the version that the choosing rule finds only when it is better than "weekly" with t above 2 (built into `ai_school choose`). The other comparisons are shown for information. Then the same exam with the same six marks.
 **What it cannot do:** if the AI cannot see the future at all, this trader is only cheaper, not better than holding. Whether an AI can is answered by the past days and the daily contest.
+
+## Attention (30 December 2026)
+**Idea** (Liu and Tsyvinski, "Risks and Returns of Cryptocurrency", first published in August 2018, one of the best-known papers about coins on SSRN): when more people than usual search for a coin, it rises in the following weeks. They used Google searches. We use how often the English Wikipedia pages "Bitcoin" and "Ethereum" are read, which is
+free, exact to the day and never changed afterwards.
+**Rule:** a week (Monday to Sunday) with more readers than the average of the four weeks before: own the coin for the next 7 days, otherwise cash. Bought at the end of the Monday after the week, because the numbers come out some hours late. Costs 0.15% for each purchase or sale.
+**Measured** against a trader who always owns the same average share, so that a rising market alone earns nothing. Only from September 2018, after the paper came out, to 10 February 2025. **Marks:** t above 2 (one rule, taken from the paper, nothing to choose), above zero in both halves and in both coins. A pass goes to the `skeptic`
+and then once to the exam days from 11 February 2025. Script: `research/attention.py`.
+
+**Result (30 December 2026, one look): FAIL.** 334 weeks: +8.0% a year over a trader who always owns the same share, but t 0.65 (needed 2). Both halves above zero (+9.1%, +6.9%), Bitcoin +1.0%, Ethereum +15.0%. The link between readers and the next week's gain is zero (correlation 0.003 and -0.022), so the plus is luck.
+Strength check before the look: no effect passes in 0.9% of cases, a correlation of 0.1 in 21%, 0.18 (our rough estimate of the paper's effect, not a number quoted from it) in 62%, 0.25 in 90%. So a small effect could have been missed, one as large as we expected probably not. Not tested: Google searches, which the paper used. The exam days were not touched.
