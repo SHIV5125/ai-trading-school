@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 
 from research.ai_school import EXAM, PAIRS, PRACTICE, ROUNDS, VARIANTS, judge, live, load, report
+from research.right_days import judge_folder
 
 REPOSITORY = "https://github.com/SHIV5125/ai-trading-school.git"
 FOLDERS = {"practice-1": PRACTICE, "exam-1": EXAM}
@@ -85,7 +86,9 @@ async def main() -> None:
                 continue
             result = report(branch / folder)
             if FOLDERS[folder] is EXAM and (marks := exam_marks(result)):
-                result["exam"] = marks
+                timing = (await judge_folder(branch / folder, EXAM))[marks["name"]]
+                result["exam"] = {**marks, "as good on other days": timing["as good on other days"]}
+                print(f"  the same trades are as good on other days in {timing['as good on other days']:.0%} of the orders")
                 print("\n".join(f"  {'yes' if ok else 'NO '} {mark}" for mark, ok in marks["marks"].items()))
             (branch / f"report-{folder}.json").write_text(json.dumps(result), encoding="utf-8", newline="\n")
             for name, t in result["traders"].items():

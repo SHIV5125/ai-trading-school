@@ -48,10 +48,10 @@ def test_the_exam_is_shown_with_its_six_marks(monkeypatch):
     found = {"accounts": 24, "traders": {"weekly": one, "small": {**one, "result": -0.3}, "rule": {**one, "result": 0.05}}, "compared": {"weekly against small": {"t": 2.5}}}
     marks = school_results.exam_marks(found)
     assert set(marks["marks"]) == set(school.MARKS) == set(ai_school.judge(found, "weekly"))  # one name changed, and Home would show nothing
-    answer = httpx.Response(200, json={**found, "exam": marks}, request=httpx.Request("GET", school.EXAM))
+    answer = httpx.Response(200, json={**found, "exam": {**marks, "as good on other days": 0.34}}, request=httpx.Request("GET", school.EXAM))
     monkeypatch.setattr(school.httpx, "get", lambda url, **_: answer)
     exam = school.read_exam()
-    assert exam["name"] == "All skills, once a week" and [m for m, ok in exam["marks"].items() if not ok] == ["Beats a simple rule"] and exam["holding"] == -0.1
+    assert exam["name"] == "All skills, once a week" and [m for m, ok in exam["marks"].items() if not ok] == ["Beats a simple rule"] and exam["holding"] == -0.1 and exam["luck"] == 0.34
     found["traders"]["small"]["accounts"] = 23
     assert school_results.exam_marks(found) is None
     answer = httpx.Response(404, request=httpx.Request("GET", school.EXAM))

@@ -2151,3 +2151,4 @@ coins, amounts, holding times and costs. If its trades do as well on other days,
 2. Exam: 5% or less = its timing was no luck on these days, one more reason to take it seriously (the `skeptic` and live prices still decide). More than 5% = a pass may be luck, and Home says so.
 3. Practice versions are shown with it too, but the best of many is luck: with 12 versions, one below 5% is expected in about half of all cases without any skill.
 4. A version needs at least 5 whole parts (all 4 pairs of coins).
+**First real trader (30 December, 15:08 UTC):** the forecaster, the only version with all 24 accounts: -2.4% on its own days, -2.4% on any days, as good on other days in 51% of the orders. Pure luck, the same answer as its skill score gave.

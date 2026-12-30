@@ -1,13 +1,15 @@
 import asyncio
 import json
+import subprocess
 import zipfile
 
 import numpy as np
 import pytest
 
 from app.market_data.history import History
+from research import ai_school
 from research import school_results as r
-from research.ai_school import BEFORE, PRACTICE, ROUNDS, VARIANTS, live
+from research.ai_school import BEFORE, EXAM, PAIRS, PRACTICE, ROUNDS, VARIANTS, live
 
 
 def prices() -> tuple[History, int]:
@@ -51,3 +53,32 @@ def test_reads_only_the_folders_of_the_school(tmp_path):
         for path in ("practice-1/rule-0-0.json", "practice-1-unfinished/rule-1-0.json", "exam-1/rule-6-0.json", "../practice-1/x.txt", "other.json"):
             packed.writestr(path, "{}")
     assert r.accounts_in(tmp_path / "school.zip") == {"practice-1": {"rule-0-0": {}}, "exam-1": {"rule-6-0": {}}}
+
+
+def test_the_exam_arrives_with_its_marks_and_its_luck(monkeypatch, tmp_path, capsys):
+    """The whole way from the file of the graphics card to the branch. It happens once, so it is rehearsed here."""
+    async def load(part, pair):
+        return prices()
+
+    async def fine(*_):
+        return ""  # tested above, and slow for 72 accounts
+
+    monkeypatch.setattr(ai_school, "load", load)
+    monkeypatch.setattr(r, "problem", fine)
+    monkeypatch.setattr(r, "REPOSITORY", str(tmp_path / "public"))
+    git = lambda *command, at=tmp_path: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *command], cwd=at, check=True, capture_output=True, text=True).stdout
+    git("init", "-q", "--bare", "-b", "school", "public")
+    git("clone", "-q", "public", "copy")
+    git("commit", "-q", "--allow-empty", "-m", "begin", at=tmp_path / "copy")
+    git("push", "-q", "origin", "HEAD:school", at=tmp_path / "copy")
+    with zipfile.ZipFile(tmp_path / "school.zip", "w") as packed:
+        for name in ("weekly", "small", "rule"):
+            lived = json.dumps(asyncio.run(live(VARIANTS[name] | {"rule": True}, *prices())))
+            for part in EXAM:
+                for pair in range(len(PAIRS)):
+                    packed.writestr(f"school/exam-1/{name}-{part}-{pair}.json", lived)
+    monkeypatch.setattr("sys.argv", ["school_results", str(tmp_path / "school.zip"), "--upload"])
+    asyncio.run(r.main())
+    exam = json.loads(git("show", "school:report-exam-1.json", at=tmp_path / "public"))["exam"]
+    assert exam["name"] == "weekly" and len(exam["marks"]) == 6 and exam["as good on other days"] == 1.0  # all parts are the same days here
+    assert "exam-1 72 accounts in the file, 72 new" in capsys.readouterr().out

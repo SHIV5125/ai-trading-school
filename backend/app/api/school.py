@@ -42,7 +42,7 @@ def read_exam() -> dict | None:
         return None
     him, (small, rule) = found["traders"][exam["name"]], (found["traders"][n] for n in ("small", "rule"))
     return {"name": NAMES.get(exam["name"], "The chosen one"), "marks": {label: exam["marks"][mark] is True for mark, label in MARKS.items()}, "result": float(him["result"]),
-            "small": float(small["result"]), "rule": float(rule["result"]), "holding": float(him["market"])}
+            "small": float(small["result"]), "rule": float(rule["result"]), "holding": float(him["market"]), "luck": float(exam["as good on other days"])}
 
 
 def read_school() -> dict | None:
