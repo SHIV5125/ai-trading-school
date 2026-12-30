@@ -38,11 +38,14 @@ function Judged({ verdict, label }: { verdict: Verdict; label: string }) {
 export function SkillOrLuck({ overview }: { overview: Overview }) {
   const { data, error } = useLive<Verdicts>('verdicts', 300)
   if (!data) return <section className="card"><p className={error ? 'warning' : 'dim'}>{error ? `Could not load this: ${error}.` : 'Loading…'}</p></section>
+  const judged = overview.traders.flatMap((t) => data.traders[t.id] ?? []), one = judged[0]
+  const alike = judged.length > 1 && one?.verdict === 'too_early' && judged.every((v) => v.verdict === 'too_early' && v.days === one.days) // then one row says it for everybody
   return (
     <section className="card">
       <p className="dim">When all prices rise, everyone makes money. This looks only at what a trader earned by its own choices.</p>
       <ul className="feed">
-        {overview.traders.map((t) => {
+        {alike && <li className="everybody"><span>{overview.traders.map((t) => <span key={t.id} title={traderName(t)}><Glyph name={traderGlyph(t)} color={traderColor(t.id)} /></span>)}</span><Judged verdict={one} label={LABEL.too_early} /></li>}
+        {!alike && overview.traders.map((t) => {
           const verdict = data.traders[t.id]
           return verdict && (
             <li key={t.id}>

@@ -8,7 +8,7 @@ log = logging.getLogger("school")
 REPORT = "https://raw.githubusercontent.com/SHIV5125/ai-trading-school/school/report-practice-1.json"
 NAMES = {"small": "Like the live one", "learns": "Learns from its past", "careful-small": "Checks what it owns", "careful-large": "Bigger AI, checks what it owns",
          "daily": "Decides once a day", "experienced": "Once a day, with experience", "daily-large": "Bigger AI, once a day", "experienced-large": "Bigger AI, once a day, experience", "words-large": "Does what it says", "all-skills": "All skills in one AI", "weekly": "All skills, once a week", "forecaster": "Only says how likely a rise is", "thinks": "Thinks before it answers", "mirror": "Learns from its own mistakes", "all-skills-news": "All skills and news", "rule": "Simple rule, no AI"}
-WATCHED = ("forecaster", "thinks", "weekly", "mirror", "all-skills", "words-large", "experienced-large", "daily-large", "experienced", "daily")  # the first one that exists is shown as a film
+WATCHED = ("forecaster", "thinks", "weekly", "mirror", "all-skills", "words-large", "experienced-large", "daily-large", "experienced", "daily")  # the first one that has traded is shown as a film
 FRESH, RETRY = 600, 300  # seconds
 _saved: dict = {"next": 0.0, "value": None}
 
@@ -19,11 +19,13 @@ def points(raw: list) -> list[list[float]]:
 
 def film(found: dict) -> dict | None:
     """The account of the most able trader that has one: who, from when, its value, trades and thoughts."""
-    for key in WATCHED:
-        if raw := found.get("watch", {}).get(key):
-            return {"name": NAMES[key], "begins": int(raw["begins"]), "equity": [float(e) for e in raw["equity"]], "trades": [[int(t), str(s), "buy" if a == "buy" else "sell"] for t, s, a in raw["trades"]],
-                    "thoughts": [[int(t), str(words)[:160]] for t, words in raw["thoughts"]]}
-    return None
+    lived = [key for key in WATCHED if found.get("watch", {}).get(key)]
+    if not lived:
+        return None
+    key = next((k for k in lived if found["watch"][k]["trades"]), lived[0])  # one that never trades is a film in which nothing happens
+    raw = found["watch"][key]
+    return {"name": NAMES[key], "begins": int(raw["begins"]), "equity": [float(e) for e in raw["equity"]], "trades": [[int(t), str(s), "buy" if a == "buy" else "sell"] for t, s, a in raw["trades"]],
+            "thoughts": [[int(t), str(words)[:160]] for t, words in raw["thoughts"]]}
 
 
 def read_school() -> dict | None:

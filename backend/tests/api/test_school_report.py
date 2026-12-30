@@ -36,3 +36,6 @@ def test_the_film_shows_the_most_able_trader(github):
     github["reply"] = httpx.Response(200, json={**REPORT, "watch": {"daily": one("a"), "daily-large": one("b"), "stranger": one("c")}})
     film = school.read_school()["film"]
     assert film["name"] == "Bigger AI, once a day" and film["thoughts"] == [[0, "b" * 160]] and film["trades"] == [[0, "BTCUSDT", "buy"]]
+    quiet = {**one("c"), "trades": []}
+    assert school.film({"watch": {"daily": one("a"), "daily-large": quiet}})["name"] == "Decides once a day"  # nothing happens in the other film
+    assert school.film({"watch": {"daily-large": quiet}})["name"] == "Bigger AI, once a day" and school.film({}) is None

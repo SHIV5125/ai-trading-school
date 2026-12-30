@@ -1,6 +1,7 @@
-import { useState, useSyncExternalStore } from 'react'
+import { useState } from 'react'
 import { useLive } from '../api/client'
 import { clock, coin } from '../format'
+import { usePhone } from '../phone'
 
 interface Member { style: string; vote: number; neurons: number[]; wires: number[][] }
 interface Thoughts { candle: string; signals: number[]; members: Member[]; vote: number; buy: boolean }
@@ -13,11 +14,6 @@ const INPUTS = ['Last 4 hours', 'Last day', 'Last week', 'Last month', 'Price vs
 const FOUR_HOURS = 4 * 3600_000
 const WIDE = { width: 940, height: 560, inputs: 150, neurons: 430, votes: 650, final: 830, radius: 52 }
 const NARROW = { width: 420, height: 640, inputs: 150, neurons: 224, votes: 300, final: 372, radius: 44 } // the whole brain on a phone, with readable names
-const phone = matchMedia('(max-width: 600px)')
-const onTurn = (change: () => void) => {
-  phone.addEventListener('change', change)
-  return () => phone.removeEventListener('change', change)
-}
 const side = (value: number) => (value > 0 ? 'var(--up)' : 'var(--down)')
 const score = (vote: number) => `${vote > 0 ? '+' : ''}${Math.round(vote * 100)}`
 
@@ -25,7 +21,7 @@ const score = (vote: number) => `${vote > 0 ? '+' : ''}${Math.round(vote * 100)}
 export function BrainPicture() {
   const { data, loading } = useLive<Brain | null>('brain', 60)
   const [chosen, setChosen] = useState('BTCUSDT')
-  const narrow = useSyncExternalStore(onTurn, () => phone.matches)
+  const narrow = usePhone()
   const at = narrow ? NARROW : WIDE, { width, height } = at
   const symbols = Object.keys(data?.coins ?? {})
   const symbol = symbols.includes(chosen) ? chosen : symbols[0]

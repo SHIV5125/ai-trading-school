@@ -23,7 +23,7 @@ function tests(trader: Trader, overview: Overview, prices: Prices | null, equity
     { name: 'Trade live for 6 months', passed: days >= 182, now: `${Math.floor(days)} of 182 days` },
     { name: 'Finish 100 trades', passed: trader.trades >= 100, now: `${trader.trades} of 100` },
     { name: 'Make a profit after costs', passed: value > overview.start_cash, now: percent(value / overview.start_cash - 1, 2) },
-    { name: 'Beat just buying and keeping', passed: holding !== null && value > holding, now: holding === null ? 'Not known yet' : `Keeping would give ${usd(holding)}` },
+    { name: 'Beat just buying and keeping', passed: trader.trades > 0 && holding !== null && value > holding, now: !trader.trades ? 'Has not traded yet' : holding === null ? 'Not known yet' : `Keeping would give ${usd(holding)}` },
     { name: 'Never lose more than 15%', passed: trader.trades > 0 && drop < 0.15, now: `Worst drop ${(drop * 100).toFixed(1)}%` },
     { name: 'Profit even without its 2 best trades', passed: withoutBest > overview.start_cash, now: usd(withoutBest) },
     { name: 'Show skill, not luck', passed: verdicts.traders[trader.id]?.verdict === 'skill', now: verdicts.traders[trader.id]?.verdict === 'skill' ? 'Looks like skill' : 'Not shown yet' },

@@ -20,7 +20,10 @@ export function App() {
   const overview = useLive<Overview>('overview', 15)
   const prices = useLive<Prices>('prices', 10)
   useEffect(() => {
-    const change = () => setPage(pageFromAddress())
+    const change = () => {
+      setPage(pageFromAddress())
+      scrollTo(0, 0)
+    }
     addEventListener('hashchange', change)
     return () => removeEventListener('hashchange', change)
   }, [])
@@ -46,7 +49,7 @@ export function App() {
         {overview.error && <p className="warning" role="alert">Cannot reach the backend: {overview.error}. {overview.data && 'Showing the last known numbers.'}</p>}
         {!overview.data ? !overview.error && <p className="dim">Loading…</p>
           : page === 'home' ? <Home overview={overview.data} prices={prices.data} />
-          : page === 'trades' ? <Trades overview={overview.data} />
+          : page === 'trades' ? <Trades overview={overview.data} prices={prices.data} />
           : page === 'thinking' ? <Thinking overview={overview.data} />
           : page === 'brains' ? <Brains />
           : page === 'details' ? <Details overview={overview.data} />

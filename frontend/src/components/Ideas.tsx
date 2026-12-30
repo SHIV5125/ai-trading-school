@@ -55,14 +55,17 @@ export function IdeasTable() {
   return (
     <>
       <h2>Every idea tested</h2>
-      <section className="card scroll">
+      <details className="card">
+        <summary>Show all {ideas.length} ideas</summary>
+        <div className="scroll">
         <table>
           <thead><tr><th>Idea</th><th>Tested on</th><th>Result</th></tr></thead>
           <tbody>
             {ideas.map((i, n) => <tr key={n}><td>{i.name}</td><td>{i.market}</td><td><Mark status={i.status} />{LABEL[i.status]}<br /><span className="dim">{i.result}</span></td></tr>)}
           </tbody>
         </table>
-      </section>
+        </div>
+      </details>
     </>
   )
 }

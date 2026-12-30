@@ -6,8 +6,7 @@ export const percent = (value: number, digits = 1) => `${value > 0 ? '+' : ''}${
 export const share = (value: number) => `${(value * 100).toFixed(0)}%`
 export const tone = (value: number) => (value > 0 ? 'up' : value < 0 ? 'down' : 'dim')
 export const clock = (at: string | number) => new Date(at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
-export const moment = (at: string | number) =>
-  new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+export const moment = (at: string | number) => `${new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}, ${clock(at)}`
 export const coin = (symbol: string) => ({ BTCUSDT: 'Bitcoin', ETHUSDT: 'Ethereum' })[symbol] ?? symbol.replace('USDT', '')
 
 /** "5 min ago" for today, otherwise the date. */

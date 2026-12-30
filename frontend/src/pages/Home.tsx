@@ -9,14 +9,19 @@ import { PastDays } from '../components/PastDays'
 import { NeedsYou } from '../components/RightNow'
 import { TrainingSchool } from '../components/TrainingSchool'
 import { WorkingNow } from '../components/WorkingNow'
-import { clock, traderColor, traderName } from '../format'
+import { clock, traderColor, traderName, valueNow } from '../format'
+
+const ROUND = 4 * 3600_000
 
 /** Pictures and numbers only: the live traders, their money, the brain and its training. Words live on the Details page. */
 export function Home({ overview, prices }: { overview: Overview; prices: Prices | null }) {
   const { data: equity } = useLive<Equity>('equity', 60)
+  // Every stored value is counted when its round ends. The last point is this moment, the same amount as on the desks.
+  const now = Date.now()
   const lines = overview.traders
-    .map((t) => ({ name: traderName(t), color: traderColor(t.id), points: (equity?.[t.id] ?? []).map(([at, v]): [number, number] => [Date.parse(at), v]) }))
+    .map((t) => ({ name: traderName(t), color: traderColor(t.id), points: (equity?.[t.id] ?? []).map(([at, v]): [number, number] => [Date.parse(at) + ROUND, v]), value: valueNow(t, prices, overview) }))
     .filter((line) => line.points.length > 0)
+    .map(({ value, ...line }) => (prices ? { ...line, points: [...line.points, [now, value] as [number, number]] } : line))
 
   return (
     <>

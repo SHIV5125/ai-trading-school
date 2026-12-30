@@ -1,4 +1,5 @@
 import { useLive, type Brain, type Exam } from '../api/client'
+import { ResultBar } from '../components/ResultBar'
 import { percent, share, tone } from '../format'
 
 const STYLE: Record<string, string> = { trend: 'Trend', reversal: 'Reversal', volatility: 'Volatility', allround: 'All-rounder' }
@@ -10,18 +11,6 @@ function verdict({ live_pair: pair }: Exam): { passed: boolean; text: string } {
   if (pair.return <= 0) return { passed: false, text: `It lost ${Math.abs(pair.return * 100).toFixed(1)}% of its money.` }
   if (pair.random_as_good > LUCKY) return { passed: false, text: `It made money, but so did ${share(pair.random_as_good)} of traders choosing at random. That looks like luck.` }
   return { passed: true, text: `It made ${percent(pair.return)}, and only ${share(pair.random_as_good)} of random traders did as well.` }
-}
-
-/** Gains grow to the right of the middle line, losses to the left. */
-function ResultBar({ name, value, largest, dim }: { name: string; value: number; largest: number; dim?: boolean }) {
-  const width = (Math.abs(value) / largest) * 50
-  return (
-    <li className={dim ? 'dim' : ''}>
-      <span>{name}</span>
-      <span className="track"><span className={value < 0 ? 'loss' : 'gain'} style={{ width: `${width}%`, left: value < 0 ? `${50 - width}%` : '50%' }} /></span>
-      <b className={dim ? '' : tone(value)}>{percent(value)}</b>
-    </li>
-  )
 }
 
 function Row({ name, exam }: { name: string; exam: Exam }) {
