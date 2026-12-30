@@ -1562,3 +1562,18 @@ chosen by luck. The limits (4 hours, 5%, 6 times, 5 times, 24 hours) are set now
 **Counts, 30 December, 12:38, no result seen:** 699 purchases on 424 days: 52, 108, 238, 258 in 2021 to 2024 and 43 in 2025, the middle fall 9 to 15%. Terra is bought on 9 and 10 May 2022, FTX's coin on 6, 8 and 9 November 2022, so
 their losses count. The hourly prices agree with the daily ones (2 of 279,106 days differ by more than 0.1%). Hours without any trading (4%, mostly after the end of a contract) count as no price. **Check with made-up skill:** purchases
 of other coins at the same hours, made to earn 0%, 0.5%, 1%, 1.5%, 2%, 3% more than their costs, passed 0%, 3%, 38%, 82%, 93%, 100% of 60 times.
+
+## 2026-12-30: The five setups of Quant OS. Plan, written before any result.
+
+**Where it comes from:** a video the user sent: "72 agents" in Claude Code, five buying rules, 10,000 simulated outcomes per trade, a human approves. The video shows no results. The code is public since today
+(https://github.com/Jakeschincariol/quant-os, MIT licence), small and clean, and says itself: "Backtests flatter. These markets are well known today because they did well." It tests on 9 famous US companies, 4 index funds, Bitcoin and
+Ethereum. **Two thoughts beforehand:** playing a trade 10,000 times from the past ups and downs, with the average rise taken out, tells how risky it is, not whether it is good. And more agents do not add information when all read the
+same prices.
+**The rules, rebuilt exactly, nothing of ours in them:** breakout (above the 20 day high with more trading), pullback (an uptrend dips to its 20 day average and turns), mean reversion (an uptrend falls 2 usual swings below its average),
+liquidity sweep (dips under an old low, returns, leaves a gap), long term (15% below its high, climbs over its 200 day average). Each with its own stop, target and longest time (10, 20 or 252 days); the order is good for the next day only.
+Profit in R: 1 R = 1% of the account, lost at the stop; at most a quarter of the account in one trade, as in its limits.
+**Data:** 2,241 Indian companies (July 2017 to June 2023) and 715 coins (August 2017 to 10 February 2025), ended ones included; more than 10 million rupees or 1 million dollars of trading a day. Costs per side 0.25% and 0.15% (its own: 0.05%).
+**Marks, each rule in each market alone, all of them:** 1. average profit above zero after costs, t above 3 by month; 2. above zero in three of four years; 3. above zero in the last three years; 4. above zero without the best month; 5. at
+most 0.1% of 1,000 blind buyers as good (0.1%, because there are ten tests): they buy the same company or coin on a day within 60 days of the real one, chosen by luck, with the same stop and target. A pass goes to the `skeptic`, then to
+the sealed years. Also reported: the same rules only on the 15 names that rose most, with its own costs, to show what a test on famous winners looks like.
+**Counts:** 58,214 trades with companies, 19,700 with coins. The rules equal a second version written separately (test). No second reader this time: the prices were checked in earlier tests.
