@@ -22,8 +22,8 @@ def test_jobs_have_plain_names_and_housekeeping_is_hidden(github):
     github["in_progress"] = [run(1, "Check"), run(2, "Research", "research/form_test", since="2026-12-30T10:33:00Z"), run(3, "Past days"), run(4, "<b>", "research/<b>", since="2026-12-30T11:00:00Z")]
     github["queued"] = [run(5, "AI school", status="queued", since="2026-12-30T10:40:00Z"), run(6, "Clock", status="queued")]
     jobs = work.read_work()
-    assert [j["title"] for j in jobs] == ["Three AIs answer past days", "Teaches traders to say why", "AI traders at school", "Tests an idea"]
-    assert [j["in_line"] for j in jobs] == [False, False, True, False] and jobs[0]["since"] == "2026-12-30T07:02:00+00:00"
+    assert [j["title"] for j in jobs] == ["Three AIs answer past days", "Teaches traders to say why", "Tests an idea", "AI traders at school"]
+    assert [j["in_line"] for j in jobs] == [False, False, False, True] and jobs[0]["since"] == "2026-12-30T07:02:00+00:00"
 
 
 def test_the_last_answer_is_kept_for_half_an_hour(github, monkeypatch):

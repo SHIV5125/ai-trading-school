@@ -23,16 +23,16 @@ def job(run: dict) -> dict | None:
         return None
     glyph, title = JOBS.get(name, ("prices", TESTS.get(branch.removeprefix("research/"), "Tests an idea")))
     return {"id": int(run["id"]), "glyph": glyph, "title": title, "since": datetime.fromisoformat(run["run_started_at"]).isoformat(),
-            "in_line": run["status"] == "queued"}  # at least a part of it waits for a free computer
+            "in_line": run["status"] == "queued"}  # nothing of it runs yet
 
 
 def read_work() -> list[dict]:
-    """The jobs at work, longest first. The last good answer when GitHub cannot be reached, for half an hour."""
+    """The jobs at work, longest first, then those that wait. The last good answer when GitHub cannot be reached, for half an hour."""
     if time.time() >= _saved["next"]:
         try:
             with httpx.Client(timeout=8) as client:
                 runs = [r for s in ("in_progress", "queued") for r in client.get(RUNS, params={"status": s, "per_page": 30}).raise_for_status().json()["workflow_runs"]]
-            _saved.update(value=sorted(filter(None, map(job, runs)), key=lambda j: j["since"]), next=time.time() + FRESH, read=time.time())
+            _saved.update(value=sorted(filter(None, map(job, runs)), key=lambda j: (j["in_line"], j["since"])), next=time.time() + FRESH, read=time.time())
         except (httpx.HTTPError, ValueError, KeyError, TypeError, AttributeError) as error:
             log.warning("The jobs on GitHub could not be read: %r", error)
             _saved["next"] = time.time() + FRESH

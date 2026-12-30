@@ -248,3 +248,4 @@ summary { cursor: pointer; color: var(--dim); }
 .working i { position: absolute; left: 0; bottom: 0; width: 30%; height: 3px; border-radius: 3px; background: var(--line-1); animation: work 2.4s ease-in-out infinite alternate; }
 @keyframes work { to { left: 70%; } }
 @media (prefers-reduced-motion: reduce) { .working i { width: 100%; animation: none; } }
+.working .waiting { opacity: 0.6; }

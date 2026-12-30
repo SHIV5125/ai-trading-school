@@ -16,11 +16,11 @@ export function WorkingNow() {
       <h2>Working right now</h2>
       <ul className="working">
         {jobs.map((job) => (
-          <li key={job.id}>
+          <li key={job.id} className={job.in_line ? 'waiting' : undefined}>
             <Glyph name={job.glyph} />
             <b>{job.title}</b>
-            <span className="dim">{running(Math.max(0, Math.floor((now - Date.parse(job.since)) / 60_000)))}{job.in_line && ', parts wait in line'}</span>
-            <i aria-hidden="true" />
+            <span className="dim">{job.in_line ? 'Waits for a free computer' : running(Math.max(0, Math.floor((now - Date.parse(job.since)) / 60_000)))}</span>
+            {!job.in_line && <i aria-hidden="true" />}
           </li>
         ))}
       </ul>
