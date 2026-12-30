@@ -1468,4 +1468,7 @@ average company over the same days, t above 2; 3. a profit in at least three of 
 published part.
 **Stage 2, July 2023 to today, only after stage 1 and the `skeptic`:** the same marks with t above 2. **Known beforehand:** the helper who found the idea saw a website's own table for 2024 to 2026 (45 of 65 offers with a
 profit, middle acceptance 37%). So stage 2 is not completely unseen, and stage 1 has to carry the proof.
+**State on 30 December, 6:55, no profit calculated yet.** The list is complete (59 of 61 offers in the official lists of two years are on it), but starts in December 2020 and rarely names what was really accepted; the guaranteed
+part is only about 10%. So the true acceptance and the offers of 2016 to 2020 are read from the closing announcements at the market authority SEBI. **The check with made-up offers showed two weak points of the marks:** 69
+offers are too few, and "above the market, t above 2" refuses even a sure gain of 3%, because the market itself moves more than that in six weeks. The marks are settled again, in writing, before the run.
 **Honest limits:** one person can put in at most 200,000 rupees per offer, so this can never grow big. It needs an Indian share account. Missing offers in the list would matter: the list is compared with the official one.

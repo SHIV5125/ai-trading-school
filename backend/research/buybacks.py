@@ -46,7 +46,7 @@ def read(page: str) -> Offer:
     number = lambda t: float(t.replace(",", "").rstrip("."))
     settled = [d for d in (after("Last Date for settle?ment of bids"), after("Finalisation of Buyback Acceptance")) if not np.isnat(d)]
     published = np.nan
-    for month, d, y, part in re.findall(r"([A-Z][a-z]{2}) (\d{1,2}), (\d{4}) (?:[\d.]+%|NA|-) Share.{0,80}?(NA|[\d.]+%)(?= [A-Z][a-z]{2} \d|(?: [A-Z]))", text):
+    for month, d, y, part in re.findall(r"([A-Z][a-z]{2}) (\d{1,2}), (\d{4}) (?:[\d.]+%|NA|-) Rs [\d,.]+ Rs [\d,.]+ Cr (NA|[\d.]+%)", text):
         opened = day((None, month, d, y))
         if part != "NA" and not np.isnat(record) and 0 <= (opened - record).astype(int) <= 45:  # the history names the day on which the offer opened
             published = float(part[:-1]) / 100

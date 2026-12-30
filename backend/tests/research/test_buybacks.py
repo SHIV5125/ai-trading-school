@@ -6,7 +6,7 @@ from research.shares_factory import Shares
 
 PAGE = r'''<h1>X Ltd.</h1><p>Buyback Price &#8377;1,500 per share</p><p>Record Date February 23, 2022</p><table><tr><td>Reserved Category for Small Shareholders</td><td>2 Equity Shares out of every 9 Fully paid-up Equity
 Shares held on the Record Date.</td></tr><tr><td>General Category for all other Eligible Shareholders</td><td>1 Equity Shares out of every 111</td></tr></table>
-Acceptance Ratio (Retail) May 18, 2017 2.85% Share Rs 2,850.00 Rs 16,000.00 Cr NA Mar 09, 2022 1.08% Share Rs 4,500.00 Rs 18,000.00 Cr 24.00% X Buyback Detail
+Acceptance Ratio (Retail) May 18, 2017 2.85% Rs 2,850.00 Rs 16,000.00 Cr NA Mar 09, 2022 1.08% Rs 4,500.00 Rs 18,000.00 Cr 24.00% X Buyback Detail
 Finalisation of Buyback Acceptance Thu, Mar 31, 2022 Last Date for settlment of bids Fri, Apr 1, 2022
 <script>x = "{\"company_name\":\"X Ltd.\",\"type_of_buyback\":\"tender-offer-buyback\",\"nse_symbol\":\"XX\"}"</script>'''
 
