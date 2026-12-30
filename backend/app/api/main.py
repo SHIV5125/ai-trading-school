@@ -14,7 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from app.analyst.desk import undecided
+from app.analyst.desk import blocked, missed_this_week, undecided
 from app.api import github_jobs
 from app.api.brain import read_brain
 from app.api.contest import read_contest
@@ -36,6 +36,7 @@ from app.market_data.binance import BASE_URL, INTERVALS
 DASHBOARD = Path(__file__).parents[3] / "frontend" / "dist"
 TESTED = Path(__file__).parents[3] / "docs" / "tested.md"
 PRICE_SECONDS = 5
+MOST_LOST = 6  # rounds a week without any decision of an AI, before Home warns
 GRACE = timedelta(minutes=5)
 
 app = FastAPI(title="AI Trading School")
@@ -286,7 +287,11 @@ def health() -> list[dict]:
     asleep = github_jobs.problem(now)
     checks.append(("Jobs on GitHub", not asleep, now, asleep))
     if analysts:
-        checks.append(("AI traders", not missing, decided and decided + size, f"{' and '.join([', '.join(missing[:-1])] * (len(missing) > 1) + missing[-1:])} missed the last decision."))
+        useless, lost = blocked(), missed_this_week(due)
+        names = lambda who: " and ".join([", ".join(who[:-1])] * (len(who) > 1) + who[-1:])
+        checks.append(("AI traders", not missing and not useless and lost <= MOST_LOST, decided and decided + size,
+                       f"{names(missing)} missed the last decision." if missing else f"{names(useless)} only waits because its last two answers could not be used." if useless else
+                       f"in the last 7 days, {lost} rounds passed without any decision."))
     return [{"name": name, "ok": ok, "last": last, "problem": "" if ok else problem} for name, ok, last, problem in checks]
 
 

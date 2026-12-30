@@ -14,6 +14,7 @@ import logging
 import sys
 import time
 from datetime import datetime, timedelta, timezone
+from itertools import combinations
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -55,6 +56,18 @@ VARIANTS = {
     "forecaster": {"model": LARGE, "daily": True, "forecasts": True, "experience": True},  # only says how likely a rise is, a fixed rule trades (app/analyst/forecaster.py)
     "rule": {"rule": True, "daily": True},  # no AI, only for comparison: owns a coin while it is above its average of the last 33 days
 }
+SKILLS = ("weekly", "words", "experience", "mirror", "thinks")  # what the choosing rule may add to or take from "daily-large"
+
+
+def version(skills: set[str]) -> str:
+    """The name of the version of the larger model with exactly these skills."""
+    listed = [n for n, v in VARIANTS.items() if v.get("model") == LARGE and not v.get("news") and {k for k in v if k != "model"} == skills]
+    return listed[0] if listed else "chosen-" + "-".join(k for k in SKILLS if k in skills)
+
+
+# Practice compares skills one by one, so the rule can choose a mix that has not lived itself. Each mix is a version too, or the exam could not begin.
+for _mix in (set(m) for size in range(len(SKILLS) + 1) for m in combinations(SKILLS, size)):
+    VARIANTS.setdefault(version({"careful", "daily"} | _mix), {"model": LARGE, "careful": True, "daily": True, **{k: True for k in SKILLS if k in _mix}})
 FIRST, ROUNDS, PRACTICE, EXAM = datetime(2026, 3, 15, tzinfo=timezone.utc), 144, range(6), range(6, 12)  # parts of 24 days; the exam ends on 27 December 2026
 WITH_NEWS = range(3)  # parts whose headlines were kept, 15 March to 25 May 2026
 PAIRS = (("BTCUSDT", "ETHUSDT"), ("SOLUSDT", "XRPUSDT"), ("BNBUSDT", "DOGEUSDT"), ("ADAUSDT", "LINKUSDT"))
@@ -290,7 +303,7 @@ def report(folder: Path) -> dict:
                                                      "result per pair": {pair: measure({k: a for k, a in p.items() if k[1] == pair})["result"] for pair in sorted({c for _, c in p})}} for n, p in found.items()}, "compared": {}}
     for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small"), ("daily", "small"), ("daily", "careful-small"), ("experienced", "daily"), ("daily-large", "daily"), ("daily-large", "careful-large"),
                          ("experienced-large", "daily-large"), ("daily-large", "small"), ("experienced-large", "small"), ("daily-large", "rule"), ("experienced-large", "rule"),
-                         ("words-large", "daily-large"), ("all-skills", "words-large"), ("all-skills", "experienced-large"), ("weekly", "all-skills"), ("weekly", "experienced-large"), ("weekly", "small"), ("weekly", "rule"), ("thinks", "weekly"), ("mirror", "all-skills"), ("mirror", "small"), ("words-large", "small"), ("thinks", "small"), ("mirror", "weekly"), ("forecaster", "weekly"), ("forecaster", "experienced-large"), ("forecaster", "small"), ("forecaster", "rule"), ("all-skills", "small"), ("all-skills", "rule"), ("all-skills-news", "all-skills")):
+                         ("words-large", "daily-large"), ("all-skills", "words-large"), ("all-skills", "experienced-large"), ("weekly", "all-skills"), ("weekly", "experienced-large"), ("weekly", "small"), ("weekly", "rule"), ("thinks", "weekly"), ("mirror", "all-skills"), ("mirror", "small"), ("words-large", "small"), ("thinks", "small"), ("mirror", "weekly"), ("forecaster", "weekly"), ("forecaster", "experienced-large"), ("forecaster", "small"), ("forecaster", "rule"), ("all-skills", "small"), ("all-skills", "rule"), ("all-skills-news", "all-skills"), *((n, than) for n in found if n.startswith("chosen-") for than in ("small", "rule"))):
         if both := found.get(better, {}).keys() & found.get(than, {}).keys():
             result["compared"][f"{better} against {than}"] = {"accounts": len(both), **compare(found[better], found[than])}
     if found:
@@ -351,8 +364,7 @@ async def main() -> None:
         return print(json.dumps(report(Path(chosen.where[0]))))
     if chosen.what == "choose":  # FOLDER yes|no: did "does what it says" pass its own exam?
         skills = choose(report(Path(chosen.where[0])), {"yes": True, "no": False}[chosen.where[1]])
-        same = [n for n, v in VARIANTS.items() if v.get("model") == LARGE and not v.get("news") and {k for k in v if k != "model"} == skills]
-        return print("skills:", ", ".join(sorted(skills)), "\nversion:", same[0] if same else "none has exactly these, add it to VARIANTS before the exam")
+        return print("skills:", ", ".join(sorted(skills)), "\nversion:", version(skills))
     if chosen.what == "judge":  # FOLDER NAME, only for the exam
         marks = judge(report(Path(chosen.where[0])), chosen.where[1])
         return print("\n".join(f"{'yes' if ok else 'NO '} {mark}" for mark, ok in marks.items()), "\nPASSED" if all(marks.values()) else "\nFAILED")
@@ -374,6 +386,8 @@ async def main() -> None:
         file = unfinished
     elif (missed := sum(n["choices"] is None for n in done["rounds"])) > max(1, MOST_MISSED * len(done["rounds"])):
         raise SystemExit(f"{name} {part} {pair}: {missed} of {len(done['rounds'])} rounds missed, not saved")
+    elif (useless := sum(n["tries"] == 0 for n in done["rounds"])) > len(done["rounds"]) / 2:
+        raise SystemExit(f"{name} {part} {pair}: {useless} of {len(done['rounds'])} answers could not be used, not saved. Look for a fault first")
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text(json.dumps(done, indent=1), encoding="utf-8")
     if file is unfinished:

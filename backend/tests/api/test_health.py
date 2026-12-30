@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 from fastapi.testclient import TestClient
 
+from app.analyst import desk
 from app.api import main
 from app.database.tables import LiveCandle, LiveDecision, LiveTrader, NewsStory
 from app.live import laptop
@@ -48,6 +49,34 @@ def test_healthy_system_and_a_missed_decision(checks, empty_database):
         for candle in (last - FOUR_HOURS, last):
             db.add(LiveDecision(trader_id=1, candle=candle, choices={}, reason="r", story_ids=[], prompt="p"))
     assert checks()["AI traders"] is True
+
+
+def test_a_good_round_does_not_hide_a_long_gap(checks, empty_database, monkeypatch):
+    monkeypatch.setattr(desk, "ON_GITHUB", datetime(2026, 1, 1, tzinfo=timezone.utc))
+    last = forming_candle(datetime.now(timezone.utc)) - FOUR_HOURS
+    with empty_database.begin() as db:
+        db.add(LiveTrader(id=1, name="ai", analyst={"model": "m"}, first_candle=last - 100 * FOUR_HOURS))
+        db.add(LiveTrader(id=2, name="once a day", analyst={"model": "m", "daily": True}, first_candle=last + FOUR_HOURS))
+        db.flush()
+        for n in [*range(0, 30), *range(37, 60)]:  # 7 rounds are missing
+            db.add(LiveDecision(trader_id=1, candle=last - n * FOUR_HOURS, choices={}, reason="", story_ids=[], prompt=""))
+    assert desk.missed_this_week(last) == 7 and checks()["AI traders"] is False
+    with empty_database.begin() as db:
+        db.add(LiveDecision(trader_id=1, candle=last - 30 * FOUR_HOURS, choices={}, reason="", story_ids=[], prompt=""))
+    assert desk.missed_this_week(last) == 6 and checks()["AI traders"] is True  # a few can happen
+
+
+def test_one_that_only_waits_because_of_a_fault_is_reported(checks, empty_database):
+    last = forming_candle(datetime.now(timezone.utc)) - FOUR_HOURS
+    with empty_database.begin() as db:
+        db.add(LiveTrader(id=1, name="ai", analyst={"model": "m", "careful": True}, first_candle=last - 3 * FOUR_HOURS))
+        db.flush()
+        for n, prompt in enumerate(["(Read its account correctly at try 1.)", desk.BLOCKED]):
+            db.add(LiveDecision(trader_id=1, candle=last - (2 - n) * FOUR_HOURS, choices={}, reason="", story_ids=[], prompt=f"q\n\n{prompt}"))
+    assert desk.blocked() == []  # once can happen
+    with empty_database.begin() as db:
+        db.add(LiveDecision(trader_id=1, candle=last, choices={}, reason="", story_ids=[], prompt=f"q\n\n{desk.BLOCKED}"))
+    assert desk.blocked() == ["ai"] and checks()["AI traders"] is False
 
 
 @pytest.mark.parametrize(("memory", "disk", "words"), [(2.0, 100.0, ""), (None, 100.0, ""), (0.2, 100.0, "memory"), (0.2, 3.0, "disk")])

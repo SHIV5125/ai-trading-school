@@ -1,6 +1,7 @@
 import asyncio
 import json
 import sys
+from itertools import product
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -225,9 +226,9 @@ def test_what_becomes_public(monkeypatch, tmp_path):
     async def load(*_):
         return prices(), 210
 
-    def run(name, choices):
+    def run(name, choices, tries=1):
         async def lived(*_):
-            return {"equity": [10_000.0], "market": [0.0], "fills": [], "rounds": [{"candle": "", "owned": [], "choices": c, "reason": "A headline", "tries": 1, "seconds": 1.0} for c in choices]}
+            return {"equity": [10_000.0], "market": [0.0], "fills": [], "rounds": [{"candle": "", "owned": [], "choices": c, "reason": "A headline", "tries": tries, "seconds": 1.0} for c in choices]}
         monkeypatch.setattr(s, "live", lived)
         monkeypatch.setattr(s.sys, "argv", ["x", "live", name, "0", "0", str(tmp_path)])
         asyncio.run(s.main())
@@ -238,6 +239,8 @@ def test_what_becomes_public(monkeypatch, tmp_path):
     assert run("all-skills-news", [wait] * 24) == "" and run("all-skills", [wait] * 24) == "A headline"
     with pytest.raises(SystemExit, match="2 of 24 rounds missed"):
         run("daily", [wait] * 22 + [None] * 2)
+    with pytest.raises(SystemExit, match="24 of 24 answers could not be used"):
+        run("thinks", [wait] * 24, tries=0)  # it looked like 24 quiet days on 30 December
 
 
 def test_the_one_trader_is_chosen_by_the_written_rule():
@@ -257,6 +260,30 @@ def test_the_one_trader_is_chosen_by_the_written_rule():
     half["traders"]["mirror"]["accounts"] = 23
     with pytest.raises(SystemExit):
         s.choose(half, True)
+
+
+def test_whatever_the_rule_chooses_can_go_to_the_exam_and_be_judged(tmp_path):
+    """On 30 December only 7 of the 32 mixes of skills had a version, so the exam could have stopped on its first evening."""
+    names = ("weekly", "all-skills", "words-large", "experienced-large", "mirror", "thinks", "forecaster")
+    pairs = ("weekly against all-skills", "all-skills against words-large", "all-skills against experienced-large", "mirror against all-skills", "thinks against weekly", "forecaster against weekly")
+    chosen = set()
+    for *t, says in product(*[(-3, 0, 3)] * len(pairs), (True, False)):
+        skills = s.choose({"accounts": 24, "traders": {n: {"accounts": 24} for n in names}, "compared": {p: {"t": v} for p, v in zip(pairs, t)}}, says)
+        chosen.add(s.version(skills))
+        assert {k for k in s.VARIANTS[s.version(skills)] if k != "model"} == skills and s.VARIANTS[s.version(skills)]["model"] == s.LARGE
+    assert len(chosen) == 33 and {"weekly", "all-skills", "mirror", "thinks", "forecaster", "daily-large", "chosen-weekly-experience"} <= chosen
+
+    account = asyncio.run(s.live(s.VARIANTS["rule"], prices(), 210))
+    for place in (f"{part}-{pair}" for part in s.EXAM for pair in range(len(s.PAIRS))):
+        for name in ("small", "rule"):
+            (tmp_path / f"{name}-{place}.json").write_text(s.json.dumps(account))
+    for name in chosen:
+        for file in tmp_path.glob("rule-*.json"):
+            (tmp_path / file.name.replace("rule", name)).write_text(file.read_text())
+        marks = s.judge(s.report(tmp_path), name)
+        assert len(marks) == 6 and not marks["better than the small trader, t above 2"]  # the same account cannot be better than itself
+        for file in tmp_path.glob(f"{name}-*.json"):
+            file.unlink()
 
 
 def test_the_forecaster_goes_to_school_and_sees_no_account(monkeypatch):

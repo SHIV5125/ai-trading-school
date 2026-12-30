@@ -1827,6 +1827,8 @@ wanted; on 22 March it wanted to sell and was stopped three times for the missin
 against owning) followed by the decision. **Chosen is** the form with the fewest decisions against its own words; when two are equal, the one that is right more often at its only try. Until then no version that uses this skill goes to school, and its old accounts do not count.
 **"thinks", written before its speed is known:** the patient trader, but it may think (up to 3000 words or pieces of words) before it fills in the form. It goes to school when a decision takes less than 10 minutes. It costs much computer time and there is no clear reason
 that it helps, so it is the other way round here: it replaces "patient" only when it is better with t above 2.
+**Every mix can be chosen (30 December, before the choice):** a rehearsal with made-up accounts showed that the rule can end in 32 mixes of skills, and only 7 of them had a version, so the exam could have stopped before it began. Now each mix is a version of its own
+("chosen-..."), which only the exam uses. The rule itself did not change. Also new: an account in which more than half of the answers could not be used is not saved, because that is a fault and not a quiet trader; none of the finished accounts has a single one.
 **The rule is a program now** (`python -m research.ai_school choose FOLDER yes|no`, written on 30 December when 8 of 142 accounts of the larger model were known; it refuses until every account is finished).
 **"mirror", written before its first account:** all skills, once a day, and the program also counts its habits from its own purchases and sales and tells it: how many, what they cost, how many finished trades lost money and after how many days, how often it bought a coin
 back within two days and at what price. That is learning from its own mistakes. The two accounts of the small trader gave the idea. It is judged against "all-skills" and gets into the final trader only when it is better with t above 2; then the weekly trader gets it too.
@@ -1860,6 +1862,8 @@ words, or a purchase of 0 percent, and asks again; after three wrong tries it ma
 **The test** (`research/words_test.py`): the 48 made-up accounts of the reading test, for both models, with the new form; and the old answers of the entrance exam. A judge (the larger model) reads only the words and says what they announce, without seeing the
 choices. **Marks for the new form:** at most 3% of the choices against its own words, at least 80% right at the first try (account and words), at most 5% blocked, slowest decision at most 300 seconds.
 **What follows:** a model that passes goes to school with this form ("daily" and "experienced" versions). The old forms stay in school for comparison.
+**If GitHub stops the test (written at 14:45 UTC on 30 December, no answer seen):** it had run for more than 5 of the 5.7 hours it may take, and that program saved nothing when it was stopped (repaired since). If it is stopped, the same test with the same marks
+runs on Kaggle's graphics cards, and that result counts. If GitHub finishes, GitHub's result counts and Kaggle does not run it. A graphics card says nothing about the speed on GitHub, so that mark is then read from the school accounts with this form that lived on GitHub.
 
 ## 2026-12-30: How much to buy? Stopped before any real price was looked at.
 

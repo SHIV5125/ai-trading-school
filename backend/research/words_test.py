@@ -2,10 +2,12 @@
 reason per coin (app/analyst/careful.py, `words`). A judge, the larger model, reads only the reasons and says what they announce. It never sees the choices.
 
 Plan and marks: docs/findings.md, "Do the AI traders do what they say?". Run on GitHub (branch research/words_test, needs Ollama: OLLAMA)
+or, about ten times faster, on a graphics card, one model on each: OLLAMA_URL=... python -m research.words_test FOLDER MODEL
 """
 import asyncio
 import json
 import subprocess
+import sys
 import time
 from pathlib import Path
 from typing import Literal
@@ -60,13 +62,15 @@ async def new_answers(model: str) -> list[dict]:
 
 
 async def main() -> None:
-    folder, results = Path("/tmp/results"), {}
+    folder, only, results = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/results"), sys.argv[2:], {}
     for model in (LARGE, SMALL):
         httpx.post(f"{OLLAMA}/api/pull", json={"model": model, "stream": False}, timeout=3600).raise_for_status()
     subprocess.run(["git", "fetch", "-q", "--depth", "1", "origin", "+refs/heads/results/careful_test-12:refs/seen/exam"], check=False)
     old = subprocess.run(["git", "show", "refs/seen/exam:careful_test_answers.json"], capture_output=True, text=True, encoding="utf-8")
     exam = json.loads(old.stdout) if old.returncode == 0 else {}
     for name, model, rows in ((f"{LARGE}, new form", LARGE, None), (f"{LARGE}, old form", LARGE, exam.get(LARGE)), (f"{SMALL}, new form", SMALL, None), (f"{SMALL}, old form", SMALL, exam.get(SMALL))):
+        if only and model not in only:
+            continue
         rows = await new_answers(model) if rows is None and "new" in name else rows
         if not rows:
             print(name, "is missing", flush=True)
@@ -75,7 +79,7 @@ async def main() -> None:
             row["announced"] = await announced(row)
         results[name] = rows
         print(name, json.dumps(measure(rows)), flush=True)
-        (folder / "words_test_answers.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
+        (folder / f"words_test_answers{'-' + only[0].replace(':', '-') if only else ''}.json").write_text(json.dumps(results, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

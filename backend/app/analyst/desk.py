@@ -29,6 +29,8 @@ from app.market_data.history import History, load_history
 log = logging.getLogger("analyst")
 DECIDE_BEFORE_CLOSE = timedelta(minutes=15)
 CAREFUL_ENDS = timedelta(minutes=3)  # before the close: its larger model must not make the others late
+ON_GITHUB = datetime(2026, 12, 30, tzinfo=timezone.utc)  # before that they decided on the laptop, and its many gaps are known (docs/findings.md)
+BLOCKED = "(Never read its account correctly.)"  # the last line of a question that got no usable answer
 NEWS_CHARACTERS = 6000  # roughly 1,500 to 2,000 tokens, out of the 4,096 the model can hold
 NAMES = {"BTCUSDT": "Bitcoin", "ETHUSDT": "Ethereum"}
 RULES = Rules()
@@ -133,6 +135,26 @@ def undecided(candle: datetime) -> list[LiveTrader]:
     return [t for t in traders if t.id not in newest or newest[t.id] < due(t)]
 
 
+def missed_this_week(newest: datetime) -> int:
+    """Rounds of the 7 days up to `newest` in which nobody decided, although somebody should have. One good round after a long gap must not hide the gap."""
+    step = INTERVALS[settings.interval]
+    with Session() as db:
+        every_round = [t for t in db.scalars(select(LiveTrader).where(LiveTrader.analyst.is_not(None))) if not t.analyst.get("daily")]
+        if not every_round:
+            return 0
+        begins = max(min(t.first_candle for t in every_round), ON_GITHUB, newest - timedelta(days=7) + step)
+        decided = db.scalar(select(func.count(LiveDecision.candle.distinct())).where(LiveDecision.candle.between(begins, newest), LiveDecision.trader_id.in_([t.id for t in every_round])))
+    return max(0, (newest - begins) // step + 1 - decided)
+
+
+def blocked() -> list[str]:
+    """Who only waits because of a fault: its last two answers could not be used, and that looks exactly like a quiet trader."""
+    with Session() as db:
+        traders = db.scalars(select(LiveTrader).where(LiveTrader.analyst.is_not(None)).order_by(LiveTrader.id)).all()
+        last = {t.name: db.scalars(select(LiveDecision.prompt).filter_by(trader_id=t.id).order_by(LiveDecision.candle.desc()).limit(2)).all() for t in traders}
+    return [name for name, prompts in last.items() if len(prompts) == 2 and all((p or "").endswith(BLOCKED) for p in prompts)]
+
+
 async def forecast(trader: LiveTrader, last: LiveCandle | None, history: History, prices: dict[str, float], seconds: float) -> tuple:
     """Exactly what the forecaster got at school: prices, experience, and how often it was right. Not its account, so it cannot be tempted to do something."""
     with Session() as db:
@@ -182,7 +204,7 @@ async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
             if not tries and trader.analyst.get("weekly"):
                 log.warning("%s: blocked. It is asked again, because otherwise it would have to sit still for a week", trader.name)
                 continue
-            prompt += f"\n\n(Read its account correctly at try {tries}.)" if tries else "\n\n(Never read its account correctly.)"
+            prompt += f"\n\n(Read its account correctly at try {tries}.)" if tries else f"\n\n{BLOCKED}"
         else:
             answer = await ask(trader.analyst["model"], INSTRUCTIONS, prompt)
         counted = save_decision(trader.id, candle, answer, stories, prompt)

@@ -38,10 +38,13 @@ jobs:
             nohup nice -n 10 ollama serve > /tmp/ollama.log 2>&1 & # last in line, otherwise GitHub loses contact with the computer (30 December 2026)
             for _ in $(seq 30); do curl -fsS http://127.0.0.1:11434/api/version && break; sleep 1; done
           fi
-      - run: |
+      - name: Run it
+        timeout-minutes: 320 # shorter than the job, so that a test that takes too long still keeps what it has found so far
+        run: |
           mkdir /tmp/results
           python -u -m "research.${SCRIPT#research/}" | tee "/tmp/results/${SCRIPT#research/}.txt"
       - name: Save on a new results branch
+        if: always()
         env:
           TOKEN: ${{ github.token }}
         run: |
