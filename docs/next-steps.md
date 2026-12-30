@@ -74,6 +74,12 @@ direction (true for our coins too, `findings.md`, "A small AI sees how wild the 
 
 Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner had nothing to test: seven AI agents as a team (that is the contest) and the option tool above.
 
+**Running without anybody (30 December, 12:23 UTC), look at these first:**
+- Kaggle notebook dfa2691b45: the open session lives the 24 forecaster accounts (done about 12:40 UTC), then the others; Version 1 lives weekly, all-skills, words-large, experienced-large, daily-large and mirror (until about 16:30 UTC). Load `school.zip`, then `research.school_results`. First question: is `skill` of the forecaster above zero?
+  If it is about zero, a version where the AI may only refuse the signal of a rule makes no sense either, because its refusals would be chance too. In the open session live `rule thinks experienced daily small` next (Version 1 does not have them).
+- Kaggle notebook da2ec9ad40: the mood of the world's news, about an hour, output `news_mood.npz`. Kaggle notebook 33dfecd9b0: very big orders, output `big/part-N.npz`.
+- GitHub: `past-days` (236 of 289 days of the largest AI at 12:16 UTC, judges itself), `results/public_strategies-2` (trial), `results/words_test-*`, `results/think_test-*`.
+
 **In work now (30 December, 11:55 UTC), go on here. Making the traders better comes first, new price ideas second:**
 1. **The school of the AI traders** (`research/ai_school.py`, `.github/workflows/ai-school.yml`, plan, choosing rule and exam marks in `findings.md`): AI traders live through past days round by round, months in one night. The candidate for the one final AI trader is "weekly":
    larger model, knows what it owns, does what it says, has experience, decides once a week. Checked by a helper before the big run, all faults repaired. `ai-school/quick` runs now on two computers (half of the accounts). **Next:** when `past-days` has ended (about 14:30-15:30 UTC),
