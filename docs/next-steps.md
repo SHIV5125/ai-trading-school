@@ -62,6 +62,8 @@ Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner
    larger model, knows what it owns, does what it says, has experience, decides once a week. Checked by a helper before the big run, all faults repaired. `ai-school/quick` runs now on two computers (half of the accounts). **Next:** when `past-days` has ended (about 20:00-21:00 IST),
    push `main` to `ai-school/practice` (219 accounts, 12 computers, about 8 hours; it replaces the quick run, finished days are kept). Every computer saves its days on the branch `school` (folder `practice-1`); fetch it and run `python -m research.ai_school report FOLDER`, or read
    `report-practice-1.json` there. An account that ran out of time or whose model died goes on at the next push. Home shows it (`AtSchool.tsx`, film `SchoolFilm.tsx`). The exam days (from 6 August 2026) are used once, for one version.
+   **Idea for the next class ("mirror"):** let the program count a trader's habits from its own fills and tell it: trades so far, dollars paid in costs, how often it bought a coin back within two days, what holding would have made. That is learning from its own mistakes.
+   A changed version needs a new `CLASS` number.
    Headlines: `.github/workflows/headlines.yml` loads them on GitHub whenever `past_news.py` changes, into the job cache.
 2. **The careful AI trader** (`app/analyst/careful.py`): entrance exam done, the larger model (9b) passed, the small one failed. **Not hired yet on purpose:** a random trader that decides every 4 hours loses about 70% a year to costs, once a day almost
    nothing (`research/ai_school_check.py`). So the version that wins at school is hired, probably larger model + once a day. Live support is ready:
