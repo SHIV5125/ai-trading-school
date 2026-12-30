@@ -8,6 +8,7 @@ on:
     # Twice an hour, because GitHub's timer is often hours late or leaves runs out. Whichever run arrives in the last two hours of a round
     # decides. All others stop at once.
     - cron: "13,43 * * * *"
+  workflow_dispatch: # how clock.yml starts it
   push:
     branches:
       - "ai-traders/**" # a test: decides at once and saves on the branch "decisions-test"

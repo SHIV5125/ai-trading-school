@@ -5,6 +5,7 @@ name: Daily contest
 on:
   schedule:
     - cron: "37 5-17/4 * * *" # the later ones are spares: they stop at once when today is done
+  workflow_dispatch: # how clock.yml starts it
   push:
     branches:
       - "contest-try/**" # a test, saved on the branch "contest-test"

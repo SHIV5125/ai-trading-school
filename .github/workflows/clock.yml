@@ -1,0 +1,45 @@
+# A second timer. GitHub's own timer ("schedule") had not fired once in this project by 30 December 2026.
+# The job below belongs to the environment "clock", whose wait timer (Settings > Environments > clock > Wait timer: 30 minutes) holds it back.
+# Waiting uses no computer. After every wait it starts the jobs that are due (.github/clock.sh) and then itself again.
+# To switch it on: set the wait timer, then push a branch start/clock. To switch it off: cancel the waiting run.
+name: Clock
+
+on:
+  push:
+    branches: ["start/clock"]
+  workflow_dispatch: # how it starts itself again
+
+permissions:
+  contents: write # only to remove the branch that started it
+  actions: write
+
+concurrency:
+  group: clock # never two clocks
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  tick:
+    if: github.repository == 'SHIV5125/ai-trading-school' # copies of the project must not run this
+    environment: clock
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Stop if nothing held it back
+        id: held
+        # Without the wait timer it would start itself again and again without a pause.
+        run: |
+          BEGAN=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          WAITED=$(( ($(date +%s) - $(date -d "$BEGAN" +%s)) / 60 ))
+          echo "waited $WAITED minutes"
+          if [ $WAITED -lt 20 ]; then echo "::error::The wait timer of the environment clock is not set, so the clock stops."; exit 1; fi
+      - uses: actions/checkout@v4
+      - name: Remove the branch that started this
+        if: github.event_name == 'push'
+        run: git push -q "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" --delete start/clock || true
+      - name: Start what is due
+        run: for JOB in $(bash .github/clock.sh); do echo "$JOB"; gh workflow run "$JOB" --ref main || echo "::warning::$JOB did not start"; done
+      - name: Next tick
+        if: always() && steps.held.outcome == 'success' # never after the stop above
+        run: gh workflow run clock.yml --ref main
