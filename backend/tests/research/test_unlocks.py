@@ -14,10 +14,12 @@ def prices():
     level[1, 50:] = 2.0
     high = np.ones((3, days))
     high[1, 49] = 2.0
-    return u.Prices(np.array(["AAAUSDT", "BBBUSDT", "ETHUSDT"]), level, high, np.zeros((3, days)), np.ones((3, days), bool))
+    trading = np.array([[2.0], [1.0], [3.0]]) * np.ones((3, days))
+    return u.Prices(np.array(["AAAUSDT", "BBBUSDT", "ETHUSDT"]), level, high, np.zeros((3, days)), np.ones((3, days), bool), trading)
 
 
-def test_a_falling_coin_pays_and_a_jump_costs_the_security(prices):
+def test_a_falling_coin_pays_and_a_jump_costs_the_security(prices, monkeypatch):
+    monkeypatch.setattr(u, "BASKET", 1)  # only the most traded coin, Ethereum, which stands still
     bets = np.array([[0, 100], [1, 60]])
     assert u.earned(prices, bets) == pytest.approx([1 - 0.99**30 - 0.006, -0.9 - 0.006])
     prices.fees[0, 70:100] = 0.001  # buyers of the coin pay, so the bet against it gets it
@@ -42,3 +44,13 @@ def test_bets_of_one_month_count_as_one():
     values, alone, together = np.array([0.1, 0.3, 0.1, 0.3]), np.arange(4), np.array([0, 0, 1, 1])
     assert u.t_by_month(values, alone) == pytest.approx(values.mean() / values.std(ddof=1) * 2)
     assert u.t_by_month(np.array([0.1, 0.1, 0.3, 0.3]), together) < u.t_by_month(np.array([0.1, 0.1, 0.3, 0.3]), alone)
+
+
+def test_the_basket_holds_the_most_traded_coins_but_never_the_coin_itself(prices, monkeypatch):
+    days = np.arange(70, 100)
+    monkeypatch.setattr(u, "BASKET", 2)
+    assert u.basket(prices, 2, days, 100) == pytest.approx((0.99**30 - 1) / 2)  # AAA and BBB
+    monkeypatch.setattr(u, "BASKET", 1)
+    assert u.basket(prices, 2, days, 100) == pytest.approx(0.99**30 - 1) and u.basket(prices, 0, days, 100) == 0
+    prices.open[0, 80:] = np.nan  # it vanishes and stays at its last price
+    assert u.basket(prices, 2, days, 100) == pytest.approx(0.99**9 - 1)

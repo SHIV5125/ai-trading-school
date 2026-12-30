@@ -2277,3 +2277,11 @@ by the makers of the list). **Weak spot:** the list is today's version. Calendar
 **Marks for the old years, all of them or it ends here:** 1. more than zero per bet after costs with t above 3, all bets of one month counted as one; 2. above zero until the end of 2023 and from 2024; 3. at most 1% of 500 blind sellers
 as good (same days, other coins that could be traded then); 4. above zero without its three best coins; 5. the average of the coins' own averages above zero, because a few coins with monthly unlocks make up half of the bets.
 **After a pass:** the `skeptic`, then one look at the sealed days with the same marks (t above 2, because there is less time).
+
+### Before locked coins become free, 30 December 2026, 17:00 UTC: not run, the test is too weak. No result was looked at.
+- 154 bets on 27 coins in 37 months can be made from the list in the old years, half of them on seven coins with an unlock every month.
+- **With Ethereum as the counterweight a planted advantage of 5% per bet was found in 12% of 200 cases, one of 10% in 77%.** One improvement was made before any result: the 20 most traded coins, bought in equal parts, as the counterweight.
+  That gave 27% and 87%. Needed were 80% at 5%. Without an advantage 0% passed, as it should be. The sealed days stay sealed for this idea.
+- **Why so weak:** a small coin easily moves 20 to 30% in a month for its own reasons, and bets of the same month move together. Only an advantage of about 10% per bet could be proven, and nobody claims that much.
+- **When it could be worth another try:** with a list that also has the projects that vanished, and the calendars as they were known on each day. Not by changing the days or sizes now until something fits.
+- The program is ready (`research/unlocks.py`, tested) and so is the reading of the 45 sources (in the plan).

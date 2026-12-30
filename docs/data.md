@@ -8,6 +8,7 @@ Nothing here has to be used. The list exists so that no good source is forgotten
 | Every coin's daily prices, 481 coins | 2017 | yes, 96 | data.binance.vision | `research.all_coins` |
 | Futures prices and fees, 363 coins | 2019 | yes | data.binance.vision | `research.all_futures` |
 | Futures prices and fees of a second exchange, Bybit | 2020 | yes, nearly all | api.bybit.com/v5/market (kline, funding/history), no key | `research.two_exchanges --download` |
+| Days on which locked coins become free, 369 projects | 2017 | few, today's version only | defillama-datasets.llama.fi/emissionsIndex, do not republish | `research/unlocks.py`, `data/unlocks` |
 | Order books, trades, open bets of futures | 2020 to 2023 | partly | data.binance.vision | `research/` |
 | Option trades (Bitcoin, Ethereum) | 2019 | yes | history.deribit.com | `research/` (gamma) |
 | Every daily option price of Nifty and Bank Nifty | 2001 | yes | huggingface.co/datasets/rissin/nse-options-intraday (exchange data, do not republish) | `data/options_india`, `research/options_data.py` |

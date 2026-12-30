@@ -16,7 +16,7 @@ from research.toolkit import DAYS, FIRST
 
 LIST = all_coins.FILE.parent / "unlocks" / "emissionsIndex.json"
 WAIT, LEAST, COST, TRADING, FORCED, SPIKE, BLIND = 30, 0.01, 0.0015, 5e6, 0.90, 0.02, 500
-AGAINST = "ETHUSDT"
+BASKET = 20  # the most traded coins at the start, bought together against every bet. Ethereum alone left too much noise: 5% per bet was found in 12% of the cases
 LEFT_OUT = {"FLOW", "LINK", "COMP", "YFI", "FXS", "CVX", "HBAR", "IOTA", "NEAR", "GRT"}  # reasons in the plan
 
 
@@ -27,13 +27,15 @@ class Prices:
     high: np.ndarray  # highest price of the day as a multiple of its first one, from the coin itself
     fees: np.ndarray
     may: np.ndarray  # enough trading in the 30 days before
+    trading: np.ndarray  # dollars a day in the 30 days before
 
 
 def load() -> Prices:
     s, f = dict(np.load(all_coins.FILE)), dict(np.load(all_futures.FILE))
     assert (s["names"] == f["names"]).all()
-    may = (before(s["dollars"], WAIT) >= TRADING) & np.isfinite(f["open"])
-    return Prices(f["names"], f["open"], np.nan_to_num(s["high"] / s["open"], nan=1.0), np.nan_to_num(f["fees"]), may)
+    trading = np.nan_to_num(before(s["dollars"], WAIT))
+    may = (trading >= TRADING) & np.isfinite(f["open"])
+    return Prices(f["names"], f["open"], np.nan_to_num(s["high"] / s["open"], nan=1.0), np.nan_to_num(f["fees"]), may, trading)
 
 
 def can(p: Prices) -> np.ndarray:
@@ -64,18 +66,28 @@ def events(p: Prices, projects: list[dict]) -> np.ndarray:
     return np.array(found)
 
 
+def basket(p: Prices, k: int, days: np.ndarray, stop: int) -> float:
+    """Profit of the 20 most traded coins, the same money in each, without coin k, after their fees. One that vanishes stays at its last price."""
+    begin = days[0]
+    wish = np.where(p.may[:, begin], p.trading[:, begin], -1.0)
+    wish[k] = -1.0
+    chosen = [c for c in np.argsort(-wish, kind="stable")[:BASKET] if wish[c] > 0]
+    level = p.open[chosen][:, begin : stop + 1] / p.open[chosen][:, [begin]]
+    for t in range(1, level.shape[1]):
+        level[:, t] = np.where(np.isfinite(level[:, t]), level[:, t], level[:, t - 1])
+    return float((level[:, -1] - 1 - (p.fees[chosen][:, begin:stop] * level[:, :-1]).sum(1)).mean())
+
+
 def earned(p: Prices, bets: np.ndarray) -> np.ndarray:
     """Profit of every bet as a part of its size, after costs and fees."""
-    other, out = p.names.tolist().index(AGAINST), np.empty(len(bets))
+    out = np.empty(len(bets))
     for n, (k, end) in enumerate(bets):
         days = np.arange(end - WAIT, end)
         level = p.open[k, days] / p.open[k, days[0]]
         gone = np.flatnonzero(np.nan_to_num(level * p.high[k, days]) * (1 + SPIKE) >= 1 + FORCED)
-        stop = days[gone[0]] if len(gone) else end  # closed by force during this day; Ethereum is then sold at the next first price
-        ethereum = p.open[other, min(stop + 1, end)] / p.open[other, days[0]] - 1
-        held = days < stop
-        fees = (p.fees[k, days] * np.nan_to_num(level, nan=1.0) - p.fees[other, days] * p.open[other, days] / p.open[other, days[0]])[held].sum()
-        out[n] = (-FORCED if len(gone) else 1 - p.open[k, end] / p.open[k, days[0]]) + ethereum + fees - 4 * COST
+        stop = days[gone[0]] if len(gone) else end  # closed by force during this day; the basket is then sold at the next first price
+        fees = (p.fees[k, days] * np.nan_to_num(level, nan=1.0))[days < stop].sum()
+        out[n] = (-FORCED if len(gone) else 1 - p.open[k, end] / p.open[k, days[0]]) + basket(p, k, days, min(stop + 1, end)) + fees - 4 * COST
     return out
 
 
@@ -96,7 +108,7 @@ def blind(p: Prices, bets: np.ndarray, luck: np.random.Generator, possible: np.n
     out = bets.copy()
     for n, (k, day) in enumerate(bets):
         choice = np.flatnonzero(possible[:, day])
-        out[n, 0] = luck.choice(choice[(choice != k) & (p.names[choice] != AGAINST)])
+        out[n, 0] = luck.choice(choice[choice != k])
     return out
 
 
