@@ -2287,3 +2287,17 @@ as good (same days, other coins that could be traded then); 4. above zero withou
 - **Why so weak:** a small coin easily moves 20 to 30% in a month for its own reasons, and bets of the same month move together. Only an advantage of about 10% per bet could be proven, and nobody claims that much.
 - **When it could be worth another try:** with a list that also has the projects that vanished, and the calendars as they were known on each day. Not by changing the days or sizes now until something fits.
 - The program is ready (`research/unlocks.py`, tested) and so is the reading of the 45 sources (in the plan).
+
+## 2026-12-30, 17:05 UTC: Selling insurance on Bitcoin and Ethereum (plan, written before any profit was calculated)
+**Why:** who buys options buys insurance against big moves and usually pays more than the damage. Nothing has to be predicted. It is a relative of our steadiest idea, collecting the futures fee. **Against it:** rare, huge losses
+(March 2020), and in the Indian Nifty selling lost money (see the twelve option strategies from a video). **Known beforehand:** many reports say that the premium on Bitcoin exists and has shrunk.
+**The bet, one a month because the prices are free only for the first day of every month:** at midnight after that day sell a straddle (a call and a put at the current price) that ends on the last Friday of the month, 08:00 UTC.
+Price: what sellers who wanted to sell at once really got that day (trades marked "sell"), as volatility: all options of this end date within 10% of the price, calls and puts count half each, at least 2 of each.
+Every midnight the position is made neutral again with futures, so only the size of the moves counts, not their direction. It is held to the end.
+**Costs:** 0.15% of every hedge trade, the exchange's fee of 0.03% of the coin's value for each option and 0.015% at the end (each at most 12.5% of the option). The distance between buyers and sellers is in the price already.
+**Left out:** the difference between futures and coin (it raises calls and lowers puts, so half and half cancels it) and the futures fee of the hedge, which pays about the same.
+**Data:** Tardis (datasets.tardis.dev, first day of a month free without a key, not republished), every option trade on Deribit, April 2019 to January 2025; prices from our own 4-hour candles. A bet ends before 11 February 2025.
+**Before the look:** only the scatter is measured. A profit of 10% of the premium after costs must be found (t above 3) in at least 80% of cases, else it is not run.
+**Marks, all of them or it ends here:** 1. average month (both coins together, as a part of the premium) above zero with t above 3; 2. first and second half of the months above zero; 3. above zero without the three best months; 4. Bitcoin alone
+and Ethereum alone above zero; 5. above zero with double costs; 6. with the whole value of the coin as security: more than US government bonds, and no month worse than -20%.
+**After a pass:** the `skeptic`, then one look at the months from March 2025 on. **What no test can show:** a jump bigger than all since 2019, and an exchange that fails.
