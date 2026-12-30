@@ -1366,7 +1366,7 @@ swapped for a better one; only coins with more than $5 million of trading a day 
 **Forced closing counts as a real loss now:** when the day's highest price, plus 2%, is 40% above the last adjustment, the security is gone and the coin is sold on the next day. A contract or coin that ends
 is closed at its last price. Money that waits earns nothing. Profit is compared with short US government bonds (bills), which need no exchange.
 
-**Changed before any result, 30 December, 6:15 IST:** the check without any fees and with blind choices should lose only small costs, but lost 19% a year. The bookkeeping is right (without costs and forced
+**Changed before any result, 30 December, 5:45 IST:** the check without any fees and with blind choices should lose only small costs, but lost 19% a year. The bookkeeping is right (without costs and forced
 closings exactly 0.0%); small coins jump so often that half a position as security was used up 191 times. So the security is now as large as the position: every position needs 2 times its size in
 money, and the forced closing comes 90% above the last adjustment. Everything else stays. This lowers the income by a quarter, for the good years too.
 **Data:** `data/daily_all.npz` and `data/daily_futures.npz`, 715 coins, ended ones included, to 10 February 2025.
