@@ -2234,3 +2234,18 @@ More than 3% are still a fail, so nothing changes for the first class. **Repair:
 **The question:** instructions did not help a weak model. Does the largest free model that fits on Kaggle's cards, gpt-oss:20b, do what it says? The same 48 made-up accounts, the same form and the same marks: at most 3% of the choices against its own words, at most 50% unclear, at least 80% right at the first try, at most 5% blocked. It has to think first (at most 4,000 tokens) and gets the form as text, because Ollama often ignores a forced form for this model; the answer is checked as strictly as always.
 qwen3.5:9b answers once more next to it, only to see what the repaired judge says about the same model. **Its verdict from today stays, whatever comes out.** One run (`research/big_check.sh`), the first complete one counts.
 **What follows:** if it fails, no larger model goes to school on free cards. If it passes, a second class with this model is worth the time only when the test on past days does not say that it cannot forecast either; its practice, choosing rule and marks are written down before it begins. The sealed exam days stay the same.
+
+## 2026-12-30, 16:35 UTC: The same coin on two exchanges, different fees (plan, written before any result)
+**Why:** collecting the futures fee was our steadiest income, but outside 2021 it paid no more than a government bond, because it needs people who borrow to bet on rising prices. Two exchanges often ask
+different fees for the same coin at the same moment. Bet on the coin where the fee is low, against it where the fee is high, for the same money: the price does not matter, and the difference is income, also
+in quiet or falling markets. **Known beforehand:** blogs call it popular and shrinking; no study with all costs was found. Nothing about the size was looked at.
+**The trader is the one of "Collecting the futures fee on every coin", nothing tuned:** start when the difference of the last 30 days was above 10% a year, stop below 3%, at most 20 at once, each a twentieth
+of the money, highest first, 2 times its size in money (each side fully covered), 0.15% costs for each of the four trades, back to size after a move of 25%, forced closing 90% above the last adjustment,
+same delays, a contract that ends on one exchange closes both sides at the last price of that day. Only the first leg is new: futures on the other exchange instead of the coin.
+A coin needs more than $5 million of trading a day (30 days) in the coin at Binance and in the futures at Bybit.
+**Data:** Binance futures as before; Bybit's public interface, daily candles and every fee, ended contracts included. Same name is not enough: the prices must agree too (a different coin with the same name is left out).
+**Start:** the first month in which at least 40 coins (twice the places) can be started on the middle day, found with counts only. End 10 February 2025. Later days stay sealed.
+**Before the look:** without any fees blind choices may only lose small costs. Planted: a steady income 5 points a year above bonds must reach t above 3 at least 80% of the time, otherwise the test is too weak.
+**Marks, all of them or it ends here:** at least 3 points a year above bills; no losing year and more than bills in all whole years but one; months against bills t above 3; worst drop at most 10%; more than bills
+also with double costs, a day later, without its three best months and without its three best coins; at most 1% of 500 blind choosers as good. After a pass: the `skeptic`, then one look at the sealed days.
+**What no test can show:** either exchange can fail or stop withdrawals, and moving money between them takes time.
