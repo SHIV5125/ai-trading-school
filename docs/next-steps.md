@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 3:35 IST.
+Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 13:15 IST.
 
 **When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
 new files on the branches `decisions`, `contest` and `past-days`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
@@ -14,11 +14,9 @@ prices by more than the trading costs.
 ## Runs without Claude
 - Worker and dashboard (http://localhost:8000): 7 live traders with pretend money, from 26 December 2026. The laptop is not
   always on. The four number-based traders catch up when it is on again.
-- **GitHub's timer:** until 30 December 2026, 00:15 UTC it had never fired in this project, so the first round there was missed by all three AI traders. Since then the worker
-  starts a missing job itself whenever this PC is on (`backend/app/live/start_jobs.py`, branches `start/...`). **Check first in a new chat** whether any run was started by "schedule"
-  (api.github.com/repos/SHIV5125/ai-trading-school/actions/runs?event=schedule). Still none at 03:40 UTC on 30 December.
-  A second timer is **on**: `.github/workflows/clock.yml`. The owner has to switch it on once: on GitHub, Settings > Environments > New environment `clock` > Wait timer 30 minutes
-  > Save. Then push `main` to the branch `start/clock`. **Done on 30 December, 12:09 IST; first tick 07:10 UTC, it started the AI traders and the contest.** Without the wait timer it stops itself at once. Only with the owner's yes, because it changes a setting of their account.
+- **What starts the jobs on GitHub:** its own timer does not fire reliably (never until 30 December, 07:14 UTC, then for the first time). So there are two more: the worker starts a missing job whenever this
+  PC is on (`backend/app/live/start_jobs.py`, branches `start/...`), and the second timer `.github/workflows/clock.yml` works with this PC off. It is **on** since 30 December, 12:09 IST: every run waits 30 minutes
+  in the environment `clock`, starts what is due, then starts itself again. If no run "Clock" is waiting, push `main` to the branch `start/clock` (delete the old branch first). Switch it off: cancel the waiting run.
 - The AI traders decide on GitHub (`.github/workflows/ai-traders.yml`), laptop on or off, from the round that closes on 30 December 2026 at 00:00 UTC.
   First thing to check: is there a file `rounds/2026-12-29T2000Z.json` on that branch, and one for every round after it? Their choices are on the branch `decisions`.
   Do not change their model, prompts, engine or signals: that ends the experiment.
@@ -41,7 +39,7 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 
 **Open: does a bigger AI predict better?** Plan in `findings.md` ("Test on past days no AI can know"), program `backend/research/past_days.py`, answers on the
 branch `past-days`. Three AIs answer 289 past days on GitHub (`past-days.yml`), which starts itself again until all days are answered, probably on
-30 December 2026 in the afternoon IST. If a chain stopped, push `main` to `past-days-run/small` or `past-days-run/big` (delete the old branch first).
+30 December 2026 between 20:00 and 21:00 IST (each of the 14 computers saves its answers in batches, so the count stands still for hours). If a chain stopped, push `main` to `past-days-run/small` or `past-days-run/big` (delete the old branch first).
 GitHub then judges once by itself: `result.txt` and `result.json` on that branch, and the skill on Home. Copy the result into `findings.md`, pass or fail,
 and tell the user. The same answers are judged twice: held for a day (a skill of 0.049 pays the costs) and held for a week (0.018 is enough). The mark is t
 above 4, because guessers with favourite coins pass a mark of 3 too often. Do not calculate scores before all days are answered.
@@ -57,7 +55,15 @@ timing rules** (`research/published_timing.py`): +3.0% a year before they were p
 **Company buybacks** (`research/buybacks.py`, 167 offers with the official papers) failed clearly: the gain on the accepted shares is eaten by the fall of those that come back.
 **Coins that are diluted** (`research/dilution.py`) failed clearly too: releases of new coins are known long before. **The five setups of Quant OS** (a video the owner sent, `research/five_setups.py`): 0 of 10 passed.
 **Buying in a panic** (`research/panic.py`): fail, -1.1% each. **Being checked, then one run: option strategies on Nifty and Bank Nifty** (`research/index_options.py`, `data/options_india`), plan written. **Not run, too little data: coins against their income** (`research/coin_income.py`), plan written, needs `data/coin_income.npz`.
-**Nothing is running on this PC now.** Ideas left are in `docs/data.md` ("Not tried yet").
+Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner had nothing to test: seven AI agents as a team (that is the contest) and the option tool above.
+
+**In work now (30 December, 13:15 IST), go on here:**
+1. **Option strategies on Nifty and Bank Nifty** (`research/index_options.py`): plan and program are ready, a helper is checking them. Repair what it finds, write that down as "no result seen", then ONE run without an option, record it.
+2. **Short sales of US shares** (`research/short_sales.py`, data complete in `data/short_sales`): plan is written. Next: `--data`, `--check`, a second pair of eyes, ONE run, record it.
+3. Then: bets of big traders in futures (CFTC, files are open; futures prices still have to be found).
+
+**Only on this PC, not on GitHub:** all of `data/` (prices can be loaded again, `docs/data.md` says where), the programs of the helpers in `data/old_scripts`, the backups, and the key `data/decisions-private-key.asc`. Without the key nobody can
+open the locked reasons of the AI traders again.
 **Taxes can decide more than the strategy:** they differ by country and by market. Example with numbers: "Tax and costs in India" in `findings.md`. Say this before any real money.
 
 **What each result means** (written before any score):
