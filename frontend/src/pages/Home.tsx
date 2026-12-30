@@ -8,6 +8,7 @@ import { Office } from '../components/Office'
 import { PastDays } from '../components/PastDays'
 import { NeedsYou } from '../components/RightNow'
 import { TrainingSchool } from '../components/TrainingSchool'
+import { WorkingNow } from '../components/WorkingNow'
 import { clock, traderColor, traderName } from '../format'
 
 /** Pictures and numbers only: the live traders, their money, the brain and its training. Words live on the Details page. */
@@ -21,6 +22,8 @@ export function Home({ overview, prices }: { overview: Overview; prices: Prices 
     <>
       <NeedsYou />
       <Office overview={overview} prices={prices} equity={equity} />
+
+      <WorkingNow />
 
       <h2>Money over time</h2>
       <section className="card">

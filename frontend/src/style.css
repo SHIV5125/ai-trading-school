@@ -239,3 +239,12 @@ summary { cursor: pointer; color: var(--dim); }
 .contest-row.school-row { grid-template-columns: minmax(88px, 200px) minmax(0, 1fr) 90px; }
 @media (max-width: 600px) { .contest-row.school-row { grid-template-columns: 104px minmax(0, 1fr) 84px; } }
 .contest-row small { display: block; font-size: 12px; font-weight: 400; white-space: nowrap; }
+
+/* The jobs that run right now: a moving line under each one */
+.working { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.working li { position: relative; overflow: hidden; display: grid; grid-template-columns: 40px 1fr; gap: 0 12px; align-items: center; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px 17px; }
+.working .glyph { grid-row: 1 / 3; }
+.working .dim { font-size: 14px; }
+.working i { position: absolute; left: 0; bottom: 0; width: 30%; height: 3px; border-radius: 3px; background: var(--line-1); animation: work 2.4s ease-in-out infinite alternate; }
+@keyframes work { to { left: 70%; } }
+@media (prefers-reduced-motion: reduce) { .working i { width: 100%; animation: none; } }

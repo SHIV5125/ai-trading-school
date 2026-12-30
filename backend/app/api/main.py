@@ -22,6 +22,7 @@ from app.api.evolution import read_report
 from app.api.past_days import read_progress
 from app.api.practice import read_practice
 from app.api.school import read_school
+from app.api.work import read_work
 from app.config import settings
 from app.database.backup import last_backup
 from app.database.connection import Session
@@ -196,6 +197,12 @@ def school() -> dict | None:
             prices[symbol].append(float(close))
     whole = all(len(p) == len(found["film"]["equity"]) for p in prices.values())
     return {**found, "film": {**found["film"], "prices": prices} if whole else None}
+
+
+@app.get("/api/work")
+def work() -> list[dict]:
+    """What runs right now on GitHub's free computers."""
+    return read_work()
 
 
 @app.get("/api/past-days")
