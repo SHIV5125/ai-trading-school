@@ -1779,3 +1779,5 @@ impossible choices; 3. fewer than 2% missed rounds. A pass means only that this 
 too often?
 **Two more versions, added before any answer** because the three live AI traders paid $30 to $40 each in costs in their first 8 rounds: "daily" (careful, small model, decides once a day at midnight UTC) and "experienced" (the same, and it is told how often the price
 was higher a week after a situation like today's, counted from Bitcoin and Ethereum 2018 to February 2026, `app/analyst/experience.py`). Questions: does deciding less often help, and does experience help?
+**For comparison, no AI:** "rule" owns 40% of a coin while it is above its average of the last 33 days, looked at once a day. On the 24 practice accounts it made -11.2% while holding made -17.3% (extra -18% a year, t -0.8: no skill). An AI that is not better
+than this rule is not worth its electricity.

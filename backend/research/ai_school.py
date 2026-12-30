@@ -42,6 +42,7 @@ VARIANTS = {
     "careful-large": {"model": LARGE, "careful": True},
     "daily": {"model": SMALL, "careful": True, "daily": True},  # one decision a day, because costs ate the live traders
     "experienced": {"model": SMALL, "careful": True, "daily": True, "experience": True},
+    "rule": {"rule": True, "daily": True},  # no AI, only for comparison: owns a coin while it is above its average of the last 33 days
 }
 FIRST, ROUNDS, PRACTICE, EXAM = datetime(2026, 3, 15, tzinfo=timezone.utc), 144, range(6), range(6, 12)  # parts of 24 days; the exam ends on 27 December 2026
 PAIRS = (("BTCUSDT", "ETHUSDT"), ("SOLUSDT", "XRPUSDT"), ("BNBUSDT", "DOGEUSDT"), ("ADAUSDT", "LINKUSDT"))
@@ -84,6 +85,13 @@ def question(kind: dict, history: History, i: int, last, fills: list, decisions:
     return "\n\n".join(parts), prices
 
 
+def follow_rule(known: History, prices: dict[str, float], owned: dict) -> dict:
+    """The comparison without AI. Buys 40% of the account per coin, a usual amount of the AI traders."""
+    above = {s: prices[s] > known.close[k, -200:].mean() for k, s in enumerate(settings.symbols)}
+    choices = {s: {"action": "buy" if above[s] and s not in owned else "sell" if not above[s] and s in owned else "wait", "percent": 40 if above[s] and s not in owned else 0} for s in settings.symbols}
+    return {"owned": sorted(owned), "choices": choices, "reason": "", "tries": 1, "seconds": 0.0}
+
+
 async def decide(kind: dict, text: str, prices: dict[str, float], owned: dict) -> dict:
     """One round: what it chose, why, and how it went."""
     began, tries, reply = time.monotonic(), 1, None
@@ -112,7 +120,8 @@ async def live(kind: dict, history: History, start: int, earlier: list[dict] = (
                 if time.monotonic() > until:
                     return {"rounds": notes}
                 text, prices = question(kind, history, i, last, fills, decisions, held)
-                note = {"candle": at.isoformat(), **await decide(kind, text, prices, desk.owned_now(last))}
+                owned = desk.owned_now(last)
+                note = {"candle": at.isoformat(), **(follow_rule(History(*(c[..., :i] for c in history)), prices, owned) if kind.get("rule") else await decide(kind, text, prices, owned))}
             notes.append(note)
             if note["choices"]:
                 decisions.append(SimpleNamespace(candle=at, choices=note["choices"], reason=note["reason"]))
@@ -187,7 +196,7 @@ def report(folder: Path) -> dict:
         if name in VARIANTS and len(place) == 2:
             found.setdefault(name, {})[int(place[0]), int(place[1])] = json.loads(file.read_text(encoding="utf-8"))
     result = {"accounts": len(PRACTICE) * len(PAIRS), "traders": {n: {"accounts": len(p), **measure(p)} for n, p in found.items()}, "compared": {}}
-    for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small"), ("daily", "small"), ("daily", "careful-small"), ("experienced", "daily")):
+    for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small"), ("daily", "small"), ("daily", "careful-small"), ("experienced", "daily"), ("daily", "rule"), ("experienced", "rule"), ("careful-large", "rule")):
         if both := found.get(better, {}).keys() & found.get(than, {}).keys():
             result["compared"][f"{better} against {than}"] = {"accounts": len(both), **compare(found[better], found[than])}
     if found:
