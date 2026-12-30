@@ -2317,3 +2317,23 @@ To be seen (t above 3) in 80% of cases, an idea needs a yearly profit of **3.84 
 
 Good funds reach 0.5 to 1. So on four years of coins only something outstanding can pass, and most "fail" results on coins mean "nothing outstanding", not "nothing there". An honest pass needs long histories (shares, bonds, raw materials) or hundreds of
 bets that do not move together. For single bets: the smallest profit that can be seen is 3.84 times the scatter of one bet, divided by the root of the number of **independent** bets.
+
+## 2026-12-30, 17:12 UTC: How many modest skills make one good trader? (made-up skills, `research/one_trader.py`)
+The money is shared so that every skill brings the same risk, measured on the past year only, changed once a month at 0.15%, never more money than there is. 60 made-up lives of 10 years each:
+
+| Skills | Quality of each (Sharpe) | Move together | Quality of the one trader | Losing years | Worst drop in 10 years | Years to prove it |
+|---|---|---|---|---|---|---|
+| 1 | 0.5 | - | 0.5 | 33% | 21% | 53 |
+| 3 | 0.5 | no | 0.9 | 20% | 11% | 19 |
+| 5 | 0.5 | no | 1.15 | 15% | 7% | 11 |
+| 8 | 0.5 | no | 1.5 | 7% | 5% | 7 |
+| 5 | 0.5 | 30% | 0.8 | 20% | 12% | 23 |
+| 5 | 0.3 | no | 0.6 | 26% | 9% | 37 |
+| 5 | 0 | no | 0 | 51% | 15% | never |
+| 1 | 1.0 | - | 1.0 | 18% | 16% | 16 |
+| 3 | 1.0 | no | 1.8 | 3% | 7% | 5 |
+
+- **Modest skills that have nothing to do with each other are worth more than one good one.** Lookalikes (all of them only work when prices rise) help much less, and worthless ones stay worthless.
+- **What changes:** until now every idea had to prove itself alone, which needs about 50 years for a modest one. From now on a **team of skills** is judged as one trader. This is only honest when 1. the members are chosen by evidence from others and by reason,
+  **before** any of them is calculated on our data; 2. all chosen members stay in, also the ones that turn out bad; 3. the team as a whole meets the old marks; 4. ideas that already failed here do not come back in through this door because they "nearly" passed.
+- Real skills move together more in crashes than in this calculation. The numbers are an upper limit.

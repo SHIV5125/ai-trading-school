@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 17:02 UTC. Keep it short: finished things leave this page.
+Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 17:14 UTC. Keep it short: finished things leave this page.
 
 **When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
 new files on the branches `decisions`, `contest` and `past-days`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
@@ -82,6 +82,8 @@ The same with one click and a picture: `notebooks/school.ipynb` (links in `CONTR
 **The user's second PC** (16 GB graphics card, 64 GB memory, `docs/second-pc.md`) is only needed for models that are too big for Kaggle.
 
 ## Rules for new ideas
+- **The way to the final trader since 30 December, 17:12 UTC: judge a team of 4 to 8 different skills as ONE trader** (`research/one_trader.py`, `findings.md`, "How many modest skills make one good trader?"). Five modest separate skills need 11 years of data for a proof, one alone 53. Members are chosen by
+  outside evidence before anything is calculated, and all of them stay in. Five research teams (helpers) are looking for candidates: shares, all markets, coins, AI, events and protection.
 - **Before writing any program:** is the test strong enough? Smallest profit that can be seen = 3.84 x scatter of one bet / root of the number of independent bets (`findings.md`, "count first, build afterwards"). Two ideas were built on 30 December and then could not be run.
 The user wants a working product: add nothing that does not lead to a trader that passes. Do not repeat a failed idea with small changes (`tested.md`).
 
