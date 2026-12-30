@@ -1434,3 +1434,21 @@ papers. A rule that still works on whole markets would be cheap (index funds), s
 **PASS for a rule, all of it:** alpha above zero with t above 2.6 (five rules get five chances; months in waves counted as before); a higher Sharpe ratio than holding shares in at least 3 of 4 markets; alpha above zero also without its best
 three months and with double costs. A pass goes to the `skeptic`. **Known beforehand:** rule 3 avoided much of 2008, which lies right at the start of its judged years, and it was slow after 2009. Years before publication are only
 printed to see that the program finds what the papers found. No second version of any rule.
+
+### Result of the five famous timing rules, 30 December 2026: none passes. (One judged run.)
+
+Percent a year beyond simply owning the same average part in shares, average of four markets, after costs:
+
+| Rule | Before publication | After publication | t after | Better Sharpe than holding |
+|---|---|---|---|---|
+| Turn of the month | +3.2 | -1.1 | -0.98 | 0 of 4 |
+| Winter half | +3.2 | +2.3 | +1.45 | 3 of 4 |
+| Ten-month average | +3.8 | +1.6 | +0.96 | 2 of 4 |
+| Twelve-month trend | +3.4 | -0.2 | -0.15 | 0 of 4 |
+| Less in wild months | +1.3 | -1.2 | -0.93 | 0 of 4 |
+| **Average** | **+3.0** | **+0.3** | | |
+
+- **What it means:** what everybody can read stops paying. That fits the 63 years of company accounts (nothing after 2011) and the 212 published signals. A rule from a book, a video or a paper starts with
+  about nothing, however good its old numbers look.
+- The years before publication show that the program is right: all five rules look good there, as their papers say.
+- The winter half is the only one that kept most of its size, but it is not certain (t 1.45), and one of five was likely to look like that by luck. No further look.
