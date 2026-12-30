@@ -181,7 +181,7 @@ def test_a_silent_model_stops_the_account_and_is_no_missed_round(monkeypatch):
     assert asyncio.run(s.live({"model": "m"}, prices(), 210)) == {"rounds": []} and len(calls) == 3
 
 
-@pytest.mark.parametrize("name", ["patient", "thinks"])
+@pytest.mark.parametrize("name", ["weekly", "thinks"])
 def test_the_patient_one_decides_on_the_first_midnight_and_every_seventh_after_it(monkeypatch, name):
     rules = []
 

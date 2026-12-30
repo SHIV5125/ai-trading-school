@@ -1,7 +1,8 @@
 """What an analyst that learns is told about its own past choices, and how each one turned out.
 
 The program does the arithmetic and says what was right, not the model. Only results that are already known are
-included: a choice is judged by the price from the next open (when it would be filled) to 24 hours later.
+included: a choice is judged by the price from the next open (when it would be filled) to 24 hours later. A trader that decides once a week
+is judged by the whole week: the next day says little about its choice, and would teach it to be impatient.
 """
 from datetime import datetime
 
@@ -14,19 +15,20 @@ from app.market_data.history import History
 
 NAMES = {"BTCUSDT": "Bitcoin", "ETHUSDT": "Ethereum"}
 AHEAD = 6  # candles, so 24 hours
+WEEK = 41  # candles, to the last price it can know when it decides again 7 days later
 LATEST, REASON_LENGTH = 6, 120  # keeps this part short enough for the model
 THERE_AND_BACK = 2 * Rules().cost  # a rise smaller than this is not worth buying for
 DID = ("bought", "kept", "sold", "stayed in cash")
 
 
-def outcomes(decisions: list[LiveDecision], history: History) -> list[tuple[LiveDecision, dict[str, float]]]:
-    """Each choice whose next 24 hours are over, with the price move of every coin in that time."""
+def outcomes(decisions: list[LiveDecision], history: History, ahead: int = AHEAD) -> list[tuple[LiveDecision, dict[str, float]]]:
+    """Each choice whose next 24 hours (or `ahead` candles) are over, with the price move of every coin in that time."""
     known = []
     for d in decisions:
         opened = int(d.candle.timestamp() * 1000)
         i = int(np.searchsorted(history.time, opened))
-        if i + AHEAD < len(history.time) and history.time[i] == opened:
-            known.append((d, {s: history.close[k, i + AHEAD] / history.open[k, i + 1] - 1 for k, s in enumerate(settings.symbols)}))
+        if i + ahead < len(history.time) and history.time[i] == opened:
+            known.append((d, {s: history.close[k, i + ahead] / history.open[k, i + 1] - 1 for k, s in enumerate(settings.symbols)}))
     return known
 
 
@@ -47,13 +49,13 @@ def meaning(did: str, move: float) -> str:
     return "right, avoided a fall" if move < 0 else "right, nothing worth buying" if was_right(did, move) else "wrong, missed a rise"
 
 
-def describe_memory(decisions: list[LiveDecision], held: dict[datetime, set[str]], history: History, reasons: bool = True) -> str:
+def describe_memory(decisions: list[LiveDecision], held: dict[datetime, set[str]], history: History, reasons: bool = True, weekly: bool = False) -> str:
     """`held` says which coins were owned when each choice was made. Without reasons nothing that comes from the news is repeated."""
-    known = outcomes(decisions, history)
+    known = outcomes(decisions, history, WEEK if weekly else AHEAD)
     if not known:
         return "Your past choices\n- None has a known result yet."
     done = [(d, {s: (what_it_did(d.choices[s]["action"], s in held.get(d.candle, ())), move[s]) for s in settings.symbols}) for d, move in known]
-    lines = ["Each choice is judged by the price 24 hours later, costs included."]
+    lines = [f"Each choice is judged by the price {'at the end of its week' if weekly else '24 hours later'}, costs included."]
     for symbol in settings.symbols:
         for did in DID:
             moves = [did_what[symbol][1] for _, did_what in done if did_what[symbol][0] == did]

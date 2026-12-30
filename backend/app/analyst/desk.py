@@ -154,7 +154,7 @@ async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
                 past = list(db.scalars(select(LiveDecision).filter_by(trader_id=trader.id).order_by(LiveDecision.candle)))
                 accounts = db.scalars(select(LiveCandle).filter_by(trader_id=trader.id)).all()
             # The reasons of the careful one are locked on GitHub, where it decides. It is told only what it did and how that turned out.
-            parts.append(describe_memory(past, {a.candle: set(a.positions) for a in accounts}, history, reasons=bool(learns)))
+            parts.append(describe_memory(past, {a.candle: set(a.positions) for a in accounts}, history, reasons=bool(learns), weekly=bool(trader.analyst.get("weekly"))))
         prompt = "\n\n".join(parts)
         if careful:
             left = (candle + INTERVALS[settings.interval] - CAREFUL_ENDS - datetime.now(timezone.utc)).total_seconds()

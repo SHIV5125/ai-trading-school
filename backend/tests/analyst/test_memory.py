@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from test_analyst import FORMING, FOUR_HOURS, candles, shown_to_analysts
 
-from app.analyst.memory import AHEAD, LATEST, describe_memory, meaning, outcomes, was_right, what_it_did
+from app.analyst.memory import AHEAD, LATEST, WEEK, describe_memory, meaning, outcomes, was_right, what_it_did
 from app.database.tables import LiveDecision
 from app.live.hire import hire_analysts, hire_learner
 from app.market_data.history import History
@@ -71,3 +71,13 @@ def test_waiting_is_judged_by_what_it_owned():
     owned = {(START + n * FOUR_HOURS): {"BTCUSDT"} for n in range(3)}
     text = describe_memory([decision(n, "wait") for n in range(3)], owned, history(20))
     assert "Bitcoin, kept: right 3 of 3" in text and "Ethereum, stayed in cash: right 3 of 3" in text
+
+
+def test_a_week_is_judged_at_its_end():
+    """Asked again 42 candles later, it already knows how the last week ended, and no price after that is used."""
+    past = [decision(0, "buy")]
+    assert "None has a known result" in describe_memory(past, {}, history(WEEK), weekly=True)
+    (_, move), = outcomes(past, history(42), WEEK)
+    known = history(42)
+    assert move["BTCUSDT"] == known.close[0, 41] / known.open[0, 1] - 1 and "end of its week" in describe_memory(past, {}, known, weekly=True)
+    assert "24 hours later" in describe_memory(past, {}, known)
