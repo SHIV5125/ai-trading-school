@@ -1,4 +1,5 @@
-from datetime import datetime, timezone
+import json
+from datetime import datetime, timedelta, timezone
 
 import numpy as np
 
@@ -46,3 +47,14 @@ def test_sellers_receive_what_buyers_pay():
     w = world()
     w.fees[0] = 0.01  # 1% a day
     assert np.isclose(k.earned(w, np.array([[0, 800]]), 72)[0], 0.03 - k.COST)
+
+
+def test_the_second_exchange_counts_only_new_events(monkeypatch, tmp_path):
+    hour, day = datetime(2022, 5, 1, 9, tzinfo=timezone.utc), timedelta(days=1)
+    (tmp_path / "bithumb.json").write_text(json.dumps({"ABC": hour.isoformat(), "XYZ": hour.isoformat(), "OLD": "earlier", "NEW": None, "FAR": hour.isoformat()}))
+    (tmp_path / "coinbase.json").write_text(json.dumps({"XYZ": (hour + 10 * day).isoformat(), "FAR": (hour + 40 * day).isoformat()}))
+    monkeypatch.setattr(k, "NOTICES", tmp_path / "upbit.json")
+    monkeypatch.setattr(k, "events", lambda known, quiet_days: [("added", "ABC", hour - 20 * day, True), ("warned", "XYZ", hour, True), ("added", "FAR", hour - 31 * day, True)])
+    known = {"ABC", "XYZ", "OLD", "NEW", "FAR"}
+    assert [(e[1], e[2] - hour) for e in k.first_trades("bithumb", known)] == [("XYZ", timedelta(hours=1)), ("FAR", timedelta(hours=1))]
+    assert [e[1] for e in k.first_trades("coinbase", known)] == ["FAR"]  # XYZ had begun at Bithumb ten days before

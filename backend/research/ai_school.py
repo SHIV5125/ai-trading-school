@@ -292,6 +292,9 @@ def to_watch(part: int, account: dict) -> dict:
             "thoughts": [[time_of(n["candle"]), n["reason"][:160]] for n in account["rounds"]]}
 
 
+NOBODY = {"practice-1"}  # classes in which nobody was good enough for the exam, by the rule written before (docs/findings.md)
+
+
 def report(folder: Path) -> dict:
     found: dict[str, dict[tuple[int, int], dict]] = {}
     for file in sorted(folder.glob("*.json")):
@@ -313,6 +316,8 @@ def report(folder: Path) -> dict:
         # Only the real pair, whose prices the dashboard has, and nobody who read news: those texts are not ours.
         result["watch"] = {n: to_watch(max(real), p[max(real), 0]) for n, p in found.items() if VARIANTS[n].get("daily") and not VARIANTS[n].get("news") and (real := [part for part, pair in p if not pair])}
         result["lines"] = {n: line({k: returns_of(x) for k, x in p.items()}) for n, p in found.items()} | {"holding": line({k: np.array(x["market"]) for k, x in most.items()})}
+    if folder.name in NOBODY:
+        result["nobody goes to the exam"] = True
     return result
 
 

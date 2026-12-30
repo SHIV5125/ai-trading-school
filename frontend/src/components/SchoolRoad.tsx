@@ -7,7 +7,7 @@ const DICE = 5 // one of so many traders that decide by dice passes too (docs/fi
 const MARKS = ["Beats today's live one", 'Beats a simple rule', 'Makes money', 'Knows what it owns', 'Does what it says', 'Always answers']
 
 /** The way of an AI trader: practice, one exam with six marks, and only after a pass live prices with pretend money. */
-export function SchoolRoad({ practice, exam, live }: { practice: number; exam: Exam; live: boolean }) {
+export function SchoolRoad({ practice, exam, nobody, live }: { practice: number; exam: Exam; nobody: boolean; live: boolean }) {
   const passed = exam !== null && Object.values(exam.marks).every(Boolean)
   const largest = exam ? Math.max(0.01, ...[exam.result, exam.small, exam.rule, exam.holding].map(Math.abs)) : 1
   return (
@@ -16,8 +16,8 @@ export function SchoolRoad({ practice, exam, live }: { practice: number; exam: E
         <h3>1 Practice</h3>
         <div className="lived-head"><span className="bar"><span style={{ width: `${practice * 100}%` }} /></span><b>{share(practice)}</b></div>
       </li>
-      <li className={exam ? (passed ? 'done' : 'failed') : practice < 1 ? '' : 'now'}>
-        <h3>2 Exam {exam && <b className={passed ? 'up' : 'down'}>{passed ? 'passed' : 'failed'}</b>}</h3>
+      <li className={nobody ? 'failed' : exam ? (passed ? 'done' : 'failed') : practice < 1 ? '' : 'now'}>
+        <h3>2 Exam {exam && <b className={passed ? 'up' : 'down'}>{passed ? 'passed' : 'failed'}</b>}{nobody && <b className="down">nobody was good enough</b>}</h3>
         <ul className="marks">
           {MARKS.map((mark) => {
             const ok = exam?.marks[mark]

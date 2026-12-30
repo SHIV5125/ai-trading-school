@@ -11,6 +11,7 @@ type School = {
   film: Film | null
   practice: number
   exam: Exam
+  nobody: boolean
   live: boolean
 } | null
 
@@ -35,7 +36,7 @@ export function AtSchool() {
     <>
       <h2>AI traders at school</h2>
       <section className="card contest">
-        <SchoolRoad practice={data.practice} exam={data.exam} live={data.live} />
+        <SchoolRoad practice={data.practice} exam={data.exam} nobody={data.nobody} live={data.live} />
         {data.film && <SchoolFilm key={data.film.begins + data.film.name} film={data.film} />}
         <LineChart lines={lines} />
         <div className="lived">

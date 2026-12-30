@@ -62,3 +62,9 @@ def test_the_luck_number_is_shown_only_where_it_is_known(github):
     assert school.read_school()["traders"][0]["luck"] is None
     github["reply"], school._saved["next"] = httpx.Response(200, json={**REPORT, "as good on other days": {"daily": 0.87, "stranger": 0.1}}), 0.0
     assert school.read_school()["traders"][0]["luck"] == 0.87
+
+
+def test_says_when_nobody_was_good_enough_for_the_exam(github):
+    assert school.read_school()["nobody"] is False
+    github["reply"], school._saved["next"] = httpx.Response(200, json={**REPORT, "nobody goes to the exam": True}), 0.0
+    assert school.read_school()["nobody"] is True

@@ -2195,3 +2195,17 @@ Their old notices cannot be loaded by a program (Bithumb's page refuses programs
 **Only new events count:** a coin that Upbit had announced in the 30 days before or the 7 days after is left out, and for Coinbase also one that began at Bithumb in the same time. 2021 to 10 February 2025. Coins that have left Bithumb since are missing in its list; they are more likely to have fallen, so this makes the result look worse, not better.
 **Marks for each of the two:** t above 2.3 (lower than 3, because direction, hour and length were fixed before by the first test, and stricter than 2, because there are two tries), better than 95% of 500 blind sellers, above zero before and from 2023, and without the best five. Strength first: a real 5% must be seen in at least 60%.
 **What follows:** if Bithumb or Coinbase passes, the `skeptic` looks at everything, and if it survives, the notices of Upbit from 11 February 2025 on are opened once, with t above 3 and all other marks. If both fail or are too weak, the idea is closed and the exam stays sealed.
+
+## 2026-12-30, 15:55 UTC: The words test failed, so nobody goes to the exam
+The repeated test "Do the AI traders do what they say?" on Kaggle (the run that counts), 48 made-up accounts, the judge reads the reason without its last sentence:
+
+| Mark | qwen3.5:9b | qwen3.5:4b |
+|---|---|---|
+| Choices against its own words, at most 3% | **16.7%** | 19.7% |
+| Right at the first try, at least 80% | 93.8% | 72.9% |
+| Not allowed to trade, at most 5% | 0% | 20.8% |
+| Reasons that lead to nothing clear, at most 50% | 9.4% | 9.2% |
+
+**FAIL for both.** One choice in six says the opposite of its own reason, and of the few real trades 1 in 4 (small model: every second). The sentence that the form forces at the end ("so I buy") only hid this. By the rule written before the school began, **nobody goes to the exam**, and its days (from 6 August 2026) stay sealed for a later class.
+**The thinking trader is repaired:** in its new form (thinking is a step of its own) all 4 test answers on the graphics card could be read, about 90 seconds of thinking each; as built before 0 of 4, with twice the room 2 of 4. Its speed on GitHub is being measured.
+**What this means:** together with the practice (nobody chose its days better than chance) these small free models do not trade on what they understand. New skills in their instructions do not change that. A new class makes sense only with new information or a clearly better model, not with one more instruction.

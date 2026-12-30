@@ -9,7 +9,7 @@ import json
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
@@ -70,16 +70,26 @@ def events(known: set[str], quiet_days: int = 90) -> list[tuple[str, str, dateti
     return found
 
 
-HOURS = {"added, 3 days": ("added", 1, 72), "added, 30 days": ("added", 24, 720), "warned, 30 days": ("warned", 1, 720)}  # what, full hours of waiting after the notice, hours held
+HOURS = {"added, 3 days": ("added", 1, 72), "added, 30 days": ("added", 24, 720), "warned, 30 days": ("warned", 1, 720),
+         "bithumb, 3 days": ("bithumb", 1, 72), "coinbase, 3 days": ("coinbase", 1, 72)}  # what, full hours of waiting after the notice, hours held
+NEEDED = {"bithumb, 3 days": 2.3, "coinbase, 3 days": 2.3}  # t. All others 3
 COST = 2 * (0.0015 + 0.0007)  # the coin and bitcoin, there and back
 BEFORE = START * 24 + panic.BEGIN - panic.first_hour()  # hours since 1970 of the first column
+
+
+def first_trades(place: str, known: set[str]) -> list[tuple[str, str, datetime, bool]]:
+    """The first hour of trading at another exchange (research/first_trades.py), known when it is over. Without coins that were just announced by Upbit, or for Coinbase have just begun at Bithumb: those are the same event."""
+    begun = lambda name: {c: datetime.fromisoformat(at) + timedelta(hours=1) for c, at in json.loads((NOTICES.parent / f"{name}.json").read_text(encoding="utf-8")).items() if at and at != "earlier"}
+    seen = [(coin, when) for what, coin, when, _ in events(known, quiet_days=0) if what == "added"] + (list(begun("bithumb").items()) if place == "coinbase" else [])
+    same = lambda coin, when: any(c == coin and timedelta(days=-7) <= when - other <= timedelta(days=30) for c, other in seen)
+    return [(place, coin, when, True) for coin, when in sorted(begun(place).items(), key=lambda x: x[1]) if coin in known and not same(coin, when)]
 
 
 def trades(w: panic.World, name: str) -> np.ndarray:
     """(coin, hour) of every bet against a coin. The hour is the one before the order, as in panic.paths. Only coins whose future can be traded then and is still there long enough to see an end."""
     what, wait, held = HOURS[name]
     index, out = {str(n).removesuffix("USDT").removeprefix("1000"): k for k, n in enumerate(w.names)}, []
-    for kind_, coin, when, _ in events(set(index)):
+    for kind_, coin, when, _ in events(set(index)) if what in ("added", "warned") else first_trades(what, set(index)):
         t = int(-(-when.timestamp() // 3600)) + wait - BEFORE - 1
         if kind_ == what and panic.first_hour() <= t < w.close.shape[1] - held - 1 and w.can[index[coin], t] and np.isfinite(w.open[index[coin], t + 1]):
             out.append((index[coin], t))
@@ -121,23 +131,23 @@ def others(w: panic.World, made: np.ndarray, luck: np.random.Generator, new_hour
     return out
 
 
-def judge(w: panic.World, made: np.ndarray, held: int, luck: np.random.Generator, lift: float = 0.0, blind: np.ndarray | None = None) -> tuple[dict[str, bool], dict]:
+def judge(w: panic.World, made: np.ndarray, held: int, luck: np.random.Generator, lift: float = 0.0, blind: np.ndarray | None = None, needed: float = 3.0) -> tuple[dict[str, bool], dict]:
     values = earned(w, made, held, lift)
     days, late = by_day(values, made), (made[:, 1] + BEFORE) // 24 >= int(np.datetime64("2023-01-01", "D").astype(int))
     blind = np.array([by_day(earned(w, m := others(w, made, luck), held), m).mean() for _ in range(500)]) if blind is None else blind
-    marks = {"t above 3": t_of(days) > 3, "better than 95% of blind sellers": days.mean() > np.quantile(blind, 0.95), "before 2023": values[~late].mean() > 0, "from 2023": values[late].mean() > 0,
+    marks = {"t": t_of(days) > needed, "better than 95% of blind sellers": days.mean() > np.quantile(blind, 0.95), "before 2023": values[~late].mean() > 0, "from 2023": values[late].mean() > 0,
              "without the best five": np.sort(values)[:-5].mean() > 0}
     return marks, {"events": len(made), "days": len(days), "each": days.mean(), "t": t_of(days), "before": values[~late].mean(), "from": values[late].mean(), "without": np.sort(values)[:-5].mean(),
                    "worst": values.min(), "won": (values > 0).mean(), "blind": blind.mean(), "blind 95%": np.quantile(blind, 0.95), "beaten": (blind < days.mean()).mean()}
 
 
-def strength(w: panic.World, name: str, made: np.ndarray, times: int = 200) -> None:
+def strength(w: panic.World, name: str, made: np.ndarray, times: int = 200, lifts: tuple = (0.0, 0.05, 0.10)) -> None:
     held, luck, end = HOURS[name][2], np.random.default_rng(5), w.close.shape[1] - HOURS[name][2] - 2
     first = [others(w, made, luck, (panic.first_hour(), end)) for _ in range(times)]
     values = [earned(w, m, held) for m in first]
     usual = np.array([by_day(v, m).mean() for v, m in zip(values, first)])  # blind sellers at any time
-    for lift in (0.0, 0.05, 0.10, 0.15):
-        seen = [all(judge(w, m, held, luck, lift - usual.mean(), blind=usual - usual.mean())[0].values()) for m in first]
+    for lift in lifts:
+        seen = [all(judge(w, m, held, luck, lift - usual.mean(), blind=usual - usual.mean(), needed=NEEDED.get(name, 3.0))[0].values()) for m in first]
         print(f"{name}: made-up gain {lift:.0%} is seen in {np.mean(seen):.0%} of {times}", flush=True)
 
 
@@ -154,5 +164,5 @@ if __name__ == "__main__":
         elif sys.argv[1] == "strength":
             strength(world, what, bets)
         elif sys.argv[1] == "run":
-            passed, numbers = judge(world, bets, HOURS[what][2], np.random.default_rng(7))
+            passed, numbers = judge(world, bets, HOURS[what][2], np.random.default_rng(7), needed=NEEDED.get(what, 3.0))
             print(what, "PASS" if all(passed.values()) else "FAIL", {k: round(float(v), 4) for k, v in numbers.items()}, [k for k, ok in passed.items() if not ok])
