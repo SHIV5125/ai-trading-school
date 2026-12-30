@@ -2301,3 +2301,19 @@ Every midnight the position is made neutral again with futures, so only the size
 **Marks, all of them or it ends here:** 1. average month (both coins together, as a part of the premium) above zero with t above 3; 2. first and second half of the months above zero; 3. above zero without the three best months; 4. Bitcoin alone
 and Ethereum alone above zero; 5. above zero with double costs; 6. with the whole value of the coin as security: more than US government bonds, and no month worse than -20%.
 **After a pass:** the `skeptic`, then one look at the months from March 2025 on. **What no test can show:** a jump bigger than all since 2019, and an exchange that fails.
+
+### Selling insurance on Bitcoin and Ethereum, 30 December 2026, 17:00 UTC: not run, the test is too weak. No profit was looked at.
+- 69 months can be used (Bitcoin 69, Ethereum 62). The results scatter by 36% of the premium from month to month. **A profit of 10% of the premium after costs would be found in 33% of cases** (needed 80%), 15% in 66%.
+- The measured prices are sound: against the exchange's own volatility index the correlation is 0.99 in 46 months. Sellers got 5 to 7 points less than the index, which also contains the dearer options far from the price.
+- Only the first day of a month is free, and the exchange itself now gives old trades only from 21 November 2024 on (`data.md` said 2019, corrected). Weekly bets would need prices for every week.
+- The program is ready and tested (`research/coin_insurance.py`), 70 days of trades are in `data/options_coins`.
+
+### What tonight's tests have in common: count first, build afterwards
+To be seen (t above 3) in 80% of cases, an idea needs a yearly profit of **3.84 divided by the root of the years** times its yearly scatter (that number is its Sharpe ratio):
+
+| Years of data | 4 | 6 | 10 | 20 | 50 | 100 |
+|---|---|---|---|---|---|---|
+| Sharpe ratio needed | 1.9 | 1.6 | 1.2 | 0.9 | 0.5 | 0.4 |
+
+Good funds reach 0.5 to 1. So on four years of coins only something outstanding can pass, and most "fail" results on coins mean "nothing outstanding", not "nothing there". An honest pass needs long histories (shares, bonds, raw materials) or hundreds of
+bets that do not move together. For single bets: the smallest profit that can be seen is 3.84 times the scatter of one bet, divided by the root of the number of **independent** bets.

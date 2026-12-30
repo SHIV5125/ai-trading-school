@@ -57,6 +57,7 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | Do the AI traders do what they say? (judge does not see the forced last sentence) | 48 made-up accounts, qwen3.5 9b and 4b | fail: about 10% of the larger one's choices are against its own reasons, at most 3% allowed (the judge said 17%, 6 of its 16 objections were wrong when read by hand). So nobody went to the exam, its days stay sealed |
 | The same coin on two exchanges with different futures fees (Binance, Bybit), no prediction | 358 coins, Dec 2021 to Feb 2025 | fail, 7 of 9 marks missed: -0.4% a year; better than all 500 blind choosers, but the differences shrink before they have paid the costs |
 | Betting against a coin in the 30 days before many of its locked coins become free (calendar known for years) | 27 coins, 154 bets, 2020 to Feb 2025 | not run: too weak, a real advantage of 5% per bet would be found in only 27% of cases |
+| Selling insurance (a straddle, once a month, made neutral every day) | BTC, ETH, 69 months | not run: too weak, a profit of 10% of the premium would be found in only 33% of cases |
 | Three AIs on 289 past days they cannot know | 160 coins | running: result expected on 30 December 2026 |
 | Daily contest of five ways to use an AI | 160 coins | running: judged after 30 and 90 days |
 | Evolving brain, a new grade every month | 2 and 20 coins | running: can pass in June 2027 at the earliest |
@@ -66,6 +67,7 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 **The mean of overlapping parts looks calmer than it is:** the Sharpe ratio in `both_sides.py` is 1.2 times too good, use the one in `dilution.py`.
 
 **Lessons**
+- **Count first, build afterwards:** a test sees only a Sharpe ratio of 3.84 divided by the root of the years (4 years: 1.9, 20 years: 0.9, 100 years: 0.4). Coins have short histories, so look for long histories or hundreds of independent bets.
 - Prices and volume alone do not pay for the trading, in three markets and with about 42,000 traders. New ideas need other information.
 - Test on hundreds of coins or companies, dead ones included, never on two. Every year has to count. Compare the money with a rule without skill.
 - Hiring traders by their past results added nothing in three factories (coins, Indian shares, published signals).
