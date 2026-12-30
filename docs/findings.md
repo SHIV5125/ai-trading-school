@@ -1864,3 +1864,18 @@ settings, it fits all six numbers). It takes for granted that the robot wins 70%
 - With a robot that is worth nothing (66.7% wins, half the risk as profit) **40% to 42% still pass**. So passing proves no skill, just as one good month proves none here.
 - When the loss limit moves up with the account, as many of these firms do it, 70% wins pass only 58%, 46% and 38% of the time, and the worthless robot 26% to 28%.
 **What we take from it:** nothing for the brain. A high share of wins is not the goal (rule in `CLAUDE.md`), and five unrelated systems help only when each one earns something by itself. The opening rule is new for us and is tested below.
+
+## 2026-12-30: A small AI sees how wild the market gets, not where it goes. A video, repeated on our coins.
+
+**The video** (sent by the owner): 21 lines of Python learn from six numbers (the last moves and swings, the volume, yesterday's swing) on one year of S&P 500 futures. On three unseen months it scores 51 of 100 for "up or down" and 85 of 100 for "calm or wild" (50 is a coin flip).
+**Repeated with the same method** on our 4 hour candles, learned on 2017 to February 2023, scored on March 2023 to 10 February 2025 (only a look at a known fact, no trader and no pass mark; the exam stayed sealed; ranges from drawing whole months):
+
+| | up or down | calm or wild |
+|---|---|---|
+| next 4 hours | Bitcoin 55 (54 to 57), Ethereum 54 (53 to 55) | 72 (68 to 74), 75 (72 to 78) |
+| next day | 55 (53 to 58), 53 (50 to 56) | 67 (61 to 71), 69 (62 to 73) |
+| next week | 54 (49 to 58), 54 (48 to 59) | 53 (40 to 66), 60 (49 to 69) |
+
+- The claim is right for our coins as well, and it fades: after a week little is left of "calm or wild".
+- **The small edge in direction pays nothing:** in the fifth of all moments where it was surest of a rise, Bitcoin rose 0.11% in the next 4 hours and Ethereum 0.07%; buying and selling costs 0.30%. For the next day the moments it called worst rose even more for Bitcoin (+0.60%) than those it called best (+0.34%).
+- Swings alone earn nothing for somebody who only buys coins. Whether "hold while calm, cash while wild" beats holding is being tested now; buying less in wild times could not be proven with our data ("How much to buy?").

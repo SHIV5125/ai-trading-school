@@ -55,8 +55,9 @@ timing rules** (`research/published_timing.py`): +3.0% a year before they were p
 **Company buybacks** (`research/buybacks.py`, 167 offers with the official papers) failed clearly: the gain on the accepted shares is eaten by the fall of those that come back.
 **Coins that are diluted** (`research/dilution.py`) failed clearly too: releases of new coins are known long before. **The five setups of Quant OS** (a video the owner sent, `research/five_setups.py`): 0 of 10 passed.
 **Buying in a panic** (`research/panic.py`): fail, -1.1% each. **Option strategies on Nifty and Bank Nifty** (`research/index_options.py`, `data/options_india`): 0 of 26, selling options lost money. **Not run, too little data: coins against their income** (`research/coin_income.py`), plan written, needs `data/coin_income.npz`.
-**Six videos of 30 December:** tools for programmers (nothing to test); three models (calm or wild market, trees, connected coins) and the New York opening rule from a series about prop firms. Two helpers test the new ones: "calm or wild", "who does a move reach" and the
-opening rule; results go to `findings.md` and `tested.md`. The prop firm numbers are checked in `findings.md` ("Robots that pass the test of a prop firm").
+**Eight videos of 30 December:** tools for programmers (nothing to test); three models (calm or wild market, trees, connected coins) and the New York opening rule from a series about prop firms. Two helpers test the new ones: "calm or wild", "who does a move reach" and the
+opening rule; results go to `findings.md` and `tested.md`. The prop firm numbers are checked in `findings.md` ("Robots that pass the test of a prop firm"). Two more: a small AI that sees swings but not
+direction (true for our coins too, `findings.md`, "A small AI sees how wild the market gets") and note taking with Obsidian (nothing to test; our notes are plain Markdown and open in it as they are).
 
 Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner had nothing to test: seven AI agents as a team (that is the contest) and the option tool above.
 
