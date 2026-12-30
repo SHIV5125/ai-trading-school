@@ -6,7 +6,7 @@ export interface Trader {
   id: number
   name: string
   brain_id: number | null
-  analyst: { model: string; reads_news: boolean; learns?: boolean; careful?: boolean } | null
+  analyst: { model: string; reads_news: boolean; learns?: boolean; careful?: boolean; forecasts?: boolean } | null
   style: string | null
   first_candle: string
   last_candle: string | null
@@ -37,7 +37,7 @@ export interface Story { source: string; title: string; link: string }
 export interface Decision {
   trader_id: number
   candle: string
-  choices: Record<string, { action: 'buy' | 'sell' | 'wait'; percent: number }>
+  choices: Record<string, { action: 'buy' | 'sell' | 'wait'; percent: number; chance?: number }>
   reason: string
   recorded_at: string
   stories: Story[]

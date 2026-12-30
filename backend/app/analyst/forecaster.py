@@ -29,6 +29,11 @@ Fill in the form in this order, for each coin:
 2. "chance": it must follow from what you just wrote."""
 
 
+class Forecast(Choice):
+    """As a live decision is stored. The other AI traders keep the plain Choice: changing their form would change them."""
+    chance: int = Field(ge=0, le=100)
+
+
 def form() -> type[BaseModel]:
     return create_model("Forecast", **{s: (create_model(f"One{s}", why=(str, ...), chance=(int, Field(ge=0, le=100))), ...) for s in settings.symbols})
 

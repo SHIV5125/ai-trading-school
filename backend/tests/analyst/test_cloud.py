@@ -8,7 +8,7 @@ import pytest
 from pydantic import ValidationError
 from sqlalchemy import delete, select
 
-from app.analyst import cloud, desk
+from app.analyst import cloud, desk, forecaster
 from app.analyst.model import Reply
 from app.analyst.news import save_stories
 from app.database.tables import LiveCandle, LiveDecision, LiveFill, LiveTrader, NewsStory
@@ -208,3 +208,41 @@ def test_the_winner_of_the_school_makes_the_whole_way(empty_database, monkeypatc
     assert asyncio.run(cloud.bring()) == 1 and desk.undecided(FORMING) == []
     (_, candle, choices, reason, question, stories, _), = decisions(empty_database)
     assert (candle, choices["BTCUSDT"]["percent"], reason, stories) == (FORMING, 10, "Because.", 0) and "situations like this" in question
+
+
+def test_the_forecaster_makes_the_whole_way_with_its_chances(empty_database, monkeypatch, tmp_path):
+    """Its chances arrive here too, because it is told later how often they were right."""
+    for symbol in ("BTCUSDT", "ETHUSDT"):
+        save(candles(symbol))
+    run, asked = pretend_github(monkeypatch, tmp_path), []
+
+    async def chat(model, talk, *_, **__):
+        asked.append(talk[-1]["content"])
+        return json.dumps({"BTCUSDT": {"why": "Because it rises.", "chance": 90}, "ETHUSDT": {"why": "No idea.", "chance": 50}})
+
+    monkeypatch.setattr(forecaster, "chat", chat)
+    monkeypatch.setattr(desk, "usual_week", lambda known: {"BTCUSDT": 0.05, "ETHUSDT": 0.05})
+    hire_careful("large", daily=True, experience=True, forecasts=True)
+    cloud.publish()
+    skills = json.loads((cloud.COPY / "traders.json").read_text())[0]
+    forget(empty_database, LiveTrader)
+    run("clone", "-q", "--branch", "decisions", "public", "github")
+    with monkeypatch.context() as on_github:
+        on_github.setattr(cloud, "PRIVATE_KEY", tmp_path / "missing")
+        asyncio.run(cloud.decide(tmp_path / "github", test=True))
+        assert desk.undecided(FORMING) == []
+        forget(empty_database, LiveFill, LiveCandle, LiveDecision)
+    run("fetch", "-q", "origin", at=tmp_path / "first")
+    run("push", "-q", "--force", "origin", "origin/decisions-test:decisions", at=tmp_path / "first")
+    published = cloud.round_file(tmp_path / "github", FORMING).read_text()
+    assert "Because" not in published and skills["name"] == "Forecaster"
+    assert skills["analyst"] == {"model": "large", "reads_news": False, "careful": True, "daily": True, "experience": True, "forecasts": True}
+    assert asyncio.run(cloud.bring()) == 1 and desk.undecided(FORMING) == []
+    (_, candle, choices, reason, question, stories, _), = decisions(empty_database)
+    assert choices == {"BTCUSDT": {"action": "buy", "percent": forecaster.SHARE, "chance": 90}, "ETHUSDT": {"action": "wait", "percent": 0, "chance": 50}}
+    assert candle == FORMING and "90% chance of a rise: Because it rises." in reason and question == asked[0] and "Your earlier forecasts" in question and "Your account" not in question
+    forged = json.loads(published)
+    next(iter(forged["traders"].values()))["choices"]["BTCUSDT"]["chance"] = 101
+    forget(empty_database, LiveDecision)
+    with pytest.raises(ValueError):
+        cloud.unpack(forged)

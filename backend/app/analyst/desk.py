@@ -6,6 +6,7 @@ When no computer was free or the model was too slow, the analyst simply did noth
 import asyncio
 import logging
 from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 
 import httpx
 import numpy as np
@@ -13,6 +14,7 @@ from sqlalchemy import func, select
 
 from app.analyst.careful import ask_carefully, rules_for, states
 from app.analyst.experience import describe_experience
+from app.analyst.forecaster import ask_chances, describe_forecasts, usual_week
 from app.analyst.memory import describe_habits, describe_memory
 from app.analyst.model import ask
 from app.analyst.news import collect_news, recent_stories
@@ -102,13 +104,13 @@ def that_fit(stories: list[NewsStory]) -> list[NewsStory]:
     return kept
 
 
-def save_decision(trader_id: int, candle: datetime, reply, stories: list[NewsStory], prompt: str) -> bool:
-    """False when the candle has already closed: that decision came too late to count."""
+def save_decision(trader_id: int, candle: datetime, reply, stories: list[NewsStory], prompt: str, chances: dict[str, int] | None = None) -> bool:
+    """False when the candle has already closed: that decision came too late to count. `chances`: only the forecaster has them."""
     with Session.begin() as db:
         if datetime.now(timezone.utc) >= candle + INTERVALS[settings.interval]:
             return False
         db.add(LiveDecision(trader_id=trader_id, candle=candle, reason=reply.reason.strip(), prompt=prompt,
-                            choices={s: getattr(reply, s).model_dump() for s in settings.symbols}, story_ids=[s.id for s in stories]))
+                            choices={s: getattr(reply, s).model_dump() | ({"chance": chances[s]} if chances else {}) for s in settings.symbols}, story_ids=[s.id for s in stories]))
         return True
 
 
@@ -131,6 +133,16 @@ def undecided(candle: datetime) -> list[LiveTrader]:
     return [t for t in traders if t.id not in newest or newest[t.id] < due(t)]
 
 
+async def forecast(trader: LiveTrader, last: LiveCandle | None, history: History, prices: dict[str, float], seconds: float) -> tuple:
+    """Exactly what the forecaster got at school: prices, experience, and how often it was right. Not its account, so it cannot be tempted to do something."""
+    with Session() as db:
+        past = db.scalars(select(LiveDecision).filter_by(trader_id=trader.id).order_by(LiveDecision.candle)).all()
+    said = [SimpleNamespace(candle=d.candle, chances={s: d.choices[s]["chance"] for s in settings.symbols}) for d in past]
+    prompt = "\n\n".join([describe_market(history, prices), describe_experience(history, prices), describe_forecasts(said, history)])
+    answer, _, chances = await asyncio.wait_for(ask_chances(trader.analyst["model"], prompt, set(owned_now(last)), usual_week(history), [], bool(trader.analyst.get("thinks"))), seconds)
+    return answer, prompt, chances
+
+
 async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
     """Every analyst gets the same prices. Some also get the headlines, or the results of their own past choices."""
     await collect_news()
@@ -145,6 +157,12 @@ async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
         with Session() as db:
             last = db.scalar(select(LiveCandle).filter_by(trader_id=trader.id).order_by(LiveCandle.candle.desc()).limit(1))
             fills = list(db.scalars(select(LiveFill).filter_by(trader_id=trader.id).order_by(LiveFill.number)))
+        time_left = max(1, (candle + INTERVALS[settings.interval] - CAREFUL_ENDS - datetime.now(timezone.utc)).total_seconds())  # for the larger model
+        if trader.analyst.get("forecasts"):
+            answer, prompt, chances = await forecast(trader, last, history, prices, time_left)
+            counted = save_decision(trader.id, candle, answer, [], prompt, chances)
+            log.info("%s: %s%s", trader.name, answer.reason, "" if counted else " (too late, not counted)")
+            continue
         stories = headlines if trader.analyst["reads_news"] else []
         experience = [describe_experience(history, prices)] if trader.analyst.get("experience") else []
         parts = [market, *experience, describe_account(last, fills, prices)] + ([describe_news(stories, now)] if trader.analyst["reads_news"] else [])
@@ -159,9 +177,8 @@ async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
             parts.append(describe_habits(fills, candle))
         prompt = "\n\n".join(parts)
         if careful:
-            left = (candle + INTERVALS[settings.interval] - CAREFUL_ENDS - datetime.now(timezone.utc)).total_seconds()
             answer, tries = await asyncio.wait_for(ask_carefully(trader.analyst["model"], prompt, states(owned_now(last), prices), rules_for(trader.analyst), bool(trader.analyst.get("words")),
-                                                                    **({"think": True} if trader.analyst.get("thinks") else {})), max(1, left))
+                                                                    **({"think": True} if trader.analyst.get("thinks") else {})), time_left)
             if not tries and trader.analyst.get("weekly"):
                 log.warning("%s: blocked. It is asked again, because otherwise it would have to sit still for a week", trader.name)
                 continue

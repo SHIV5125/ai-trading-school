@@ -23,6 +23,7 @@ import httpx
 from sqlalchemy import func, select, text
 
 from app.analyst import desk
+from app.analyst.forecaster import Forecast
 from app.analyst.model import Choice
 from app.analyst.news import save_stories
 from app.config import settings
@@ -112,7 +113,7 @@ def unpack(published: dict) -> int:
     hidden = unlock(published["locked"]) if PRIVATE_KEY.exists() else {}
     for key, shown in published["traders"].items():
         trader_id, decided_at, secret = int(key), datetime.fromisoformat(shown["decided_at"]), hidden.get(key, {})
-        choices = {symbol: Choice.model_validate(shown["choices"][symbol]).model_dump() for symbol in settings.symbols}
+        choices = {symbol: (Forecast if "chance" in (raw := shown["choices"][symbol]) else Choice).model_validate(raw).model_dump() for symbol in settings.symbols}
         with Session() as db:
             trader = db.get(LiveTrader, trader_id)
             if trader is None or trader.analyst is None or candle < trader.first_candle or db.get(LiveDecision, (trader_id, candle)):

@@ -20,7 +20,7 @@ function Card({ trader, decision: d }: { trader?: Trader; decision: Decision }) 
         <div><h3>{trader ? traderName(trader) : `Trader ${d.trader_id}`}</h3><span className="dim">{ago(d.recorded_at)}</span></div>
       </header>
       <ul className="choices">
-        {Object.entries(d.choices).map(([symbol, c]) => <li key={symbol}><span>{coin(symbol)}</span><b className={color(c)}>{label(c)}</b></li>)}
+        {Object.entries(d.choices).map(([symbol, c]) => <li key={symbol}><span>{coin(symbol)}{c.chance !== undefined && <span className="dim"> {c.chance}% up</span>}</span><b className={color(c)}>{label(c)}</b></li>)}
       </ul>
       <p>“{d.reason}”</p>
       {d.stories.length > 0 && (
