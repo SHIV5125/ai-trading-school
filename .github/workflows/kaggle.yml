@@ -1,0 +1,63 @@
+# Runs the school of the AI traders on Kaggle's free graphics cards, without a browser and without the owner's PC (backend/research/kaggle_run.py).
+# It needs two secrets, which only the owner can set (Settings > Secrets and variables > Actions): KAGGLE_API_TOKEN and KAGGLE_USERNAME.
+# Start it by pushing main to one of these branches:
+#   kaggle/practice/NAME+NAME   versions of the traders live through the practice days
+#   kaggle/checks               the checks before an exam
+#   kaggle/exam                 chooses the one trader by the written rule, sends it to the exam and publishes its marks. An exam is never repeated
+name: Kaggle
+
+on:
+  push:
+    branches: ["kaggle/**"]
+  workflow_dispatch: # how it goes on after 5 hours of waiting
+    inputs:
+      work:
+        required: true
+
+permissions:
+  contents: write # the results go to the branch "school"
+  actions: write
+
+concurrency:
+  group: kaggle-${{ inputs.work || github.ref_name }}
+
+jobs:
+  run:
+    if: github.repository == 'SHIV5125/ai-trading-school' # copies of the project must not run this
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      WORK: ${{ inputs.work || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove the branch that started this
+        if: github.event_name == 'push'
+        run: git push -q origin --delete "$GITHUB_REF_NAME" || true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Get ready
+        run: |
+          pip install -q -r backend/requirements.txt
+          pipx install -q kaggle==2.2.6
+          git config --global user.name "AI Trading School"
+          git config --global user.email "actions@users.noreply.github.com"
+          git config --global url."https://x-access-token:$GH_TOKEN@github.com/".insteadOf "https://github.com/"
+      - name: Start it, wait, bring the results
+        id: run
+        working-directory: backend
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          BINANCE_URL: https://data-api.binance.vision
+          DB_PASSWORD: unused
+        run: |
+          if [ -z "$KAGGLE_API_TOKEN" ] || [ -z "$KAGGLE_USERNAME" ]; then echo "::error::The owner has not set the secrets KAGGLE_API_TOKEN and KAGGLE_USERNAME yet"; exit 1; fi
+          CODE=0
+          python -W ignore -u -m research.kaggle_run "${WORK#kaggle/}" 300 || CODE=$?
+          if [ "$CODE" = 3 ]; then echo "again=yes" >> "$GITHUB_OUTPUT"; else exit "$CODE"; fi
+      - name: Not finished yet, go on
+        if: steps.run.outputs.again == 'yes'
+        run: for TRY in $(seq 10); do gh workflow run kaggle.yml --ref main -f work="$WORK" && exit 0; sleep 60; done; exit 1
