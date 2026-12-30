@@ -2346,3 +2346,14 @@ The judge is `judge` in `research/one_trader.py`. Made-up teams of six: with a q
    above zero with double costs.
 4. All chosen skills stay in. The list, the exact rules, the dates of publication and the sources are written here before the first calculation. One look.
 5. After a pass: the `skeptic`. Then the trader runs live with pretend money for at least 6 months.
+
+## 2026-12-30, 17:25 UTC: What five research teams found (candidates for the team of skills, nothing calculated on our own data)
+
+### Team "all markets"
+- **Following trends** (Moskowitz, Ooi, Pedersen 2012: every month buy what rose over 12 months, bet against what fell, every market with the same risk). Real funds after fees, SG Trend index, January 2013 to August 2026: +3.8% a year above cash, quality (Sharpe) 0.34,
+  the same as in 2000 to 2012 ([curvo.eu](https://curvo.eu/backtest/en/market-index/sg-trend)). A seller's own numbers before costs: 1.28 before publication, 0.41 after ([AQR](https://www.aqr.com/Insights/Datasets/Time-Series-Momentum-Factors-Monthly)). Doubts: [Bhardwaj and others](https://www.nber.org/papers/w14424), hardly anything left after fees 1994 to 2012.
+- **Its strong side is protection:** in the 15 worst quarters for shares from 2000 to 2026 shares lost 14.0% on average, trend funds gained 6.7% (up in 12 of 15). 70% shares and 30% trend: worst drop 39% instead of 55% at about the same profit. These years have been looked at, so they cannot prove it any more.
+- Alone it would need about 128 years for a proof. As one member of a team it is a modest skill that works at another time than shares.
+- **Earning interest differences (carry):** 0.84 before 2013, -0.13 since, before costs. Dropped. Also dropped: currencies only, carry as a filter for trends, the strongest countries.
+- **Free data, samples opened:** real futures prices of 252 markets, many from before 1990, to March 2024 (github.com/pst-group/pysystemtrade, `data/futures`); monthly returns of 21 countries with dividends from 1975 (Kenneth French). FRED has daily exchange rates from 1971. Stooq forbids programs.
+- A private person needs no 15 futures accounts for this: one share of a trend fund does the same (about 0.9% a year in fees).
