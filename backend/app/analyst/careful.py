@@ -13,7 +13,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, ValidationError, create_model
 
-from app.analyst.model import Choice, Reply, chat
+from app.analyst.model import Choice, Reply, chat, think_over
 from app.config import settings
 from app.engine.rules import Rules
 
@@ -113,8 +113,10 @@ async def ask_carefully(model: str, question: str, truth: dict[str, str], instru
     if words:
         instructions = instructions.replace(WHOLE_REASON, OWN_REASONS)
     talk, sheet = [{"role": "system", "content": instructions}, {"role": "user", "content": question}], form(truth, words)
+    if think:  # once, not again at every try
+        talk = await think_over(model, talk, CONTEXT)
     for number in range(1, TRIES + 1):
-        text = await chat(model, talk, sheet.model_json_schema(), CONTEXT, **({"think": True} if think else {}), **({"answer_length": LONGER} if words else {}))
+        text = await chat(model, talk, sheet.model_json_schema(), CONTEXT, **({"answer_length": LONGER} if words else {}))
         try:
             answer = sheet.model_validate_json(text)
         except ValidationError:

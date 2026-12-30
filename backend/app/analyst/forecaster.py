@@ -10,7 +10,7 @@ import numpy as np
 from pydantic import BaseModel, Field, ValidationError, create_model
 
 from app.analyst.careful import CONTEXT, LONGER, NAMES, TRIES
-from app.analyst.model import Choice, Reply, chat
+from app.analyst.model import Choice, Reply, chat, think_over
 from app.config import settings
 from app.engine.rules import Rules
 from app.market_data.history import History
@@ -54,8 +54,10 @@ def act(chance: int, owned: bool, move: float) -> Choice:
 async def ask_chances(model: str, question: str, owned: set[str], moves: dict[str, float], problems: list[str], think: bool = False) -> tuple[Reply, int, dict[str, int]]:
     """The decision, how many tries it took, and the chance for each coin. An answer that can never be read is a missed round (ValueError)."""
     talk, sheet = [{"role": "system", "content": INSTRUCTIONS}, {"role": "user", "content": question}], form()
+    if think:
+        talk = await think_over(model, talk, CONTEXT)
     for number in range(1, TRIES + 1):
-        text = await chat(model, talk, sheet.model_json_schema(), CONTEXT, answer_length=LONGER, **({"think": True} if think else {}))
+        text = await chat(model, talk, sheet.model_json_schema(), CONTEXT, answer_length=LONGER)
         try:
             answer = sheet.model_validate_json(text)
         except ValidationError:
