@@ -45,10 +45,12 @@ def hire_learner(model: str) -> None:
                           first_candle=forming_candle(datetime.now(timezone.utc))))
 
 
-def hire_careful(model: str) -> None:
-    """Sees prices, news and the results of its own past choices, and may only trade after it has said correctly what it owns (app/analyst/careful.py)."""
+def hire_careful(model: str, news: bool = False, daily: bool = False, experience: bool = False) -> None:
+    """Sees prices and the results of its own past choices, and may only trade after it has said correctly what it owns (app/analyst/careful.py).
+    Give it exactly the skills of the version that did best at school (research/ai_school.py)."""
+    skills = {"careful": True} | {k: True for k, v in (("daily", daily), ("experience", experience)) if v}
     with Session.begin() as db:
-        db.add(LiveTrader(name="Careful AI", analyst={"model": model, "reads_news": True, "careful": True}, first_candle=forming_candle(datetime.now(timezone.utc))))
+        db.add(LiveTrader(name="Careful AI", analyst={"model": model, "reads_news": news, **skills}, first_candle=forming_candle(datetime.now(timezone.utc))))
 
 
 if __name__ == "__main__":
@@ -58,13 +60,16 @@ if __name__ == "__main__":
     options.add_argument("--analysts", metavar="MODEL")
     options.add_argument("--learner", metavar="MODEL")
     options.add_argument("--careful", metavar="MODEL")
+    options.add_argument("--news", action="store_true", help="the careful one reads news")
+    options.add_argument("--daily", action="store_true", help="the careful one decides once a day")
+    options.add_argument("--experience", action="store_true", help="the careful one knows what happened after situations like today's")
     chosen = options.parse_args()
     if chosen.analysts:
         hire_analysts(chosen.analysts)
     elif chosen.learner:
         hire_learner(chosen.learner)
     elif chosen.careful:
-        hire_careful(chosen.careful)
+        hire_careful(chosen.careful, chosen.news, chosen.daily, chosen.experience)
     elif chosen.brain and chosen.name:
         hire(chosen.brain, chosen.name)
     else:

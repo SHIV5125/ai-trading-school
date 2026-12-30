@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import func, select
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from app.analyst.desk import undecided
 from app.api import github_jobs
 from app.api.brain import read_brain
 from app.api.contest import read_contest
@@ -250,12 +251,11 @@ def health() -> list[dict]:
                   for s in settings.symbols]
         candle = min(newest) if all(newest) else None
         story = db.scalar(select(func.max(NewsStory.first_seen)))
-        analysts = db.scalars(select(LiveTrader).where(LiveTrader.analyst.is_not(None), LiveTrader.first_candle <= due)).all()
+        analysts = db.scalar(select(func.count()).where(LiveTrader.analyst.is_not(None), LiveTrader.first_candle <= due))
         decided = db.scalar(select(func.max(LiveDecision.candle)))
-        up_to_date = set(db.scalars(select(LiveDecision.trader_id).where(LiveDecision.candle >= due)))
-        missing = [t.name for t in analysts if t.id not in up_to_date]
         moved = select(LiveCandle.trader_id).where(LiveCandle.candle >= due)
         standing_still = db.scalar(select(LiveTrader.id).where(LiveTrader.first_candle <= due, LiveTrader.id.not_in(moved)).limit(1)) is not None
+    missing = [t.name for t in undecided(due)]
     saved, arriving = last_backup(), candle is not None and candle >= due
     checks = [
         ("Prices and trading", arriving and not standing_still, candle and candle + size,

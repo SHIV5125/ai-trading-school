@@ -1790,5 +1790,10 @@ too often?
 **Two more versions, added before any answer** because the three live AI traders paid $30 to $40 each in costs in their first 8 rounds: "daily" (careful, small model, decides once a day at midnight UTC) and "experienced" (the same, and it is told how often the price
 was higher a week after a situation like today's, counted from Bitcoin and Ethereum 2018 to February 2026, `app/analyst/experience.py`). Questions: does deciding less often help, and does experience help?
 **Two more after the entrance exam, before any practice result:** "daily-large" and "experienced-large", the same with the larger model, because only that one knows what it owns.
+**What the school can see** (`research/ai_school_check.py`, 15 repetitions with traders that decide by dice, buying and selling as often as the live AI traders):
+- two traders without a difference: -3% a year, spread 17%, t above 2 in 7%, above 3 in 0% of 15
+- once a day against every 4 hours: +59% a year, spread 12%, t above 2 in 100%, above 3 in 67% of 15
+- The dice trader that decides every 4 hours pays about 74% of its account in costs a year (104 trades a month), once a day about 13% (17 trades). So how often an AI decides matters more than how well it reasons.
+
 **For comparison, no AI:** "rule" owns 40% of a coin while it is above its average of the last 33 days, looked at once a day. On the 24 practice accounts it made -11.2% while holding made -17.3% (extra -18% a year, t -0.8: no skill). An AI that is not better
 than this rule is not worth its electricity.

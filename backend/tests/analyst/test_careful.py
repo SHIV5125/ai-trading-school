@@ -1,6 +1,6 @@
 import asyncio
 import json
-from datetime import timedelta
+from datetime import timedelta, timezone
 
 import pytest
 from pydantic import ValidationError
@@ -9,7 +9,7 @@ from test_analyst import FEED, FORMING, FOUR_HOURS, NOW, WAIT, candles, shown_to
 
 from app.analyst import careful, cloud, desk
 from app.analyst.news import parse_feed, save_stories
-from app.database.tables import LiveCandle, LiveDecision
+from app.database.tables import LiveCandle, LiveDecision, LiveTrader
 from app.live.hire import hire_analysts, hire_careful
 from app.market_data.ingest import save
 
@@ -71,12 +71,12 @@ def test_impossible_choices_are_not_offered():
     assert list(sheet.model_fields)[:3] == ["BTCUSDT_now", "ETHUSDT_now", "reason"]  # first what it owns, then the reason
 
 
-def hired(database):
+def hired(database, **skills):
     for symbol in ("BTCUSDT", "ETHUSDT"):
         save(candles(symbol))
     save_stories(parse_feed("A", FEED, NOW))
     hire_analysts("test-model")
-    hire_careful("big-model")
+    hire_careful("big-model", **(skills or {"news": True}))
     with database.begin() as db:
         db.add(LiveDecision(trader_id=3, candle=FORMING - timedelta(days=2), choices={"BTCUSDT": WAIT, "ETHUSDT": WAIT}, reason="From a headline.", story_ids=[], prompt="p"))
         db.add(LiveCandle(trader_id=3, candle=FORMING - FOUR_HOURS, equity=9000.0, cash=9000.0, positions={}, orders={"BTCUSDT": 0.4}))
@@ -86,7 +86,8 @@ def test_it_decides_with_the_others_and_leaves_their_question_alone(empty_databa
     hired(empty_database)
     asked = []
 
-    async def ask(name, question, truth):
+    async def ask(name, question, truth, rules):
+        assert "once every 4 hours" in rules
         asked.append((name, question, truth))
         return careful.Reply(reason="Fine.", BTCUSDT=WAIT, ETHUSDT=WAIT), 2
 
@@ -100,6 +101,35 @@ def test_it_decides_with_the_others_and_leaves_their_question_alone(empty_databa
     assert "Your past choices" in question and "From a headline." not in question  # GitHub cannot read its old reasons
     with empty_database() as db:
         assert db.scalar(select(LiveDecision.prompt).filter_by(trader_id=3, candle=FORMING)).endswith("(Read its account correctly at try 2.)")
+
+
+def test_once_a_day_means_the_close_at_midnight_or_the_first_round_after_it(empty_database):
+    hired(empty_database, daily=True)
+    with empty_database.begin() as db:
+        db.get(LiveTrader, 3).first_candle = FORMING - timedelta(days=9)
+    midnight = desk.midnight_round(FORMING)
+    assert (midnight + FOUR_HOURS).astimezone(timezone.utc).hour == 0 and midnight <= FORMING < midnight + timedelta(days=1)
+    waits = lambda candle: 3 in [t.id for t in desk.undecided(candle)]
+    assert waits(midnight) and waits(midnight + FOUR_HOURS)  # the last choice is older than a day
+    with empty_database.begin() as db:
+        db.add(LiveDecision(trader_id=3, candle=midnight + FOUR_HOURS, choices={"BTCUSDT": WAIT, "ETHUSDT": WAIT}, reason="", story_ids=[], prompt=""))
+    assert not waits(midnight + FOUR_HOURS) and not waits(midnight + 5 * FOUR_HOURS) and waits(midnight + 6 * FOUR_HOURS)
+
+
+def test_the_skills_from_school_arrive_in_the_live_question(empty_database, monkeypatch):
+    hired(empty_database, daily=True, experience=True)
+    asked = []
+
+    async def ask(name, question, truth, rules):
+        asked.append((question, rules))
+        return careful.Reply(reason="Fine.", BTCUSDT=WAIT, ETHUSDT=WAIT), 1
+
+    monkeypatch.setattr(desk, "ask_carefully", ask)
+    monkeypatch.setattr(desk, "CAREFUL_ENDS", timedelta(0))
+    others = asyncio.run(shown_to_analysts(monkeypatch))
+    (question, rules), = asked
+    assert "once a day" in rules and "situations like this" in question and "News" not in question
+    assert not any("situations like this" in o for o in others)
 
 
 def test_a_slow_one_does_not_make_the_others_late(empty_database, monkeypatch):

@@ -9,9 +9,11 @@ from datetime import datetime, timedelta, timezone
 
 import httpx
 import numpy as np
-from sqlalchemy import select
+from sqlalchemy import func, select
 
-from app.analyst.careful import ask_carefully, states
+from app.analyst.careful import INSTRUCTIONS as EVERY_ROUND
+from app.analyst.careful import ONCE_A_DAY, ask_carefully, states
+from app.analyst.experience import describe_experience
 from app.analyst.memory import describe_memory
 from app.analyst.model import ask
 from app.analyst.news import collect_news, recent_stories
@@ -111,11 +113,17 @@ def save_decision(trader_id: int, candle: datetime, reply, stories: list[NewsSto
         return True
 
 
+def midnight_round(candle: datetime) -> datetime:
+    """The newest round, up to this one, that closed or closes at midnight UTC."""
+    return candle - timedelta(hours=(candle.astimezone(timezone.utc).hour + 4) % 24)
+
+
 def undecided(candle: datetime) -> list[LiveTrader]:
-    decided = select(LiveDecision.trader_id).where(LiveDecision.candle == candle)
+    """Who still has to decide. A trader that decides once a day does so for the close at midnight UTC, or in the next round when that one was missed."""
     with Session() as db:
-        return list(db.scalars(select(LiveTrader).where(LiveTrader.analyst.is_not(None), LiveTrader.first_candle <= candle,
-                                                        LiveTrader.id.not_in(decided)).order_by(LiveTrader.id)))
+        newest = dict(db.execute(select(LiveDecision.trader_id, func.max(LiveDecision.candle)).group_by(LiveDecision.trader_id)).all())
+        traders = db.scalars(select(LiveTrader).where(LiveTrader.analyst.is_not(None), LiveTrader.first_candle <= candle).order_by(LiveTrader.id)).all()
+    return [t for t in traders if t.id not in newest or newest[t.id] < (midnight_round(candle) if t.analyst.get("daily") else candle)]
 
 
 async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
@@ -133,18 +141,20 @@ async def decide(candle: datetime, traders: list[LiveTrader]) -> None:
             last = db.scalar(select(LiveCandle).filter_by(trader_id=trader.id).order_by(LiveCandle.candle.desc()).limit(1))
             fills = list(db.scalars(select(LiveFill).filter_by(trader_id=trader.id).order_by(LiveFill.number)))
         stories = headlines if trader.analyst["reads_news"] else []
-        parts = [market, describe_account(last, fills, prices)] + ([describe_news(stories, now)] if trader.analyst["reads_news"] else [])
+        experience = [describe_experience(history, prices)] if trader.analyst.get("experience") else []
+        parts = [market, *experience, describe_account(last, fills, prices)] + ([describe_news(stories, now)] if trader.analyst["reads_news"] else [])
         learns, careful = trader.analyst.get("learns"), trader.analyst.get("careful")
         if learns or careful:
             with Session() as db:
                 past = list(db.scalars(select(LiveDecision).filter_by(trader_id=trader.id).order_by(LiveDecision.candle)))
                 accounts = db.scalars(select(LiveCandle).filter_by(trader_id=trader.id)).all()
-            # The careful one reads news, so its reasons are locked on GitHub. It is told only what it did and how that turned out.
+            # The reasons of the careful one are locked on GitHub, where it decides. It is told only what it did and how that turned out.
             parts.append(describe_memory(past, {a.candle: set(a.positions) for a in accounts}, history, reasons=bool(learns)))
         prompt = "\n\n".join(parts)
         if careful:
             left = (candle + INTERVALS[settings.interval] - CAREFUL_ENDS - datetime.now(timezone.utc)).total_seconds()
-            answer, tries = await asyncio.wait_for(ask_carefully(trader.analyst["model"], prompt, states(owned_now(last), prices)), max(1, left))
+            rules = ONCE_A_DAY if trader.analyst.get("daily") else EVERY_ROUND
+            answer, tries = await asyncio.wait_for(ask_carefully(trader.analyst["model"], prompt, states(owned_now(last), prices), rules), max(1, left))
             prompt += f"\n\n(Read its account correctly at try {tries}.)" if tries else "\n\n(Never read its account correctly.)"
         else:
             answer = await ask(trader.analyst["model"], INSTRUCTIONS, prompt)
