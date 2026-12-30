@@ -67,7 +67,7 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 `!git clone -q --depth 1 https://github.com/SHIV5125/ai-trading-school && cd ai-trading-school/backend && bash research/graphics_card.sh HOURS /kaggle/working/school NAME...` (names of the versions in `ai_school.py`). It lives the days that are missing on the branch `school` and packs them into `school.zip`.
 "Save Version" runs it without the browser. The open session can lose its connection after an hour and its files go with a restart, so load `school.zip` early (Output, on the right). Put it into `data/school`, then `python -m research.school_results ../data/school/school.zip` shows the comparison, and with `--upload` new accounts and report go to the branch `school`.
 Every account is worked out again from its decisions first; wrong ones stay out, existing ones are never replaced. Notebooks without a graphics card have no weekly limit and a fast connection: good for big downloads (100 GB of news in an hour).
-The same with one click and a picture: `notebooks/school.ipynb` (links in `CONTRIBUTING.md`, not yet run from start to finish). Google Colab would be a second free graphics card; the owner was asked on 30 December, not answered yet.
+The same with one click and a picture: `notebooks/school.ipynb` (links in `CONTRIBUTING.md`; link, table and picture checked on 30 December, the part on the graphics card is the same command as above). Google Colab would be a second free graphics card; the owner was asked on 30 December, not answered yet.
 **The user's second PC** (16 GB graphics card, 64 GB memory, `docs/second-pc.md`) is only needed for models that are too big for Kaggle.
 
 ## Rules for new ideas
