@@ -67,7 +67,7 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 **Videos the owner sent:** what came out is in `findings.md` under that name; look there before watching one again. **Real cost of a trade:** measured, same file.
 **Ideas left:** `docs/data.md` ("Not tried yet"); telling the traders that Bitcoin and Ethereum together are only about 1.1 bets; replaying one decision on the Thinking page. A version where the AI may only refuse a rule's signal is not worth building without skill. From SSRN: bonds or cash by four signals in six countries, choosing countries once a year (both papers are so young that a test would be weak).
 
-**Only on this PC, not on GitHub:** all of `data/` (`docs/data.md` says where to load it again), old programs in `data/old_scripts`, the backups, and the key `data/decisions-private-key.asc`. Without the key nobody can open the locked reasons of the AI traders again.
+**Only on this PC, not on GitHub:** all of `data/` (`docs/data.md` says where to load it again), old programs in `data/old_scripts`, the backups, and the key `data/decisions-private-key.asc`. Without the key nobody can open the locked reasons of the AI traders again. The owner has a private second copy of the backups and the key since 30 December.
 **Taxes can decide more than the strategy:** see "Tax and costs in India" in `findings.md`. Say this before any real money.
 
 **Free graphics cards (Kaggle, 30 hours a week, new every week): use them for everything that asks an AI.** In the owner's Chrome (signed in, only for Kaggle), private notebook, Settings, Accelerator "GPU T4 x2", one cell:
