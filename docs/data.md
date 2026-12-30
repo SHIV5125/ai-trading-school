@@ -21,6 +21,10 @@ Nothing here has to be used. The list exists so that no good source is forgotten
 | Trades of company bosses in their own shares | 2006 | yes | sec.gov, Insider Transactions Data Sets | `research/insiders.py` |
 | Indian share prices, 3,389 names | July 2017 | yes, 754 | huggingface.co/datasets/Abhishek9045/nse-bhavcopy-data, no licence: never republish | `research/shares_factory.py` |
 | New listings in India: prices, requests, 1,036 companies | 2005 | yes | Kaggle, rohandeogaonkar/india-mainboard-ipos-20yr, CC BY 4.0 | `research/listings.py` |
+| Buybacks in India: price, dates, guaranteed part for small holders, about 275 offers | 2018 | yes | chittorgarh.com, pages /buyback/NAME/NUMBER/ from its sitemap (robots.txt allows it; slow, 1.5 s apart, never republish); complete official lists per year: sebi.gov.in, "Buyback ... Final" PDFs | `research/buybacks.py` |
+| Daily returns of whole share markets: USA, Europe, Japan, Asia-Pacific | 1926; 1990 | - | Kenneth French's library, `..._3_Factors_Daily_CSV.zip` | `research/published_timing.py` |
+| Bets on events: 154 million trades, 17 million markets with results | June 2021 to Jan 2026 | yes | Hugging Face TrevorJS/kalshi-trades, 5.7 GB, CC BY 4.0. Not open to people in every country | not used |
+| 153 published share signals, 93 countries, long minus short | up to 1988 | yes | jkpfactors.com, CC BY-NC 4.0 | not used |
 | US bond yields; gold month ends; gold and bond funds | 1962; 1968 | - | FRED DGS10; Kaggle lbronchal and lsind18; defeatbeta | `research/calm.py` |
 | Headlines of 6 coin news pages | live | - | their RSS pages | `app/` (news) |
 
