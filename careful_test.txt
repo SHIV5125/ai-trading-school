@@ -1,0 +1,2 @@
+qwen3.5:9b {"right at the first try": 0.958, "not allowed to trade": 0.0, "slowest decision, seconds": 51, "middle, seconds": 31, "impossible choices": 0, "passed": true, "choices": {"buy": 22, "sell": 14, "wait": 60}}
+qwen3.5:4b {"right at the first try": 0.688, "not allowed to trade": 0.229, "slowest decision, seconds": 39, "middle, seconds": 17, "impossible choices": 0, "passed": false, "choices": {"buy": 20, "sell": 23, "wait": 53}}
