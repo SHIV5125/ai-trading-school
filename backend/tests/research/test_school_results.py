@@ -66,6 +66,8 @@ def test_the_exam_arrives_with_its_marks_and_its_luck(monkeypatch, tmp_path, cap
     monkeypatch.setattr(ai_school, "load", load)
     monkeypatch.setattr(r, "problem", fine)
     monkeypatch.setattr(r, "REPOSITORY", str(tmp_path / "public"))
+    for name, value in (("GIT_CONFIG_COUNT", "2"), ("GIT_CONFIG_KEY_0", "user.name"), ("GIT_CONFIG_VALUE_0", "t"), ("GIT_CONFIG_KEY_1", "user.email"), ("GIT_CONFIG_VALUE_1", "t@t")):
+        monkeypatch.setenv(name, value)  # a new computer has no name for git
     git = lambda *command, at=tmp_path: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *command], cwd=at, check=True, capture_output=True, text=True).stdout
     git("init", "-q", "--bare", "-b", "school", "public")
     git("clone", "-q", "public", "copy")
