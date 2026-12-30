@@ -18,6 +18,7 @@ def checks(empty_database, monkeypatch):
     monkeypatch.setattr(laptop, "free_memory", lambda: 2.0)
     monkeypatch.setattr(laptop, "free_disk", lambda: 100.0)
     monkeypatch.setattr(main.github_jobs, "problem", lambda now: "")
+    monkeypatch.setattr(main, "GRACE", FOUR_HOURS * 0)  # otherwise the answer is another one in the first minutes after a round
     client = TestClient(main.app, base_url="http://localhost")
     return lambda: {c["name"]: c["ok"] for c in client.get("/api/health").json()}
 
