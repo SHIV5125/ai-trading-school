@@ -1,6 +1,6 @@
 # Where we are and what comes next
 
-Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 13:50 UTC. Keep it short: finished things leave this page.
+Read this first in a new chat, then `docs/tested.md` (short). Open `findings.md` only at the heading you need. Last updated 30 December 2026, 14:27 UTC. Keep it short: finished things leave this page.
 
 **When the user opens a new chat (they may only say "ai trading school"):** do not ask for an explanation. Look at what is new: the dashboard's health,
 new files on the branches `decisions`, `contest` and `past-days`, the README of `evolution`, open pull requests, failed runs on GitHub. Tell them in a few plain lines,
@@ -43,12 +43,18 @@ Pass marks are already written in `findings.md`. Read each result once and recor
 1. **Can an AI forecast at all?** (`research/past_days.py`, branch `past-days`; findings: "Test on past days no AI can know"). Three AIs answer 289 past days about 160 coins on GitHub. The small and the middle one are done, the largest had 253 at 13:31 UTC. It starts itself again and judges once by itself: `result.txt` and `result.json` there, and the skill on Home.
    If the chain stopped: push `main` to `past-days-run/big` (delete the old branch first). The mark is t above 4. Never calculate scores before all days are answered.
 2. **The school of the AI traders** (`research/ai_school.py`; findings: plan, choosing rule and exam marks). Traders live through 144 past days in 6 parts with 4 pairs of coins = 24 accounts each. All versions run on Kaggle's graphics cards, private notebook dfa2691b45:
-   Version 1 in the background lives weekly, all-skills, words-large, experienced-large, daily-large and mirror (until about 16:30 UTC); the open session, since 14:17 UTC: `rule`, then the check of the thinking trader (number 5), then `experienced daily small`. Load the output as below. The forecaster is finished: no skill.
+   Version 1 in the background lives weekly, all-skills, words-large, experienced-large, daily-large and mirror (until about 16:30 UTC); Version 2, also in the background, started at 14:24 UTC: `rule`, then the check of the thinking trader (number 5, output `think.txt`), then `experienced daily small` (6 hours at most). No session is open in the browser any more. Load the output as below. The forecaster is finished: no skill.
    Then `python -m research.ai_school choose FOLDER yes|no` (yes = "does what it says" passed its own exam, number 4), then the exam **once** on Kaggle: `bash research/graphics_card.sh 8 /kaggle/working/school exam NAME`, files into `exam-1`, then `python -m research.ai_school judge FOLDER NAME` (six marks). If Kaggle fails, GitHub can do it: write the name at `CHOSEN` in `ai-school.yml`, push `main` to `ai-school/exam`. After a pass: the `skeptic`, then hire it.
 3. **449 public strategies** (`research/public_strategies.py`, a video): the trial worked (52 of 65 can be judged, 6 look into the future), the full run began at 13:42 UTC, answer on `results/public_strategies-3`, about 70 minutes. The strangers' scripts run only there, never on our PCs.
 4. **Do the AI traders do what they say?** answers on `results/words_test-*` -> `data/words_test_answers.json`, marks in `findings.md` under that name.
-5. **The thinking trader is broken as built**: all 16 test decisions failed (`findings.md`, "The thinking trader does not work as built"). `research/think_check.py` runs in the open Kaggle session and shows why. Do not hire or judge "thinks"; a repaired one gets a new name at school.
+5. **The thinking trader is broken as built**: all 16 test decisions failed (`findings.md`, "The thinking trader does not work as built"). `research/think_check.py` runs in Version 2 on Kaggle and shows why. Do not hire or judge "thinks"; a repaired one gets a new name at school.
 6. **The daily contest** and **the evolving brain**: see "Runs without Claude". The next date is 1-2 January 2027, the brain's monthly run.
+
+**All of this goes on without this PC.** Nothing is lost when it is off, for however long. When it is on again, in this order:
+1. Dashboard and worker start when the owner signs in; look at the warnings on Home. The worker brings back the AI traders' decisions, and the number-based traders catch up.
+2. Branch `past-days`: `result.txt`. Branch `results/public_strategies-3`: `public_strategies.txt`. Branch `results/words_test-*`: the answers of number 4. Record each once.
+3. Kaggle, notebook dfa2691b45, Output of Version 1 and of Version 2: load both `school.zip` (keep them apart) and `think.txt`, then `research.school_results ... --upload` for each.
+4. Branch `decisions`: is there a file for every round (6 a day)? `2026-12-29T2000Z` is missing, from before the second timer. Is a run "Clock" waiting?
 
 **What each result means** (written before any score):
 - An AI passes the past days: at once the trading test with costs (`python -m research.pick_trading FOLDER NAME day|week`). If it is gpt-oss, also the untouched 195 days from 1 September 2025, then the `skeptic`. Only then a live trader with pretend money.
