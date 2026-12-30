@@ -64,8 +64,8 @@ Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner
 2. **The careful AI trader** (`app/analyst/careful.py`): its entrance exam runs on GitHub (branch `research/careful_test`, answer on `results/careful_test-N`). If it passes: `-m app.live.hire --careful MODEL`, `-m app.analyst.cloud publish`,
    one test round (branch `ai-traders/careful`), restart worker and dashboard.
 3. **Reading test for AI models:** the small AI traders misread their own account in 5 of 12 rounds with coins (`findings.md`). The three running ones stay unchanged. Answer on `results/reading_test-N`.
-4. **The contest's first real run died** (30 December, 07:10 to 08:35 UTC, "lost communication with the server": the computer was too busy). All AI jobs now keep one model in memory and run behind GitHub's own program. A second run began at 08:35 UTC.
-   Check that the branch `contest` gets `days/2026-12-30.json`.
+4. **The contest's first two real runs died** (30 December, after 83 and 30 minutes: the larger AI was loaded while the small one was still in memory). Now one model at a time, 8 GB more room, and the AI runs behind GitHub's own program.
+   A third run began at 09:05 UTC still without the repair, the one after it has it. Check that the branch `contest` gets `days/2026-12-30.json`.
 Done today, all failed: short sales, rewritten yearly reports, option strategies, what the big funds buy.
 
 **Only on this PC, not on GitHub:** all of `data/` (prices can be loaded again, `docs/data.md` says where), the programs of the helpers in `data/old_scripts`, the backups, and the key `data/decisions-private-key.asc`. Without the key nobody can

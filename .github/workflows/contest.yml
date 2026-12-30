@@ -51,6 +51,12 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
+      - name: More room for memory
+        # On 30 December the first two runs were lost: the larger AI came while the small one was still in memory.
+        if: steps.today.outputs.open
+        run: |
+          sudo fallocate -l 8G /more-swap && sudo chmod 600 /more-swap && sudo mkswap /more-swap > /dev/null && sudo swapon /more-swap || sudo rm -f /more-swap
+          free -m
       - name: Get the language models ready
         if: steps.today.outputs.open
         run: |
