@@ -54,11 +54,11 @@ drop 1.2%, but outside 2021 it only paid what government bonds pay. It is the st
 timing rules** (`research/published_timing.py`): +3.0% a year before they were published, +0.3% after. What everybody can read stops paying.
 **Company buybacks** (`research/buybacks.py`, 167 offers with the official papers) failed clearly: the gain on the accepted shares is eaten by the fall of those that come back.
 **Coins that are diluted** (`research/dilution.py`) failed clearly too: releases of new coins are known long before. **The five setups of Quant OS** (a video the owner sent, `research/five_setups.py`): 0 of 10 passed.
-**Buying in a panic** (`research/panic.py`): fail, -1.1% each. **Being checked, then one run: option strategies on Nifty and Bank Nifty** (`research/index_options.py`, `data/options_india`), plan written. **Not run, too little data: coins against their income** (`research/coin_income.py`), plan written, needs `data/coin_income.npz`.
+**Buying in a panic** (`research/panic.py`): fail, -1.1% each. **Option strategies on Nifty and Bank Nifty** (`research/index_options.py`, `data/options_india`): 0 of 26, selling options lost money. **Not run, too little data: coins against their income** (`research/coin_income.py`), plan written, needs `data/coin_income.npz`.
 Ideas left are in `docs/data.md` ("Not tried yet"). Two more videos of the owner had nothing to test: seven AI agents as a team (that is the contest) and the option tool above.
 
 **In work now (30 December, 13:15 IST), go on here:**
-1. **Option strategies on Nifty and Bank Nifty** (`research/index_options.py`): plan and program are ready, a helper is checking them. Repair what it finds, write that down as "no result seen", then ONE run without an option, record it.
+1. Done: option strategies on Nifty and Bank Nifty, 0 of 26 passed.
 2. **Short sales of US shares** (`research/short_sales.py`, data complete in `data/short_sales`): plan is written. Next: `--data`, `--check`, a second pair of eyes, ONE run, record it.
 3. Then: bets of big traders in futures (CFTC, files are open; futures prices still have to be found).
 

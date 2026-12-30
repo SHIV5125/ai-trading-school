@@ -1642,3 +1642,23 @@ the last year's result) the fifth with the smallest part goes into the list "few
 **Marks, each claim, all:** 1. t by period above 3; 2. at least 3% a year after costs; 3. above zero in both halves; 4. above zero with double costs; 5. at most 1% of 1,000 blind lists as good (look-alikes chosen by luck, kept as long as ours).
 **Exam**, only after a pass and the `skeptic`: October 2024 to March 2026. Until then no file and no result of these years is read.
 **Before the run:** counts, made-up skill, and a second pair of eyes on data and program.
+
+### Result of the option strategies on Nifty and Bank Nifty, 30 December 2026: 0 of 26 passed. The sealed years stay sealed.
+
+In % of the index a year after costs (t by month). Nifty 2001 to June 2023, Bank Nifty March 2009 to June 2023:
+
+| Strategy | Nifty | Bank Nifty |
+|---|---|---|
+| short straddle / long straddle | -3.1 (-1.7) / +1.4 (+0.8) | -9.4 (-3.2) / +8.0 (+2.8) |
+| short strangle / long strangle | -1.6 (-1.1) / +0.8 (+0.5) | -4.9 (-2.2) / +4.3 (+2.0) |
+| iron condor, iron butterfly | -0.9 (-1.0), -2.9 (-4.3) | -3.3 (-2.8), -3.5 (-3.9) |
+| bull put spread, bear call spread | 0.0 (0.0), -3.1 (-2.9) | -1.3 (-0.9), -2.2 (-1.5) |
+| bull call spread, bear put spread | +1.9 (+1.8), -1.2 (-1.2) | +1.3 (+0.9), +0.3 (+0.2) |
+| long call, long put | +3.2 (+1.8), -1.8 (-0.9) | +6.7 (+2.1), +1.3 (+0.5) |
+| the radar, our reading of the video | -0.3 (-0.3) | +0.4 (+0.2) |
+
+- **Selling options did not pay here.** The short strangle won 60 to 64% of its months and still lost money: rare months of up to -17% took more than all the small gains. A high share of won months says nothing.
+- **Closest:** buying the straddle in Bank Nifty, +8.0% a year, 80% of the years above zero, t 2.8 (needed 3). It has no 2008 in it, and the last three years gave only +1.5% a year. Failed is failed: no second try with other rules, and the sealed
+  years are not opened for it. If options are tried again, this is a claim for new months only.
+- The mark "refused entries as losses" was made for sellers and is unfair to buyers; every strategy also fails without it.
+- Only options that end with the month, held to the end. Weekly options and options closed early were not tested.

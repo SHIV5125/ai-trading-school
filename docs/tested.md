@@ -36,6 +36,7 @@ Read this instead of `findings.md` (over 1,100 lines). For details search the he
 | Betting against coins whose number grows fast (dilution) | futures, 2021-2025 | fail: +9% in four years, worst loss 27%, one in five blind traders as good |
 | The five setups of "Quant OS" from a video (breakout, pullback, mean reversion, liquidity sweep, long term) | 2,241 Indian companies and 715 coins | fail, 0 of 10: at most t 1.4. Only on the 15 later winners they look excellent |
 | Buying a coin in a panic (deep fall in 4 hours with a rush of trading), sold after 24 hours, bitcoin sold against it | 363 futures, hourly, 2021 to Feb 2025 | fail: -1.1% each, coins that crash alone go on falling |
+| Twelve option strategies and the "radar" from a video | Nifty 2001 to June 2023, Bank Nifty 2009 to June 2023 | fail, 0 of 26. Selling options lost money although most months were won; closest: buying the Bank Nifty straddle, +8% a year, t 2.8 |
 | Three AIs on 289 past days they cannot know | 160 coins | running: result expected on 30 December 2026 |
 | Daily contest of five ways to use an AI | 160 coins | running: judged after 30 and 90 days |
 | Evolving brain, a new grade every month | 2 and 20 coins | running: can pass in June 2027 at the earliest |
