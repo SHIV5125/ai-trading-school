@@ -1384,7 +1384,7 @@ day later; 6. at most 1% of 500 blind choosers do as well (each sees the fees of
 | | 2021 | 2022 | 2023 | 2024 | 40 days of 2025 | A year | Worst drop |
 |---|---|---|---|---|---|---|---|
 | The trader, on all the money | +20.6% | +1.2% | +4.5% | +5.9% | +0.4% | **+7.7%** | **1.2%** |
-| US government bonds (bills) | about 0% | 1.4% | 5.0% | 5.3% | 0.5% | about 3% | 0% |
+| US government bonds (bills) | 0.0% | 1.4% | 4.9% | 5.3% | 0.5% | about 3% | 0% |
 
 - **Failed marks:** t +1.4 (needed 3) and more than bills in only two of four years (needed three). Met: 4.7 points a year above bills, no losing year, worst drop, double costs (+6.6%), a day later
   (+7.6%), without its best three coins (+8.0%), without its best three months (still 1.7 points above bills), and luck (none of 500 blind choosers did as well; the middle one made 3.6%).
@@ -1392,3 +1392,18 @@ day later; 6. at most 1% of 500 blind choosers do as well (each sees the fees of
 - **What it means:** the income is real and very steady, and choosing by past fees works. But outside a boom (2021) it pays about what a government bond pays, and a bond has no exchange that can fail.
   It is a job for boom times, not a trader that makes someone rich.
 - Do not rescue it on these years with other limits, more coins or interest on waiting money. What it teaches a future brain: when the fees of many coins are high, somebody pays well for the other side.
+
+## 2026-12-30: Betting against young coins. Plan, written before any result.
+
+**Why it could work:** when a coin is listed, only a small part of all its coins is on the market. The rest belongs to its makers and early investors, who may sell bit by bit. New supply without
+new buyers pushes the price down. Company shares show the same after going public (Ritter, 1991). **Known beforehand:** it is widely reported that many coins listed in 2021 to 2024 fell a lot. So
+a good result on these years is half expected, and only the sealed years can pass it. Age was one of 22 to 36 inputs in earlier tests (learner, factory); coins in their first 90 days were always left out, and
+"young against old" was never judged alone.
+
+**The trader:** at every daily close, with futures: bet against all young coins (14 to 365 days since their first day at Binance, futures for at least 7 days, more than $5 million of spot trading a day over
+14 days), at least 5 of them, equal parts, at most 5% of the money each, half the money together. Buy, for the same total, the 20 most traded coins older than a year. So a rise or fall of all coins matters less. 7 parts, each
+trades once a week. Real futures prices and fees between buyers and sellers, 0.15% per side. A contract that ends is closed at its last price. Coins that only got a new name are not young.
+**Stage 1, 1 January 2021 to 10 February 2025, all of it or the idea ends here:** after costs and fees 1. a profit in each of 2021, 2022, 2023 and 2024; 2. Sharpe ratio at least 1; 3. worst drop at most 25%;
+4. above zero with double costs, without its best month, and without the three coins that earned most; 5. at most 1% of 500 blind traders as good: they bet against equally many old coins chosen by luck, and buy the same.
+**Stage 2, only after stage 1 and the `skeptic`:** one look at 11 February 2025 to the newest finished week with the same marks, a profit in 2025 and in 2026.
+Also reported, not judged: only days 14 to 90, only days 91 to 365, and without buying the old coins.
