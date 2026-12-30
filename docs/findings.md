@@ -1758,3 +1758,15 @@ a larger model, on GitHub, and stops 3 minutes before the close, so that it neve
 **Entrance exam** (`research/careful_test.py`): the 48 made-up accounts of the reading test, decided the way it does live. **Marks, all:** 1. right at the first try in at least 80%; 2. not allowed to trade in at most 5%; 3. no decision takes longer
 than 300 seconds. Impossible choices cannot happen by design; if one does, the program is wrong. If both models pass, the larger one is hired.
 **What it does not show:** that it earns money. It joins with 10,000 pretend dollars like the others and is judged after 30 days at the earliest. It differs in several things at once, so it is no part of the experiment on news and learning.
+
+## 2026-12-30: The school of the AI traders. Plan, written before any answer.
+
+**Why:** the AI traders cannot get better when every version needs 30 days of live trading before a first opinion. In the school a version lives through 144 past days in one night.
+**How** (`research/ai_school.py`, `.github/workflows/ai-school.yml`): round by round with real prices, the live question (a test compares it word for word), the live rules, costs and stop loss, and its own account and past choices. The models were
+published by 2 March 2026, the first day is 15 March 2026, so they cannot know what comes. Bitcoin with Ethereum, and three more pairs in disguise (Solana/XRP, BNB/Dogecoin, Cardano/Chainlink, scaled and called Bitcoin and Ethereum).
+**What is missing:** news, because nobody kept the headlines of those days. So the school says nothing about reading news.
+**Practice days** (15 March to 5 August 2026, 6 parts of 24 days): may be used as often as we like to make the traders better. Every number from them is a hint, never a proof, because we choose with them.
+**Exam days** (6 August to 27 December 2026): closed in the program. Used once, for the one version that practice has chosen, against the small trader as it is live today. **Marks:** 1. better than the small trader with t above 2; 2. fewer than 1%
+impossible choices; 3. fewer than 2% missed rounds. A pass means only that this version replaces the small one for new traders. **It makes nobody ready for real money:** that needs an own gain beyond the market with t above 3, live.
+**First practice:** the small trader, the one that learns, and the careful one with the small and with the larger model. Questions: does knowing its own account help, does a larger model help, does its own past help, and how much do they lose by trading
+too often?

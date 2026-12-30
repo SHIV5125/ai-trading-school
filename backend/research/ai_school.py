@@ -1,0 +1,186 @@
+"""The school of the AI traders: they live through past days round by round, with real prices, the live question and the live rules.
+
+Live trading gives a first opinion after 30 days. Here a night is enough for months. The models were published before the first of these days, so they
+cannot know them. Plan and marks: docs/findings.md, "The school of the AI traders". It has no news, because nobody kept the headlines of those days.
+More coins than live, so that small differences can be seen: their prices are scaled and called Bitcoin and Ethereum.
+
+On GitHub (.github/workflows/ai-school.yml, branch ai-school/...): python -m research.ai_school live VARIANT PART PAIR FOLDER, then: python -m research.ai_school report FOLDER
+"""
+import argparse
+import asyncio
+import json
+import logging
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from types import SimpleNamespace
+
+import httpx
+import numpy as np
+
+from app.analyst import desk
+from app.analyst.careful import ask_carefully, states
+from app.analyst.memory import describe_memory
+from app.analyst.model import ask
+from app.config import settings
+from app.engine.rules import Rules
+from app.live.paper_trader import account_row, analyst_orders, fill_rows, moment
+from app.live.verdict import CANDLES_PER_YEAR, extra_return
+from app.market_data.binance import BASE_URL, get_with_retry
+from app.market_data.history import History
+from app.traders.signals import build_signals
+from app.training.replay import Market, follow
+
+log = logging.getLogger("school")
+SMALL, LARGE = "qwen3.5:4b", "qwen3.5:9b"  # both published by 2 March 2026
+VARIANTS = {
+    "small": {"model": SMALL},  # as "AI without news" live
+    "learns": {"model": SMALL, "learns": True},  # as "AI that learns" live
+    "careful-small": {"model": SMALL, "careful": True},
+    "careful-large": {"model": LARGE, "careful": True},
+}
+FIRST, ROUNDS, PRACTICE, EXAM = datetime(2026, 3, 15, tzinfo=timezone.utc), 144, range(6), range(6, 12)  # parts of 24 days; the exam ends on 27 December 2026
+PAIRS = (("BTCUSDT", "ETHUSDT"), ("SOLUSDT", "XRPUSDT"), ("BNBUSDT", "DOGEUSDT"), ("ADAUSDT", "LINKUSDT"))
+LEVEL = (50_000.0, 1_600.0)  # a disguised coin starts here, so that the name on it is believable
+BEFORE = 210  # candles a trader must be able to look back on
+CONVINCING = 3.0
+STEP = timedelta(hours=4)
+
+
+async def load(part: int, pair: int = 0) -> tuple[History, int]:
+    """Prices from well before the part to its end, and the candle at which it begins. The first pair is real, the others are disguised."""
+    begins, rows = FIRST + part * ROUNDS * STEP, []
+    async with httpx.AsyncClient(timeout=30) as client:
+        for symbol in PAIRS[pair]:
+            reply = await get_with_retry(client, f"{BASE_URL}/api/v3/klines", {"symbol": symbol, "interval": "4h", "limit": BEFORE + ROUNDS, "startTime": int((begins - BEFORE * STEP).timestamp() * 1000)})
+            rows.append(np.array(reply.json(), dtype=float))
+    opened = rows[0][:, 0].astype(np.int64)
+    if any(len(r) != BEFORE + ROUNDS or (r[:, 0] != opened).any() for r in rows) or (np.diff(opened) != STEP.total_seconds() * 1000).any():
+        raise RuntimeError("prices are missing")
+    if pair:
+        for r, level in zip(rows, LEVEL):
+            r[:, 1:5] *= level / r[0, 1]
+    columns = [np.stack([r[:, c] for r in rows]) for c in range(1, 6)]
+    return History(opened, *columns), BEFORE
+
+
+def market_of(history: History) -> Market:
+    return Market(history.open, history.low, history.close, build_signals(history.high, history.close, history.volume))
+
+
+def question(kind: dict, history: History, i: int, last, fills: list, decisions: list, held: dict) -> tuple[str, dict[str, float]]:
+    """What the trader would be asked live shortly before candle `i` closes. Prices after that are cut off before anything is written."""
+    known, prices = History(*(column[..., :i] for column in history)), {s: float(history.close[k, i]) for k, s in enumerate(settings.symbols)}
+    parts = [desk.describe_market(known, prices), desk.describe_account(last, fills, prices)]
+    if kind.get("learns") or kind.get("careful"):
+        parts.append(describe_memory(decisions, held, known, reasons=bool(kind.get("learns"))))
+    return "\n\n".join(parts), prices
+
+
+async def live(kind: dict, history: History, start: int) -> dict:
+    """One trader through one part: decide, let the engine fill it at the next open, look at the account, decide again."""
+    market, orders = market_of(history), np.zeros((len(settings.symbols), len(history.time)))
+    decisions, held, notes, last, fills = [], {}, [], None, []
+    for i in range(start, len(history.time)):
+        text, prices = question(kind, history, i, last, fills, decisions, held)
+        began, tries, reply = time.monotonic(), 1, None
+        try:
+            if kind.get("careful"):
+                reply, tries = await ask_carefully(kind["model"], text, states(desk.owned_now(last), prices))
+            else:
+                reply = await ask(kind["model"], desk.INSTRUCTIONS, text)
+        except (ValueError, httpx.HTTPError) as error:  # live, this round would be missed too
+            log.warning("round %s: %s", i - start, type(error).__name__)
+        if reply:
+            decisions.append(SimpleNamespace(candle=moment(history.time[i]), choices={s: getattr(reply, s).model_dump() for s in settings.symbols}, reason=reply.reason.strip()))
+            orders[:, i] = analyst_orders(decisions[-1:], history)[:, i]
+        owned = desk.owned_now(last)
+        notes.append({"candle": moment(history.time[i]).isoformat(), "owned": sorted(owned), "choices": decisions[-1].choices if reply else None, "reason": reply.reason if reply else "",
+                      "tries": tries if reply else None, "seconds": round(time.monotonic() - began, 1)})
+        result = follow(orders, market, start, i + 1, record=True)
+        last = SimpleNamespace(**account_row(0, moment(history.time[i]), result))
+        fills = [SimpleNamespace(**row) for row in fill_rows(0, history, result)]
+        held[last.candle] = set(last.positions)
+        if (i - start) % 24 == 23:
+            log.info("%s rounds, $%.0f, %s trades", i - start + 1, last.equity, len(fills))
+    return {"equity": [round(float(e), 4) for e in result.equity], "market": [round(float(np.mean(history.close[:, i] / history.open[:, i] - 1)), 8) for i in range(start, len(history.time))],
+            "rounds": notes, "fills": [{**vars(f), "candle": f.candle.isoformat()} for f in fills]}
+
+
+# --- Report -------------------------------------------------------------------------------------------------------------------------------
+
+
+def returns_of(part: dict) -> np.ndarray:
+    return np.diff(part["equity"], prepend=Rules().start_cash) / np.concatenate([[Rules().start_cash], part["equity"][:-1]])
+
+
+def impossible(note: dict) -> int:
+    return sum((s in note["owned"] and c["action"] == "buy") or (s not in note["owned"] and c["action"] == "sell") for s, c in (note["choices"] or {}).items())
+
+
+def in_a_row(parts: dict[tuple[int, int], np.ndarray]) -> np.ndarray:
+    """One line through the days. Pairs of the same days are averaged first, because they rise and fall together and are no separate proof."""
+    days = sorted({part for part, _ in parts})
+    return np.concatenate([np.mean([v for (part, _), v in sorted(parts.items()) if part == d], axis=0) for d in days])
+
+
+def measure(found: dict[tuple[int, int], dict]) -> dict:
+    """Everything about one trader. `extra`: what its own choices earned a year beyond simply moving with the market."""
+    mine, market = in_a_row({k: returns_of(p) for k, p in found.items()}), in_a_row({k: np.array(p["market"]) for k, p in found.items()})
+    parts, accounts = list(found.values()), sum(len(p["equity"]) for p in found.values()) / 6  # days of all accounts together
+    notes, days = [n for p in parts for n in p["rounds"]], len(mine) / 6
+    extra, t = extra_return(mine, market) if mine.any() else (0.0, 0.0)
+    paid = sum(abs(f["quantity"]) * f["price"] * Rules().cost for p in parts for f in p["fills"])
+    return {"days": round(days), "result": round(float(np.prod(1 + mine) - 1), 4), "market": round(float(np.prod(1 + market) - 1), 4),
+            "extra a year": round(extra * CANDLES_PER_YEAR, 3), "t": round(t, 2), "trades a month": round(sum(len(p["fills"]) for p in parts) / accounts * 30, 1),
+            "costs a year": round(paid / Rules().start_cash / accounts * 365, 3), "rounds with coins": round(float(np.mean([bool(n["owned"]) for n in notes])), 3),
+            "impossible choices": sum(map(impossible, notes)), "missed": sum(n["choices"] is None for n in notes), "wrong account at first": round(float(np.mean([n["tries"] != 1 for n in notes])), 3),
+            "seconds": round(float(np.median([n["seconds"] for n in notes])), 1)}
+
+
+def compare(better: dict[tuple[int, int], dict], than: dict[tuple[int, int], dict]) -> dict:
+    """Only days and coins that both went through, so the market falls out and small differences can be seen."""
+    both = better.keys() & than.keys()
+    gap = in_a_row({k: returns_of(better[k]) - returns_of(than[k]) for k in both})
+    extra, t = extra_return(gap, in_a_row({k: np.array(better[k]["market"]) for k in both})) if gap.any() else (0.0, 0.0)
+    return {"a year": round(extra * CANDLES_PER_YEAR, 3), "t": round(t, 2), "clearly better": t > CONVINCING}
+
+
+def report(folder: Path) -> dict:
+    found: dict[str, dict[tuple[int, int], dict]] = {}
+    for file in sorted(folder.glob("*.json")):
+        name, *place = file.stem.rsplit("-", 2)
+        if name in VARIANTS and len(place) == 2:
+            found.setdefault(name, {})[int(place[0]), int(place[1])] = json.loads(file.read_text(encoding="utf-8"))
+    result = {"traders": {n: {"accounts": len(p), **measure(p)} for n, p in found.items()}, "compared": {}}
+    for better, than in (("learns", "small"), ("careful-small", "small"), ("careful-large", "small"), ("careful-large", "careful-small")):
+        if both := found.get(better, {}).keys() & found.get(than, {}).keys():
+            result["compared"][f"{better} against {than}"] = {"accounts": len(both), **compare(found[better], found[than])}
+    return result
+
+
+async def main() -> None:
+    options = argparse.ArgumentParser()
+    options.add_argument("what", choices=["live", "report"])
+    options.add_argument("where", nargs="+")
+    options.add_argument("--exam", action="store_true", help="only for the one version chosen in practice, once")
+    options.add_argument("--rounds", type=int, default=ROUNDS, help="fewer, for a try")
+    chosen = options.parse_args()
+    if chosen.what == "report":
+        return print(json.dumps(report(Path(chosen.where[0])), indent=1))
+    name, part, pair, folder = chosen.where[0], int(chosen.where[1]), int(chosen.where[2]), Path(chosen.where[3])
+    if part not in (EXAM if chosen.exam else PRACTICE):
+        raise SystemExit("These days belong to the exam" if part in EXAM else "No such part")
+    history, start = await load(part, pair)
+    history = History(*(column[..., : start + chosen.rounds] for column in history))
+    done = await live(VARIANTS[name], history, start)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{name}-{part}-{pair}.json").write_text(json.dumps(done, indent=1), encoding="utf-8")
+    print(name, part, pair, json.dumps(measure({(part, pair): done})))
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", stream=sys.stdout)
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    asyncio.run(main())

@@ -1,0 +1,123 @@
+import asyncio
+import sys
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import numpy as np
+import pytest
+from sqlalchemy import text
+
+sys.path.append(str(Path(__file__).parents[1] / "analyst"))
+from test_analyst import FORMING, FOUR_HOURS, candles, shown_to_analysts  # noqa: E402
+
+from app.analyst.model import Reply  # noqa: E402
+from app.database.tables import LiveDecision, LiveTrader  # noqa: E402
+from app.live.paper_trader import moment, update_all  # noqa: E402
+from app.market_data.history import History, load_history  # noqa: E402
+from app.market_data.ingest import save  # noqa: E402
+from research import ai_school as s  # noqa: E402
+
+WAIT = {"action": "wait", "percent": 0}
+PLAN = [("buy", "wait"), ("wait", "buy"), ("sell", "wait"), ("buy", "wait"), ("wait", "sell")]
+
+
+def prices(count=260, seed=1):
+    luck = np.random.default_rng(seed)
+    close = np.array([[50_000.0], [1_600.0]]) * np.exp(luck.normal(0, 0.012, (2, count)).cumsum(axis=1))
+    opened = np.concatenate([close[:, :1], close[:, :-1]], axis=1)
+    time = np.arange(count) * 14_400_000 + 1_775_000_000_000 // 14_400_000 * 14_400_000
+    return History(time, opened, np.maximum(opened, close) * 1.004, np.minimum(opened, close) * 0.996, close, np.ones((2, count)))
+
+
+def planned(questions):
+    async def ask(model, instructions, question):
+        bitcoin, ethereum = PLAN[len(questions) % len(PLAN)]
+        questions.append(question)
+        one = lambda action: {"action": action, "percent": 30 if action == "buy" else 0}
+        return Reply(reason=f"Reason {len(questions)}.", BTCUSDT=one(bitcoin), ETHUSDT=one(ethereum))
+    return ask
+
+
+def test_the_question_is_word_for_word_the_live_one(empty_database, monkeypatch):
+    """The same decisions, once through the school and once through the database and the live programs."""
+    for symbol in ("BTCUSDT", "ETHUSDT"):
+        save(candles(symbol))
+    past = load_history()
+    begin = len(past.time) - 13
+    now = np.array([[110.0], [90.0]])
+    whole = History(np.append(past.time, past.time[-1] + 14_400_000), *(np.concatenate([c, now], axis=1) for c in past[1:]))
+    for kind in ({"model": "m"}, {"model": "m", "learns": True}):
+        asked = []
+        monkeypatch.setattr(s, "ask", planned(asked))
+        done = asyncio.run(s.live(kind, whole, begin))
+        with empty_database.begin() as db:
+            db.query(LiveDecision).delete()
+            for table in ("live_fills", "live_candles", "live_traders"):
+                db.execute(text(f"delete from {table}"))
+            db.add(LiveTrader(id=1, name="ai", analyst={"reads_news": False, **kind}, first_candle=moment(whole.time[begin])))
+            db.flush()
+            for n in done["rounds"][:-1]:
+                db.add(LiveDecision(trader_id=1, candle=datetime.fromisoformat(n["candle"]), choices=n["choices"], reason=n["reason"], story_ids=[], prompt=""))
+        update_all()
+        (live_question,) = asyncio.run(shown_to_analysts(monkeypatch))
+        assert live_question == asked[-1] and len(asked) == 14
+        assert ("Your past choices" in live_question) == bool(kind.get("learns")) and "Your latest finished trades" in live_question
+
+
+@pytest.mark.parametrize("kind", [{"model": "m"}, {"model": "m", "learns": True}, {"model": "m", "careful": True}])
+def test_later_prices_change_no_question_and_no_trade(monkeypatch, kind):
+    first, second = prices(), prices()
+    for column in second[1:]:
+        column[:, 240:] *= 1.5
+    seen = []
+    for history in (first, second):
+        asked = []
+        ask = planned(asked)
+
+        async def careful(model, question, truth):
+            return await ask(model, "", question), 1
+
+        monkeypatch.setattr(s, "ask", ask)
+        monkeypatch.setattr(s, "ask_carefully", careful)
+        seen.append((asked, asyncio.run(s.live(kind, history, 210))))
+    (a, one), (b, two) = seen
+    assert a[:30] == b[:30] and a[30] != b[30]  # rounds 210 to 239
+    assert one["equity"][:30] == two["equity"][:30] and one["rounds"][:30] != [] and len(one["equity"]) == 50
+
+
+def test_missed_rounds_and_measures(monkeypatch):
+    async def broken(*_):
+        raise ValueError("no answer")
+
+    monkeypatch.setattr(s, "ask", broken)
+    idle = asyncio.run(s.live({"model": "m"}, prices(), 210))
+    assert s.measure({(0, 0): idle})["missed"] == 50 and s.measure({(0, 0): idle})["result"] == 0
+    monkeypatch.setattr(s, "ask", planned([]))
+    busy = asyncio.run(s.live({"model": "m"}, prices(), 210))
+    m, twice = s.measure({(0, 0): busy, (1, 0): busy}), s.measure({(0, 0): busy, (0, 1): busy})
+    assert twice["days"] == 8 and m["days"] == 17 and twice["trades a month"] == m["trades a month"]  # another pair adds an account, but no days
+    assert m["trades a month"] > 30 and m["costs a year"] > 0.3 and m["impossible choices"] > 0  # the plan sometimes buys what it owns
+    assert m["result"] == pytest.approx((busy["equity"][-1] / 10_000) ** 2 - 1, abs=1e-4)
+
+
+def test_a_better_trader_is_seen_although_the_market_is_wild():
+    luck = np.random.default_rng(3)
+    market = luck.normal(0, 0.012, 860)
+    part = lambda extra: {"equity": (10_000 * np.cumprod(1 + 0.5 * market + extra + luck.normal(0, 0.001, 860))).tolist(), "market": market.tolist()}
+    one = lambda extra: {(0, 0): part(extra)}
+    assert s.compare(one(0.0003), one(0))["clearly better"] and not s.compare(one(0), one(0))["clearly better"]
+
+
+def test_the_report_reads_the_files(tmp_path, monkeypatch):
+    monkeypatch.setattr(s, "ask", planned([]))
+    done = asyncio.run(s.live({"model": "m"}, prices(), 210))
+    for name in ("small-0-0", "small-0-1", "careful-small-0-1", "notes"):
+        (tmp_path / f"{name}.json").write_text(s.json.dumps(done))
+    result = s.report(tmp_path)
+    assert result["traders"]["small"]["accounts"] == 2 and result["traders"]["careful-small"]["accounts"] == 1
+    assert result["compared"] == {"careful-small against small": {"accounts": 1, "a year": 0.0, "t": 0.0, "clearly better": False}}
+
+
+def test_the_exam_days_are_closed():
+    assert s.FIRST + 12 * s.ROUNDS * s.STEP == s.datetime(2026, 12, 28, tzinfo=s.timezone.utc) and not set(s.PRACTICE) & set(s.EXAM)
+    assert timedelta(days=24) == s.ROUNDS * s.STEP and FOUR_HOURS == s.STEP and FORMING
