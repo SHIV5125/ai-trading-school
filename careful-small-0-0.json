@@ -1,0 +1,241 @@
+{
+ "equity": [
+  10000.0,
+  9995.1203,
+  10038.7075,
+  9982.9611,
+  10006.3861,
+  10120.0577,
+  10188.276,
+  10194.7383
+ ],
+ "market": [
+  0.00105916,
+  0.00289747,
+  0.00602189,
+  -0.00858826,
+  0.00518493,
+  0.02417454,
+  0.01837632,
+  0.00217742
+ ],
+ "rounds": [
+  {
+   "candle": "2026-03-15T00:00:00+00:00",
+   "owned": [],
+   "choices": {
+    "BTCUSDT": {
+     "action": "buy",
+     "percent": 50
+    },
+    "ETHUSDT": {
+     "action": "buy",
+     "percent": 25
+    }
+   },
+   "reason": "You have $10,000 in cash and own no coins. Bitcoin is slightly up today but still carries risk. Ethereum is flat today but has risen over the last week.",
+   "tries": 1,
+   "seconds": 28.4
+  },
+  {
+   "candle": "2026-03-15T04:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "It read its own account wrong 3 times, so it was not allowed to trade in this round.",
+   "tries": 0,
+   "seconds": 53.2
+  },
+  {
+   "candle": "2026-03-15T08:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "wait",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Both coins are currently up in value compared to your purchase price. You have not made any trades recently, so there is no risk of selling too soon or missing a dip.",
+   "tries": 1,
+   "seconds": 24.0
+  },
+  {
+   "candle": "2026-03-15T12:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "sell",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "Bitcoin is currently above your purchase price, so you have a gain. Ethereum is slightly below your purchase price, resulting in a small loss. Your total account value has increased slightly since the start.",
+   "tries": 1,
+   "seconds": 27.0
+  },
+  {
+   "candle": "2026-03-15T16:00:00+00:00",
+   "owned": [
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "buy",
+     "percent": 25
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "You own Ethereum which is currently up by 0.7% since you bought it. Bitcoin is not in your account yet. Prices are rising slightly right now.",
+   "tries": 1,
+   "seconds": 25.4
+  },
+  {
+   "candle": "2026-03-15T20:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "sell",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "You own Ethereum which is up 3.8% since you bought it, so it is currently in gain. You just bought Bitcoin 4 hours ago, and your last trade was a small loss on Bitcoin, suggesting you should be careful.",
+   "tries": 1,
+   "seconds": 26.1
+  },
+  {
+   "candle": "2026-03-16T00:00:00+00:00",
+   "owned": [
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "buy",
+     "percent": 20
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "You own Ethereum which is up 6.5% since you bought it. Bitcoin is not in your account, and your last sale of Bitcoin was slightly down.",
+   "tries": 1,
+   "seconds": 24.0
+  },
+  {
+   "candle": "2026-03-16T04:00:00+00:00",
+   "owned": [
+    "BTCUSDT",
+    "ETHUSDT"
+   ],
+   "choices": {
+    "BTCUSDT": {
+     "action": "sell",
+     "percent": 0
+    },
+    "ETHUSDT": {
+     "action": "wait",
+     "percent": 0
+    }
+   },
+   "reason": "You just bought Bitcoin 4 hours ago, so it is currently 'just bought'. Your Ethereum has gone up by 7.1% since you bought it, so it is a 'gain'. You have made two correct buys recently, but trading often costs money.",
+   "tries": 1,
+   "seconds": 29.2
+  }
+ ],
+ "fills": [
+  {
+   "trader_id": 0,
+   "number": 0,
+   "candle": "2026-03-15T04:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_buy",
+   "price": 71363.13,
+   "quantity": 0.06995909512377049,
+   "cash_change": -5000.0
+  },
+  {
+   "trader_id": 0,
+   "number": 1,
+   "candle": "2026-03-15T04:00:00+00:00",
+   "symbol": "ETHUSDT",
+   "reason": "trader_buy",
+   "price": 2096.15,
+   "quantity": 1.1908737447224673,
+   "cash_change": -2500.0
+  },
+  {
+   "trader_id": 0,
+   "number": 2,
+   "candle": "2026-03-15T16:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_sell",
+   "price": 71481.24,
+   "quantity": -0.06995909512377049,
+   "cash_change": 4993.261724421982
+  },
+  {
+   "trader_id": 0,
+   "number": 3,
+   "candle": "2026-03-15T20:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_buy",
+   "price": 71549.94,
+   "quantity": 0.03491049938805355,
+   "cash_change": -2501.596531382342
+  },
+  {
+   "trader_id": 0,
+   "number": 4,
+   "candle": "2026-03-16T00:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_sell",
+   "price": 72815.25,
+   "quantity": -0.03491049938805355,
+   "cash_change": 2538.2037154551176
+  },
+  {
+   "trader_id": 0,
+   "number": 5,
+   "candle": "2026-03-16T04:00:00+00:00",
+   "symbol": "BTCUSDT",
+   "reason": "trader_buy",
+   "price": 73573.31,
+   "quantity": 0.02765403268735005,
+   "cash_change": -2037.6552024602283
+  }
+ ]
+}

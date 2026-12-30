@@ -1,0 +1,90 @@
+{
+ "traders": {
+  "careful-large": {
+   "accounts": 1,
+   "days": 1,
+   "result": 0.0196,
+   "market": 0.0521,
+   "extra a year": -0.99,
+   "t": -1.23,
+   "trades a month": 90.0,
+   "costs a year": 0.348,
+   "rounds with coins": 0.875,
+   "impossible choices": 0,
+   "missed": 0,
+   "wrong account at first": 0.0,
+   "seconds": 72.9
+  },
+  "careful-small": {
+   "accounts": 1,
+   "days": 1,
+   "result": 0.0195,
+   "market": 0.0521,
+   "extra a year": -1.485,
+   "t": -1.74,
+   "trades a month": 135.0,
+   "costs a year": 0.803,
+   "rounds with coins": 0.875,
+   "impossible choices": 0,
+   "missed": 0,
+   "wrong account at first": 0.125,
+   "seconds": 26.6
+  },
+  "learns": {
+   "accounts": 1,
+   "days": 1,
+   "result": 0.0386,
+   "market": 0.0521,
+   "extra a year": -4.713,
+   "t": -2.96,
+   "trades a month": 45.0,
+   "costs a year": 0.41,
+   "rounds with coins": 0.625,
+   "impossible choices": 0,
+   "missed": 0,
+   "wrong account at first": 0.0,
+   "seconds": 34.0
+  },
+  "small": {
+   "accounts": 1,
+   "days": 1,
+   "result": 0.0301,
+   "market": 0.0521,
+   "extra a year": -1.394,
+   "t": -1.65,
+   "trades a month": 67.5,
+   "costs a year": 0.456,
+   "rounds with coins": 0.75,
+   "impossible choices": 0,
+   "missed": 0,
+   "wrong account at first": 0.0,
+   "seconds": 33.4
+  }
+ },
+ "compared": {
+  "learns against small": {
+   "accounts": 1,
+   "a year": -3.319,
+   "t": -2.76,
+   "clearly better": false
+  },
+  "careful-small against small": {
+   "accounts": 1,
+   "a year": -0.091,
+   "t": -0.07,
+   "clearly better": false
+  },
+  "careful-large against small": {
+   "accounts": 1,
+   "a year": 0.404,
+   "t": 0.53,
+   "clearly better": false
+  },
+  "careful-large against careful-small": {
+   "accounts": 1,
+   "a year": 0.495,
+   "t": 0.39,
+   "clearly better": false
+  }
+ }
+}
