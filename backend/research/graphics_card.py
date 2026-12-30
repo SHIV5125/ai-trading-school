@@ -14,11 +14,12 @@ from queue import Empty, Queue
 
 import httpx
 
+from app.analyst.model import CONTEXT
 from research.ai_school import PRACTICE, VARIANTS
 
 SAVED = "https://raw.githubusercontent.com/SHIV5125/ai-trading-school/school"
 CLASS, PAIRS, ROUNDS = "practice-1", 4, 144  # as in ai-school.yml
-PER_CARD = 2  # copies of the model on one card: it answers one question at a time, and two copies fit into 16 GB
+PER_CARD = 1  # copies of the model on one card. Four copies at once took more than two minutes to load and blocked each other
 
 
 def work(names: list[str], saved) -> list[tuple[str, int, int]]:
@@ -31,7 +32,7 @@ def is_saved(account: str) -> bool:
 
 
 def start_model(card: int, port: int) -> str:
-    env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(card), "OLLAMA_HOST": f"127.0.0.1:{port}", "OLLAMA_MODELS": "/tmp/models", "OLLAMA_NUM_PARALLEL": "1", "OLLAMA_MAX_LOADED_MODELS": "1"}
+    env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(card), "OLLAMA_HOST": f"127.0.0.1:{port}", "OLLAMA_MODELS": "/tmp/models", "OLLAMA_NUM_PARALLEL": "1", "OLLAMA_MAX_LOADED_MODELS": "1", "OLLAMA_LOAD_TIMEOUT": "15m"}
     subprocess.Popen(["ollama", "serve"], env=env, stdout=open(f"/tmp/ollama-{port}.log", "w"), stderr=subprocess.STDOUT)
     address = f"http://127.0.0.1:{port}"
     for _ in range(60):
@@ -43,12 +44,22 @@ def start_model(card: int, port: int) -> str:
     raise SystemExit(f"The language model did not start on card {card}")
 
 
+def warm_up(address: str, model: str) -> str:
+    """Loads the model, one card after the other, and says how fast it writes."""
+    began = time.time()
+    reply = httpx.post(f"{address}/api/generate", json={"model": model, "prompt": "Say in five sentences what a market is.", "stream": False, "think": False, "keep_alive": "1h",
+                                                       "options": {"num_ctx": CONTEXT, "num_predict": 150}}, timeout=1200).raise_for_status().json()
+    return f"{model} on {address[-5:]}: ready after {time.time() - began:.0f} seconds, writes {reply['eval_count'] / reply['eval_duration'] * 1e9:.0f} tokens a second"
+
+
 def main(hours: float, out: Path, names: list[str]) -> None:
     end = time.time() + hours * 3600
     cards = max(1, subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout.count("GPU "))
     models = [start_model(card, 11434 + PER_CARD * card + copy) for card in range(cards) for copy in range(PER_CARD)]
     for model in sorted({VARIANTS[n]["model"] for n in names if "model" in VARIANTS[n]}):
         httpx.post(f"{models[0]}/api/pull", json={"model": model, "stream": False}, timeout=3600).raise_for_status()
+        for address in models:
+            print(warm_up(address, model), flush=True)
     waiting = Queue()
     for account in work(names, is_saved):
         waiting.put(account)

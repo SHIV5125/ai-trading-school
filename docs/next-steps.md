@@ -101,6 +101,9 @@ open the locked reasons of the AI traders again.
 - Bigger is not better and none passes: stop trying language models for picking coins from price tables, and say so to the user. Better computers or paid
   AIs would not help with this question. What stays are the contest (news, debate) and the evolving brain.
 
+**Free graphics cards (Kaggle, 30 hours a week, new every week): use them for everything that asks an AI.** GitHub's 20 free computers have no graphics card and are often all busy. In the owner's Chrome (signed in, only for Kaggle): kaggle.com, Create, Notebook (it is private), Settings, Accelerator "GPU T4 x2",
+one cell: `!git clone -q --depth 1 https://github.com/SHIV5125/ai-trading-school && cd ai-trading-school/backend && bash research/graphics_card.sh HOURS /kaggle/working/school NAME...` (names of the versions in `ai_school.py`). It lives the days that are missing on the branch `school`, four traders at a time, and packs them into `school.zip`
+(Output, on the right). Copy the files into `practice-1` on the branch `school` and make the report new (`python -m research.ai_school report FOLDER`). The cards round numbers a little differently than GitHub's processors, so a single answer can differ; that is noise, no advantage for any version.
 **The user's second PC** (16 GB graphics card, 64 GB memory) is not needed for this test.
 It is ready for the next one (`docs/second-pc.md`), if bigger turns out to be better: gpt-oss:120b is too big for GitHub and needs a new plan first.
 
