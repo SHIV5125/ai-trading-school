@@ -1,16 +1,25 @@
 {
- "updated": "2026-12-26T21:40:34.351632+00:00",
- "months": [],
- "days": 0,
+ "updated": "2027-01-01T21:14:57.426041+00:00",
+ "months": [
+  {
+   "council": "2026-12-26",
+   "days": 5.833333333333333,
+   "return": 0.0,
+   "growth": 0.0,
+   "edge": 0.0,
+   "trades": 0
+  }
+ ],
+ "days": 5.833333333333333,
  "return": 0.0,
- "edge": 0,
+ "edge": 0.0,
  "trades": 0,
- "random_as_good": 1.0,
+ "random_as_good": 0.324,
  "passed": false,
  "missing": [
-  "182 days on unseen prices (has 0)",
+  "182 days on unseen prices (has 6)",
   "30 trades (has 0)",
   "a profit after costs",
-  "at most 0.5% of random traders doing as well (now 100.0%)"
+  "at most 0.5% of random traders doing as well (now 32.4%)"
  ]
 }
