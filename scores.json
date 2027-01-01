@@ -1,1 +1,32 @@
-{}
+{
+ "2026-12-30": {
+  "Last week's winners": {
+   "skill": 0.023,
+   "profit": -0.000318
+  },
+  "Yesterday's losers": {
+   "skill": -0.1456,
+   "profit": -0.012631
+  },
+  "One AI": {
+   "skill": -0.0935,
+   "profit": -0.014016
+  },
+  "One AI with news": {
+   "skill": -0.0044,
+   "profit": -0.008015
+  },
+  "Three AIs averaged": {
+   "skill": 0.0772,
+   "profit": 0.0005
+  },
+  "Debate": {
+   "skill": -0.0117,
+   "profit": -0.007155
+  },
+  "A bigger AI": {
+   "skill": 0.0276,
+   "profit": -0.000573
+  }
+ }
+}
