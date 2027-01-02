@@ -28,5 +28,35 @@
    "skill": 0.0276,
    "profit": -0.000573
   }
+ },
+ "2026-12-31": {
+  "Last week's winners": {
+   "skill": -0.1364,
+   "profit": 0.002826
+  },
+  "Yesterday's losers": {
+   "skill": 0.2207,
+   "profit": 0.0196
+  },
+  "One AI": {
+   "skill": -0.2912,
+   "profit": -0.004965
+  },
+  "One AI with news": {
+   "skill": -0.2621,
+   "profit": -0.00508
+  },
+  "Three AIs averaged": {
+   "skill": -0.18,
+   "profit": -0.002971
+  },
+  "Debate": {
+   "skill": -0.2539,
+   "profit": -0.007343
+  },
+  "A bigger AI": {
+   "skill": -0.21,
+   "profit": -0.005135
+  }
  }
 }
